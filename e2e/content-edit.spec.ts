@@ -1,4 +1,4 @@
-import { scanAccessibility, waitForSaved } from "./app-ready";
+import { scanAccessibility, waitForSaved, setTheme } from "./app-ready";
 import { test, expect, type Page } from "@playwright/test";
 
 // Full admin content flow against the Auth + Firestore emulators (dev server built with NEXT_PUBLIC_FIREBASE_EMULATORS=1).
@@ -6,6 +6,63 @@ test.describe.configure({ mode: "serial" });
 
 const AUTH = "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1";
 const API_KEY = "AIzaSyCwcc6NYcrLS8CbnSvIJZ2AX4W50D8uENo";
+
+test("an admin reviews and unpublishes a passage that learners can then use", async ({
+  page,
+  browser,
+  request,
+}, info) => {
+  test.skip(process.env.FIREBASE_SYNC_EMULATOR_TEST !== "1", "Requires local Firebase emulators.");
+  test.setTimeout(120000);
+  const target = "exercise~toeic-600~context:toeic-600:19";
+  const endpoint = `http://127.0.0.1:8080/v1/projects/demo-vocab-sync/databases/(default)/documents/contentEdits/${encodeURIComponent(target)}`;
+  const learners: import("@playwright/test").BrowserContext[] = [];
+  const learner = async () => {
+    const context = await browser.newContext({
+      serviceWorkers: "block",
+      storageState: {
+        cookies: [],
+        origins: [{ origin: "http://127.0.0.1:5174", localStorage: [{ name: "vocab:guest-notice:v1", value: "1" }] }],
+      },
+    });
+    learners.push(context);
+    const tab = await context.newPage();
+    await tab.goto("/books/toeic-600/lessons/19");
+    await waitForSaved(tab);
+    return tab;
+  };
+  try {
+    const before = await learner();
+    await expect(before.getByRole("button", { name: "Luyện trong ngữ cảnh", exact: true })).toHaveCount(0);
+    await signInAsReviewer(page, request, `pc_${crypto.randomUUID().slice(0, 6)}`);
+    await page.goto("/admin#content");
+    await page.getByRole("tab", { name: "Ngữ cảnh", exact: true }).click();
+    await page.getByRole("combobox", { name: "Bài học", exact: true }).selectOption("19");
+    await expect(page.getByRole("heading", { name: "Duyệt ngữ cảnh", exact: true })).toBeVisible();
+    await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 1000 });
+    for (const theme of ["light", "dark"] as const) {
+      await setTheme(page, theme);
+      expect((await scanAccessibility(page)).violations).toEqual([]);
+      await page.screenshot({ path: info.outputPath(`passage-review-${theme}.png`), fullPage: true });
+    }
+    await page.getByRole("button", { name: "Duyệt passage", exact: true }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Đã duyệt passage." })).toBeVisible();
+    const published = await learner();
+    await published.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+    await expect(published.getByRole("heading", { name: "Đọc đoạn trước khi học", exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Lưu bản nháp", exact: true }).click();
+    await expect(page.getByRole("status").filter({ hasText: "Đã lưu bản nháp." })).toBeVisible();
+    const unpublished = await learner();
+    await expect(unpublished.getByRole("button", { name: "Luyện trong ngữ cảnh", exact: true })).toHaveCount(0);
+    await unpublished.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+    await expect(unpublished.getByRole("heading", { name: "Làm quen với từ này", exact: true })).toBeVisible();
+    await published.reload();
+    await expect(published.getByRole("heading", { name: "Đọc đoạn trước khi học", exact: true })).toBeVisible();
+  } finally {
+    await Promise.all(learners.map((context) => context.close()));
+    await request.delete(endpoint, { headers: { Authorization: "Bearer owner" } });
+  }
+});
 
 // Signs in without the Google popup (it needs apis.google.com): mint an emulator session over REST, grant the
 // reviewer claim, then store the session where Firebase Auth keeps it so the app restores it on reload.

@@ -15,8 +15,9 @@ import {
   type Firestore,
 } from "firebase/firestore";
 import { removeContentEdit, saveContentEdit } from "./content-edits-cloud";
-import { defaultBook } from "./catalog";
-import { editId } from "./content-edits";
+import { defaultBook, bookById } from "./catalog";
+import { editId, readEdit, applyContentEdits } from "./content-edits";
+import { bundledPassages, passageFor } from "./passages";
 
 describe.skipIf(process.env.FIREBASE_SYNC_EMULATOR_TEST !== "1")("Content edit rules", () => {
   const run = crypto.randomUUID().replaceAll("-", "").slice(0, 10);
@@ -146,5 +147,51 @@ describe.skipIf(process.env.FIREBASE_SYNC_EMULATOR_TEST !== "1")("Content edit r
     await expect(getDocs(query(collection(learner.db, "leaderboard"), limit(500)))).rejects.toMatchObject({
       code: "permission-denied",
     });
+  });
+  it("publishes and unpublishes a context passage through the existing reviewer-only collection", async () => {
+    const book = bookById("toeic-600")!;
+    const passage = structuredClone(bundledPassages.find((item) => item.lessonId === 19)!);
+    const input = {
+      kind: "exercise" as const,
+      bookId: book.id,
+      target: passage.id,
+      lessonId: 19,
+      hidden: false,
+      data: passage,
+    };
+    const version = book.catalog.version,
+      packs = structuredClone(book.exercises.lessons);
+    const refresh = async () => {
+      const docs = await getDocs(query(collection(anonymous, "contentEdits"), limit(300)));
+      applyContentEdits(
+        docs.docs.flatMap((document) => {
+          const raw = document.data();
+          const edit = readEdit({ ...raw, data: JSON.parse(raw.data) });
+          return edit ? [edit] : [];
+        }),
+      );
+    };
+    try {
+      await expect(saveContentEdit(input, learner.uid, learner.db)).rejects.toMatchObject({
+        code: "permission-denied",
+      });
+      await saveContentEdit(input, reviewer.uid, reviewer.db);
+      await refresh();
+      expect(passageFor(book, 19)).toBeUndefined();
+      await saveContentEdit({ ...input, data: { ...passage, status: "reviewed" } }, reviewer.uid, reviewer.db);
+      await refresh();
+      expect(passageFor(book, 19)?.status).toBe("reviewed");
+      expect(book.catalog.version).toBe(version);
+      expect(book.exercises.lessons).toEqual(packs);
+      await saveContentEdit(input, reviewer.uid, reviewer.db);
+      await refresh();
+      expect(passageFor(book, 19)).toBeUndefined();
+      const bad = structuredClone(passage);
+      bad.targets[0].senseId = "rush";
+      await expect(saveContentEdit({ ...input, data: bad }, reviewer.uid, reviewer.db)).rejects.toThrow();
+    } finally {
+      applyContentEdits([]);
+      await removeContentEdit(editId("exercise", book.id, passage.id), reviewer.db);
+    }
   });
 });
