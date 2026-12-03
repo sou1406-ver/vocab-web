@@ -36,7 +36,7 @@ test("guest sees the storage warning once while practice and progress remain sav
 test("listening waits for the guest to continue before autoplay", async ({ page }) => {
   await mockSpeech(page);
   await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Luyện nghe chọn từ", exact: true }).click();
+  await page.getByRole("button", { name: "Nghe chọn từ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Đăng nhập để giữ tiến độ" })).toBeVisible();
   expect(await speechLog(page)).toEqual([]);
   await page.getByRole("button", { name: "Tiếp tục không đăng nhập", exact: true }).click();

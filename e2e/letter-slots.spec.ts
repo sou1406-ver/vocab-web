@@ -60,10 +60,10 @@ test("letter slots support native editing, phrase spaces and submission", async 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `test-results/letter-slots-${testInfo.project.name}.png` });
   await input.press("Enter");
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await waitForSaved(page);
   await page.reload();
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await expect(input).toBeDisabled();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
@@ -79,7 +79,7 @@ test("letter slots support native editing, phrase spaces and submission", async 
   await input.pressSequentially("abideby", { delay: 25 });
   await expect(input).toHaveValue("abide by");
   await input.press("Enter");
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
 });
 
 test("hint letters stay locked, record assistance and native input styling is independent of the form", async ({
@@ -161,10 +161,10 @@ test("hint letters stay locked, record assistance and native input styling is in
   });
   expect(style).toEqual({ position: "absolute", color: "rgba(0, 0, 0, 0)", background: "rgba(0, 0, 0, 0)" });
   await input.press("Enter");
-  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
   await waitForSaved(page);
   await page.reload();
-  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
 });
 
 test("typed answers cap typing and paste and reject incomplete Enter without recording an answer", async ({
@@ -199,7 +199,7 @@ test("typed answers cap typing and paste and reject incomplete Enter without rec
   expect(incomplete.session!.phase).toBe("question");
   await input.fill("xxxxxxxxx");
   await input.press("Enter");
-  await expect(page.getByText("Chưa đúng")).toBeVisible();
+  await expect(page.getByText("Chưa đúng, cùng xem lại nhé.")).toBeVisible();
   const answered = await readSnapshot(page);
   expect(answered.events[0]).toMatchObject({ correct: false, assisted: false });
   expect(answered.session!.feedback!.input).toBe("xxxxxxxxx");
@@ -230,7 +230,7 @@ test("typing at End with a final hint fills an empty cell and keeps the hinted l
   expect(await input.evaluate((node) => (node as HTMLInputElement).selectionStart)).toBe(1);
   await input.fill("agreement");
   await input.press("Enter");
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   expect((await readSnapshot(page)).events[0]).toMatchObject({ correct: true, assisted: false, hintCount: 1 });
 });
 
@@ -245,8 +245,8 @@ test("correct answer with a hint within the allowance still receives credit", as
   const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
   await input.fill("agreement");
   await input.press("Enter");
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await waitForSaved(page);
   await page.reload();
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
 });

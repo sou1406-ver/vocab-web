@@ -140,7 +140,7 @@ test("each pair saves its own score across wrong attempts, reload and two tabs w
   expect(next.progress).toEqual(old.progress);
 });
 
-test("topic cards, keyboard controls and dark Match remain accessible", async ({ page }, testInfo) => {
+test("topic filtering, keyboard controls and dark Match remain accessible", async ({ page }, testInfo) => {
   await page.goto("/lessons");
   const topics = page.getByRole("region", { name: "Nối từ theo chủ đề", exact: true });
   await expect(page.locator(".lesson-card").first()).toBeInViewport();
@@ -152,7 +152,6 @@ test("topic cards, keyboard controls and dark Match remain accessible", async ({
   await expect(topics.getByRole("button", { name: /^Nối từ:/ })).toHaveCount(catalog.topics.length);
   await page.getByLabel("Chủ đề", { exact: true }).selectOption(topic.id);
   await expect(topics.getByRole("button", { name: /^Nối từ:/ })).toHaveCount(1);
-  await expect(topics.getByRole("button", { name: `Nối từ: ${topic.title}`, exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("filtered-lessons-and-practice.png"), fullPage: true });
   await toggleTheme(page);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

@@ -27,6 +27,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </Link>
       <div className="page-heading">
         <div>
+          <p className="eyebrow">{roleLabel[entry.role].toUpperCase()} · PHÂN TÍCH TỪ</p>
           <h1 lang="en" tabIndex={-1}>
             {entry.text}
           </h1>

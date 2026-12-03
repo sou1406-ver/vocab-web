@@ -58,6 +58,7 @@ export function MatchBoard({ session }: { session: StudySession }) {
       </div>
       <ProgressBar value={(resolved / 6) * 100} label="Tiến độ nối từ" />
       <div className="study-heading">
+        <p className="eyebrow">LUYỆN THÊM · NỐI TỪ THEO CHỦ ĐỀ</p>
         <h1 tabIndex={-1}>Nối từ với nghĩa</h1>
         <p id="match-instructions" className="page-subtitle">
           Chọn một từ tiếng Anh bên trái, rồi chọn nghĩa bên phải. Cặp từng nối sai sẽ không tính đúng từ lần đầu.

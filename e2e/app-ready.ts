@@ -7,7 +7,7 @@ export async function waitForSaved(page: Page) {
 }
 
 export async function waitForResult(page: Page) {
-  await expect(page.getByRole("heading", { name: "Kết quả lượt học", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Một lượt học, thêm vững vàng.", exact: true })).toBeVisible();
   await waitForSaved(page);
 }
 

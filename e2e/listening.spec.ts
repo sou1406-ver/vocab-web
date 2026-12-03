@@ -15,7 +15,7 @@ test("choice autoplay and replay do not reveal the prompt or mark assistance; re
   page,
 }, testInfo) => {
   await mockSpeech(page);
-  const first = await start(page, "Luyện nghe chọn từ");
+  const first = await start(page, "Nghe chọn từ");
   const q = first.session!.questions[0] as ListeningQuestion;
   expect((await speechLog(page))[0]).toMatchObject({ text: q.answer, rate: 0.8 });
   await expect(page.locator(".question-prompt p")).toHaveText("Nghe và chọn từ.");
@@ -62,7 +62,7 @@ test("typed listening keeps hints across reload and replay, and only excess hint
   page,
 }, testInfo) => {
   await mockSpeech(page);
-  const first = await start(page, "Luyện nghe gõ từ");
+  const first = await start(page, "Nghe gõ từ");
   const q = first.session!.questions[0] as ListeningQuestion;
   const limit = Math.floor(Array.from(q.answer).filter((char) => /\p{L}/u.test(char)).length * 0.3);
   await expect(page.locator(".question-prompt p")).toHaveText("Nghe và gõ từ.");
@@ -118,10 +118,10 @@ test("late English voices reveal buttons and disappearing voices disable the act
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/books/toeic-600/lessons/1");
-  await expect(page.getByRole("button", { name: "Luyện nghe chọn từ", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Luyện nghe gõ từ", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Nghe chọn từ", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Nghe gõ từ", exact: true })).toHaveCount(0);
   await page.evaluate(() => (window as unknown as { __speech: { load: () => void } }).__speech.load());
-  await page.getByRole("button", { name: "Luyện nghe chọn từ", exact: true }).click();
+  await page.getByRole("button", { name: "Nghe chọn từ", exact: true }).click();
   await expect(page.getByRole("button", { name: "Nghe lại", exact: true })).toBeVisible();
   await page.evaluate(() => (window as unknown as { __speech: { clear: () => void } }).__speech.clear());
   await expect(page.getByRole("button", { name: "Nghe lại", exact: true })).toHaveCount(0);

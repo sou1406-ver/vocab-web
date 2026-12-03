@@ -9,25 +9,25 @@ const catalog = JSON.parse(
 
 test("learn, reload, finish, and retry without duplicated credit", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút." })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
-  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
   await waitForSaved(page);
   await page.reload();
-  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
   await expect(page.getByRole("heading", { name: "agreement", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("textbox", { name: "Đáp án của bạn" }).fill("  AGREEMENT  ");
   await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
-  await expect(page.getByRole("heading", { name: "Kết quả lượt học" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Một lượt học, thêm vững vàng." })).toBeVisible();
   await expect(page.locator(".result-score b")).toHaveText("1/2");
   await page.getByRole("button", { name: "Luyện lại từ vừa sai", exact: true }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
@@ -35,7 +35,10 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await waitForResult(page);
   await expect(page.getByText("Luyện thêm không tăng bậc ôn")).toBeVisible();
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.locator(".today-workload")).toHaveText("8 từ mới");
+  await expect(page.getByRole("progressbar", { name: "Mục tiêu từ mới hôm nay", exact: true })).toHaveAttribute(
+    "aria-valuenow",
+    "2",
+  );
 });
 
 test("search, keyboard dialog, theme and no horizontal overflow", async ({ page }) => {
@@ -107,7 +110,7 @@ test("two tabs keep one answer and the same resume point", async ({ page, contex
   await other.goto("/study");
   await expect(other.getByRole("heading", { name: "Chọn nghĩa phù hợp" })).toBeVisible();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
-  await expect(other.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(other.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
   await other.getByRole("button", { name: "Từ tiếp theo" }).click();
   await expect(page.getByRole("heading", { name: "agreement", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
@@ -151,16 +154,16 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await waitForSaved(page);
   await expect(page.getByText("Đã nhập dữ liệu.", { exact: false })).toBeVisible();
   await page.goto("/");
-  await expect(page.getByText("43 từ đến hạn ôn", { exact: true })).toBeVisible();
+  await expect(page.getByText("43 từ cần ôn", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 20");
   // Legacy words with no skill history review recall first.
-  await expect(page.locator(".study-skill")).toHaveText("Tự nhớ");
+  await expect(page.locator(".skill-tag")).toHaveText("Tự nhớ");
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.getByText("42 từ đến hạn ôn", { exact: true })).toBeVisible();
+  await expect(page.getByText("42 từ cần ôn", { exact: true })).toBeVisible();
 });
 
 test("dark mode and compact sidebar remain accessible", async ({ page }) => {

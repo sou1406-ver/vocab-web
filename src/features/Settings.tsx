@@ -84,10 +84,14 @@ export default function Settings() {
     <div className="page settings-page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Cài đặt và sao lưu</h1>
+          <h1 tabIndex={-1}>
+            Góc nhỏ của bạn<span className="heading-dot">.</span>
+          </h1>
+          <p className="page-subtitle">Điều chỉnh mục tiêu và giữ một bản sao hành trình học.</p>
         </div>
       </div>
       <div className="settings-columns">
+        <AccountPanel />
         <section className="panel settings-preferences">
           <div className="section-heading">
             <h2>Nhịp học & giao diện</h2>
@@ -164,7 +168,6 @@ export default function Settings() {
           <div className="settings-divider" />
           <SpeechPreferences />
         </section>
-        <AccountPanel />
         <section className="panel backup-panel">
           <div className="section-heading">
             <h2>Giữ lại hành trình</h2>
@@ -205,7 +208,7 @@ export default function Settings() {
       </div>
       {preview && (
         <section className="panel import-preview" aria-label="Xem trước dữ liệu nhập">
-          <p className="muted">Xem trước · Chưa nhập dữ liệu</p>
+          <p className="eyebrow">XEM TRƯỚC · CHƯA NHẬP DỮ LIỆU</p>
           <h2>{preview.title}</h2>
           <div className="import-counts">
             <span>

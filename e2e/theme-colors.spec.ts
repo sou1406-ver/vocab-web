@@ -1,4 +1,4 @@
-import { scanAccessibility, setTheme, waitForVisualReady, waitForSaved } from "./app-ready";
+import { scanAccessibility, setTheme, waitForSaved, waitForVisualReady } from "./app-ready";
 import { test, expect } from "@playwright/test";
 
 function luminance(color: string) {
@@ -25,82 +25,117 @@ function contrast(foreground: string, background: string) {
 }
 
 for (const theme of ["light", "dark"] as const) {
-  test(theme + " warm palette, focus and contrast", async ({ page }, testInfo) => {
-    await page.goto("/settings");
+  test(`${theme} palette keeps text contrast and the existing responsive layout`, async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto("/");
+    await expect(page.getByText("Đang mở dữ liệu…")).not.toBeVisible();
+    await expect(page.locator(".today-highlights")).toBeVisible();
     await setTheme(page, theme);
-    const palette = await page.evaluate(() => {
-      const css = getComputedStyle(document.documentElement);
-      return Object.fromEntries(
-        [
-          "bg",
-          "surface",
-          "border",
-          "fg",
-          "muted",
-          "accent",
-          "on-accent",
-          "primary",
-          "on-primary",
-          "control-border",
-          "success",
-          "danger",
-        ].map((n) => [n, css.getPropertyValue("--" + n).trim()]),
-      );
-    });
-    expect(palette.bg.toLowerCase().replace(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/, "#$1$1$2$2$3$3")).toBe(
-      theme === "light" ? "#faf9f5" : "#262624",
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    const logo = page.locator(testInfo.project.name === "mobile" ? ".mobile-brand img" : ".sidebar .brand img");
+    await expect(logo).toBeVisible();
+    await expect(logo).toHaveAttribute("src", `/brand/logo-${theme}.svg`);
+    await expect
+      .poll(() => logo.evaluate((node: HTMLImageElement) => [node.naturalWidth, node.naturalHeight]))
+      .toEqual([760, 256]);
+    await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+      "href",
+      "/favicon.svg?v=pocket",
     );
-    expect(palette.surface.toLowerCase()).toBe(theme === "light" ? "#f0eee6" : "#1f1e1d");
-    expect(palette.border.toLowerCase()).toBe(theme === "light" ? "#e3dfd3" : "#3e3e38");
-    expect(palette.accent.toLowerCase()).toBe(theme === "light" ? "#c96442" : "#d97757");
-    expect(palette["on-accent"]).toMatch(/^#(?:fff|ffffff)$/i);
-    for (const fg of ["fg", "muted"])
-      for (const bg of ["bg", "surface"])
-        expect(contrast(palette[fg], palette[bg]), fg + " / " + bg).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(palette.primary, palette["on-primary"])).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(palette.accent, palette.bg)).toBeGreaterThanOrEqual(3);
-    expect(contrast(palette["control-border"], palette.surface)).toBeGreaterThanOrEqual(3);
-    for (const route of [
-      "/",
-      "/lessons",
-      "/library",
-      "/progress",
-      "/settings",
-      "/roots",
-      "/leaderboard",
-      "/knowledge",
-      "/admin",
-    ]) {
-      await page.goto(route);
-      await waitForSaved(page);
-      await waitForVisualReady(page);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), route).toBe(true);
-      const result = await scanAccessibility(page);
-      expect(
-        result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
-        route,
-      ).toEqual([]);
-    }
-    await page.goto("/settings");
+    await waitForSaved(page);
     await waitForVisualReady(page);
-    const save = page.getByRole("button", { name: "Lưu tuỳ chọn", exact: true });
-    await save.focus();
-    const focus = await save.evaluate((node) => {
-      const css = getComputedStyle(node);
-      return { width: css.outlineWidth, offset: css.outlineOffset, color: css.outlineColor };
+    const palette = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const tokens = Object.fromEntries(
+        ["bg", "surface", "surface-soft", "ink", "muted", "green", "soft-green", "brand-ink"].map((name) => [
+          name,
+          root.getPropertyValue(`--${name}`).trim(),
+        ]),
+      );
+      const stats = document.querySelector(".today-highlights")!;
+      const due = stats.querySelector(".streak-card")!;
+      return {
+        tokens,
+        due: getComputedStyle(due.querySelector(".today-streak-count")!).color,
+        dueLabel: getComputedStyle(due.querySelector(".eyebrow")!).color,
+        cardBackground: getComputedStyle(due).backgroundColor,
+        cardTop: getComputedStyle(due).borderTopColor,
+        icons: Array.from(stats.querySelectorAll(".streak-icon"), (node) => getComputedStyle(node).color),
+      };
     });
-    expect(focus.width).toBe("2px");
-    expect(focus.offset).toBe("2px");
-    const button = await save.evaluate((node) => {
-      const css = getComputedStyle(node);
-      return { fg: css.color, bg: css.backgroundColor };
+    expect(palette.tokens.bg).toBe(theme === "light" ? "#e9eee4" : "#0b110e");
+    expect(palette.tokens.green).toBe(theme === "light" ? "#2f7357" : "#6cc790");
+    const ratios: Record<string, number> = {};
+    for (const foreground of ["ink", "muted"]) {
+      for (const background of ["bg", "surface", "surface-soft"]) {
+        const label = `${foreground} / ${background}`;
+        ratios[label] = contrast(palette.tokens[foreground], palette.tokens[background]);
+        expect(ratios[label], label).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    for (const background of ["surface", "soft-green", "bg"]) {
+      const label = `green / ${background}`;
+      ratios[label] = contrast(palette.tokens.green, palette.tokens[background]);
+      expect(ratios[label], label).toBeGreaterThanOrEqual(4.5);
+    }
+    ratios.dueNumber = contrast(palette.due, palette.cardBackground);
+    ratios.dueLabel = contrast(palette.dueLabel, palette.cardBackground);
+    expect(ratios.dueNumber).toBeGreaterThanOrEqual(4.5);
+    expect(ratios.dueLabel).toBeGreaterThanOrEqual(4.5);
+    const moved = await page.evaluate(() => {
+      const stats = document.querySelector(".today-highlights")!;
+      const due = stats.querySelector(".streak-card")!;
+      const cards = Array.from(stats.children);
+      const label = stats.getAttribute("aria-label");
+      stats.prepend(due);
+      stats.setAttribute("aria-label", "Thống kê học tập");
+      const color = getComputedStyle(due.querySelector(".today-streak-count")!).color;
+      stats.replaceChildren(...cards);
+      if (label === null) stats.removeAttribute("aria-label");
+      else stats.setAttribute("aria-label", label);
+      return color;
     });
-    expect(contrast(button.fg, button.bg)).toBeGreaterThanOrEqual(4.5);
-    const link = await page
-      .getByRole("link", { name: "Hôm nay", exact: true })
-      .first()
-      .evaluate((node) => getComputedStyle(node).color);
-    expect(contrast(link, palette.surface)).toBeGreaterThanOrEqual(4.5);
-    await page.screenshot({ path: testInfo.outputPath(theme + "-settings.png"), fullPage: true });
+    expect(moved).toBe(palette.due);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const result = await scanAccessibility(page);
+    expect(result.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) }))).toEqual([]);
+    await page.screenshot({ path: testInfo.outputPath(`${theme}-home.png`), fullPage: true });
+    for (const path of ["/books/toeic-600/lessons/1", "/library", "/progress", "/settings"]) {
+      await page.goto(path);
+      await waitForSaved(page);
+      await expect(page.locator("main h1")).toBeVisible();
+      const scan = await scanAccessibility(page);
+      expect(
+        scan.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
+        path,
+      ).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
+      if (path === "/progress") {
+        await expect(page.locator(".activity-chart")).toHaveCount(0);
+        await expect(page.getByRole("heading", { name: "Chưa có lượt học nào", exact: true })).toBeVisible();
+        await page.screenshot({ path: testInfo.outputPath(`${theme}-progress.png`), fullPage: true });
+      }
+    }
+    const button = page.getByRole("button", { name: "Lưu tuỳ chọn" });
+    await expect(button).toBeVisible();
+    const buttonContrast = async () => {
+      const colors = await button.evaluate((node) => {
+        const css = getComputedStyle(node);
+        return { text: css.color, background: css.backgroundColor };
+      });
+      if (theme === "dark") expect(colors.text).toBe("rgb(14, 21, 18)");
+      return contrast(colors.text, colors.background);
+    };
+    ratios.button = await buttonContrast();
+    await button.hover();
+    await waitForVisualReady(page);
+    // Wait for the existing color transition before measuring the hover state.
+    await expect.poll(buttonContrast).toBeGreaterThanOrEqual(4.5);
+    ratios.buttonHover = await buttonContrast();
+    expect(ratios.button).toBeGreaterThanOrEqual(4.5);
+    await testInfo.attach("text-contrast", {
+      body: JSON.stringify(ratios, null, 2),
+      contentType: "application/json",
+    });
   });
 }

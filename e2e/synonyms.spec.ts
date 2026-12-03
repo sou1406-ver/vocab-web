@@ -43,7 +43,7 @@ test("word relations label antonyms explicitly, save direction and retain the qu
     }),
   );
   await page.goto(`/books/toeic-600/lessons/${lesson.id}`);
-  await page.getByRole("button", { name: "Luyện đồng nghĩa", exact: true }).click();
+  await page.getByRole("button", { name: "Đồng nghĩa", exact: true }).click();
   await expect(page.locator(".answer-option")).toHaveCount(4);
   const first = await readSnapshot(page);
   const questions = first.session!.questions as SynonymQuestion[];
@@ -54,7 +54,7 @@ test("word relations label antonyms explicitly, save direction and retain the qu
   for (let index = 0; index <= Math.max(ant, syn); index++) {
     const q = questions[index];
     await expect(page.locator(".question-prompt .small-label")).toHaveText(
-      q.direction === "antonym" ? "Trái nghĩa" : "Đồng nghĩa",
+      q.direction === "antonym" ? "TRÁI NGHĨA" : "ĐỒNG NGHĨA",
     );
     await expect(page.locator(".question-prompt p")).toHaveText(catalog.words.find((w) => w.id === q.wordId)!.text);
     expect(q.prompt).toBe(catalog.words.find((w) => w.id === q.wordId)!.text);
@@ -82,14 +82,14 @@ test("word relations label antonyms explicitly, save direction and retain the qu
   });
   await waitForSaved(page);
   await page.reload();
-  await expect(page.locator(".question-prompt .small-label")).toHaveText("Trái nghĩa");
+  await expect(page.locator(".question-prompt .small-label")).toHaveText("TRÁI NGHĨA");
   await option(page, questions[ant].answer).click();
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   expect((await readSnapshot(page)).events.at(-1)).toMatchObject({ direction: "antonym", correct: true });
 });
 test("context underlines the single original word and never replaces it with a synonym", async ({ page }, testInfo) => {
   await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Luyện gần nghĩa trong câu", exact: true }).click();
+  await page.getByRole("button", { name: "Gần nghĩa trong câu", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Từ nào gần nghĩa nhất với từ gạch chân?" })).toBeVisible();
   const before = await readSnapshot(page);
   const q = before.session!.questions[0] as SynonymQuestion;
@@ -111,7 +111,7 @@ test("context underlines the single original word and never replaces it with a s
   await page.reload();
   await expect(page.locator(".answer-option")).toHaveText(labels);
   await option(page, q.answer).click();
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await expect(page.locator(".feedback-example")).toHaveText(q.prompt);
   const answered = await readSnapshot(page);
   expect(answered.events.at(-1)).toMatchObject({

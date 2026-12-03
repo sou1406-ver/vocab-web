@@ -1,10 +1,10 @@
 "use client";
-import { useState, useRef, useEffect, useMemo } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { activeBook, bookById, books } from "../data/catalog";
 import { useApp } from "../state/provider";
-import { Icon, ProgressBar, Empty } from "../shared/ui";
+import { Icon, ProgressBar, Empty, toneClass } from "../shared/ui";
 import { makeRecognitionQuestions } from "../domain/learning";
 import { useWord } from "../app/context";
 import { useStatusBadge } from "../shared/use-word-status";
@@ -16,29 +16,16 @@ import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
 import { contextQuestions, passageFor } from "../data/passages";
-import { lessonOverview } from "../domain/lesson-overview";
-import { WordDots, WordPreview } from "../components/WordDots";
 
 export default function Lessons({ bookId, lessonId: id }: { bookId?: string; lessonId?: string }) {
-  const { data, start, startExercises, busy, change, clock } = useApp();
-  const [topic, setTopic] = useState("all");
+  const { data, start, startExercises, busy, change } = useApp();
   const statusBadge = useStatusBadge();
   // Lesson pages name their book in the URL; the list follows the learner's active book.
   const book = bookById(bookId) ?? activeBook(data.settings);
   const catalog = book.catalog;
-  const lessonStats = useMemo(
-    () =>
-      id
-        ? []
-        : lessonOverview(
-            catalog,
-            { progress: data.progress, events: data.events, settings: data.settings },
-            clock || Date.now(),
-          ),
-    [id, catalog, data.progress, data.events, data.settings, clock],
-  );
   const voices = useEnglishVoices();
   const [listeningError, setListeningError] = useState("");
+  const [topic, setTopic] = useState("all");
   const [loading, setLoading] = useState(false);
   const [loadingKind, setLoadingKind] = useState<"cloze-choice" | "word-form-choice" | "word-form" | null>(null);
   const [loadError, setLoadError] = useState("");
@@ -124,8 +111,12 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     };
     const buildCount = makeBuildQuestions(words, "preview").length;
     const synonymGroups = [
-      { kind: "synonym-choice", title: "Đồng nghĩa / trái nghĩa", label: "Luyện đồng nghĩa" },
-      { kind: "synonym-context", title: "Gần nghĩa trong câu", label: "Luyện gần nghĩa trong câu" },
+      { kind: "synonym-choice", title: "Đồng nghĩa", description: "Chọn từ đồng nghĩa; câu trái nghĩa có nhãn riêng." },
+      {
+        kind: "synonym-context",
+        title: "Gần nghĩa trong câu",
+        description: "Chọn từ gần nghĩa nhất với từ được gạch chân.",
+      },
     ] as const;
     const practiceSynonym = async (kind: (typeof synonymGroups)[number]["kind"]) => {
       if (active) return router.push("/study");
@@ -185,72 +176,6 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       )
         router.push("/study");
     };
-    const context = passage ? contextQuestions(passage, book) : [];
-    const clozeGroups = [
-      { kind: "cloze-choice", title: "Điền chỗ trống", label: "Luyện điền chỗ trống" },
-      { kind: "word-form-choice", title: "Dạng từ", label: "Luyện dạng từ" },
-      { kind: "word-form", title: "Dạng từ — gõ", label: "Luyện dạng từ — gõ" },
-    ] as const;
-    const practiceRows = [
-      {
-        key: "context",
-        title: "Ngữ cảnh",
-        label: "Luyện trong ngữ cảnh",
-        count: context.length,
-        loading: false,
-        error: "",
-        run: async () => {
-          if (await startExercises(context, `Ngữ cảnh · ${lesson.title}`)) router.push("/study");
-        },
-      },
-      ...clozeGroups.map(({ kind, title, label }) => ({
-        key: kind,
-        title,
-        label,
-        count: exercise?.kinds[kind === "word-form" ? "word-form-choice" : kind] ?? 0,
-        loading: loading && loadingKind === kind,
-        error: loadingKind === kind ? loadError : "",
-        run: () => practiceCloze(kind),
-      })),
-      {
-        key: "build",
-        title: "Ghép từ",
-        label: "Luyện ghép từ",
-        count: buildCount,
-        loading: false,
-        error: buildError,
-        run: practiceBuild,
-      },
-      ...synonymGroups.map(({ kind, title, label }) => ({
-        key: kind,
-        title,
-        label,
-        count: makeSynonymQuestions(words, catalog.words, kind, "preview", data.progress).length,
-        loading: false,
-        error: synonymError,
-        run: () => practiceSynonym(kind),
-      })),
-      ...(voices.length > 0
-        ? listeningGroups.map(({ kind, title }) => ({
-            key: kind,
-            title,
-            label: `Luyện ${title.toLowerCase()}`,
-            count: words.length,
-            loading: false,
-            error: listeningError,
-            run: () => practiceListening(kind),
-          }))
-        : []),
-      {
-        key: "recognition",
-        title: "Chọn nghĩa / chọn từ",
-        label: "Luyện chọn nghĩa / chọn từ",
-        count: Math.min(words.length, 6) * 2,
-        loading: false,
-        error: recognitionError,
-        run: practiceRecognition,
-      },
-    ].filter((row) => row.count > 0);
     return (
       <div className="page">
         <Link className="back-link" href="/lessons">
@@ -258,6 +183,9 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
         </Link>
         <div className="page-heading">
           <div>
+            <p className="eyebrow">
+              BÀI {String(lesson.id).padStart(2, "0")} · {catalog.topics.find((t) => t.id === lesson.topicId)?.title}
+            </p>
             <h1 tabIndex={-1}>{lesson.title}</h1>
             <p className="page-subtitle">
               {lesson.translation} · {words.length} từ vựng trong ngữ cảnh
@@ -268,6 +196,25 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
             <Icon name="arrow" />
           </button>
         </div>
+        {passage && (
+          <section className="panel cloze-practice" aria-label="Ngữ cảnh">
+            <div>
+              <h2>Ngữ cảnh</h2>
+              <p>Đọc, nghe, dùng cụm từ và tự viết câu. Luyện thêm không đổi lịch ôn.</p>
+            </div>
+            <button
+              className="button secondary"
+              disabled={busy || Boolean(active)}
+              onClick={() =>
+                void startExercises(contextQuestions(passage, book), `Ngữ cảnh · ${lesson.title}`).then((saved) => {
+                  if (saved) router.push("/study");
+                })
+              }
+            >
+              Luyện trong ngữ cảnh
+            </button>
+          </section>
+        )}
         <div className="lesson-overview panel">
           <div>
             <b>
@@ -285,62 +232,153 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
             <p>từ nhớ ổn định</p>
           </div>
         </div>
-        <section aria-labelledby="lesson-words-title">
-          <div className="section-heading">
-            <h2 id="lesson-words-title">Từ vựng trong bài</h2>
-            <span className="muted">Bấm vào từ để xem nghĩa và ví dụ</span>
-          </div>
-          <div className="word-list">
-            {words.map((word) => (
-              <button className="word-row" key={word.id} onClick={() => inspect(word)}>
-                <span className="word-row-main">
-                  <b lang="en">{word.text}</b>
-                  <span>{word.meaning}</span>
-                </span>
-                {statusBadge(word.id)}
-                <Icon name="chevron" size={16} />
-              </button>
-            ))}
-          </div>
-        </section>
-        {practiceRows.length > 0 && (
-          <section className="panel lesson-practice" aria-labelledby="lesson-practice-title">
-            <h2 id="lesson-practice-title">Luyện thêm</h2>
-            <p className="muted">Luyện thêm không tăng bậc ôn.</p>
-            {active && <p className="muted">Kết thúc lượt đang học để mở bài luyện mới.</p>}
-            {loading && <p role="status">Đang tải bài tập…</p>}
-            {Array.from(new Set(practiceRows.map((row) => row.error).filter(Boolean))).map((error) => (
-              <p role="alert" key={error}>
-                {error}
+        {(
+          [
+            { kind: "cloze-choice", title: "Điền chỗ trống", button: "Luyện điền chỗ trống" },
+            { kind: "word-form-choice", title: "Dạng từ", button: "Luyện dạng từ" },
+            { kind: "word-form", title: "Dạng từ — gõ", button: "Luyện dạng từ — gõ" },
+          ] as const
+        ).map((group) => (
+          <section className="panel cloze-practice" aria-label={group.title} key={group.kind}>
+            <div>
+              <h2>{group.title}</h2>
+              <p>
+                {group.kind === "word-form" ? "Tối đa " : ""}
+                {exercise?.kinds[group.kind === "word-form" ? "word-form-choice" : group.kind] ?? 0} câu ·{" "}
+                {group.kind === "word-form"
+                  ? "Gõ đúng dạng từ trong câu, có từ gợi ý trong ngoặc."
+                  : group.kind === "word-form-choice"
+                    ? "Chọn đúng dạng từ trong câu."
+                    : "Chọn từ phù hợp trong câu."}{" "}
+                Luyện thêm không tăng bậc ôn.
               </p>
-            ))}
-            <ul className="lesson-practice-list">
-              {practiceRows.map(({ key, title, label, count, loading: rowLoading, run }) => (
-                <li className="lesson-practice-row" key={key}>
-                  <span>{title}</span>
-                  <span className="muted">
-                    {key === "word-form" ? "≤" : ""}
-                    {count} câu
-                  </span>
-                  <button
-                    className="button secondary"
-                    aria-label={label}
-                    aria-busy={rowLoading || undefined}
-                    disabled={busy || Boolean(active) || loading}
-                    onClick={() => void run()}
-                  >
-                    Luyện
-                  </button>
-                </li>
-              ))}
-            </ul>
+              {loadError && loadingKind === group.kind && <p role="alert">{loadError}</p>}
+              {active && <p>Tiếp tục hoặc kết thúc lượt đang học trước khi mở bài luyện mới.</p>}
+            </div>
+            <button
+              className="button secondary"
+              disabled={
+                busy ||
+                loading ||
+                Boolean(active) ||
+                !exercise?.kinds[group.kind === "word-form" ? "word-form-choice" : group.kind]
+              }
+              onClick={() => void practiceCloze(group.kind)}
+            >
+              {loading && loadingKind === group.kind ? "Đang tải bài tập…" : group.button}
+              <Icon name="arrow" />
+            </button>
+          </section>
+        ))}
+        {buildCount > 0 && (
+          <section className="panel cloze-practice" aria-label="Ghép từ">
+            <div>
+              <h2>Ghép từ</h2>
+              {buildError && <p role="alert">{buildError}</p>}
+              <p>{buildCount} câu · Ghép gốc và phụ tố theo nghĩa. Luyện thêm không tăng bậc ôn.</p>
+            </div>
+            <button
+              className="button secondary"
+              disabled={busy || loading || Boolean(active)}
+              onClick={() => void practiceBuild()}
+            >
+              Ghép từ <Icon name="arrow" />
+            </button>
           </section>
         )}
+        {synonymGroups.map((group) => {
+          const count = makeSynonymQuestions(words, catalog.words, group.kind, "preview", data.progress).length;
+          return (
+            count > 0 && (
+              <section className="panel cloze-practice" aria-label={group.title} key={group.kind}>
+                <div>
+                  <h2>{group.title}</h2>
+                  <p>
+                    {count} câu · {group.description} Luyện thêm không tăng bậc ôn.
+                  </p>
+                  {synonymError && <p role="alert">{synonymError}</p>}
+                </div>
+                <button
+                  className="button secondary"
+                  disabled={busy || loading || Boolean(active)}
+                  onClick={() => void practiceSynonym(group.kind)}
+                >
+                  {group.title}
+                  <Icon name="arrow" />
+                </button>
+              </section>
+            )
+          );
+        })}
+        {voices.length > 0 &&
+          listeningGroups.map((group) => (
+            <section className="panel cloze-practice" aria-label={group.title} key={group.kind}>
+              <div>
+                <h2>{group.title}</h2>
+                <p>
+                  {words.length} câu · Nghe phát âm rồi {group.kind === "listen-choice" ? "chọn" : "gõ"} từ. Luyện thêm
+                  không tăng bậc ôn.
+                </p>
+                {listeningError && <p role="alert">{listeningError}</p>}
+              </div>
+              <button
+                className="button secondary"
+                disabled={busy || loading || Boolean(active)}
+                onClick={() => void practiceListening(group.kind)}
+              >
+                {group.title}
+                <Icon name="arrow" />
+              </button>
+            </section>
+          ))}
+        <section className="panel cloze-practice" aria-label="Chọn nghĩa và chọn từ">
+          <div>
+            <h2>Chọn nghĩa / chọn từ</h2>
+            {recognitionError && <p role="alert">{recognitionError}</p>}
+            <p>
+              {Math.min(words.length, 6) * 2} câu · Nhìn từ chọn nghĩa, nhìn nghĩa chọn từ. Luyện thêm không tăng bậc
+              ôn.
+            </p>
+          </div>
+          <button
+            className="button secondary"
+            disabled={busy || loading || Boolean(active)}
+            onClick={() => void practiceRecognition()}
+          >
+            Luyện chọn nghĩa / chọn từ <Icon name="arrow" />
+          </button>
+        </section>
+        <div className="section-heading">
+          <h2>Từ vựng trong bài</h2>
+          <span className="muted">Bấm vào từ để xem nghĩa và ví dụ</span>
+        </div>
+        <div className="word-list">
+          {words.map((word, index) => (
+            <button className="word-row" key={word.id} onClick={() => inspect(word)}>
+              <span className="word-index">{String(index + 1).padStart(2, "0")}</span>
+              <span className="word-row-main">
+                <b lang="en">{word.text}</b>
+                <span>{word.meaning}</span>
+              </span>
+              <span className="pos" data-pos={word.pos}>
+                {word.pos}
+              </span>
+              {statusBadge(word.id)}
+              <Icon name="chevron" size={16} />
+            </button>
+          ))}
+        </div>
+        <p className="quiet-note">
+          Kiểm tra trong lượt học giúp lên lịch ôn. Bài kiểm tra qua bài sẽ được bổ sung ở giai đoạn sau.
+        </p>
       </div>
     );
   }
   const visible = catalog.lessons.filter((l) => topic === "all" || l.topicId === topic);
-  const visibleStats = lessonStats.filter((item) => topic === "all" || item.lesson.topicId === topic);
+  const lessonStats = visible.map((lesson) => {
+    const words = catalog.words.filter((w) => w.lesson === lesson.id);
+    return { lesson, total: words.length, learned: words.filter((w) => data.progress[w.id]?.tested).length };
+  });
   // The lesson to continue: the first one already started but unfinished, else the first not yet started.
   const nextLessonId = (
     lessonStats.find((item) => item.learned > 0 && item.learned < item.total) ??
@@ -348,10 +386,11 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
   )?.lesson.id;
   // Lessons grouped under their topic, so the topic name is a heading instead of a label repeated on every card.
   const lessonGroups = catalog.topics
-    .map((item) => {
-      const lessons = visibleStats.filter((stat) => stat.lesson.topicId === item.id);
+    .map((item, index) => {
+      const lessons = lessonStats.filter((stat) => stat.lesson.topicId === item.id);
       return {
         topic: item,
+        tone: toneClass(index),
         lessons,
         learned: lessons.reduce((sum, stat) => sum + stat.learned, 0),
         total: lessons.reduce((sum, stat) => sum + stat.total, 0),
@@ -374,13 +413,19 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     }
   };
   return (
-    <div className="page lessons-list-page">
+    <div className="page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Bài học</h1>
+          <p className="eyebrow">
+            {catalog.words.length} TỪ · {catalog.lessons.length} BÀI · MỘT HÀNH TRÌNH
+          </p>
+          <h1 tabIndex={-1}>
+            Từng bài, từng bước<span className="heading-dot">.</span>
+          </h1>
+          <p className="page-subtitle">Chọn chủ đề bạn cần. Học theo nhịp của riêng mình.</p>
         </div>
         <span className="edition-label">
-          <Icon name="book" size={16} /> {book.shortTitle}
+          <Icon name="book" size={16} /> {book.shortTitle.toUpperCase()}
         </span>
       </div>
       <div className="filter-bar">
@@ -418,35 +463,41 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       </div>
       {lessonGroups.map((group) => (
         <section className="lesson-topic" aria-labelledby={`topic-${group.topic.id}`} key={group.topic.id}>
-          <div className="lesson-topic-heading">
+          <div className={`lesson-topic-heading ${group.tone}`}>
             <h2 id={`topic-${group.topic.id}`}>{group.topic.title}</h2>
             <span className="muted">
               {group.lessons.length} bài · {group.learned}/{group.total} từ đã học
             </span>
           </div>
           <div className="lesson-grid">
-            {group.lessons.map(({ lesson: l, learned, total, dots, due, words }) => {
-              const done = total > 0 && learned === total;
+            {group.lessons.map(({ lesson: l, learned, total }) => {
+              const done = learned === total;
               const next = l.id === nextLessonId;
               return (
                 <Link
-                  className={`lesson-card${next ? " is-next" : ""}`}
-                  aria-current={next ? "step" : undefined}
+                  className={`lesson-card ${group.tone}${done ? " is-done" : ""}${next ? " is-next" : ""}`}
                   href={`/books/${book.id}/lessons/${l.id}`}
                   key={l.id}
                 >
                   <div className="lesson-card-top">
                     <span className="lesson-number">{String(l.id).padStart(2, "0")}</span>
+                    {done ? (
+                      <span className="lesson-badge done">
+                        <Icon name="check" size={14} /> Đã xong
+                      </span>
+                    ) : next ? (
+                      <span className="lesson-badge next">{learned ? "Học tiếp" : "Bài tiếp theo"}</span>
+                    ) : null}
                   </div>
                   <h3 lang="en">{l.title}</h3>
                   <p>{l.translation}</p>
-                  <WordPreview words={words} />
                   <div className="lesson-card-footer">
-                    <WordDots dots={dots} learned={learned} due={due} />
-                    <span>
-                      {done && <Icon name="check" size={16} />} {learned}/{total}
-                    </span>
+                    <span>{learned ? `${learned}/${total} từ` : `${total} từ`}</span>
+                    {learned > 0 && <span>{Math.round((learned / total) * 100)}%</span>}
                   </div>
+                  {learned > 0 && (
+                    <ProgressBar value={(learned / total) * 100} label={`Bài ${l.id}: ${learned} trên ${total} từ`} />
+                  )}
                 </Link>
               );
             })}
@@ -462,7 +513,10 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
           {catalog.topics
             .filter((item) => topic === "all" || item.id === topic)
             .map((item) => (
-              <div className="panel topic-match-card" key={item.id}>
+              <div
+                className={`panel topic-match-card ${toneClass(catalog.topics.findIndex((t) => t.id === item.id))}`}
+                key={item.id}
+              >
                 <h3>{item.title}</h3>
                 <button
                   className="button secondary"

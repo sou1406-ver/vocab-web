@@ -28,14 +28,16 @@ test("global lookup, keyboard selection, saved toast and detail focus return", a
 });
 
 for (const theme of ["light", "dark"] as const) {
-  test(`${theme} foundation uses Vietnamese font, accessible lookup and reduced motion`, async ({ page }, testInfo) => {
+  test(`${theme} foundation uses the original reading font, accessible lookup and reduced motion`, async ({
+    page,
+  }, testInfo) => {
     await page.goto("/settings");
     await setTheme(page, theme);
     await page.goto("/library");
     await waitForVisualReady(page);
     await expect
-      .poll(() => page.locator("body").evaluate((node) => getComputedStyle(node).fontFamily))
-      .toContain("Be Vietnam Pro");
+      .poll(() => page.locator("main h1").evaluate((node) => getComputedStyle(node).fontFamily))
+      .toContain("Noto Serif Variable");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.getByRole("button", { name: "Tra từ", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Tra từ", exact: true })).toBeVisible();

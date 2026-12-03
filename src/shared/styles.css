@@ -1,4 +1,3 @@
-@import "../../public/theme-tokens.css";
 @layer reset, base, components, responsive;
 html.theme-switching *,
 html.theme-switching *::before,
@@ -48,12 +47,39 @@ html.theme-switching *::after {
 @layer base {
   :root {
     color-scheme: light;
+    --bg: #e9eee4;
+    --surface: #fff;
+    --surface-soft: #f1f3ec;
+    --ink: #242e29;
+    --muted: #5d675d;
+    --green: #2f7357;
+    --green-hover: #16432f;
+    --on-green: #fff;
+    --soft-green: #e9f0df;
+    --brand: #e04a2f;
+    --brand-ink: #b83a22;
+    --brand-soft: #fdece6;
+    --line: #e2e6dd;
+    --card-top-line: var(--line);
+    --accent: #e6edb7;
+    --accent-ink: #234a37;
+    --amber-bg: #faf0da;
+    --amber: #85611e;
+    --blue-bg: #edf0f9;
+    --blue: #4d6582;
+    --red: #a2392c;
+    --red-bg: #fff1eb;
+    --hero: #1b4e3b;
     --radius: 18px;
     --motion-fast: 120ms;
     --motion-enter: 160ms;
     --motion-exit: 120ms;
     --ease-responsive: cubic-bezier(0.16, 1, 0.3, 1);
-    font-family: var(--font-ui);
+    font-family:
+      "Segoe UI",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
     color: var(--ink);
     background: var(--bg);
     font-size: 16px;
@@ -62,6 +88,29 @@ html.theme-switching *::after {
   }
   :root[data-theme="dark"] {
     color-scheme: dark;
+    --bg: #0b110e;
+    --surface: #151f1a;
+    --surface-soft: #1b2721;
+    --ink: #f4f6ef;
+    --muted: #b0bcac;
+    --green: #6cc790;
+    --green-hover: #84d6a3;
+    --on-green: #0e1512;
+    --soft-green: #183024;
+    --brand: #ff6a4d;
+    --brand-ink: #ff6a4d;
+    --brand-soft: #2e201c;
+    --line: rgba(255, 255, 255, 0.07);
+    --card-top-line: rgba(255, 255, 255, 0.09);
+    --accent: #e6edb7;
+    --accent-ink: #234a37;
+    --amber-bg: #372d1d;
+    --amber: #efd092;
+    --blue-bg: #1f2a38;
+    --blue: #bdd1e8;
+    --red: #ffb4a4;
+    --red-bg: #3a2321;
+    --hero: #143a2c;
     color: var(--ink);
     background: var(--bg);
   }
@@ -102,7 +151,7 @@ html.theme-switching *::after {
   input,
   select {
     min-height: 46px;
-    border: 1px solid var(--control-border);
+    border: 1px solid var(--line);
     border-radius: 9px;
     padding: 10px 13px;
     background: var(--surface);
@@ -180,11 +229,11 @@ html.theme-switching *::after {
     text-align: center;
   }
   .primary {
-    background: var(--primary);
-    color: var(--on-primary);
+    background: var(--green);
+    color: var(--on-green);
   }
   .primary:hover:not(:disabled) {
-    background: var(--primary-hover);
+    background: var(--green-hover);
   }
   .secondary {
     background: var(--surface);
@@ -289,7 +338,7 @@ html.theme-switching *::after {
     color: var(--muted);
     border-radius: 4px;
     font-size: 14px;
-    font-family: var(--font-ui);
+    font-family: "Segoe UI", sans-serif;
     font-weight: 500;
   }
 }
@@ -741,6 +790,13 @@ html.theme-switching *::after {
     gap: 10px;
     font-size: 20px;
   }
+  .lesson-topic-heading h2::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--tone, var(--green));
+  }
   .lesson-topic-heading .muted {
     font-size: 14px;
   }
@@ -827,14 +883,12 @@ html.theme-switching *::after {
     overflow: hidden;
   }
   .word-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(88px, 16%) 16px;
+    display: flex;
     width: 100%;
     text-align: left;
-    gap: 12px;
+    gap: 20px;
     align-items: center;
-    min-height: 48px;
-    padding: 8px 16px;
+    padding: 20px 25px;
     min-width: 0;
   }
   .word-row + .word-row {
@@ -843,29 +897,28 @@ html.theme-switching *::after {
   .word-row:hover {
     background: var(--surface-soft);
   }
+  .word-index {
+    font-size: 14px;
+    color: var(--muted);
+  }
   .word-row-main {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    align-items: baseline;
-    gap: 12px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
     min-width: 0;
-    overflow-wrap: anywhere;
   }
   .word-row-main b {
-    font-size: 16px;
-    font-weight: 600;
+    font-family: var(--font-reading);
+    font-size: 21px;
+    font-weight: 500;
   }
   .word-row-main > span {
     font-size: 14px;
     color: var(--muted);
   }
   .word-row .status-badge {
-    display: block;
-    padding: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-    text-align: right;
+    flex-shrink: 0;
   }
   .library-search {
     display: flex;
@@ -961,7 +1014,7 @@ html.theme-switching *::after {
     box-shadow: none;
   }
   .word-dialog::backdrop {
-    background: var(--overlay);
+    background: #12241b70;
   }
   .dialog-close {
     position: absolute;
@@ -1530,6 +1583,26 @@ html.theme-switching *::after {
   }
   /* Realm frames climb four tiers (jade, silver, gold, flame); each tier goes plain ring, two-tone ring, double ring.
      Tones stay earthy and low-saturation, and no tier glows, so the frames read as metal and stone, not neon. */
+  :root {
+    --realm-jade: #3f8a63;
+    --realm-jade-hi: #a5d6b0;
+    --realm-silver: #56636c;
+    --realm-silver-hi: #b9c2c7;
+    --realm-gold: #a87414;
+    --realm-gold-hi: #f0cf72;
+    --realm-flame: #b23a2a;
+    --realm-flame-hi: #f3a35b;
+  }
+  :root[data-theme="dark"] {
+    --realm-jade: #5fbf88;
+    --realm-jade-hi: #c4ecce;
+    --realm-silver: #9aa6ad;
+    --realm-silver-hi: #dde3e6;
+    --realm-gold: #e0b64f;
+    --realm-gold-hi: #fbe7a6;
+    --realm-flame: #ef6a4f;
+    --realm-flame-hi: #ffc27a;
+  }
   .cultivation-avatar {
     --realm-color: var(--muted);
     --realm-hi: var(--realm-color);
@@ -2969,12 +3042,27 @@ html.theme-switching *::after {
       margin-left: auto;
     }
     .word-row {
-      padding-inline: 12px;
-      gap: 8px;
+      padding: 18px 15px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .word-index {
+      font-size: 14px;
     }
     .word-row-main {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 2px;
+      flex-basis: 60%;
+    }
+    .word-row-main b {
+      font-size: 22px;
+    }
+    .word-row-main > span {
+      font-size: 14px;
+    }
+    .word-row .status-badge {
+      margin-left: 24px;
+    }
+    .word-row > svg {
+      margin-left: auto;
     }
     .library-search {
       padding: 8px 14px;
@@ -3297,6 +3385,27 @@ html.theme-switching *::after {
   }
 }
 @layer components {
+  .cloze-practice {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0;
+  }
+  .cloze-practice h2 {
+    font-size: 20px;
+    margin: 0 0 8px;
+  }
+  .cloze-practice p {
+    color: var(--muted);
+    font-size: 16px;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .cloze-practice p[role="alert"] {
+    color: var(--ink);
+    margin-top: 8px;
+  }
   .topic-match-section {
     margin-top: 28px;
   }
@@ -3382,6 +3491,10 @@ html.theme-switching *::after {
       min-height: 76px;
       font-size: 15px;
     }
+    .cloze-practice {
+      align-items: stretch;
+      flex-direction: column;
+    }
   }
 }
 @layer responsive {
@@ -3425,7 +3538,7 @@ html.theme-switching *::after {
     animation: content-arrive var(--motion-enter) var(--ease-responsive);
   }
   .dialog-overlay {
-    background: var(--overlay);
+    background: #12241b70;
   }
   :root[data-theme="dark"] .dialog-overlay {
     background: #0009;
@@ -3639,6 +3752,16 @@ html.theme-switching *::after {
 }
 
 @layer components {
+  :root {
+    --rank-gold: #8a5c05;
+    --rank-silver: #5b6674;
+    --rank-bronze: #96512e;
+  }
+  :root[data-theme="dark"] {
+    --rank-gold: #e9c76a;
+    --rank-silver: #c8d1dc;
+    --rank-bronze: #e3ad85;
+  }
   .today-page .today-hero {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -3658,10 +3781,10 @@ html.theme-switching *::after {
     max-width: none;
     font-size: 20px;
     line-height: 1.5;
-    color: var(--ink);
+    color: #f4f6ef;
   }
   .today-due {
-    color: var(--ink);
+    color: var(--accent);
   }
   .today-hero .hero-button {
     margin-top: 18px;
@@ -3671,7 +3794,7 @@ html.theme-switching *::after {
     font-size: 14px;
     line-height: 1.5;
     max-width: 520px;
-    color: var(--muted);
+    color: #d2dfc9;
   }
   .today-daily-goal {
     padding: 24px 36px;
@@ -3684,7 +3807,7 @@ html.theme-switching *::after {
     align-items: center;
     min-height: 44px;
     font-size: 14px;
-    color: var(--ink);
+    color: #f4f6ef;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -3692,15 +3815,15 @@ html.theme-switching *::after {
     width: 154px;
     height: 154px;
     margin: 0;
-    background: conic-gradient(var(--accent) var(--progress), var(--line) 0);
+    background: conic-gradient(var(--accent) var(--progress), #ffffff26 0);
   }
   .today-page .goal-circle > div {
-    background: var(--surface);
-    color: var(--ink);
+    background: var(--hero);
+    color: #f4f6ef;
   }
   .today-page .goal-circle b span,
   .today-page .goal-circle small {
-    color: var(--muted);
+    color: #d2dfc9;
   }
   .today-highlights {
     display: grid;
@@ -4083,6 +4206,16 @@ html.theme-switching *::after {
 }
 /* Colour accents: topic tones, part of speech, learning stage and gentle depth. */
 @layer components {
+  :root {
+    --olive: #56652a;
+    --olive-bg: #eef2df;
+    --lift-shadow: 0 12px 28px #263d281a;
+  }
+  :root[data-theme="dark"] {
+    --olive: #c6d58e;
+    --olive-bg: #232a17;
+    --lift-shadow: 0 12px 28px #00000059;
+  }
   .tone-0 {
     --tone: var(--green);
     --tone-bg: var(--soft-green);
@@ -4171,7 +4304,25 @@ html.theme-switching *::after {
   }
   .today-page .today-hero {
     isolation: isolate;
-    background: var(--surface);
+    background: var(--hero);
+  }
+  .today-page .today-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    right: -70px;
+    bottom: -110px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid #ffffff14;
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 34px #ffffff07,
+      0 0 0 68px #ffffff05;
+    pointer-events: none;
+  }
+  .today-page .goal-circle {
+    box-shadow: 0 0 0 8px #ffffff0d;
   }
   .today-hero .hero-button {
     transition:
@@ -4249,6 +4400,16 @@ html.theme-switching *::after {
 }
 /* Leaderboard: podium for the top three, progress bars and the realm journey. */
 @layer components {
+  :root {
+    --rank-gold-bg: #fbf1d6;
+    --rank-silver-bg: #eef1f5;
+    --rank-bronze-bg: #f8e9df;
+  }
+  :root[data-theme="dark"] {
+    --rank-gold-bg: #33291a;
+    --rank-silver-bg: #232a33;
+    --rank-bronze-bg: #33241c;
+  }
   .cultivator-list {
     margin-top: 20px;
   }
@@ -4281,7 +4442,7 @@ html.theme-switching *::after {
     border: 1px solid var(--line);
     border-top: 4px solid var(--medal);
     border-radius: var(--radius);
-    background: var(--surface);
+    background: linear-gradient(to bottom, var(--medal-bg), var(--surface) 75%);
     text-align: center;
   }
   .honour-spot[data-rank="1"] {
@@ -4300,7 +4461,7 @@ html.theme-switching *::after {
     order: 3;
   }
   .honour-spot.is-self {
-    background: var(--surface-soft);
+    background: linear-gradient(to bottom, var(--medal-bg), var(--soft-green) 85%);
     border-radius: var(--radius);
   }
   .honour-spot .cultivation-avatar {

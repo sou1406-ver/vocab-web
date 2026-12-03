@@ -59,7 +59,10 @@ export default function Library() {
     <div className="page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Thư viện từ vựng</h1>
+          <h1 tabIndex={-1}>
+            Thư viện từ vựng<span className="heading-dot">.</span>
+          </h1>
+          <p className="page-subtitle">Tìm từ, khám phá họ từ và cách dùng trong ngữ cảnh.</p>
         </div>
         {filter === "saved" && found.length > 0 && (
           <Button className="min-h-11" disabled={busy} onClick={() => void learnSaved()}>
@@ -80,8 +83,6 @@ export default function Library() {
         </label>
         <Input
           id="library-query"
-          type="text"
-          role="searchbox"
           placeholder="Tìm từ hoặc nghĩa tiếng Việt…"
           value={query}
           onChange={(e) => {
@@ -129,7 +130,7 @@ export default function Library() {
               <button className="vocabulary-card" key={word.id} onClick={() => inspect(word)}>
                 <div className="vocabulary-card-top">
                   <span className="small-label">
-                    {word.lesson ? `Bài ${String(word.lesson).padStart(2, "0")}` : "Từ của bạn"}
+                    {word.lesson ? `BÀI ${String(word.lesson).padStart(2, "0")}` : "TỪ CỦA BẠN"}
                   </span>
                   <span className="pos" data-pos={word.pos}>
                     {word.pos}

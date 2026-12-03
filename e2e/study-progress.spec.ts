@@ -82,8 +82,7 @@ test("a real tenth learned word shows Luyện Khí once and survives reload with
   await page.reload();
   await waitForSaved(page);
   await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
-  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toBeVisible();
-  expect(Object.values((await readSnapshot(page)).progress).filter((p) => p.tested)).toHaveLength(9);
+  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toContainText("9 / 10 từ");
   await capture(page, info, "bar");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   const before = await readSnapshot(page);
@@ -103,8 +102,7 @@ test("a real tenth learned word shows Luyện Khí once and survives reload with
   await page.reload();
   await waitForSaved(page);
   await expect(page.getByRole("heading", { name: "Luyện Khí", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toBeVisible();
-  expect(Object.values((await readSnapshot(page)).progress).filter((p) => p.tested)).toHaveLength(10);
+  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toContainText("10 / 25 từ");
   await page.getByRole("button", { name: "Kết thúc tại đây", exact: true }).click();
   await waitForResult(page);
   await expect(page.locator(".result-score b")).toHaveText("1/1");

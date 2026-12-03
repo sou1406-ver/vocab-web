@@ -61,7 +61,11 @@ export default function Progress() {
     <div className="page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Tiến độ</h1>
+          <p className="eyebrow">NHÌN LẠI ĐỂ ĐI XA HƠN</p>
+          <h1 tabIndex={-1}>
+            Mỗi chút đều có giá trị<span className="heading-dot">.</span>
+          </h1>
+          <p className="page-subtitle">Một hành trình dài được tạo nên từ những lượt học nhỏ.</p>
         </div>
       </div>
       <CultivationCard />
@@ -238,7 +242,7 @@ export default function Progress() {
                             <small>{word.meaning}</small>
                           </span>
                           <span className="status-badge">
-                            Nhận ra bậc {gap.recognition} · Tự nhớ bậc {gap.recall}
+                            Nhận biết bậc {gap.recognition} · Tự nhớ bậc {gap.recall}
                           </span>
                           <Icon name="chevron" size={16} />
                         </button>

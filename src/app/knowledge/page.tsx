@@ -15,7 +15,11 @@ export default function Knowledge() {
     <div className="page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Kiến thức</h1>
+          <p className="eyebrow">HIỂU TỪ GỐC, NHỚ TRONG CÂU</p>
+          <h1 tabIndex={-1}>
+            Đọc để hiểu thêm<span className="heading-dot">.</span>
+          </h1>
+          <p className="page-subtitle">Một đoạn ngắn. Vài từ mới. Thêm một chút tự tin.</p>
         </div>
         <Badge variant="secondary">TIẾNG ANH · GIẢI THÍCH TIẾNG VIỆT</Badge>
       </div>
@@ -25,8 +29,8 @@ export default function Knowledge() {
           .map((a) => (
             <Card key={a.slug} className="overflow-hidden rounded-[20px] border-border shadow-none">
               <CardHeader className="gap-3 bg-secondary p-7">
-                <span className="muted">{a.minutes} phút</span>
-                <CardTitle className="text-3xl leading-tight">{a.title}</CardTitle>
+                <span className="eyebrow">ĐỌC TRONG NGỮ CẢNH · {a.minutes} PHÚT</span>
+                <CardTitle className="font-serif text-3xl leading-tight">{a.title}</CardTitle>
                 <CardDescription>{a.description}</CardDescription>
               </CardHeader>
               <CardContent className="flex flex-wrap items-center justify-between gap-4 p-7">
@@ -38,6 +42,7 @@ export default function Knowledge() {
             </Card>
           ))}
         <aside className="panel self-start">
+          <p className="eyebrow">MỘT CÁCH HỌC NHẸ NHÀNG</p>
           <h2 className="mt-4">Để từ mới có ngữ cảnh.</h2>
           <p className="mt-4 text-muted-foreground">
             Đọc trọn ý trước. Bấm từ được gạch chân để tra, lưu những từ bạn cần rồi luyện nhớ lại.

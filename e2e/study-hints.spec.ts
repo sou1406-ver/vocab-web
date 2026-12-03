@@ -121,7 +121,7 @@ test("pronunciation stays silent until the confirmed cue has saved", async ({ pa
   const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
   await input.fill(question.answer as string);
   await input.press("Enter");
-  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
   expect((await readSnapshot(page)).events.at(-1)).toMatchObject({
     correct: false,
     assisted: true,
@@ -134,7 +134,7 @@ test("elimination confirms first, keeps two wrong choices disabled across reload
 }) => {
   await mockSpeech(page);
   await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Luyện nghe chọn từ", exact: true }).click();
+  await page.getByRole("button", { name: "Nghe chọn từ", exact: true }).click();
   const initial = await readSnapshot(page);
   const question = initial.session!.questions[0];
   if (question.kind !== "listen-choice") throw new Error("Expected a listening choice");
@@ -175,7 +175,7 @@ test("elimination confirms first, keeps two wrong choices disabled across reload
   await expect(options.nth(correctIndex)).toBeEnabled();
   expect((await readSnapshot(page)).events).toEqual([]);
   await options.nth(correctIndex).click();
-  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
+  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
   const answered = await readSnapshot(page);
   expect(answered.events.at(-1)).toMatchObject({
     correct: false,

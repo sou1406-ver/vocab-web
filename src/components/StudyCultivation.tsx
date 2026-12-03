@@ -30,6 +30,7 @@ export function StudyBreakthrough({
   const realm = cultivationOf(threshold);
   return (
     <div className="page study-breakthrough" aria-labelledby="breakthrough-title">
+      <p className="eyebrow">ĐỘT PHÁ CẢNH GIỚI</p>
       <CultivationAvatar words={threshold} seed={seed} />
       <h1 id="breakthrough-title" tabIndex={-1}>
         {realm.name}

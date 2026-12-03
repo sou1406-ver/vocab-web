@@ -24,6 +24,7 @@ export function CultivationCard({
         decorative
       />
       <div className="cultivation-card-copy">
+        <p className="eyebrow">HÀNH TRÌNH TU LUYỆN</p>
         <h2 id="cultivation-title">{realm.name}</h2>
         <p>
           <strong>
@@ -40,7 +41,7 @@ export function CultivationCard({
             : `Còn ${realm.next - count} từ để tới ${cultivationOf(realm.next).name}.`}
         </p>
       </div>
-      <Link href={action.href} className="button secondary">
+      <Link href={action.href} className="button primary">
         {action.label}
       </Link>
     </section>

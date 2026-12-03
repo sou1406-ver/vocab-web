@@ -34,7 +34,7 @@ test("Build toggles pieces, grades order, resumes and retries in practice", asyn
     await route.continue();
   });
   await page.goto(`/books/toeic-600/lessons/${lesson.id}`);
-  await page.getByRole("button", { name: "Luyện ghép từ", exact: true }).click();
+  await page.getByRole("button", { name: "Ghép từ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ghép gốc và phụ tố" })).toBeVisible();
   const before = await readSnapshot(page);
   const q = before.session!.questions[0] as BuildQuestion;
@@ -73,7 +73,7 @@ test("Build toggles pieces, grades order, resumes and retries in practice", asyn
   const wrongOrder = [...q.answer].reverse();
   for (const part of wrongOrder) await piece(part).click();
   await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
-  await expect(page.getByText("Chưa đúng")).toBeVisible();
+  await expect(page.getByText("Chưa đúng, cùng xem lại nhé.")).toBeVisible();
   await expect(page.locator(".answer-feedback strong")).toHaveText(q.form!);
   const wrong = await readSnapshot(page);
   expect(wrong.events.at(-1)).toMatchObject({
@@ -109,7 +109,7 @@ test("Build toggles pieces, grades order, resumes and retries in practice", asyn
   await expect(bank.getByRole("button")).toHaveText(retried.tiles);
   for (const part of q.answer) await piece(part).click();
   await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await expect(page.locator(".answer-feedback strong")).toHaveText(q.form!);
   const correct = await readSnapshot(page);
   expect(correct.events.at(-1)).toMatchObject({ correct: true, scoringVersion: 6, mode: "practice", hintCount: 0 });

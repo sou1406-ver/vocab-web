@@ -81,7 +81,7 @@ test("typed word form loads on demand, keeps cues and hints across tabs, and ret
   await page.screenshot({ path: `test-results/word-form-${testInfo.project.name}.png` });
   await input.fill(question.answer);
   await input.press("Enter");
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await expect(page.locator(".feedback-example")).toHaveText(original.prompt.replace(/_{3,}/, original.answer));
   const answered = await readSnapshot(page);
   expect(answered.events.at(-1)).toMatchObject({
@@ -102,7 +102,7 @@ test("typed word form loads on demand, keeps cues and hints across tabs, and ret
   const next = (await readSnapshot(page)).session!.questions[1];
   await input.fill("x".repeat(Array.from(next.answer as string).length));
   await input.press("Enter");
-  await expect(page.getByText("Chưa đúng")).toBeVisible();
+  await expect(page.getByText("Chưa đúng, cùng xem lại nhé.")).toBeVisible();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
   await page.getByRole("button", { name: "Luyện lại từ vừa sai" }).click();
@@ -137,7 +137,7 @@ for (const fixture of [
     const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
     await input.fill(fixture.answer);
     await input.press("Enter");
-    await expect(page.getByText(fixture.hints ? "Có hỗ trợ" : "Đúng")).toBeVisible();
+    await expect(page.getByText(fixture.hints ? "Gặp lại thêm một lần nhé." : "Chính xác. Bạn nhớ rồi!")).toBeVisible();
     await expect(page.locator(".feedback-example")).toHaveText(
       authored.question.prompt.replace(/_{3,}/, fixture.answer),
     );

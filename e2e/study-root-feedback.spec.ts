@@ -16,7 +16,7 @@ async function answerCurrent(page: Page) {
     await input.fill(answer);
     await input.press("Enter");
   }
-  await expect(page.getByText("Đúng")).toBeVisible();
+  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await waitForSaved(page);
 }
 

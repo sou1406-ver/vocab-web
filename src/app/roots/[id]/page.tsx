@@ -26,6 +26,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </Link>
       <div className="page-heading">
         <div>
+          <p className="eyebrow">GỐC TỪ · HỌC SÂU</p>
           <h1 lang="en" tabIndex={-1}>
             {root.forms.join(" / ")}
           </h1>
