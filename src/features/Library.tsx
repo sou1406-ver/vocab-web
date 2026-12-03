@@ -12,6 +12,7 @@ import { useWord } from "../app/context";
 import { useStatusBadge } from "../shared/use-word-status";
 import { Empty, Icon } from "../shared/ui";
 import { needsLearning } from "../domain/lexicon";
+import "./library.css";
 
 export default function Library() {
   const { data, start, busy } = useApp();
@@ -56,13 +57,10 @@ export default function Library() {
       router.push("/study");
   };
   return (
-    <div className="page">
+    <div className="page library-page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>
-            Thư viện từ vựng<span className="heading-dot">.</span>
-          </h1>
-          <p className="page-subtitle">Tìm từ, khám phá họ từ và cách dùng trong ngữ cảnh.</p>
+          <h1 tabIndex={-1}>Thư viện từ vựng</h1>
         </div>
         {filter === "saved" && found.length > 0 && (
           <Button className="min-h-11" disabled={busy} onClick={() => void learnSaved()}>
@@ -83,6 +81,8 @@ export default function Library() {
         </label>
         <Input
           id="library-query"
+          type="text"
+          role="searchbox"
           placeholder="Tìm từ hoặc nghĩa tiếng Việt…"
           value={query}
           onChange={(e) => {
@@ -125,29 +125,29 @@ export default function Library() {
       </div>
       {found.length ? (
         <>
-          <div className="vocabulary-grid">
+          <ul className="vocabulary-list">
             {found.slice(0, limit).map((word) => (
-              <button className="vocabulary-card" key={word.id} onClick={() => inspect(word)}>
-                <div className="vocabulary-card-top">
-                  <span className="small-label">
-                    {word.lesson ? `BÀI ${String(word.lesson).padStart(2, "0")}` : "TỪ CỦA BẠN"}
-                  </span>
-                  <span className="pos" data-pos={word.pos}>
-                    {word.pos}
-                  </span>
-                </div>
-                <h2 lang="en">{word.text}</h2>
-                <span className="vocab-ipa" lang="en">
-                  {word.ipa || " "}
-                </span>
-                <p>{word.meaning}</p>
-                <div className="vocabulary-card-bottom">
+              <li key={word.id}>
+                <button className="vocabulary-row" onClick={() => inspect(word)}>
+                  <div>
+                    <h2 lang="en">{word.text}</h2>
+                    <span className="pos" data-pos={word.pos}>
+                      {word.pos}
+                    </span>
+                    <span className="vocab-ipa" lang="en">
+                      {word.ipa || " "}
+                    </span>
+                    <span className="word-origin">
+                      {word.lesson ? `Bài ${String(word.lesson).padStart(2, "0")}` : "Từ của bạn"}
+                    </span>
+                  </div>
+                  <p>{word.meaning}</p>
                   {statusBadge(word.id)}
                   <Icon name="arrow" size={17} />
-                </div>
-              </button>
+                </button>
+              </li>
             ))}
-          </div>
+          </ul>
           {found.length > limit && (
             <div className="load-more">
               <button className="button secondary" onClick={() => setLimit((n) => n + 24)}>
