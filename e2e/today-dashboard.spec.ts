@@ -38,6 +38,7 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
     await page.screenshot({ path: testInfo.outputPath(`today-${theme}.png`), fullPage: true });
   }
   await page.goto("/progress");
-  await expect(page.locator(".exercise-result-card")).toHaveCount(6);
-  await expect(page.locator(".activity-chart")).toBeVisible();
+  await expect(page.locator(".exercise-result-card")).toHaveCount(1);
+  await expect(page.getByText(/^Chưa làm:/)).toBeVisible();
+  await expect(page.getByRole("region", { name: "Nhịp học 12 tuần" })).toBeVisible();
 });

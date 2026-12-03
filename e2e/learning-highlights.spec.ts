@@ -80,12 +80,15 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
         day: day(when),
         correct: true,
         assisted: false,
-        mode: "learn",
+        mode: "practice",
+        questionKind: index % 2 === 0 ? "meaning" : "recall",
       });
     }
   }
   await writeSnapshot(page, seed);
   await page.goto("/");
+  await expect(page.locator(".today-page .lessons-entry")).toHaveCount(3);
+  await expect(page.locator(".today-page .lesson-number, .today-page .eyebrow")).toHaveCount(0);
   const card = page.getByRole("region", { name: "Từ của hôm nay" });
   await expect(card.locator(".daily-word-term")).toBeVisible();
   const word = await card.locator(".daily-word-term").innerText();
@@ -111,6 +114,9 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await expect(card.locator(".daily-word-term")).not.toHaveText(word);
 
   await page.goto("/progress");
+  await expect(page.locator(".progress-total")).toHaveText("15 đã học · 0 nhớ ổn định · 100% đúng");
+  await expect(page.locator(".exercise-result-card")).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Nhịp học 7 ngày" })).toHaveCount(0);
   const map = page.getByRole("region", { name: "Bản đồ 600 từ" });
   await expect(map.getByRole("link")).toHaveCount(50);
   await expect(map.locator(".lessons-dot")).toHaveCount(600);
@@ -122,6 +128,8 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await expect(first).toHaveAttribute("href", "/books/toeic-600/lessons/1");
   const calendar = page.getByRole("region", { name: "Nhịp học 12 tuần" });
   await expect(calendar.locator("li")).toHaveCount(84);
+  await expect(calendar.locator(".activity-calendar-months span")).toHaveCount(4);
+  await expect(calendar.locator("li").first()).toHaveCSS("width", "16px");
   for (let level = 1; level <= 4; level++)
     await expect(calendar.locator(`li[data-level="${level}"]`).first()).toBeVisible();
   for (const theme of ["light", "dark"] as const) {

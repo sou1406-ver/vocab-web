@@ -1,6 +1,23 @@
 import { scoredAnswer } from "../domain/context";
 import { shuffleSeeded } from "../domain/random";
-import type { AnswerEvent, Word } from "../domain/types";
+import { isWordStable } from "../domain/skills";
+import type { SkillProgress } from "../domain/skills";
+import type { AnswerEvent, Snapshot, Word } from "../domain/types";
+
+export function hasStableSkills(word: Word, progress: Snapshot["progress"], skills: SkillProgress) {
+  const ids = word.learningItems?.map((item) => item.id) ?? [word.id];
+  return ids.every((id) => skills[id]?.recognition && skills[id]?.recall) && isWordStable(word, progress, skills);
+}
+
+export function progressTotals(words: readonly Word[], progress: Snapshot["progress"], skills: SkillProgress) {
+  let learned = 0;
+  let stable = 0;
+  for (const word of words) {
+    if (progress[word.id] || word.learningItems?.some(({ id }) => progress[id])) learned++;
+    if (hasStableSkills(word, progress, skills)) stable++;
+  }
+  return { learned, stable };
+}
 
 export function pickDailyWord(words: Word[], dueIds: readonly string[], day: string, savedId?: string) {
   const byId = new Map(words.map((word) => [word.id, word]));

@@ -10,40 +10,59 @@ const dateLabel = new Intl.DateTimeFormat("vi", { day: "numeric", month: "numeri
 
 export function ActivityCalendar({ events, today }: { events: Snapshot["events"]; today: string }) {
   const days = useMemo(() => twelveWeekActivity(events, today), [events, today]);
+  const months = new Map<number, string>();
+  days.forEach(({ day, future }, index) => {
+    if (!future && (index === 0 || day.endsWith("-01"))) {
+      months.set(Math.floor(index / 7) + 1, day.slice(0, 7));
+    }
+  });
   return (
     <section className="panel activity-calendar" aria-labelledby="activity-calendar-title">
-      <h2 id="activity-calendar-title">Nhịp học 12 tuần</h2>
-      <p className="muted">Số câu đúng mỗi ngày</p>
-      <div className="activity-calendar-body">
-        <div className="activity-calendar-weekdays" aria-hidden="true">
-          <span>T2</span>
-          <span>T4</span>
-          <span>T6</span>
-          <span>CN</span>
-        </div>
-        <ul className="activity-calendar-grid" aria-label="Lịch câu trả lời đúng">
-          {days.map(({ day, count, level, future }) => {
-            const label = `${dateLabel.format(new Date(day))} · ${count} câu đúng`;
-            return (
-              <li
-                key={day}
-                data-day={day}
-                data-level={future ? undefined : level}
-                aria-hidden={future || undefined}
-                title={future ? undefined : label}
-              >
-                {!future && <span className="sr-only">{label}</span>}
-              </li>
-            );
-          })}
-        </ul>
+      <div>
+        <h2 id="activity-calendar-title">Nhịp học 12 tuần</h2>
+        <p className="muted">Số câu đúng mỗi ngày</p>
       </div>
-      <div className="activity-calendar-legend" aria-label="Ít đến nhiều câu đúng">
-        <span>Ít</span>
-        {[0, 1, 2, 3, 4].map((level) => (
-          <i data-level={level} aria-hidden="true" key={level} />
-        ))}
-        <span>Nhiều</span>
+      <div className="activity-calendar-chart">
+        <div className="activity-calendar-body">
+          <div className="activity-calendar-weekdays" aria-hidden="true">
+            <span>T2</span>
+            <span>T4</span>
+            <span>T6</span>
+            <span>CN</span>
+          </div>
+          <div className="activity-calendar-weeks">
+            <div className="activity-calendar-months" aria-hidden="true">
+              {[...months].map(([column, month]) => (
+                <span key={month} style={{ gridColumn: column }}>
+                  T{Number(month.slice(5))}
+                </span>
+              ))}
+            </div>
+            <ul className="activity-calendar-grid" aria-label="Lịch câu trả lời đúng">
+              {days.map(({ day, count, level, future }) => {
+                const label = `${dateLabel.format(new Date(day))} · ${count} câu đúng`;
+                return (
+                  <li
+                    key={day}
+                    data-day={day}
+                    data-level={future ? undefined : level}
+                    aria-hidden={future || undefined}
+                    title={future ? undefined : label}
+                  >
+                    {!future && <span className="sr-only">{label}</span>}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
+        <div className="activity-calendar-legend" aria-label="Ít đến nhiều câu đúng">
+          <span>Ít</span>
+          {[0, 1, 2, 3, 4].map((level) => (
+            <i data-level={level} aria-hidden="true" key={level} />
+          ))}
+          <span>Nhiều</span>
+        </div>
       </div>
     </section>
   );

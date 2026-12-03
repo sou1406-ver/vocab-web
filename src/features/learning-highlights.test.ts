@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bookById } from "../data/catalog";
 import { dayKey, TIMEZONE } from "../domain/learning";
-import { pickDailyWord, twelveWeekActivity } from "./learning-highlights";
+import { pickDailyWord, progressTotals, twelveWeekActivity } from "./learning-highlights";
 
 describe("daily word", () => {
   const words = bookById("toeic-600")!.catalog.words.slice(0, 3);
@@ -42,4 +42,27 @@ it("groups 12 Monday-based weeks and counts correct scored answers in four level
     [6, 3],
     [10, 4],
   ]);
+});
+
+it("counts seen words once and shows stable only with both skills at box five", () => {
+  const [first, second, third] = bookById("toeic-600")!.catalog.words;
+  const sample = {
+    startedAt: 1,
+    startedDay: "2026-12-04",
+    tested: true,
+    box: 5,
+    dueAt: 2,
+    correct: 1,
+    incorrect: 0,
+    policyVersion: 1 as const,
+  };
+  const skill = { box: 5, dueAt: 2, correct: 1, incorrect: 0 };
+  const seen = { ...first, learningItems: [{ id: "other-sense", senseId: "other" }] };
+  const progress = { "other-sense": { ...sample, tested: false }, [second.id]: sample, [third.id]: sample };
+  expect(
+    progressTotals([seen, second, third], progress, {
+      [third.id]: { recognition: skill, recall: skill },
+      [second.id]: { recognition: skill },
+    }),
+  ).toEqual({ learned: 3, stable: 1 });
 });

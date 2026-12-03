@@ -47,17 +47,16 @@ for (const theme of ["light", "dark"] as const) {
     const palette = await page.evaluate(() => {
       const root = getComputedStyle(document.documentElement);
       const tokens = Object.fromEntries(
-        ["bg", "surface", "surface-soft", "ink", "muted", "green", "soft-green", "brand-ink"].map((name) => [
-          name,
-          root.getPropertyValue(`--${name}`).trim(),
-        ]),
+        ["bg", "surface", "surface-soft", "ink", "muted", "green", "soft-green", "accent-soft", "brand-ink"].map(
+          (name) => [name, root.getPropertyValue(`--${name}`).trim()],
+        ),
       );
       const stats = document.querySelector(".today-highlights")!;
       const due = stats.querySelector(".streak-card")!;
       return {
         tokens,
         due: getComputedStyle(due.querySelector(".today-streak-count")!).color,
-        dueLabel: getComputedStyle(due.querySelector(".eyebrow")!).color,
+        dueLabel: getComputedStyle(due.querySelector(".muted")!).color,
         cardBackground: getComputedStyle(due).backgroundColor,
         cardTop: getComputedStyle(due).borderTopColor,
         icons: Array.from(stats.querySelectorAll(".streak-icon"), (node) => getComputedStyle(node).color),
@@ -67,7 +66,7 @@ for (const theme of ["light", "dark"] as const) {
     expect(palette.tokens.green).toBe(theme === "light" ? "#2f7357" : "#6cc790");
     const ratios: Record<string, number> = {};
     for (const foreground of ["ink", "muted"]) {
-      for (const background of ["bg", "surface", "surface-soft"]) {
+      for (const background of ["bg", "surface", "surface-soft", "accent-soft"]) {
         const label = `${foreground} / ${background}`;
         ratios[label] = contrast(palette.tokens[foreground], palette.tokens[background]);
         expect(ratios[label], label).toBeGreaterThanOrEqual(4.5);
@@ -111,7 +110,7 @@ for (const theme of ["light", "dark"] as const) {
       ).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), path).toBe(true);
       if (path === "/progress") {
-        await expect(page.locator(".activity-chart")).toHaveCount(0);
+        await expect(page.getByRole("region", { name: "Nhịp học 12 tuần" })).toBeVisible();
         await expect(page.getByRole("heading", { name: "Chưa có lượt học nào", exact: true })).toBeVisible();
         await page.screenshot({ path: testInfo.outputPath(`${theme}-progress.png`), fullPage: true });
       }
