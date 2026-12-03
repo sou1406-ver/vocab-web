@@ -29,10 +29,12 @@ test("delayed voices, device preferences, repeat slowdown and word/feedback spea
   await page.goto("/library?q=agreement");
   await page.evaluate(() => (window as unknown as { __speech: { load: () => void } }).__speech.load());
   await page
-    .getByRole("button")
-    .filter({ has: page.getByRole("heading", { name: "agreement", exact: true }) })
+    .locator(".library-row-open")
+    .filter({ hasText: /^agreement/ })
     .click();
-  const speaker = page.getByRole("button", { name: "Nghe phát âm agreement", exact: true });
+  const speaker = page
+    .getByRole("dialog", { name: "Chi tiết từ" })
+    .getByRole("button", { name: "Nghe phát âm agreement", exact: true });
   await speaker.click();
   expect((await speechLog(page)).at(-1)).toMatchObject({ text: "agreement", rate: 1, voiceId: "british" });
   await speaker.click();
@@ -57,8 +59,8 @@ for (const mode of ["none", "unsupported"] as const) {
     await expect(page.getByRole("button", { name: "Nghe thử", exact: true })).toHaveCount(0);
     await page.goto("/library?q=agreement");
     await page
-      .getByRole("button")
-      .filter({ has: page.getByRole("heading", { name: "agreement", exact: true }) })
+      .locator(".library-row-open")
+      .filter({ hasText: /^agreement/ })
       .click();
     await expect(page.locator(".sound-button")).toHaveCount(0);
   });

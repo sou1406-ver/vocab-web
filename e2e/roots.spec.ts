@@ -8,7 +8,7 @@ const cardCount = roots.roots.length + roots.prefixFamilies.length + roots.parti
 test("root discovery is off by default while basic decomposition stays available", async ({ page }, testInfo) => {
   await page.goto("/library?q=tempt");
   await page
-    .locator(".vocabulary-card")
+    .locator(".library-row-open")
     .filter({ has: page.getByText("tempt", { exact: true }) })
     .first()
     .click();
@@ -66,7 +66,7 @@ test("root discovery is off by default while basic decomposition stays available
   await expect(page.locator("nav:visible").getByRole("link", { name: "Gốc từ", exact: true })).toHaveCount(1);
   await page.goto("/library?q=tempt");
   await page
-    .locator(".vocabulary-card")
+    .locator(".library-row-open")
     .filter({ has: page.getByText("tempt", { exact: true }) })
     .first()
     .click();
@@ -92,7 +92,7 @@ test("root discovery is off by default while basic decomposition stays available
   await expect(quiz.getByText("Câu 1/2")).toBeVisible();
   await page.goto("/library?q=charge");
   await page
-    .locator(".vocabulary-card")
+    .locator(".library-row-open")
     .filter({ has: page.getByText("charge", { exact: true }) })
     .first()
     .click();
@@ -117,7 +117,7 @@ test("root discovery is off by default while basic decomposition stays available
   await expect(page.getByRole("status").filter({ hasText: "Đã lưu tuỳ chọn" })).toBeVisible();
   await page.goto("/library?q=tempt");
   await page
-    .locator(".vocabulary-card")
+    .locator(".library-row-open")
     .filter({ has: page.getByText("tempt", { exact: true }) })
     .first()
     .click();

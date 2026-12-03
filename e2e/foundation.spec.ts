@@ -37,7 +37,7 @@ for (const theme of ["light", "dark"] as const) {
     await waitForVisualReady(page);
     await expect
       .poll(() => page.locator("main h1").evaluate((node) => getComputedStyle(node).fontFamily))
-      .toContain("Noto Serif Variable");
+      .toContain("Be Vietnam Pro");
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.getByRole("button", { name: "Tra từ", exact: true }).click();
     await expect(page.getByRole("dialog", { name: "Tra từ", exact: true })).toBeVisible();

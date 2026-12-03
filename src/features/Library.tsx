@@ -1,53 +1,205 @@
 "use client";
-import { useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/navigation";
+
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { findArticle } from "./knowledge/articles";
-import { library, findWords } from "../data/catalog";
+import { Bookmark } from "lucide-react";
+import { activeBook, bookOfWord, findWords, normalize, wordsById } from "../data/catalog";
+import { learningItems, needsLearning } from "../domain/lexicon";
+import { setWordSaved } from "../domain/personal";
+import { skillLabels } from "../domain/skills";
+import type { Word } from "../domain/types";
+import { Icon, Speak, WordDialog } from "../shared/ui";
 import { useApp } from "../state/provider";
-import { useWord } from "../app/context";
-import { useStatusBadge } from "../shared/use-word-status";
-import { Empty, Icon } from "../shared/ui";
-import { needsLearning } from "../domain/lexicon";
+import { findArticle } from "./knowledge/articles";
+import { wordOverview } from "./word-overview";
+
+const filters = [
+  ["all", "Tất cả"],
+  ["saved", "Đã lưu"],
+  ["started", "Đang học"],
+  ["weak", "Từng làm sai"],
+  ["custom", "Từ của tôi"],
+  ["new", "Chưa học"],
+  ["due", "Đến hạn"],
+] as const;
+const sorts = [
+  ["lesson", "Theo bài"],
+  ["az", "A–Z"],
+  ["due", "Đến hạn trước"],
+  ["errors", "Hay sai nhất"],
+] as const;
+const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const collator = new Intl.Collator("en", { sensitivity: "base" });
+const letter = (word: Word) => normalize(word.text).charAt(0).toUpperCase() || "#";
+const pageSize = 24;
+
+function changeLibraryUrl(changes: Record<string, string>, replace = false, wordEntry = false) {
+  const url = new URL(window.location.href);
+  for (const [key, value] of Object.entries(changes)) {
+    if (value) url.searchParams.set(key, value);
+    else url.searchParams.delete(key);
+  }
+  const state = wordEntry ? { libraryWordEntry: true } : null;
+  if (replace) window.history.replaceState(state, "", url);
+  else window.history.pushState(state, "", url);
+}
 
 export default function Library() {
-  const { data, start, busy } = useApp();
+  const { data, clock, start, busy, change } = useApp();
   const router = useRouter();
-  const inspect = useWord();
-  const statusBadge = useStatusBadge();
   const params = useSearchParams();
-  const setParams = (values: Record<string, string>, options?: { replace?: boolean }) => {
-    const origin = params.get("from") ?? "";
-    const url = "/library?" + new URLSearchParams({ ...values, ...(findArticle(origin) ? { from: origin } : {}) });
-    if (options?.replace) window.history.replaceState(null, "", url);
-    else window.history.pushState(null, "", url);
-  };
-  const [limit, setLimit] = useState(24);
+  const book = activeBook(data.settings);
   const query = params.get("q") ?? "";
-  const filter = params.get("filter") ?? "all";
-  const sourceArticle = findArticle(params.get("from") ?? "");
-  const from = sourceArticle ? `/knowledge/${sourceArticle.slug}` : undefined;
-  const all = [...library.words, ...data.customWords];
-  const found = findWords(query, all).filter(
-    (word) =>
-      filter === "all" ||
-      (filter === "saved"
-        ? (data.savedWords ?? []).includes(word.id)
-        : filter === "weak"
-          ? (data.progress[word.id]?.incorrect ?? 0) > 0
-          : filter === "custom"
-            ? word.lesson === 0
-            : Boolean(data.progress[word.id])),
+  const filter = filters.find(([value]) => value === params.get("filter"))?.[0] ?? "all";
+  const sort = sorts.find(([value]) => value === params.get("sort"))?.[0] ?? "lesson";
+  const topic = params.get("topic") ?? "";
+  const lesson = params.get("lesson") ?? "";
+  const wordId = params.get("word") ?? "";
+  const article = findArticle(params.get("from") ?? "");
+  const from = article ? `/knowledge/${article.slug}` : undefined;
+  const [draft, setDraft] = useState(query);
+  const input = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const listStart = useRef<HTMLDivElement>(null);
+  const letterJump = useRef("");
+  const { words, overview } = useMemo(() => {
+    const words = [...book.catalog.words, ...data.customWords];
+    return { words, overview: wordOverview(words, data, clock) };
+  }, [book, data, clock]);
+  const saved = useMemo(() => new Set(data.savedWords ?? []), [data.savedWords]);
+  const lessonById = new Map(book.catalog.lessons.map((item) => [item.id, item]));
+  const search = (value: string, immediate = false) => {
+    setDraft(value);
+    clearTimeout(timer.current);
+    const commit = () => changeLibraryUrl({ q: value, page: "" }, true);
+    if (immediate) commit();
+    else timer.current = setTimeout(commit, 150);
+  };
+  useEffect(() => {
+    setDraft(query);
+  }, [query]);
+  useEffect(() => {
+    const cancel = () => clearTimeout(timer.current);
+    const shortcut = (event: globalThis.KeyboardEvent) => {
+      if (
+        event.key !== "/" ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        event.shiftKey ||
+        event.defaultPrevented
+      )
+        return;
+      if (
+        (event.target as HTMLElement | null)?.closest("input, textarea, select, [contenteditable=true]") ||
+        document.querySelector('[role="dialog"][data-state="open"]')
+      )
+        return;
+      event.preventDefault();
+      input.current?.focus();
+    };
+    window.addEventListener("popstate", cancel);
+    window.addEventListener("keydown", shortcut);
+    return () => {
+      cancel();
+      window.removeEventListener("popstate", cancel);
+      window.removeEventListener("keydown", shortcut);
+    };
+  }, []);
+  const update = (values: Record<string, string>) => {
+    clearTimeout(timer.current);
+    changeLibraryUrl({ q: draft, page: "", ...values });
+  };
+
+  const found = useMemo(() => {
+    const matchingLessons = new Set(
+      book.catalog.lessons
+        .filter((item) => (!topic || item.topicId === topic) && (!lesson || String(item.id) === lesson))
+        .map(({ id }) => id),
+    );
+    const matches = findWords(query, words).filter((word) => {
+      if ((topic || lesson) && !matchingLessons.has(word.lesson)) return false;
+      const info = overview.stats.get(word.id)!;
+      switch (filter) {
+        case "saved":
+          return saved.has(word.id);
+        case "started":
+          return info.started;
+        case "new":
+          return !info.started;
+        case "weak":
+          return info.incorrect > 0;
+        case "custom":
+          return word.lesson === 0;
+        case "due":
+          return Boolean(info.due);
+        default:
+          return true;
+      }
+    });
+    if (sort === "az") matches.sort((a, b) => collator.compare(a.text, b.text));
+    if (sort === "due")
+      matches.sort(
+        (a, b) =>
+          (overview.stats.get(a.id)?.due?.dueAt ?? Infinity) - (overview.stats.get(b.id)?.due?.dueAt ?? Infinity),
+      );
+    if (sort === "errors")
+      matches.sort((a, b) => overview.stats.get(b.id)!.incorrect - overview.stats.get(a.id)!.incorrect);
+    return matches;
+  }, [book, words, overview, saved, query, filter, sort, topic, lesson]);
+
+  const pages = useMemo(() => {
+    const batches: Word[][] = [];
+    for (let index = 0; index < found.length; index++) {
+      const word = found[index];
+      let batch = batches.at(-1);
+      const newLesson = sort === "lesson" && word.lesson !== found[index - 1]?.lesson;
+      if (
+        !batch ||
+        batch.length === pageSize ||
+        (newLesson &&
+          batch.length + found.slice(index, index + pageSize).filter((item) => item.lesson === word.lesson).length >
+            pageSize)
+      ) {
+        batch = [];
+        batches.push(batch);
+      }
+      batch.push(word);
+    }
+    return batches;
+  }, [found, sort]);
+  const groupKey = (word: Word) => (sort === "az" ? letter(word) : String(word.lesson));
+  const page = Math.min(
+    Math.max(0, Number.parseInt(params.get("page") ?? "1", 10) - 1 || 0),
+    Math.max(0, pages.length - 1),
   );
-  const learnSaved = async () => {
+  const scrollToLetter = (character: string) =>
+    document.querySelector(`[data-letter="${character}"]`)?.scrollIntoView({ block: "start" });
+  useEffect(() => {
+    if (letterJump.current) {
+      scrollToLetter(letterJump.current);
+      letterJump.current = "";
+    }
+  }, [page]);
+  const groups: { key: string; words: Word[] }[] = [];
+  for (const word of pages[page] ?? []) {
+    const key = groupKey(word);
+    if (groups.at(-1)?.key !== key) groups.push({ key, words: [] });
+    groups.at(-1)!.words.push(word);
+  }
+
+  const hasFilters = Boolean(query || filter !== "all" || topic || lesson);
+  const lookup = words.find((word) => word.id === wordId) ?? (bookOfWord(wordId) ? wordsById.get(wordId) : undefined);
+  const word = lookup && (learningItems(lookup)[0] ?? lookup);
+  const reviewAt = lookup && overview.nextReview(lookup);
+  const learn = async (batch: Word[]) => {
     if (data.session && data.session.phase !== "complete") return router.push("/study");
-    const untested = found.filter((word) => needsLearning(word, data));
+    const untested = batch.filter((item) => needsLearning(item, data));
     if (
       await start(
-        (untested.length ? untested : found).slice(0, 5),
+        (untested.length ? untested : batch).slice(0, 5),
         untested.length ? "learn" : "practice",
         "Từ đã lưu của bạn",
         from,
@@ -55,119 +207,320 @@ export default function Library() {
     )
       router.push("/study");
   };
+  const goPage = (index: number) => {
+    changeLibraryUrl({ page: index ? String(index + 1) : "" }, false);
+    listStart.current?.scrollIntoView({ block: "start" });
+    listStart.current?.focus({ preventScroll: true });
+  };
+  const practiceWord = async () => {
+    if (!lookup) return;
+    if (data.session && data.session.phase !== "complete") return router.push("/study");
+    if (await start([lookup], "practice", `Luyện từ · ${lookup.text}`, from)) router.push("/study");
+  };
+  const openWord = (id: string, trigger: HTMLElement) => {
+    opener.current = trigger;
+    changeLibraryUrl({ word: id }, false, true);
+  };
+  const closeWord = () => {
+    if (window.history.state?.libraryWordEntry) window.history.back();
+    else changeLibraryUrl({ word: "" }, true);
+  };
+  const switchWord = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    const index = found.findIndex(({ id }) => id === wordId);
+    if (index === -1) return;
+    const next = found[index + (event.key === "ArrowDown" ? 1 : -1)];
+    event.preventDefault();
+    if (next) {
+      event.currentTarget.scrollTop = 0;
+      event.currentTarget.querySelector(".drawer-body")?.scrollTo(0, 0);
+      changeLibraryUrl({ word: next.id }, true, Boolean(window.history.state?.libraryWordEntry));
+    }
+  };
+  const fallbackFocus = () => input.current?.focus({ preventScroll: true });
+  const covered = words.filter((item) => overview.stats.get(item.id)?.learned).length;
+  const savedCount = words.filter((item) => saved.has(item.id)).length;
+
   return (
-    <div className="page">
-      <div className="page-heading">
+    <div className="page library-page">
+      <header className="library-heading">
         <div>
-          <h1 tabIndex={-1}>
-            Thư viện từ vựng<span className="heading-dot">.</span>
-          </h1>
-          <p className="page-subtitle">Tìm từ, khám phá họ từ và cách dùng trong ngữ cảnh.</p>
+          <h1 tabIndex={-1}>Thư viện</h1>
+          <p className="muted">
+            {words.length} từ · {covered} đã học · {savedCount} đã lưu
+          </p>
         </div>
         {filter === "saved" && found.length > 0 && (
-          <Button className="min-h-11" disabled={busy} onClick={() => void learnSaved()}>
+          <button className="button secondary" disabled={busy} onClick={() => void learn(found)}>
             {data.session && data.session.phase !== "complete" ? "Tiếp tục lượt đang học" : "Học từ đã lưu"}
-            <Icon name="arrow" />
-          </Button>
+          </button>
         )}
-      </div>
+      </header>
       {from && (
         <Link className="back-link" href={from}>
           ← Quay lại bài đang đọc
         </Link>
       )}
-      <div className="library-search">
-        <Icon name="search" size={23} />
-        <label className="sr-only" htmlFor="library-query">
-          Tìm từ hoặc nghĩa tiếng Việt
-        </label>
-        <Input
-          id="library-query"
-          placeholder="Tìm từ hoặc nghĩa tiếng Việt…"
-          value={query}
-          onChange={(e) => {
-            setParams({ q: e.target.value, filter }, { replace: true });
-            setLimit(24);
-          }}
-        />
-        {query && (
-          <button className="icon-button" aria-label="Xoá tìm kiếm" onClick={() => setParams({ filter })}>
-            <Icon name="close" size={18} />
-          </button>
-        )}
-        <span className="search-hint">Có thể gõ không dấu</span>
-      </div>
-      <div className="filter-bar">
-        <div className="filter-buttons" role="group" aria-label="Lọc thư viện">
-          {[
-            ["all", "Tất cả"],
-            ["saved", "Đã lưu"],
-            ["started", "Đã bắt đầu"],
-            ["weak", "Từng làm sai"],
-            ["custom", "Từ của tôi"],
-          ].map(([value, label]) => (
+      <div className="library-tools">
+        <div className="library-query">
+          <Icon name="search" size={20} />
+          <input
+            type="text"
+            role="searchbox"
+            aria-label="Tìm từ hoặc nghĩa"
+            ref={input}
+            placeholder="Tìm từ hoặc nghĩa (gõ không dấu được)"
+            value={draft}
+            onChange={(event) => search(event.target.value)}
+            autoComplete="off"
+          />
+          {draft ? (
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Xoá tìm kiếm"
+              onClick={() => {
+                search("", true);
+                input.current?.focus();
+              }}
+            >
+              <Icon name="close" size={18} />
+            </button>
+          ) : (
+            <kbd aria-hidden="true">/</kbd>
+          )}
+        </div>
+        <div className="library-filters" role="group" aria-label="Lọc thư viện">
+          {filters.map(([value, label]) => (
             <button
               key={value}
+              type="button"
               aria-pressed={filter === value}
-              className={filter === value ? "filter-chip selected" : "filter-chip"}
-              onClick={() => {
-                setParams({ q: query, filter: value });
-                setLimit(24);
-              }}
+              onClick={() => update({ filter: value === "all" ? "" : value })}
             >
               {label}
             </button>
           ))}
         </div>
-        <span className="muted" role="status">
-          {found.length} từ
-        </span>
+        <div className="library-selects">
+          <label>
+            Chủ đề{" "}
+            <select
+              aria-label="Chủ đề"
+              value={topic}
+              onChange={(event) => update({ topic: event.target.value, lesson: "" })}
+            >
+              <option value="">Tất cả chủ đề</option>
+              {book.catalog.topics.map(({ id, title }) => (
+                <option key={id} value={id}>
+                  {title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Bài{" "}
+            <select aria-label="Bài" value={lesson} onChange={(event) => update({ lesson: event.target.value })}>
+              <option value="">Tất cả bài</option>
+              {book.catalog.lessons
+                .filter((item) => !topic || item.topicId === topic)
+                .map(({ id, title }) => (
+                  <option key={id} value={id}>
+                    {id} · {title}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <label>
+            Sắp xếp{" "}
+            <select aria-label="Sắp xếp" value={sort} onChange={(event) => update({ sort: event.target.value })}>
+              {sorts.map(([id, label]) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+      </div>
+      <div className="library-result-count muted" role="status" ref={listStart} tabIndex={-1}>
+        {hasFilters || pages.length > 1 ? `${found.length} kết quả` : ""}
       </div>
       {found.length ? (
-        <>
-          <div className="vocabulary-grid">
-            {found.slice(0, limit).map((word) => (
-              <button className="vocabulary-card" key={word.id} onClick={() => inspect(word)}>
-                <div className="vocabulary-card-top">
-                  <span className="small-label">
-                    {word.lesson ? `BÀI ${String(word.lesson).padStart(2, "0")}` : "TỪ CỦA BẠN"}
-                  </span>
-                  <span className="pos" data-pos={word.pos}>
-                    {word.pos}
-                  </span>
-                </div>
-                <h2 lang="en">{word.text}</h2>
-                <span className="vocab-ipa" lang="en">
-                  {word.ipa || " "}
-                </span>
-                <p>{word.meaning}</p>
-                <div className="vocabulary-card-bottom">
-                  {statusBadge(word.id)}
-                  <Icon name="arrow" size={17} />
-                </div>
-              </button>
+        <div className="library-results">
+          <div className="library-groups">
+            {groups.map((group, index) => (
+              <section
+                key={`${group.key}:${index}`}
+                aria-labelledby={`library-group-${index}`}
+                data-letter={sort === "az" ? group.key : undefined}
+              >
+                <h2 id={`library-group-${index}`}>
+                  {sort === "az"
+                    ? group.key
+                    : group.words[0].lesson
+                      ? `Bài ${group.key.padStart(2, "0")} · ${lessonById.get(Number(group.key))?.title ?? ""}`
+                      : "Từ của tôi"}
+                </h2>
+                <ul>
+                  {group.words.map((item) => {
+                    const info = overview.stats.get(item.id)!;
+                    return (
+                      <li className="library-row" key={item.id}>
+                        <button
+                          className="library-row-open"
+                          type="button"
+                          aria-haspopup="dialog"
+                          data-word-id={item.id}
+                          onClick={(event) => openWord(item.id, event.currentTarget)}
+                        >
+                          <strong lang="en">{item.text}</strong>
+                          <span className="library-ipa" lang="en">
+                            {item.ipa}
+                          </span>
+                          <span className="library-pos">{item.pos.toLowerCase()}</span>
+                          <span className="library-meaning">{item.meaning}</span>
+                          <span className="library-state">
+                            <span
+                              className="library-dot"
+                              data-state={info.due ? "due" : info.learned ? "learned" : "new"}
+                              aria-label={info.due ? "Đến hạn" : info.learned ? "Đã học" : "Chưa kiểm tra"}
+                              role="img"
+                            />
+                            {info.due ? (
+                              <span aria-hidden="true">đến hạn</span>
+                            ) : info.incorrect > 0 ? (
+                              `sai ${info.incorrect} lần`
+                            ) : (
+                              ""
+                            )}
+                          </span>
+                        </button>
+                        <Speak text={item.text} />
+                        <button
+                          className="icon-button library-save"
+                          type="button"
+                          aria-label={`${saved.has(item.id) ? "Bỏ lưu" : "Lưu"} ${item.text}`}
+                          title={saved.has(item.id) ? "Bỏ lưu" : "Lưu"}
+                          aria-pressed={saved.has(item.id)}
+                          disabled={busy}
+                          onClick={() =>
+                            void change((snapshot) =>
+                              setWordSaved(snapshot, item.id, !(snapshot.savedWords ?? []).includes(item.id)),
+                            )
+                          }
+                        >
+                          <Bookmark size={18} aria-hidden="true" />
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
             ))}
+            {pages.length > 1 && (
+              <nav className="library-pagination" aria-label="Trang từ vựng">
+                <button className="button secondary" disabled={page === 0} onClick={() => goPage(page - 1)}>
+                  Trang trước
+                </button>
+                <span className="muted">
+                  {page + 1}/{pages.length}
+                </span>
+                <button
+                  className="button secondary"
+                  disabled={page === pages.length - 1}
+                  onClick={() => goPage(page + 1)}
+                >
+                  Trang sau
+                </button>
+              </nav>
+            )}
           </div>
-          {found.length > limit && (
-            <div className="load-more">
-              <button className="button secondary" onClick={() => setLimit((n) => n + 24)}>
-                Xem thêm 24 từ
-              </button>
-              <span className="muted">
-                Đang xem {Math.min(limit, found.length)}/{found.length} từ
-              </span>
-            </div>
+          {sort === "az" && (
+            <nav className="library-alphabet" aria-label="Nhảy đến chữ cái">
+              {alphabet.map((character) => {
+                const index = pages.findIndex((batch) => batch.some((item) => letter(item) === character));
+                return (
+                  <button
+                    key={character}
+                    type="button"
+                    disabled={index === -1}
+                    onClick={() => {
+                      if (index === page) scrollToLetter(character);
+                      else {
+                        letterJump.current = character;
+                        goPage(index);
+                      }
+                    }}
+                  >
+                    {character}
+                  </button>
+                );
+              })}
+            </nav>
           )}
-        </>
+        </div>
       ) : (
-        <Empty title={filter === "custom" && !query ? "Chưa có từ riêng" : "Chưa tìm thấy từ phù hợp"}>
-          <p>
-            {filter === "custom"
-              ? "Bạn có thể nhập từ tự thêm từ bản sao lưu web cũ trong Cài đặt & sao lưu."
-              : "Thử từ khoá ngắn hơn hoặc tìm bằng nghĩa tiếng Việt nhé."}
-          </p>
-        </Empty>
+        <div className="library-empty">
+          <h2>Không có từ khớp</h2>
+          <button
+            className="button secondary"
+            onClick={() => {
+              setDraft("");
+              update({ q: "", filter: "", topic: "", lesson: "" });
+            }}
+          >
+            Xoá bộ lọc
+          </button>
+        </div>
       )}
+      <WordDialog
+        word={word ?? null}
+        close={closeWord}
+        opener={opener}
+        library={{
+          saveId: lookup?.id,
+          practice: () => void practiceWord(),
+          onKeyDown: switchWord,
+          focusFallback: fallbackFocus,
+          history: word && (
+            <section className="library-word-history" aria-label="Lịch sử học">
+              <h3>Lịch sử học</h3>
+              {lookup && overview.stats.get(lookup.id)?.learned && needsLearning(lookup, data) && (
+                <p className="muted">Còn nghĩa chưa học</p>
+              )}
+              <dl>
+                {(["recognition", "recall"] as const).map((skill) => (
+                  <div key={skill}>
+                    <dt>{skillLabels[skill]}</dt>
+                    <dd>
+                      {overview.skills[word.id]?.[skill]
+                        ? `Hộp ${overview.skills[word.id][skill]?.box}`
+                        : "Chưa kiểm tra"}
+                    </dd>
+                  </div>
+                ))}
+                <div>
+                  <dt>Lần ôn tới</dt>
+                  <dd>
+                    {reviewAt
+                      ? new Intl.DateTimeFormat("vi-VN", {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                          timeZone: data.settings.timezone,
+                        }).format(reviewAt)
+                      : "Chưa có lịch"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Số lần sai</dt>
+                  <dd>{overview.stats.get(lookup?.id ?? "")?.incorrect ?? 0}</dd>
+                </div>
+              </dl>
+            </section>
+          ),
+        }}
+      />
     </div>
   );
 }

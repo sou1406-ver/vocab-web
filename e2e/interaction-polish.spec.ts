@@ -6,9 +6,7 @@ test("word dialog responds on press, remains usable during its fade and restores
   await mockSpeech(page);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/library?q=agreement");
-  const opener = page
-    .getByRole("button")
-    .filter({ has: page.getByRole("heading", { name: "agreement", exact: true }) });
+  const opener = page.locator(".library-row-open").filter({ hasText: /^agreement/ });
   await opener.click();
   const dialog = page.getByRole("dialog", { name: "Chi tiết từ", exact: true });
   await expect(dialog).toBeVisible();
@@ -53,9 +51,7 @@ test("reduced motion and transparency keep dialog geometry, keyboard and study f
     ],
   });
   await page.goto("/library?q=agreement");
-  const opener = page
-    .getByRole("button")
-    .filter({ has: page.getByRole("heading", { name: "agreement", exact: true }) });
+  const opener = page.locator(".library-row-open").filter({ hasText: /^agreement/ });
   await opener.click();
   const dialog = page.getByRole("dialog", { name: "Chi tiết từ", exact: true });
   await expect(dialog).toBeVisible();
@@ -80,9 +76,9 @@ test("reduced motion and transparency keep dialog geometry, keyboard and study f
   expect(styles.animation).toBe("none");
   expect(styles.blur).toBe("none");
   expect(styles.border).toBe(styles.ink);
-  expect(styles.x).toBeCloseTo(styles.width / 2, 0);
-  if (styles.drawer) expect(styles.bottom).toBeCloseTo(styles.height, 0);
-  else expect(styles.y).toBeCloseTo(styles.height / 2, 0);
+  expect(styles.bottom).toBeCloseTo(styles.height, 0);
+  if (styles.drawer) expect(styles.x).toBeCloseTo(styles.width / 2, 0);
+  else expect(styles.x).toBeCloseTo(styles.width - 210, 0);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();

@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useState, type KeyboardEventHandler, type ReactNode, type RefObject } from "react";
 import { Drawer } from "vaul";
+import Link from "next/link";
 import { toast } from "sonner";
 import type { Word, WordProgress } from "../domain/types";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -137,11 +138,21 @@ export function Speak({ text }: { text: string }) {
     </button>
   );
 }
-export function WordContent({ word, study = false }: { word: Word; study?: boolean }) {
+export function WordContent({
+  word,
+  study = false,
+  library = false,
+}: {
+  word: Word;
+  study?: boolean;
+  library?: boolean;
+}) {
   const senses = word.lexeme?.senses.filter((sense) => sense.status === "reviewed") ?? [];
   const current = senses.find((sense) => sense.id === word.senseId);
   const required = new Set(word.learningItems?.map((item) => item.senseId));
-  const others = senses.filter((sense) => sense.id !== current?.id);
+  const others = senses
+    .filter((sense) => sense.id !== current?.id)
+    .sort((a, b) => Number(b.rank === "primary") - Number(a.rank === "primary"));
   return (
     <div className="word-content">
       <header className="word-introduction">
@@ -175,7 +186,7 @@ export function WordContent({ word, study = false }: { word: Word; study?: boole
           </blockquote>
         ))}
         {!study && others.length > 0 && (
-          <details className="word-other-senses">
+          <details className="word-other-senses" open={library || undefined}>
             <summary>Các nghĩa khác · {others.length} nghĩa</summary>
             {others.map((sense) => (
               <section className="lookup-sense" key={sense.id}>
@@ -218,6 +229,11 @@ export function WordContent({ word, study = false }: { word: Word; study?: boole
           </section>
         )}
         <WordAnalysis word={word} />
+        {library && (
+          <Link className="text-link" href="/roots">
+            Gốc từ <Icon name="arrow" size={16} />
+          </Link>
+        )}
         {!!word.family.length && (
           <details className="word-family">
             <summary>Họ từ · {word.family.length} dạng</summary>
@@ -242,10 +258,18 @@ export function WordDialog({
   word,
   close,
   opener,
+  library,
 }: {
   word: Word | null;
   close: () => void;
   opener: RefObject<HTMLElement | null>;
+  library?: {
+    saveId?: string;
+    history: ReactNode;
+    practice: () => void;
+    onKeyDown: KeyboardEventHandler<HTMLDivElement>;
+    focusFallback: () => void;
+  };
 }) {
   const { ready, data, busy, change } = useApp();
   const [mobile, setMobile] = useState(false);
@@ -256,32 +280,60 @@ export function WordDialog({
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
   }, []);
-  const saved = word ? (data.savedWords ?? []).includes(word.id) : false;
+  const saveId = library?.saveId ?? word?.id;
+  const saved = Boolean(saveId && (data.savedWords ?? []).includes(saveId));
   const restoreFocus = (event: Event) => {
     event.preventDefault();
-    opener.current?.focus({ preventScroll: true });
+    if (opener.current?.isConnected) opener.current.focus({ preventScroll: true });
+    else library?.focusFallback();
   };
   const content = word && (
     <>
-      <WordContent word={word} />
+      <WordContent word={word} library={Boolean(library)} />
+      {library && (
+        <>
+          {(word.synonyms.length > 0 || word.antonyms.length > 0) && (
+            <section className="library-word-history" aria-label="Đồng nghĩa và trái nghĩa">
+              {word.synonyms.length > 0 && (
+                <p>
+                  Đồng nghĩa <span lang="en">{word.synonyms.join(", ")}</span>
+                </p>
+              )}
+              {word.antonyms.length > 0 && (
+                <p>
+                  Trái nghĩa <span lang="en">{word.antonyms.join(", ")}</span>
+                </p>
+              )}
+            </section>
+          )}
+          {library.history}
+        </>
+      )}
       <div className="word-save">
+        {library && (
+          <Button className="min-h-11" disabled={!ready || busy} onClick={library.practice}>
+            Luyện từ này
+          </Button>
+        )}
         <Button
           disabled={!ready || busy}
-          variant={saved ? "secondary" : "default"}
+          variant={saved || library ? "secondary" : "default"}
           className="min-h-11"
           onClick={async () => {
-            if (await change((s) => setWordSaved(s, word.id, !saved))) toast(saved ? "Đã bỏ lưu" : "Đã lưu");
+            if (saveId && (await change((s) => setWordSaved(s, saveId, !saved)))) toast(saved ? "Đã bỏ lưu" : "Đã lưu");
           }}
         >
-          {saved ? "Bỏ lưu từ" : "Lưu vào bộ cá nhân"}
+          {saved ? "Bỏ lưu từ" : library ? "Lưu" : "Lưu vào bộ cá nhân"}
         </Button>
-        <span className="saved-notice" role="status">
-          {!ready
-            ? "Cần mở được dữ liệu trên máy để lưu."
-            : saved
-              ? "Đã lưu trên máy · chưa tính là đã học."
-              : "Lưu để học sau, chưa thay đổi lịch ôn."}
-        </span>
+        {!library && (
+          <span className="saved-notice" role="status">
+            {!ready
+              ? "Cần mở được dữ liệu trên máy để lưu."
+              : saved
+                ? "Đã lưu trên máy · chưa tính là đã học."
+                : "Lưu để học sau, chưa thay đổi lịch ôn."}
+          </span>
+        )}
       </div>
     </>
   );
@@ -289,13 +341,18 @@ export function WordDialog({
     return (
       <Drawer.Root
         open={Boolean(word)}
+        autoFocus={Boolean(library)}
         onOpenChange={(open) => {
           if (!open) close();
         }}
       >
         <Drawer.Portal>
           <Drawer.Overlay className="dialog-overlay drawer-overlay" />
-          <Drawer.Content className="word-drawer" onCloseAutoFocus={restoreFocus}>
+          <Drawer.Content
+            className={library ? "word-drawer library-detail" : "word-drawer"}
+            onCloseAutoFocus={restoreFocus}
+            onKeyDown={library?.onKeyDown}
+          >
             <div className="drawer-handle" aria-hidden="true" />
             <Drawer.Title className="sr-only">Chi tiết từ</Drawer.Title>
             <Drawer.Description className="sr-only">Nghĩa, ví dụ và lưu vào bộ cá nhân.</Drawer.Description>
@@ -314,7 +371,11 @@ export function WordDialog({
         if (!open) close();
       }}
     >
-      <DialogContent className="word-dialog" onCloseAutoFocus={restoreFocus}>
+      <DialogContent
+        className={library ? "word-dialog library-detail library-detail-side" : "word-dialog"}
+        onCloseAutoFocus={restoreFocus}
+        onKeyDown={library?.onKeyDown}
+      >
         <DialogTitle className="sr-only">Chi tiết từ</DialogTitle>
         <DialogDescription className="sr-only">Nghĩa, ví dụ và lưu vào bộ cá nhân.</DialogDescription>
         {content}

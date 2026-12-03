@@ -151,7 +151,10 @@ test("saved legacy pilot word learns missing meanings instead of starting practi
       }),
   );
   await page.goto("/library?filter=saved");
+  await page.locator('.library-row-open[data-word-id="charge-19"]').click();
   await expect(page.getByText("Còn nghĩa chưa học", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Học từ đã lưu", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
   const state = await guest(page);
