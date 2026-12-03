@@ -1,0 +1,72 @@
+@layer base {
+  :root[data-theme="dark"]:not([data-interface="prototype"]) {
+    --line: var(--border);
+    --card-top-line: var(--border);
+  }
+}
+@layer components {
+  html:not([data-interface="prototype"]) .topbar-actions {
+    margin-left: auto;
+  }
+  html:not([data-interface="prototype"]) .sidebar {
+    margin: 0;
+    height: 100dvh;
+    inset: 0 auto 0 0;
+    border-radius: 0;
+    border: 0;
+    border-right: 1px solid var(--line);
+    background: var(--bg);
+  }
+  html:not([data-interface="prototype"]) .nav-item.active {
+    background: var(--surface);
+    font-weight: 600;
+  }
+  html:not([data-interface="prototype"]) .status-badge,
+  html:not([data-interface="prototype"]) .pos {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: var(--text-sm);
+  }
+  html:not([data-interface="prototype"]) .cultivation-card {
+    border: 0;
+    border-radius: 0;
+    padding: 24px 0;
+    background: transparent;
+  }
+  html:not([data-interface="prototype"]) .cultivation-card .button {
+    background: transparent;
+    color: var(--ink);
+    padding: 8px 0;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  html:not([data-interface="prototype"]) .app-footer {
+    justify-content: flex-end;
+  }
+  html:not([data-interface="prototype"]) .word-meta > span[lang="en"],
+  html:not([data-interface="prototype"]) .vocab-ipa {
+    font-family: var(--font-ipa);
+    font-style: normal;
+  }
+  html:not([data-interface="prototype"]) .word-content .word-meaning {
+    font-size: var(--text-lg);
+  }
+}
+@layer responsive {
+  @media (prefers-contrast: more) {
+    .word-drawer {
+      border-color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word-drawer[data-vaul-drawer],
+    .drawer-overlay[data-vaul-overlay] {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}

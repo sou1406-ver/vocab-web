@@ -24,7 +24,6 @@ export function CultivationCard({
         decorative
       />
       <div className="cultivation-card-copy">
-        <p className="eyebrow">HÀNH TRÌNH TU LUYỆN</p>
         <h2 id="cultivation-title">{realm.name}</h2>
         <p>
           <strong>

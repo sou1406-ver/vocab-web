@@ -13,6 +13,9 @@ test("word dialog responds on press, remains usable during its fade and restores
   const dialog = page.getByRole("dialog", { name: "Chi tiết từ", exact: true });
   await expect(dialog).toBeVisible();
   const close = dialog.getByRole("button", { name: "Đóng chi tiết từ", exact: true });
+  await expect
+    .poll(() => dialog.evaluate((node) => Math.round(node.getBoundingClientRect().bottom)))
+    .toBeLessThanOrEqual(page.viewportSize()!.height);
   const target = await close.boundingBox();
   expect(target!.width).toBeGreaterThanOrEqual(32);
   expect(target!.height).toBeGreaterThanOrEqual(32);
@@ -57,7 +60,7 @@ test("reduced motion and transparency keep dialog geometry, keyboard and study f
   const dialog = page.getByRole("dialog", { name: "Chi tiết từ", exact: true });
   await expect(dialog).toBeVisible();
   const styles = await page.evaluate(() => {
-    const dialog = document.querySelector<HTMLElement>(".dialog-surface")!;
+    const dialog = document.querySelector<HTMLElement>(".word-drawer, .dialog-surface")!;
     const overlay = document.querySelector<HTMLElement>(".dialog-overlay")!;
     const css = getComputedStyle(dialog);
     const box = dialog.getBoundingClientRect();
@@ -70,13 +73,16 @@ test("reduced motion and transparency keep dialog geometry, keyboard and study f
       y: box.y + box.height / 2,
       width: innerWidth,
       height: innerHeight,
+      bottom: box.bottom,
+      drawer: dialog.classList.contains("word-drawer"),
     };
   });
   expect(styles.animation).toBe("none");
   expect(styles.blur).toBe("none");
   expect(styles.border).toBe(styles.ink);
   expect(styles.x).toBeCloseTo(styles.width / 2, 0);
-  expect(styles.y).toBeCloseTo(styles.height / 2, 0);
+  if (styles.drawer) expect(styles.bottom).toBeCloseTo(styles.height, 0);
+  else expect(styles.y).toBeCloseTo(styles.height / 2, 0);
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();

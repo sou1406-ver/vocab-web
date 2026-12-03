@@ -447,29 +447,6 @@ export function StudySession() {
             <div
               className={`question-prompt ${question.kind === "cloze" || question.kind === "cloze-choice" || question.kind === "word-form-choice" || question.kind === "word-form" || question.kind === "synonym-context" ? "sentence-prompt" : ""}`}
             >
-              <span className="small-label">
-                {question.kind === "meaning"
-                  ? "TỪ NÀY CÓ NGHĨA LÀ GÌ?"
-                  : listening
-                    ? "NGHE PHÁT ÂM"
-                    : question.kind === "synonym-choice"
-                      ? question.direction === "antonym"
-                        ? "TRÁI NGHĨA"
-                        : "ĐỒNG NGHĨA"
-                      : question.kind === "synonym-context"
-                        ? "GẦN NGHĨA NHẤT TRONG NGỮ CẢNH"
-                        : question.kind === "build"
-                          ? "GHÉP TỪ THEO NGHĨA"
-                          : question.kind === "word-choice"
-                            ? "CHỌN TỪ TIẾNG ANH PHÙ HỢP"
-                            : question.kind === "word-form-choice"
-                              ? "CHỌN DẠNG TỪ PHÙ HỢP"
-                              : question.kind === "word-form"
-                                ? "VIẾT DẠNG TỪ PHÙ HỢP"
-                                : question.kind === "cloze" || question.kind === "cloze-choice"
-                                  ? "HOÀN THÀNH CÂU TIẾNG ANH"
-                                  : "VIẾT TỪ TIẾNG ANH CÓ NGHĨA"}
-              </span>
               <p
                 lang={
                   question.kind === "recall" ||

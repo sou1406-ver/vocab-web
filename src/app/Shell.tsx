@@ -16,11 +16,11 @@ import { WordLookup } from "../components/WordLookup";
 import { Toaster } from "sonner";
 const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
-  { to: "/lessons", label: "Bài học", icon: "book", group: "HỌC TẬP" },
+  { to: "/lessons", label: "Bài học", icon: "book", group: "Học tập" },
   { to: "/library", label: "Thư viện", icon: "search" },
   { to: "/knowledge", label: "Kiến thức", icon: "leaf" },
-  { to: "/roots", label: "Gốc từ", icon: "leaf", group: "HỌC SÂU", deep: true },
-  { to: "/progress", label: "Tiến độ", icon: "chart", group: "THEO DÕI" },
+  { to: "/roots", label: "Gốc từ", icon: "leaf", group: "Học sâu", deep: true },
+  { to: "/progress", label: "Tiến độ", icon: "chart", group: "Theo dõi" },
   { to: "/leaderboard", label: "Bảng tu luyện", icon: "target" },
 ];
 export function Shell({ children }: { children: ReactNode }) {
@@ -92,11 +92,6 @@ export function Shell({ children }: { children: ReactNode }) {
     }
     setWord(selected);
   };
-  const date = new Intl.DateTimeFormat("vi", {
-    day: "numeric",
-    month: "long",
-    timeZone: data.settings.timezone,
-  }).format();
   if (cloud.user && !cloud.loading && !cloud.account && !cloud.error) return <AccountSetup theme={resolvedTheme} />;
   return (
     <WordContext.Provider value={(selected) => void inspect(selected)}>
@@ -109,7 +104,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link className="brand" href="/" aria-label="Vocab Learn — Hôm nay">
             <Logo theme={resolvedTheme} compact />
           </Link>
-          <div className="sidebar-caption">GÓC HỌC CỦA BẠN</div>
+
           <nav className="main-nav" aria-label="Điều hướng chính">
             {visibleLinks.map((link) => (
               <Fragment key={link.to}>
@@ -128,13 +123,12 @@ export function Shell({ children }: { children: ReactNode }) {
                 >
                   <Icon name={link.icon} />
                   <span>{link.label}</span>
-                  <span className="nav-dot" />
                 </Link>
               </Fragment>
             ))}
           </nav>
           <div className="sidebar-footer">
-            <div className="nav-section-label">TÀI KHOẢN</div>
+            <div className="nav-section-label">Tài khoản</div>
             <Link href="/settings" className="sidebar-settings" aria-label="Cài đặt và sao lưu">
               <Icon name="settings" />
               <span>Cài đặt & sao lưu</span>
@@ -146,15 +140,6 @@ export function Shell({ children }: { children: ReactNode }) {
             <Link className="mobile-brand" href="/" aria-label="Vocab Learn — Hôm nay">
               <Logo theme={resolvedTheme} />
             </Link>
-            <span className="topbar-location">
-              <span className="mini-leaf">
-                <Icon name="leaf" size={16} />
-              </span>{" "}
-              Không gian học tập{" "}
-              <span className="topbar-date" suppressHydrationWarning>
-                / {date}
-              </span>
-            </span>
             <div className="topbar-actions">
               <WordLookup inspect={(selected) => void inspect(selected)} />
               <StatusMark
@@ -225,7 +210,6 @@ export function Shell({ children }: { children: ReactNode }) {
             <div key={cloud.user?.uid ?? "guest"}>{children}</div>
           </main>
           <footer className="app-footer">
-            <span>Học để hiểu. Ôn để nhớ.</span>
             <Link href="/progress">Tiến độ học của bạn →</Link>
           </footer>
         </div>

@@ -9,6 +9,7 @@
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
 @import "../shared/task-layout.css";
+@import "../shared/common-layout.css";
 
 @source ".";
 @source "../components";
