@@ -1,3 +1,4 @@
+import "../../../components/roots-layout.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -27,7 +28,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">{roleLabel[entry.role].toUpperCase()} · PHÂN TÍCH TỪ</p>
           <h1 lang="en" tabIndex={-1}>
             {entry.text}
           </h1>

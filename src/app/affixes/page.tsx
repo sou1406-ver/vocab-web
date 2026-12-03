@@ -1,3 +1,4 @@
+import "../../components/roots-layout.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { affixes } from "../../data/affixes";
@@ -16,7 +17,6 @@ export default function Page() {
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">PHÂN TÍCH TỪ</p>
           <h1 tabIndex={-1}>Tiền tố & hậu tố</h1>
           <p className="page-subtitle">{all.length} phụ tố gặp trong sách và kho gốc từ.</p>
         </div>

@@ -1,3 +1,4 @@
+import "../../components/roots-layout.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { coreWords } from "../../data/roots";
@@ -12,7 +13,6 @@ export default function Page() {
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">HỌC SÂU · TỪ ĐA NGHĨA</p>
           <h1 tabIndex={-1}>Từ đa nghĩa</h1>
           <p className="page-subtitle">
             {coreWords.length} từ quen mà nhiều nghĩa — tìm nghĩa lõi rồi các nghĩa còn lại tự nối vào.

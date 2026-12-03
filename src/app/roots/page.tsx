@@ -1,3 +1,4 @@
+import "../../components/roots-layout.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { coreWords, particles, prefixFamilies, roots } from "../../data/roots";
@@ -56,7 +57,6 @@ export default function Page() {
     <div className="page roots-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">HỌC SÂU · TIẾNG ANH</p>
           <h1 tabIndex={-1}>Gốc từ</h1>
           <p className="page-subtitle">{roots.length} gốc từ — nhìn những từ quen thuộc từ một góc khác.</p>
         </div>
