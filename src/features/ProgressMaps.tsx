@@ -1,0 +1,87 @@
+import Link from "next/link";
+import { useMemo } from "react";
+import type { Book } from "../data/catalog";
+import { WordDots } from "../components/WordDots";
+import type { Snapshot } from "../domain/types";
+import { getLessonOverview } from "./lessons-overview";
+import { twelveWeekActivity } from "./learning-highlights";
+
+const dateLabel = new Intl.DateTimeFormat("vi", { day: "numeric", month: "numeric", timeZone: "UTC" });
+
+export function ActivityCalendar({ events, today }: { events: Snapshot["events"]; today: string }) {
+  const days = useMemo(() => twelveWeekActivity(events, today), [events, today]);
+  return (
+    <section className="panel activity-calendar" aria-labelledby="activity-calendar-title">
+      <h2 id="activity-calendar-title">Nhịp học 12 tuần</h2>
+      <p className="muted">Số câu đúng mỗi ngày</p>
+      <div className="activity-calendar-body">
+        <div className="activity-calendar-weekdays" aria-hidden="true">
+          <span>T2</span>
+          <span>T4</span>
+          <span>T6</span>
+          <span>CN</span>
+        </div>
+        <ul className="activity-calendar-grid" aria-label="Lịch câu trả lời đúng">
+          {days.map(({ day, count, level, future }) => {
+            const label = `${dateLabel.format(new Date(day))} · ${count} câu đúng`;
+            return (
+              <li
+                key={day}
+                data-day={day}
+                data-level={future ? undefined : level}
+                aria-hidden={future || undefined}
+                title={future ? undefined : label}
+              >
+                {!future && <span className="sr-only">{label}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="activity-calendar-legend" aria-label="Ít đến nhiều câu đúng">
+        <span>Ít</span>
+        {[0, 1, 2, 3, 4].map((level) => (
+          <i data-level={level} aria-hidden="true" key={level} />
+        ))}
+        <span>Nhiều</span>
+      </div>
+    </section>
+  );
+}
+
+export function VocabularyMap({ book, data, clock }: { book: Book; data: Snapshot; clock: number }) {
+  const { catalog } = book;
+  const { progress, events, settings } = data;
+  const lessons = useMemo(
+    () => getLessonOverview(catalog, progress, events, settings.timezone, clock),
+    [catalog, progress, events, settings.timezone, clock],
+  );
+  return (
+    <section className="panel vocabulary-map" aria-labelledby="vocabulary-map-title">
+      <h2 id="vocabulary-map-title">Bản đồ {catalog.words.length} từ</h2>
+      <p className="muted">{catalog.lessons.length} bài · Chọn một hàng để mở bài học</p>
+      <div className="vocabulary-map-groups">
+        {catalog.topics.map((topic) => (
+          <section key={topic.id}>
+            <h3>{topic.title}</h3>
+            <ul>
+              {lessons
+                .filter(({ lesson }) => lesson.topicId === topic.id)
+                .map((item) => (
+                  <li key={item.lesson.id}>
+                    <Link href={`/books/${book.id}/lessons/${item.lesson.id}`}>
+                      <span className="vocabulary-map-number">{String(item.lesson.id).padStart(2, "0")}</span>
+                      <WordDots dots={item.dots} learned={item.learned} due={item.due} />
+                      <span className="vocabulary-map-lesson" lang="en">
+                        {item.lesson.title}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
+  );
+}

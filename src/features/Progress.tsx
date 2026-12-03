@@ -12,12 +12,15 @@ import { exerciseProgress } from "../domain/exercise-progress";
 import { CultivationCard } from "../components/CultivationCard";
 import { isWordStable, replaySkills, skillGaps, skillLabels, summariseSkills } from "../domain/skills";
 import { needsLearning } from "../domain/lexicon";
+import { Illustration } from "../components/Illustration";
+import { ActivityCalendar, VocabularyMap } from "./ProgressMaps";
 
-export default function Progress() {
-  const { data, start, busy } = useApp();
+export default function Progress({ emptyArt }: { emptyArt?: string }) {
+  const { data, start, busy, clock } = useApp();
   const router = useRouter();
   const inspect = useWord();
-  const catalog = activeBook(data.settings).catalog;
+  const book = activeBook(data.settings);
+  const { catalog } = book;
   const all = [...catalog.words, ...data.customWords];
   const exerciseGroups = exerciseProgress(data.events, new Set(all.map((word) => word.id)));
   const learned = catalog.words.filter((w) => !needsLearning(w, data)).length;
@@ -69,9 +72,11 @@ export default function Progress() {
         </div>
       </div>
       <CultivationCard />
+      <ActivityCalendar events={data.events} today={dayKey(clock, data.settings.timezone)} />
+      <VocabularyMap book={book} data={data} clock={clock} />
       {!data.events.length ? (
         <section className="panel empty-state" aria-labelledby="progress-empty-title">
-          <Icon name="leaf" size={32} />
+          <Illustration src={emptyArt} size={88} alt="Minh họa trước lượt học đầu tiên" />
           <h2 id="progress-empty-title">Chưa có lượt học nào</h2>
           <p className="muted">Làm một lượt ngắn để thấy kết quả và nhịp học của bạn ở đây.</p>
           <Link href="/" className="button primary">
