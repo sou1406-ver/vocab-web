@@ -5,6 +5,17 @@
   }
 }
 @layer components {
+  html:not([data-interface="prototype"]) .primary {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--accent);
+  }
+  html:not([data-interface="prototype"]) .primary:hover:not(:disabled) {
+    background: var(--primary-hover);
+  }
+  html:not([data-interface="prototype"]) .progress-track > span {
+    background: var(--accent);
+  }
   html:not([data-interface="prototype"]) .topbar-actions {
     margin-left: auto;
   }
@@ -15,7 +26,7 @@
     border-radius: 0;
     border: 0;
     border-right: 1px solid var(--line);
-    background: var(--bg);
+    background: var(--surface);
   }
   html:not([data-interface="prototype"]) .nav-item.active {
     background: var(--surface);
@@ -38,6 +49,7 @@
     background: transparent;
   }
   html:not([data-interface="prototype"]) .cultivation-card .button {
+    border-color: transparent;
     background: transparent;
     color: var(--ink);
     padding: 8px 0;

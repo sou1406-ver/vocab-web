@@ -1,31 +1,33 @@
 /* Single palette shared by the app and its cached offline fallback. */
 @layer base {
   :root {
-    --bg: #ffffff;
-    --surface: #fafafa;
-    --border: #e5e5e5;
-    --muted: #737373;
-    --fg: #0a0a0a;
-    --primary: #0a0a0a;
+    --bg: #faf9f5;
+    --surface: #f0eee6;
+    --border: #e3dfd3;
+    --muted: #6c6b65;
+    --fg: #141413;
+    --primary: #b45132;
     --on-primary: #ffffff;
-    --success: #16a34a;
-    --danger: #dc2626;
+    --success: #4d7c3a;
+    --danger: #b3261e;
     --overlay: rgb(0 0 0 / 48%);
     --overlay-shadow: 0 8px 24px rgb(0 0 0 / 16%);
     --ink: var(--fg);
     --line: var(--border);
     --surface-soft: var(--surface);
     --control-border: var(--muted);
-    --green: var(--primary);
-    --green-hover: var(--muted);
-    --on-green: var(--on-primary);
+    --green: var(--fg);
+    --green-hover: var(--border);
+    --on-green: var(--bg);
     --soft-green: var(--surface);
     --hero: var(--primary);
     --brand: var(--fg);
     --brand-ink: var(--fg);
     --brand-soft: var(--surface);
-    --accent: var(--on-primary);
-    --accent-ink: var(--primary);
+    --accent: #c96442;
+    --on-accent: #ffffff;
+    --primary-hover: #ac4c30;
+    --accent-ink: var(--fg);
     --card-top-line: var(--border);
     --amber: var(--muted);
     --amber-bg: var(--surface);
@@ -52,27 +54,29 @@
     --rank-bronze-bg: var(--surface);
   }
   :root[data-theme="dark"] {
-    --bg: #0a0a0a;
-    --surface: #141414;
-    --border: #262626;
-    --muted: #a3a3a3;
-    --fg: #fafafa;
-    --primary: #fafafa;
-    --on-primary: #0a0a0a;
-    --success: #22c55e;
-    --danger: #ef4444;
+    --bg: #262624;
+    --surface: #1f1e1d;
+    --border: #3e3e38;
+    --muted: #a6a39a;
+    --fg: #faf9f5;
+    --primary: #b45132;
+    --accent: #d97757;
+    --on-primary: #ffffff;
+    --success: #7fb069;
+    --danger: #e46962;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
-      --bg: #0a0a0a;
-      --surface: #141414;
-      --border: #262626;
-      --muted: #a3a3a3;
-      --fg: #fafafa;
-      --primary: #fafafa;
-      --on-primary: #0a0a0a;
-      --success: #22c55e;
-      --danger: #ef4444;
+      --bg: #262624;
+      --surface: #1f1e1d;
+      --border: #3e3e38;
+      --muted: #a6a39a;
+      --fg: #faf9f5;
+      --primary: #b45132;
+      --accent: #d97757;
+      --on-primary: #ffffff;
+      --success: #7fb069;
+      --danger: #e46962;
     }
   }
   /* Preserve the explicitly excluded garden prototype's inherited palette. */

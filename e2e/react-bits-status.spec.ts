@@ -110,9 +110,9 @@ test("React Bits save indicator follows actual save, failure and recovery withou
     "main .deep-roots-toggle strong",
     "main .secondary",
   ]) {
-    await expect(page.locator(selector).first(), selector).toHaveCSS("color", "rgb(250, 250, 250)");
+    await expect(page.locator(selector).first(), selector).toHaveCSS("color", "rgb(250, 249, 245)");
   }
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(10, 10, 10)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(38, 38, 36)");
   await expect(mark).toHaveAttribute("data-status", "done");
   expect((await scanAccessibility(page)).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("status-mark-dark.png") });
@@ -133,7 +133,7 @@ test("React Bits answer marks preserve feedback text, keyboard flow and reduced 
     glyph: getComputedStyle(node.querySelector("svg")!).color,
     text: getComputedStyle(node.parentElement!).color,
   }));
-  expect(colors.glyph).toBe("rgb(220, 38, 38)");
+  expect(colors.glyph).toBe("rgb(179, 38, 30)");
   await expect(page.getByRole("button", { name: "Từ tiếp theo", exact: true })).toBeFocused();
   await page.getByRole("button", { name: "Từ tiếp theo", exact: true }).press("Enter");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
@@ -146,7 +146,7 @@ test("React Bits answer marks preserve feedback text, keyboard flow and reduced 
     glyph: getComputedStyle(node.querySelector("svg")!).color,
     text: getComputedStyle(node.parentElement!).color,
   }));
-  expect(doneColors.glyph).toBe("rgb(22, 163, 74)");
+  expect(doneColors.glyph).toBe("rgb(77, 124, 58)");
   await expect(page.getByRole("button", { name: "Từ tiếp theo", exact: true })).toBeFocused();
   expect(await mark.locator(".status-mark__check").evaluate((node) => getComputedStyle(node).transitionProperty)).toBe(
     "none",

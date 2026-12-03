@@ -277,9 +277,10 @@
   .ui-button--primary {
     background: var(--primary);
     color: var(--on-primary);
+    border-color: var(--accent);
   }
   .ui-button--primary:hover:not(:disabled) {
-    background: var(--green-hover);
+    background: var(--primary-hover);
   }
   .ui-button--secondary,
   .ui-button--outline {
