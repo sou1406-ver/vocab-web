@@ -140,17 +140,18 @@ test("each pair saves its own score across wrong attempts, reload and two tabs w
   expect(next.progress).toEqual(old.progress);
 });
 
-test("topic rows, keyboard controls and dark Match remain accessible", async ({ page }, testInfo) => {
+test("topic cards, keyboard controls and dark Match remain accessible", async ({ page }, testInfo) => {
   await page.goto("/lessons");
   const topics = page.getByRole("region", { name: "Nối từ theo chủ đề", exact: true });
-  await expect(page.locator(".lesson-row").first()).toBeInViewport();
-  await expect(topics.getByRole("heading", { name: "Luyện nối từ", exact: true })).toHaveCount(1);
-  const lessonBounds = await page.locator(".lesson-rows").last().boundingBox();
+  await expect(page.locator(".lesson-card").first()).toBeInViewport();
+  await expect(topics.getByRole("heading", { name: "Luyện theo chủ đề", exact: true })).toHaveCount(1);
+  const lessonBounds = await page.locator(".lesson-grid").last().boundingBox();
   const practiceBounds = await topics.boundingBox();
   expect(practiceBounds!.y).toBeGreaterThanOrEqual(lessonBounds!.y + lessonBounds!.height);
   await page.screenshot({ path: testInfo.outputPath("lessons-first.png") });
   await expect(topics.getByRole("button", { name: /^Nối từ:/ })).toHaveCount(catalog.topics.length);
-  await expect(page.getByLabel("Chủ đề", { exact: true })).toHaveCount(0);
+  await page.getByLabel("Chủ đề", { exact: true }).selectOption(topic.id);
+  await expect(topics.getByRole("button", { name: /^Nối từ:/ })).toHaveCount(1);
   await expect(topics.getByRole("button", { name: `Nối từ: ${topic.title}`, exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("filtered-lessons-and-practice.png"), fullPage: true });
   await toggleTheme(page);

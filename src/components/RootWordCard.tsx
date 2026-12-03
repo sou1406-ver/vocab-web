@@ -1,4 +1,3 @@
-import "./roots-layout.css";
 import { PartChips } from "./PartChips";
 import { RootBookBadge } from "./RootBookBadge";
 import { affixHref } from "../data/affixes";

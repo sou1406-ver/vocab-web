@@ -1,5 +1,4 @@
 "use client";
-import "./leaderboard.css";
 
 import { useEffect, useState } from "react";
 import { Crown } from "lucide-react";

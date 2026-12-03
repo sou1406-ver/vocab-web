@@ -8,7 +8,7 @@ const cardCount = roots.roots.length + roots.prefixFamilies.length + roots.parti
 test("root discovery is off by default while basic decomposition stays available", async ({ page }, testInfo) => {
   await page.goto("/library?q=tempt");
   await page
-    .locator(".vocabulary-row")
+    .locator(".vocabulary-card")
     .filter({ has: page.getByText("tempt", { exact: true }) })
     .first()
     .click();
@@ -20,16 +20,16 @@ test("root discovery is off by default while basic decomposition stays available
   await page.getByRole("button", { name: "Đóng chi tiết từ", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await page.goto("/roots");
-  await expect(page.locator(".root-row")).toHaveCount(cardCount);
+  await expect(page.locator(".root-card")).toHaveCount(cardCount);
   const search = page.getByRole("searchbox", { name: "Tìm gốc, từ hoặc nghĩa" });
   await search.fill("keo");
-  await expect(page.locator(".root-row").filter({ hasText: "tract" })).toBeVisible();
-  await expect(page.locator(".root-row").filter({ hasText: "temper" })).toHaveCount(0);
+  await expect(page.locator(".root-card").filter({ hasText: "tract" })).toBeVisible();
+  await expect(page.locator(".root-card").filter({ hasText: "temper" })).toHaveCount(0);
   await search.fill("zzzz");
   await expect(page.getByText(/Chưa có mục nào khớp/)).toBeVisible();
   await page.getByRole("button", { name: "Xoá tìm kiếm" }).click();
   await page.getByRole("button", { name: /^Giới từ/ }).click();
-  await expect(page.locator(".root-row")).toHaveCount(roots.particles.length);
+  await expect(page.locator(".root-card")).toHaveCount(roots.particles.length);
   expect((await scanAccessibility(page)).violations).toEqual([]);
   await page.getByRole("button", { name: "Tất cả", exact: true }).click();
   await page.getByRole("link", { name: /^pre-/ }).click();
@@ -66,7 +66,7 @@ test("root discovery is off by default while basic decomposition stays available
   await expect(page.locator("nav:visible").getByRole("link", { name: "Gốc từ", exact: true })).toHaveCount(1);
   await page.goto("/library?q=tempt");
   await page
-    .locator(".vocabulary-row")
+    .locator(".vocabulary-card")
     .filter({ has: page.getByText("tempt", { exact: true }) })
     .first()
     .click();
@@ -92,7 +92,7 @@ test("root discovery is off by default while basic decomposition stays available
   await expect(quiz.getByText("Câu 1/2")).toBeVisible();
   await page.goto("/library?q=charge");
   await page
-    .locator(".vocabulary-row")
+    .locator(".vocabulary-card")
     .filter({ has: page.getByText("charge", { exact: true }) })
     .first()
     .click();
@@ -117,7 +117,7 @@ test("root discovery is off by default while basic decomposition stays available
   await expect(page.getByRole("status").filter({ hasText: "Đã lưu tuỳ chọn" })).toBeVisible();
   await page.goto("/library?q=tempt");
   await page
-    .locator(".vocabulary-row")
+    .locator(".vocabulary-card")
     .filter({ has: page.getByText("tempt", { exact: true }) })
     .first()
     .click();

@@ -2,14 +2,14 @@ import { test, expect } from "@playwright/test";
 import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
 import { readSnapshot } from "./speech-mock";
 
-test("ordered WordDots, word previews and topic segments reflect actual learner progress", async ({ page }, info) => {
+test("ordered WordDots, word previews and lesson cards reflect actual learner progress", async ({ page }, info) => {
   await page.goto("/settings");
   await page.getByRole("button", { name: "Lưu tuỳ chọn", exact: true }).click();
   await waitForSaved(page);
   const seed = await readSnapshot(page);
   await page.goto("/lessons");
   await waitForSaved(page);
-  const rows = page.locator(".lesson-row");
+  const rows = page.locator(".lesson-card");
   const ids = await rows
     .locator(".word-dot")
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-word-id")!));
@@ -52,39 +52,41 @@ test("ordered WordDots, word previews and topic segments reflect actual learner 
   await expect(second.locator(".word-dot").nth(0)).toHaveAttribute("data-state", "due");
   await expect(second.locator(".word-dot").nth(1)).toHaveAttribute("data-state", "learned");
   await expect(second.locator(".word-dot").nth(3)).toHaveAttribute("data-state", "new");
-  const dots = await second
-    .locator(".word-dot")
-    .evaluateAll((nodes) =>
-      nodes.map((node) => ({
-        id: node.getAttribute("data-word-id"),
-        width: node.getBoundingClientRect().width,
-        height: node.getBoundingClientRect().height,
-      })),
-    );
-  expect(dots.map((dot) => dot.id)).toEqual(ids.slice(12, 24));
-  expect(dots.every((dot) => dot.width === 6 && dot.height === 6)).toBe(true);
-  await expect(second.locator(".word-dots")).toHaveCSS("gap", "3px");
-  const segments = page.locator(".lesson-topic").first().locator(".topic-segment");
-  await expect(segments).toHaveCount(5);
-  await expect(segments.nth(0)).toHaveAttribute("data-state", "complete");
-  await expect(segments.nth(1)).toHaveAttribute("data-state", "started");
-  await expect(segments.nth(2)).toHaveAttribute("data-state", "new");
-  await expect(segments.nth(1)).toHaveCSS("height", "4px");
-  const ratio = await segments
-    .nth(1)
-    .evaluate((node) => node.firstElementChild!.getBoundingClientRect().width / node.getBoundingClientRect().width);
-  expect(ratio).toBeCloseTo(0.25, 2);
-  await expect(page.locator(".lessons-continue h2")).toContainText("Marketing");
-  await expect(page.locator(".lessons-continue h2")).toHaveCSS("font-size", "20px");
-  await expect(page.locator(".lessons-continue h2")).toHaveCSS("font-weight", "600");
-  await expect(page.locator(".lessons-continue .preview-four > span:visible")).toHaveCount(4);
-  await expect(rows.first().locator(".lesson-word-preview > span:visible")).toHaveCount(
-    info.project.name === "mobile" ? 2 : 4,
+  const dots = await second.locator(".word-dot").evaluateAll((nodes) =>
+    nodes.map((node) => ({
+      id: node.getAttribute("data-word-id"),
+      width: node.getBoundingClientRect().width,
+      height: node.getBoundingClientRect().height,
+    })),
   );
+  expect(dots.map((dot) => dot.id)).toEqual(ids.slice(12, 24));
+  expect(dots.every((dot) => dot.width === 8 && dot.height === 8)).toBe(true);
+  await expect(second.locator(".word-dots")).toHaveCSS("gap", "4px");
+  await expect(page.locator(".lesson-card.is-next")).toHaveCount(1);
+  await expect(second).toHaveAttribute("aria-current", "step");
+  await expect(rows.first().locator(".lesson-card-footer")).toContainText("12/12");
+  await expect(rows.first().locator(".lesson-card-footer svg")).toHaveCount(1);
+  await expect(page.locator(".lesson-badge")).toHaveCount(0);
+  await expect(rows.first().locator(".lesson-word-preview > span:visible")).toHaveCount(4);
+  // The final row spans the available width at every breakpoint.
+  for (const width of [1366, 900, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const bounds = await rows.evaluateAll((nodes) =>
+      nodes.slice(0, 5).map((node) => {
+        const { x, y, width } = node.getBoundingClientRect();
+        return { x, y, width };
+      }),
+    );
+    expect(bounds.filter(({ y }) => y === bounds[0].y)).toHaveLength(width === 1366 ? 3 : width === 900 ? 2 : 1);
+    expect(bounds[4].x + bounds[4].width).toBeCloseTo(
+      bounds[width === 1366 ? 2 : width === 900 ? 1 : 0].x + bounds[width === 1366 ? 2 : width === 900 ? 1 : 0].width,
+      0,
+    );
+  }
   await expect(rows.first().locator(".lesson-word-preview")).toContainText(
     "abide by · agreement · assurance · cancellation…",
   );
-  await expect(rows.first().locator(".lesson-word-preview")).toHaveCSS("font-size", "12px");
+  await expect(rows.first().locator(".lesson-word-preview")).toHaveCSS("font-size", "13px");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const before = await readSnapshot(page);
   await page.evaluate(() => {
@@ -93,7 +95,7 @@ test("ordered WordDots, word previews and topic segments reflect actual learner 
     w.dotObserver = new MutationObserver((changes) => {
       w.dotChanges += changes.length;
     });
-    w.dotObserver.observe(document.querySelector(".lesson-rows")!, {
+    w.dotObserver.observe(document.querySelector(".lesson-grid")!, {
       attributes: true,
       childList: true,
       subtree: true,

@@ -1,6 +1,5 @@
 "use client";
 
-import "./roots-layout.css";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
@@ -90,17 +89,15 @@ export function RootsExplorer({ cards }: { cards: RootsCard[] }) {
             <h2 id={`roots-${section.kind}`}>
               {section.title} <span className="muted">· {items.length}</span>
             </h2>
-            <ul className="roots-list">
+            <div className="roots-grid">
               {items.map((card) => (
-                <li key={card.key}>
-                  <Link className="root-row" href={card.href}>
-                    <h3 lang="en">{card.title}</h3>
-                    <p>{card.meaning}</p>
-                    <span className="muted">{card.count} →</span>
-                  </Link>
-                </li>
+                <Link className="panel root-card" href={card.href} key={card.key}>
+                  <h3 lang="en">{card.title}</h3>
+                  <p>{card.meaning}</p>
+                  <span className="muted">{card.count} · Khám phá →</span>
+                </Link>
               ))}
-            </ul>
+            </div>
           </section>
         );
       })}

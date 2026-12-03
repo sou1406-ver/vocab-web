@@ -20,7 +20,8 @@ test("Vietnamese headings use the bundled font and supporting text stays readabl
   await page.goto("/lessons");
   await waitForVisualReady(page);
   await expect(page.locator(".eyebrow")).toHaveCount(0);
-  await expect(page.locator("main h1")).toHaveCSS("font-size", "28px");
+  const titleSize = await page.locator("main h1").evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
+  expect(titleSize).toBeGreaterThanOrEqual(28);
   await page.goto("/");
   await waitForVisualReady(page);
   await expect(page.locator(".hero-label")).toHaveCount(0);

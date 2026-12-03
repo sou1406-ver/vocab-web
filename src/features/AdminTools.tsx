@@ -1,5 +1,4 @@
 "use client";
-import "./admin.css";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { SandboxProvider, useApp } from "../state/provider";
@@ -24,9 +23,6 @@ import { auditFlagLabels, auditLeaderboard, type RawLeaderboardEntry } from "../
 const ContentPreview = dynamic(() => import("./ContentReviewTools"), {
   loading: () => <p role="status">Đang mở nội dung…</p>,
 });
-const PassageReview = dynamic(() => import("./AdminPassages"), {
-  loading: () => <p role="status">Đang mở passages…</p>,
-});
 const WordEditor = dynamic(() => import("./AdminContent").then((module) => module.WordEditor), {
   loading: () => <p role="status">Đang mở trình sửa từ vựng…</p>,
 });
@@ -46,7 +42,6 @@ const areas = [
       ["words", "Từ vựng"],
       ["lessons", "Bài & chủ đề"],
       ["exercises", "Câu bài tập"],
-      ["passages", "Ngữ cảnh"],
       ["preview", "Xem trước bài tập"],
     ],
   },
@@ -65,7 +60,6 @@ const areas = [
 ] as const;
 type Area = (typeof areas)[number]["id"];
 const panels: Record<string, () => ReactNode> = {
-  passages: () => <PassageReview />,
   preview: () => <ContentPreview />,
   words: () => <WordEditor />,
   lessons: () => <LessonEditor />,
@@ -309,9 +303,6 @@ function AvatarPanel() {
       <section className="panel admin-avatar-live" aria-labelledby="admin-realm-title">
         <CultivationAvatar words={words} seed={seed} />
         <div className="admin-avatar-controls">
-          <p className="muted">
-            Cảnh giới {realm.index + 1}/{cultivationRealms.length}
-          </p>
           <h2 id="admin-realm-title">{realm.name}</h2>
           <p className="muted">
             {realm.next === null ? "Cảnh giới cao nhất." : `Còn ${realm.next - words} từ để lên cảnh giới tiếp theo.`}

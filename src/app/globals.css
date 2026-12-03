@@ -3,13 +3,11 @@
 @import "tw-animate-css";
 @import "@fontsource/be-vietnam-pro/400.css";
 @import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/jetbrains-mono/400.css";
 @import "../shared/styles.css";
 @import "../shared/v2-layout.css";
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
-@import "../shared/task-layout.css";
-@import "../shared/common-layout.css";
+@import "../shared/restore-refine.css";
 
 @source ".";
 @source "../components";

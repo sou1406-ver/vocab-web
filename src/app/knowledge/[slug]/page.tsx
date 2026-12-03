@@ -1,4 +1,3 @@
-import "../knowledge.css";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -33,6 +32,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Link className="back-link" href="/knowledge">
           ← Tất cả bài kiến thức
         </Link>
+
         <h1 tabIndex={-1} className="mt-4">
           {article.title}
         </h1>

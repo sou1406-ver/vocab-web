@@ -141,7 +141,7 @@ async function signInAsReviewer(page: Page, request: import("@playwright/test").
 async function libraryMeaning(page: Page, word: string) {
   await page.goto("/library");
   await page.getByPlaceholder(/Tìm từ/).fill(word);
-  const card = page.locator(".vocabulary-row").filter({ has: page.getByRole("heading", { name: word, exact: true }) });
+  const card = page.locator(".vocabulary-card").filter({ has: page.getByRole("heading", { name: word, exact: true }) });
   return card;
 }
 

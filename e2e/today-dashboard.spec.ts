@@ -14,18 +14,22 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
   await waitForSaved(page);
   await expect(page.getByRole("status").filter({ hasText: "Đã lưu tuỳ chọn" })).toBeVisible();
   await page.goto("/");
-  await expect(page.locator(".today-workload")).toHaveText("15 từ mới trong mục tiêu hôm nay");
-  await expect(page.locator(".today-lines > p")).toHaveCount(3);
-  await expect(page.locator(".today-highlights, .today-hero")).toHaveCount(0);
+  await expect(page.locator(".today-workload")).toHaveText("15 từ mới");
+  await expect(page.locator(".today-hero")).toBeVisible();
+  await expect(page.locator(".today-highlights > section")).toHaveCount(2);
+  await expect(page.getByRole("progressbar", { name: "Mục tiêu từ mới hôm nay" })).toHaveAttribute(
+    "aria-valuemax",
+    "15",
+  );
   await expect(page.locator(".today-streak-count")).toContainText("0");
   await expect(page.locator(".goal-panel, .today-page .stats-grid, .hero-art")).toHaveCount(0);
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại", exact: true }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án", exact: true }).click();
   await expect(page.locator(".answer-feedback")).toBeVisible();
   await waitForSaved(page);
   await page.goto("/");
-  await expect(page.locator(".today-workload")).toHaveText("14 từ mới trong mục tiêu hôm nay");
+  await expect(page.locator(".today-workload")).toHaveText("14 từ mới");
   await expect(page.locator(".today-streak-count")).toContainText("1");
   expect(Object.keys((await readSnapshot(page)).progress)).toHaveLength(1);
   await waitForSaved(page);

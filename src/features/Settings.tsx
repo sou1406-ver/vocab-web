@@ -1,5 +1,4 @@
 "use client";
-import "./settings.css";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useApp } from "../state/provider";
@@ -85,11 +84,10 @@ export default function Settings() {
     <div className="page settings-page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Cài đặt</h1>
+          <h1 tabIndex={-1}>Cài đặt và sao lưu</h1>
         </div>
       </div>
       <div className="settings-columns">
-        <AccountPanel />
         <section className="panel settings-preferences">
           <div className="section-heading">
             <h2>Nhịp học & giao diện</h2>
@@ -166,6 +164,7 @@ export default function Settings() {
           <div className="settings-divider" />
           <SpeechPreferences />
         </section>
+        <AccountPanel />
         <section className="panel backup-panel">
           <div className="section-heading">
             <h2>Giữ lại hành trình</h2>
@@ -206,7 +205,7 @@ export default function Settings() {
       </div>
       {preview && (
         <section className="panel import-preview" aria-label="Xem trước dữ liệu nhập">
-          <p>Xem trước — chưa nhập dữ liệu</p>
+          <p className="muted">Xem trước · Chưa nhập dữ liệu</p>
           <h2>{preview.title}</h2>
           <div className="import-counts">
             <span>

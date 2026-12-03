@@ -41,15 +41,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Thiết kế giao diện
 
-- Chữ và khoảng trắng tạo thứ bậc; không dùng khung để phân cấp. Mỗi màn một hành động chính, một điểm nhấn.
+- Giữ bố cục dashboard, các khối Tiến độ, bảng tu luyện và lưới thẻ của bản 387cb76. Mỗi màn một hành động chính, một điểm nhấn.
 - Bảng màu ấm: light bg #FAF9F5, surface #F0EEE6, border #E3DFD3, fg #141413, muted #6C6B65; dark bg #262624, surface #1F1E1D, border #3E3E38, fg #FAF9F5, muted #A6A39A. Muted light được làm đậm hơn mã tham chiếu #73726C để đạt AA cả trên surface.
 - Một accent cam đất #C96442 (light) / #D97757 (dark), chỉ dùng cho nút chính, tiến độ, bài đang học và chấm đến hạn. Nút chính dùng biến thể cùng tông #B45132 (hover #AC4C30), chữ trắng để đạt ≥4.5:1; cam gốc không dùng làm chữ trên nền sáng. Không dùng tên/logo Claude trong sản phẩm; logo vocab giữ màu cũ.
 - Success #4D7C3A / #7FB069 và danger #B3261E / #E46962 chỉ cho đúng/sai/lỗi, luôn có chữ/icon. Prototype /prototype/hanh-trinh giữ nguyên.
 - Không eyebrow, tagline/khẩu hiệu, ký tự tô màu trong tiêu đề, font có chân, emoji làm icon.
 - Không số trong ô màu, pill/badge trạng thái, chấm màu trước tiêu đề, màu theo chủ đề/nhóm/kỹ năng.
-- Danh sách dùng dòng với kẻ mảnh; không card cho từng mục hoặc lưới có ô lẻ. Không nhiều viền nổi bật, gradient/glow/bóng trang trí, dashboard toàn ô số liệu.
-- Be Vietnam Pro cho chữ, JetBrains Mono cho IPA; đủ dấu Việt. Năm cỡ 12/14/16/20/28px, hai độ đậm 400/600, khoảng cách bội 4/8px. Nút/input bo 6px, khối lớn 0–8px, đường kẻ 1px.
-- Ngoại lệ theo yêu cầu: từ xem trước dưới tên bài dùng mono 12px. WordDots là dữ liệu: 6px, cách 3px; trạng thái theo thứ tự từ trong sách, có nhãn tổng đã học/đến hạn; không đổi SRS. Tính chung một lần bằng useMemo, hover chỉ dùng CSS.
+- Danh sách bài giữ dạng thẻ, lưới 3/2/1 theo màn hình và trải kín hàng cuối. Chỉ bài tiếp theo có viền accent. Số bài dùng chữ muted, không nền. Không gradient hay glow trang trí.
+- Dùng Be Vietnam Pro và giữ cỡ chữ, khoảng cách, bo góc theo bố cục 387cb76. Từ xem trước ở thẻ bài dùng 13px, phần còn lại giữ thứ bậc của từng màn.
+- Thẻ bài có 4 từ xem trước dùng Be Vietnam Pro 13px màu muted. WordDots là dữ liệu: 8px, cách 4px; trạng thái theo thứ tự từ trong sách, có nhãn tổng đã học/đến hạn; không đổi SRS. Tính chung một lần bằng useMemo, hover chỉ dùng CSS.
 - Chuyển động 150–200ms chỉ phản hồi, chỉ transform/opacity; tôn trọng prefers-reduced-motion. Mọi luồng dùng được hoàn toàn bằng bàn phím.
 - Đối chiếu https://github.com/vercel-labs/web-interface-guidelines và Impeccable audit: focus/focus return, nhãn, tương phản, responsive, trạng thái lỗi/rỗng và kiểm tra render thực tế. Brief người dùng có ưu tiên cao hơn hướng dẫn thẩm mỹ.
 - Tương phản chữ ≥4.5:1, viền/icon tương tác ≥3:1; focus outline 2px màu fg offset 2px. Không dùng opacity làm nhạt chữ.
@@ -59,5 +59,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### Git
 
 - Làm trực tiếp trên `main` (v2 đã thay v1; bản v1 cũ lưu ở tag `v1-final`).
+- Riêng đợt khôi phục giao diện dùng nhánh `ui/restore-refine`. Chỉ merge sau khi người dùng duyệt ảnh.
 - Mỗi mục một commit, message tiếng Anh ngắn.
 - Không commit `.agents/`, `.claude/`, `test-results/`, `playwright-report/`.

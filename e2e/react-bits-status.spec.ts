@@ -31,7 +31,7 @@ test("React Bits save indicator follows actual save, failure and recovery withou
     };
   });
   await page.goto("/");
-  await expect(page.locator(".today-highlights")).toHaveCount(0);
+  await expect(page.locator(".today-highlights")).toBeVisible();
   await page.goto("/settings");
   const mark = page.locator(".save-status.status-mark");
   await expect(mark).toHaveAttribute("data-status", "done");

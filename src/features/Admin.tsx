@@ -1,5 +1,4 @@
 "use client";
-import "./admin.css";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useContentReviewer } from "../lib/use-content-reviewer";

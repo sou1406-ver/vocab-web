@@ -1,7 +1,7 @@
 @layer base {
   :root {
     --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
-    --font-ipa: "JetBrains Mono", monospace;
+    --font-ipa: var(--font-ui);
     --font-reading: var(--font-ui);
     --text-xs: 12px;
     --text-sm: 14px;
@@ -16,7 +16,6 @@
     --space-4: 16px;
     --space-6: 24px;
     --space-8: 32px;
-    --radius: 8px;
     --radius-control: 6px;
     --motion-fast: 150ms;
     --motion-enter: 180ms;
@@ -29,28 +28,6 @@
   textarea,
   select {
     font-family: var(--font-ui);
-  }
-  h1 {
-    font-size: var(--text-xl);
-    font-weight: var(--weight-semibold);
-    letter-spacing: -0.02em;
-  }
-  h2 {
-    font-size: var(--text-lg);
-    font-weight: var(--weight-semibold);
-  }
-  h3,
-  button,
-  input,
-  select {
-    font-size: var(--text-md);
-  }
-  input,
-  select,
-  textarea,
-  .button,
-  .icon-button {
-    border-radius: var(--radius-control);
   }
   .word-meta > span[lang="en"] {
     font-family: var(--font-ipa);
@@ -198,35 +175,12 @@
   .letter-slot {
     border-color: var(--control-border);
   }
-  .study-hero {
-    color: var(--on-primary);
-  }
-  .hero-button {
-    background: var(--on-primary);
-    color: var(--primary);
-  }
-  .hero-button:hover:not(:disabled) {
-    background: var(--on-primary);
-    color: var(--primary);
-  }
   .dialog-overlay {
     background: var(--overlay);
   }
   .dialog-surface,
   .account-menu-card {
     box-shadow: var(--overlay-shadow);
-  }
-  .today-page .today-hero::after {
-    content: none;
-  }
-  .skill-card--recognition {
-    --tone: var(--muted);
-  }
-  .skill-card--recall {
-    --tone: var(--ink);
-  }
-  .skill-card h3 {
-    color: var(--ink);
   }
   .correct-option,
   .wrong-option {
@@ -319,6 +273,18 @@
   }
 }
 @layer responsive {
+  @media (prefers-contrast: more) {
+    .word-drawer {
+      border-color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word-drawer[data-vaul-drawer],
+    .drawer-overlay[data-vaul-overlay] {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
   @media (max-width: 680px) {
     .lookup-trigger span,
     .lookup-trigger kbd {

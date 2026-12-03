@@ -1,6 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import "./knowledge.css";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { articles } from "../../features/knowledge/articles";
 import { siteOrigin } from "../../lib/site";
 export const metadata: Metadata = {
@@ -15,25 +17,37 @@ export default function Knowledge() {
         <div>
           <h1 tabIndex={-1}>Kiến thức</h1>
         </div>
+        <Badge variant="secondary">TIẾNG ANH · GIẢI THÍCH TIẾNG VIỆT</Badge>
       </div>
-      <ul className="knowledge-list">
+      <div className="knowledge-grid">
         {articles
           .filter((a) => a.published)
           .map((a) => (
-            <li key={a.slug}>
-              <Link href={`/knowledge/${a.slug}`} className="knowledge-row">
-                <h2>{a.title}</h2>
-                <p>{a.description}</p>
-                <p className="article-summary">
-                  {a.minutes} phút đọc · {a.itemIds.length} từ & cụm có thể tra →
-                </p>
-              </Link>
-            </li>
+            <Card key={a.slug} className="overflow-hidden rounded-[20px] border-border shadow-none">
+              <CardHeader className="gap-3 bg-secondary p-7">
+                <span className="muted">{a.minutes} phút</span>
+                <CardTitle className="text-3xl leading-tight">{a.title}</CardTitle>
+                <CardDescription>{a.description}</CardDescription>
+              </CardHeader>
+              <CardContent className="flex flex-wrap items-center justify-between gap-4 p-7">
+                <span className="text-sm text-muted-foreground">{a.itemIds.length} từ & cụm có thể tra</span>
+                <Button asChild className="min-h-11">
+                  <Link href={`/knowledge/${a.slug}`}>Đọc bài →</Link>
+                </Button>
+              </CardContent>
+            </Card>
           ))}
-      </ul>
-      <p className="knowledge-guide">
-        Đọc trọn ý trước. Bấm từ được gạch chân để tra, lưu những từ bạn cần rồi luyện nhớ lại.
-      </p>
+        <aside className="panel self-start">
+          <h2 className="mt-4">Để từ mới có ngữ cảnh.</h2>
+          <p className="mt-4 text-muted-foreground">
+            Đọc trọn ý trước. Bấm từ được gạch chân để tra, lưu những từ bạn cần rồi luyện nhớ lại.
+          </p>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Bài kiến thức này là nội dung tự biên soạn trong bản thử nghiệm. Các chủ đề tiếp theo sẽ được bổ sung sau
+            khi dùng thử luồng đầu tiên.
+          </p>
+        </aside>
+      </div>
     </div>
   );
 }

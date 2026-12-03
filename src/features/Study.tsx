@@ -214,9 +214,7 @@ export function StudySession() {
         <div className="result-symbol">
           <Icon name="leaf" size={35} />
         </div>
-        <h1 tabIndex={-1}>
-          Một lượt học, thêm vững vàng<span className="heading-dot">.</span>
-        </h1>
+        <h1 tabIndex={-1}>Kết quả lượt học</h1>
         {groups.length > 0 && (
           <ul className="sense-results" aria-label="Kết quả theo từ">
             {groups.map((group) => (
@@ -387,6 +385,7 @@ export function StudySession() {
   };
   return (
     <div className="page study-page">
+      <StudyCultivation count={learnedCount} />
       <div className="study-top">
         <Link className="back-link" href="/" aria-keyshortcuts="Escape">
           <Icon name="close" size={20} /> Thoát
@@ -455,6 +454,9 @@ export function StudySession() {
             <div
               className={`question-prompt ${question.kind === "cloze" || question.kind === "cloze-choice" || question.kind === "word-form-choice" || question.kind === "word-form" || question.kind === "synonym-context" ? "sentence-prompt" : ""}`}
             >
+              {question.kind === "synonym-choice" && (
+                <span className="small-label">{question.direction === "antonym" ? "Trái nghĩa" : "Đồng nghĩa"}</span>
+              )}
               <p
                 lang={
                   question.kind === "recall" ||

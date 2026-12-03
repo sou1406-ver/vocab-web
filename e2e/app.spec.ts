@@ -10,7 +10,7 @@ const catalog = JSON.parse(
 test("learn, reload, finish, and retry without duplicated credit", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
@@ -27,7 +27,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await expect(page.getByText("Đúng")).toBeVisible();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
-  await expect(page.getByRole("heading", { name: "Một lượt học, thêm vững vàng." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kết quả lượt học" })).toBeVisible();
   await expect(page.locator(".result-score b")).toHaveText("1/2");
   await page.getByRole("button", { name: "Luyện lại từ vừa sai", exact: true }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
@@ -35,7 +35,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await waitForResult(page);
   await expect(page.getByText("Luyện thêm không tăng bậc ôn")).toBeVisible();
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.locator(".today-workload")).toHaveText("8 từ mới trong mục tiêu hôm nay");
+  await expect(page.locator(".today-workload")).toHaveText("8 từ mới");
 });
 
 test("search, keyboard dialog, theme and no horizontal overflow", async ({ page }) => {
@@ -100,7 +100,7 @@ test("old lesson links redirect to the TOEIC book", async ({ page }) => {
 
 test("two tabs keep one answer and the same resume point", async ({ page, context }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   const other = await context.newPage();
   await waitForSaved(page);
@@ -152,7 +152,7 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await expect(page.getByText("Đã nhập dữ liệu.", { exact: false })).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("43 từ đến hạn ôn", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 20");
   // Legacy words with no skill history review recall first.
   await expect(page.locator(".study-skill")).toHaveText("Tự nhớ");

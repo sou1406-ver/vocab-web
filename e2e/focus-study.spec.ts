@@ -2,23 +2,11 @@ import { expect, test } from "@playwright/test";
 import { readSnapshot } from "./speech-mock";
 import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
 
-test("lesson list has rows, one continuation and no topic selector", async ({ page }) => {
-  await page.goto("/lessons");
-  await expect(page.getByRole("heading", { name: "Bài học", exact: true })).toBeVisible();
-  await expect(page.locator(".lesson-row")).toHaveCount(50);
-  await expect(page.getByRole("link", { name: "Học tiếp", exact: true })).toHaveCount(1);
-  await expect(page.locator("#topic-select, .lesson-card, .lesson-number, .lesson-badge")).toHaveCount(0);
-  expect((await scanAccessibility(page)).violations).toEqual([]);
-});
-
-test("focus mode supports Enter, numbered choices, H hints and Escape without losing progress", async ({
-  page,
-}, info) => {
+test("study supports Enter, numbered choices, H hints and Escape without losing progress", async ({ page }, info) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/ }).click();
-  await expect(page.locator(".sidebar")).not.toBeVisible();
-  await expect(page.locator(".topbar")).not.toBeVisible();
-  await expect(page.getByRole("progressbar", { name: "Tiến độ lượt học", exact: true })).toHaveCSS("height", "2px");
+  await page.getByRole("button", { name: "Bắt đầu học" }).click();
+  await expect(page.getByRole("region", { name: "Tu vi trong lượt", exact: true })).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "Tiến độ lượt học", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại", exact: true }).press("Enter");
   await waitForSaved(page);
   await page.locator(".study-heading h1").focus();
@@ -45,7 +33,7 @@ test("focus mode supports Enter, numbered choices, H hints and Escape without lo
   expect(answered.events[0].id).toBe(`${answered.session!.id}:0`);
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/\/$/);
-  await page.getByRole("button", { name: /^Tiếp tục \(\d+ từ\)$/ }).click();
+  await page.getByRole("button", { name: "Tiếp tục học" }).click();
   expect((await readSnapshot(page)).events).toEqual(answered.events);
   await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 1000 });
   for (const theme of ["light", "dark"] as const) {

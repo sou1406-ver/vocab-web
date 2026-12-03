@@ -81,8 +81,8 @@ test("a real tenth learned word shows Luyện Khí once and survives reload with
   );
   await page.reload();
   await waitForSaved(page);
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
-  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toBeVisible();
   expect(Object.values((await readSnapshot(page)).progress).filter((p) => p.tested)).toHaveLength(9);
   await capture(page, info, "bar");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
@@ -103,7 +103,7 @@ test("a real tenth learned word shows Luyện Khí once and survives reload with
   await page.reload();
   await waitForSaved(page);
   await expect(page.getByRole("heading", { name: "Luyện Khí", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toBeVisible();
   expect(Object.values((await readSnapshot(page)).progress).filter((p) => p.tested)).toHaveLength(10);
   await page.getByRole("button", { name: "Kết thúc tại đây", exact: true }).click();
   await waitForResult(page);

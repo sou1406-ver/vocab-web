@@ -14,7 +14,7 @@ async function openMenu(page: Page) {
 
 async function startRecall(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();

@@ -1,4 +1,6 @@
 "use client";
+import { WrittenSentences } from "../components/WrittenSentences";
+import { scoredAnswer } from "../domain/context";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../state/provider";
@@ -10,9 +12,6 @@ import { exerciseProgress } from "../domain/exercise-progress";
 import { CultivationCard } from "../components/CultivationCard";
 import { isWordStable, replaySkills, skillGaps, skillLabels, summariseSkills } from "../domain/skills";
 import { needsLearning } from "../domain/lexicon";
-import "./progress.css";
-import { WrittenSentences } from "../components/WrittenSentences";
-import { scoredAnswer } from "../domain/context";
 
 export default function Progress() {
   const { data, start, busy } = useApp();
@@ -59,14 +58,13 @@ export default function Progress() {
     .sort((a, b) => data.progress[b.id].incorrect - data.progress[a.id].incorrect)
     .slice(0, 5);
   return (
-    <div className="page progress-page">
+    <div className="page">
       <div className="page-heading">
         <div>
           <h1 tabIndex={-1}>Tiến độ</h1>
         </div>
       </div>
       <CultivationCard />
-      <WrittenSentences />
       {!data.events.length ? (
         <section className="panel empty-state" aria-labelledby="progress-empty-title">
           <Icon name="leaf" size={32} />
@@ -78,22 +76,44 @@ export default function Progress() {
         </section>
       ) : (
         <>
-          <dl className="progress-summary">
-            <div>
-              <dt>Đã học và kiểm tra</dt>
-              <dd>
-                {learned}/{catalog.words.length} từ
-              </dd>
+          <section className="stats-grid progress-stats">
+            <div className="stat-card">
+              <span className="stat-icon green">
+                <Icon name="quiz" />
+              </span>
+              <div>
+                <span className="stat-label">Đã học và kiểm tra</span>
+                <div className="stat-number">
+                  {learned}
+                  <small>/{catalog.words.length} từ</small>
+                </div>
+              </div>
             </div>
-            <div>
-              <dt>Nhớ ổn định</dt>
-              <dd>{stable} từ</dd>
+            <div className="stat-card stat-card--brand">
+              <span className="stat-icon">
+                <Icon name="memorized" />
+              </span>
+              <div>
+                <span className="stat-label">Nhớ ổn định</span>
+                <div className="stat-number">
+                  {stable}
+                  <small>từ</small>
+                </div>
+              </div>
             </div>
-            <div>
-              <dt>Tự trả lời đúng</dt>
-              <dd>{scored.length ? `${Math.round((correct / scored.length) * 100)}%` : "Chưa có câu được chấm"}</dd>
+            <div className="stat-card stat-card--neutral">
+              <span className="stat-icon">
+                <Icon name="target" />
+              </span>
+              <div>
+                <span className="stat-label">Tự trả lời đúng</span>
+                <div className="stat-number">
+                  {scored.length ? Math.round((correct / scored.length) * 100) : "—"}
+                  <small>{scored.length ? "%" : "chưa có lượt"}</small>
+                </div>
+              </div>
             </div>
-          </dl>
+          </section>
           <div className="progress-columns">
             <section className="panel activity-panel">
               <div className="section-heading">
@@ -307,6 +327,7 @@ export default function Progress() {
           )}
         </>
       )}
+      <WrittenSentences />
     </div>
   );
 }

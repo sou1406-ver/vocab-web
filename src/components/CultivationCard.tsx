@@ -40,7 +40,7 @@ export function CultivationCard({
             : `Còn ${realm.next - count} từ để tới ${cultivationOf(realm.next).name}.`}
         </p>
       </div>
-      <Link href={action.href} className="button primary">
+      <Link href={action.href} className="button secondary">
         {action.label}
       </Link>
     </section>

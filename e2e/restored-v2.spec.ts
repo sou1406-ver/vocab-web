@@ -38,15 +38,16 @@ test("brand kit logo follows theme and viewport, with matching app icons", async
   expect(box?.height).toBe(48);
 });
 
-test("Today shows one primary action and three plain status lines", async ({ page }, testInfo) => {
+test("Today keeps the daily goal, cultivation and next lessons", async ({ page }, testInfo) => {
   for (const width of [1440, 1024]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
     await expect(page.locator(".goal-panel, .hero-art, .sidebar-note")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true })).toHaveCount(1);
-    await expect(page.locator(".today-lines p")).toHaveCount(3);
-    await expect(page.locator(".today-hero, .goal-circle")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Bắt đầu học", exact: true })).toHaveCount(1);
+    await expect(page.locator(".today-hero .goal-circle")).toBeVisible();
+    await expect(page.locator(".today-highlights > section")).toHaveCount(2);
+    await expect(page.locator(".lesson-preview")).toHaveCount(3);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width === 1440) await page.screenshot({ path: testInfo.outputPath("today-compact.png") });
   }

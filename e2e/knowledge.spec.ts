@@ -17,7 +17,7 @@ test("pending Firebase authentication leaves public reading and guest learning u
   await page.goto(article);
   await expect(page.getByRole("heading", { name: "Đọc một thỏa thuận công việc" })).toBeVisible();
   await page.goto("/");
-  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
 });
 test("retry reopens local storage after a temporary opening failure clears", async ({ page }) => {

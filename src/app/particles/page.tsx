@@ -1,4 +1,3 @@
-import "../../components/roots-layout.css";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { particles } from "../../data/roots";

@@ -21,11 +21,11 @@ export const WordDots = memo(function WordDots({
   );
 });
 
-export function WordPreview({ words, mobileWords = 2 }: { words: LessonOverview["words"]; mobileWords?: 2 | 4 }) {
+export function WordPreview({ words }: { words: LessonOverview["words"] }) {
   return (
-    <span className={`lesson-word-preview${mobileWords === 4 ? " preview-four" : ""}`} lang="en">
+    <span className="lesson-word-preview" lang="en">
       {words.slice(0, 4).map((word, index) => (
-        <span key={word.id} className={index >= 2 ? "preview-extra" : undefined}>
+        <span key={word.id}>
           {index > 0 ? " · " : ""}
           {word.text}
         </span>
