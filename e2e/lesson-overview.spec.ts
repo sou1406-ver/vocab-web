@@ -116,7 +116,45 @@ test("ordered WordDots, word previews and lesson cards reflect actual learner pr
   await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 1000 });
   for (const theme of ["light", "dark"] as const) {
     await setTheme(page, theme);
+    const accent = theme === "light" ? "rgb(201, 100, 66)" : "rgb(217, 119, 87)";
+    await expect(second.locator('.word-dot[data-state="learned"]').first()).toHaveCSS("background-color", accent);
+    await expect(second.locator('.word-dot[data-state="due"]')).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    await expect(second.locator('.word-dot[data-state="due"]')).toHaveCSS("border-top-color", accent);
     expect((await scanAccessibility(page)).violations).toEqual([]);
     await page.screenshot({ path: info.outputPath(`lesson-overview-${theme}.png`), fullPage: true });
+  }
+});
+
+test("lesson words follow progress and practice stays in a compact list", async ({ page }) => {
+  await page.goto("/books/toeic-600/lessons/1");
+  await waitForSaved(page);
+  const words = page.getByRole("region", { name: "Từ vựng trong bài" });
+  const practice = page.getByRole("region", { name: "Luyện thêm", exact: true });
+  await expect(words.getByRole("button")).toHaveCount(12);
+  await expect(practice.getByText("Luyện thêm không tăng bậc ôn.", { exact: true })).toHaveCount(1);
+  expect(await words.evaluate((node) => node.previousElementSibling?.classList.contains("lesson-overview"))).toBe(true);
+  expect(
+    await practice.evaluate((node) =>
+      node.previousElementSibling?.contains(document.getElementById("lesson-words-title")),
+    ),
+  ).toBe(true);
+  const first = words.getByRole("button").first();
+  await expect(first).toContainText("abide by");
+  await expect(first.locator(".status-badge")).not.toBeEmpty();
+  await first.click();
+  await expect(page.getByRole("dialog", { name: "Chi tiết từ" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
+  const rows = practice.getByRole("listitem");
+  expect(await rows.count()).toBeGreaterThan(3);
+  for (const row of await rows.all()) {
+    await expect(row.getByText(/^(?:≤)?\d+ câu$/)).toBeVisible();
+    await expect(row.getByRole("button", { name: /^Luyện / })).toHaveText("Luyện");
+    await expect(row.getByRole("button")).toHaveCSS("white-space", "nowrap");
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  for (const theme of ["light", "dark"] as const) {
+    await setTheme(page, theme);
+    expect((await scanAccessibility(page)).violations).toEqual([]);
   }
 });

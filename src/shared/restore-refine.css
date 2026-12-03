@@ -85,11 +85,40 @@
     border: 1px solid var(--muted);
   }
   .word-dot[data-state="learned"] {
-    background: var(--fg);
-    border-color: var(--fg);
+    background: var(--accent);
+    border-color: var(--accent);
   }
   .word-dot[data-state="due"] {
     border: 2px solid var(--accent);
+  }
+  .lesson-practice {
+    margin-top: 24px;
+  }
+  .lesson-practice > p {
+    margin-top: 8px;
+  }
+  .lesson-practice-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+  }
+  .lesson-practice-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding-block: 6px;
+    border-top: 1px solid var(--line);
+  }
+  .lesson-practice-row > span {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .lesson-practice-row > .button {
+    min-height: 44px;
+    padding: 8px 12px;
+    white-space: nowrap;
   }
 }
 

@@ -134,7 +134,7 @@ test("elimination confirms first, keeps two wrong choices disabled across reload
 }) => {
   await mockSpeech(page);
   await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Nghe chọn từ", exact: true }).click();
+  await page.getByRole("button", { name: "Luyện nghe chọn từ", exact: true }).click();
   const initial = await readSnapshot(page);
   const question = initial.session!.questions[0];
   if (question.kind !== "listen-choice") throw new Error("Expected a listening choice");

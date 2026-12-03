@@ -17,6 +17,9 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
   await expect(page.locator(".today-workload")).toHaveText("15 từ mới");
   await expect(page.locator(".today-hero")).toBeVisible();
   await expect(page.locator(".today-highlights > section")).toHaveCount(2);
+  expect(await page.locator(".cultivation-meter").evaluate((meter) => getComputedStyle(meter, "::after").content)).toBe(
+    "none",
+  );
   await expect(page.getByRole("progressbar", { name: "Mục tiêu từ mới hôm nay" })).toHaveAttribute(
     "aria-valuemax",
     "15",

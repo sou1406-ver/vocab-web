@@ -827,12 +827,14 @@ html.theme-switching *::after {
     overflow: hidden;
   }
   .word-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(88px, 16%) 16px;
     width: 100%;
     text-align: left;
-    gap: 20px;
+    gap: 12px;
     align-items: center;
-    padding: 20px 25px;
+    min-height: 48px;
+    padding: 8px 16px;
     min-width: 0;
   }
   .word-row + .word-row {
@@ -841,28 +843,29 @@ html.theme-switching *::after {
   .word-row:hover {
     background: var(--surface-soft);
   }
-  .word-index {
-    font-size: 14px;
-    color: var(--muted);
-  }
   .word-row-main {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 4px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+    gap: 12px;
     min-width: 0;
+    overflow-wrap: anywhere;
   }
   .word-row-main b {
-    font-family: var(--font-reading);
-    font-size: 21px;
-    font-weight: 500;
+    font-size: 16px;
+    font-weight: 600;
   }
   .word-row-main > span {
     font-size: 14px;
     color: var(--muted);
   }
   .word-row .status-badge {
-    flex-shrink: 0;
+    display: block;
+    padding: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: right;
   }
   .library-search {
     display: flex;
@@ -2966,27 +2969,12 @@ html.theme-switching *::after {
       margin-left: auto;
     }
     .word-row {
-      padding: 18px 15px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .word-index {
-      font-size: 14px;
+      padding-inline: 12px;
+      gap: 8px;
     }
     .word-row-main {
-      flex-basis: 60%;
-    }
-    .word-row-main b {
-      font-size: 22px;
-    }
-    .word-row-main > span {
-      font-size: 14px;
-    }
-    .word-row .status-badge {
-      margin-left: 24px;
-    }
-    .word-row > svg {
-      margin-left: auto;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
     }
     .library-search {
       padding: 8px 14px;
@@ -3309,27 +3297,6 @@ html.theme-switching *::after {
   }
 }
 @layer components {
-  .cloze-practice {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    justify-content: space-between;
-    margin: 24px 0;
-  }
-  .cloze-practice h2 {
-    font-size: 20px;
-    margin: 0 0 8px;
-  }
-  .cloze-practice p {
-    color: var(--muted);
-    font-size: 16px;
-    margin: 0;
-    line-height: 1.6;
-  }
-  .cloze-practice p[role="alert"] {
-    color: var(--ink);
-    margin-top: 8px;
-  }
   .topic-match-section {
     margin-top: 28px;
   }
@@ -3414,10 +3381,6 @@ html.theme-switching *::after {
       padding: 10px;
       min-height: 76px;
       font-size: 15px;
-    }
-    .cloze-practice {
-      align-items: stretch;
-      flex-direction: column;
     }
   }
 }
@@ -3785,21 +3748,10 @@ html.theme-switching *::after {
   }
   .cultivation-meter {
     display: flow-root;
-    position: relative;
   }
   .cultivation-meter .progress-track {
     height: 8px;
     margin: 12px 0;
-  }
-  .cultivation-meter::after {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 9px;
-    height: 14px;
-    width: 2px;
-    background: var(--ink);
-    border-radius: 1px;
   }
   .cultivator-row[data-rank] .cultivator-rank {
     font-size: 24px;

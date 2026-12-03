@@ -34,7 +34,7 @@ test("Build toggles pieces, grades order, resumes and retries in practice", asyn
     await route.continue();
   });
   await page.goto(`/books/toeic-600/lessons/${lesson.id}`);
-  await page.getByRole("button", { name: "Ghép từ", exact: true }).click();
+  await page.getByRole("button", { name: "Luyện ghép từ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Ghép gốc và phụ tố" })).toBeVisible();
   const before = await readSnapshot(page);
   const q = before.session!.questions[0] as BuildQuestion;
