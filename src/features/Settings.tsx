@@ -1,4 +1,5 @@
 "use client";
+import "./settings.css";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useApp } from "../state/provider";
@@ -84,10 +85,7 @@ export default function Settings() {
     <div className="page settings-page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>
-            Góc nhỏ của bạn<span className="heading-dot">.</span>
-          </h1>
-          <p className="page-subtitle">Điều chỉnh mục tiêu và giữ một bản sao hành trình học.</p>
+          <h1 tabIndex={-1}>Cài đặt</h1>
         </div>
       </div>
       <div className="settings-columns">
@@ -208,7 +206,7 @@ export default function Settings() {
       </div>
       {preview && (
         <section className="panel import-preview" aria-label="Xem trước dữ liệu nhập">
-          <p className="eyebrow">XEM TRƯỚC · CHƯA NHẬP DỮ LIỆU</p>
+          <p>Xem trước — chưa nhập dữ liệu</p>
           <h2>{preview.title}</h2>
           <div className="import-counts">
             <span>
