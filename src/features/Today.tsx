@@ -5,16 +5,17 @@ import { Flame } from "lucide-react";
 import { activeBook } from "../data/catalog";
 import { useApp } from "../state/provider";
 import { useMemo } from "react";
-import { dayKey, introducedToday } from "../domain/learning";
+import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
 import { planReviews, replaySkills } from "../domain/skills";
 import { shuffleSeeded } from "../domain/random";
 import { learningStreak } from "../domain/streak";
 import { CultivationCard } from "../components/CultivationCard";
 import { Icon, ProgressBar, toneClass } from "../shared/ui";
 import { mergeReviewGroups, needsLearning, studyWords } from "../domain/lexicon";
+import { DailyWord } from "./DailyWord";
 
 export function Today() {
-  const { data, start, startReview, busy, ready } = useApp();
+  const { data, start, startReview, busy, ready, profileKey, clock } = useApp();
   const router = useRouter();
   const at = Date.now();
   const book = activeBook(data.settings);
@@ -33,6 +34,11 @@ export function Today() {
   );
   const grouped = mergeReviewGroups(plan.due, plan.extra, all);
   const due = grouped.due;
+  const dailyWordDay = dayKey(clock, TIMEZONE);
+  const dailyWordKey = `vocab:daily-word:${profileKey}:${book.id}`;
+  const dailyWords = [...catalog.words, ...data.customWords];
+  const wordGroups = new Map(all.map((word) => [word.id, word.groupWordId ?? word.id]));
+  const dailyDueIds = due.map(({ wordId }) => wordGroups.get(wordId) ?? wordId);
   const introduced = introducedToday(data, at);
   const remaining = Math.max(0, data.settings.dailyNew - introduced);
   const active = data.session && data.session.phase !== "complete";
@@ -125,6 +131,13 @@ export function Today() {
           <Link href="/settings">Điều chỉnh mục tiêu</Link>
         </div>
       </section>
+      <DailyWord
+        key={`${dailyWordKey}:${dailyWordDay}`}
+        day={dailyWordDay}
+        storageKey={dailyWordKey}
+        words={dailyWords}
+        dueIds={dailyDueIds}
+      />
       <div className="today-highlights">
         <CultivationCard />
         <section className="panel streak-card" aria-labelledby="streak-title">

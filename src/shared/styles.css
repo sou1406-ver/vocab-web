@@ -56,6 +56,7 @@ html.theme-switching *::after {
     --green-hover: #16432f;
     --on-green: #fff;
     --soft-green: #e9f0df;
+    --accent-soft: #deebdf;
     --brand: #e04a2f;
     --brand-ink: #b83a22;
     --brand-soft: #fdece6;
@@ -97,6 +98,7 @@ html.theme-switching *::after {
     --green-hover: #84d6a3;
     --on-green: #0e1512;
     --soft-green: #183024;
+    --accent-soft: #183326;
     --brand: #ff6a4d;
     --brand-ink: #ff6a4d;
     --brand-soft: #2e201c;
@@ -3851,22 +3853,28 @@ html.theme-switching *::after {
     padding: 8px 14px;
     font-size: 14px;
   }
-  .streak-card {
+  .today-page .streak-card {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 8px;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
   }
-  .streak-icon {
-    color: var(--brand-ink);
+  .streak-card :is(.eyebrow, .muted) {
+    color: inherit;
+  }
+  .streak-card .streak-icon {
+    background: transparent;
+    border: 1px solid currentColor;
   }
   .streak-card h2 {
     font-size: 20px;
   }
   .today-streak-count {
-    color: var(--brand-ink);
-    font-size: 36px;
+    font-size: 40px;
     font-weight: 700;
   }
   .cultivation-meter {

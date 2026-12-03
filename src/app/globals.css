@@ -3,6 +3,7 @@
 @import "tw-animate-css";
 @import "@fontsource-variable/noto-serif/index.css";
 @import "../shared/styles.css";
+@import "../shared/learning-highlights.css";
 @import "../shared/v2-layout.css";
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
