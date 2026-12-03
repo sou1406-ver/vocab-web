@@ -11,7 +11,7 @@ import type { Word } from "../domain/types";
  * and once all are learned the button offers a practice round, which never changes the review schedule.
  */
 export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: string }) {
-  const { data, start, busy } = useApp();
+  const { data, start, busy, ready } = useApp();
   const router = useRouter();
   const words: Word[] = wordIds.flatMap((id) => bookOfWord(id)?.catalog.words.find((word) => word.id === id) ?? []);
   if (!words.length) return null;
@@ -24,7 +24,7 @@ export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: 
   };
   return (
     <div className="root-study">
-      <Button className="min-h-11" disabled={busy} onClick={() => void go()}>
+      <Button className="min-h-11" disabled={!ready || busy} onClick={() => void go()}>
         {active
           ? "Tiếp tục lượt đang học"
           : untested.length

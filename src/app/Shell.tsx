@@ -58,6 +58,14 @@ export function Shell({ children }: { children: ReactNode }) {
       // Apply the transition override before changing the color tokens.
       void root.offsetWidth;
       root.dataset.theme = theme;
+      root.dataset.interface = pathname.startsWith("/prototype/hanh-trinh") ? "prototype" : "app";
+      let themeMeta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+      if (!themeMeta) {
+        themeMeta = document.createElement("meta");
+        themeMeta.name = "theme-color";
+        document.head.append(themeMeta);
+      }
+      themeMeta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
       setResolvedTheme(theme);
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => root.classList.remove("theme-switching"));
@@ -70,7 +78,7 @@ export function Shell({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       root.classList.remove("theme-switching");
     };
-  }, [data.settings.theme]);
+  }, [data.settings.theme, pathname]);
   const inspect = async (selected: Word) => {
     opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const session = data.session;

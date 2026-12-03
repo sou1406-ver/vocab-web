@@ -67,7 +67,12 @@ self.addEventListener("message", (event) => {
 });
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(cachePages(CORE_ROUTES, true).then(() => self.skipWaiting()));
+  event.waitUntil(
+    Promise.all([
+      cachePages(CORE_ROUTES, true),
+      caches.open(ASSETS).then((cache) => cache.addAll(["/theme-tokens.css", "/offline.css"])),
+    ]).then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {
@@ -89,9 +94,7 @@ const offlinePage = () =>
   new Response(
     `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đang offline · Vocab Learn</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#e9eee4;color:#242e29}
-main{max-width:420px;padding:32px;text-align:center}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:12px;background:#2f7357;color:#fff;text-decoration:none;font-weight:600}
-@media (prefers-color-scheme:dark){body{background:#0b110e;color:#f4f6ef}a{background:#6cc790;color:#0e1512}}</style></head>
+<link rel="stylesheet" href="/offline.css"></head>
 <body><main><h1>Bạn đang offline</h1><p>Trang này chưa được lưu trên máy. Tiến độ học vẫn an toàn và sẽ đồng bộ khi có mạng.</p><a href="/">Về Hôm nay</a></main></body></html>`,
     { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
   );

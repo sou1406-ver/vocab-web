@@ -12,7 +12,7 @@ import { schedulesAnswer } from "./sense-check";
  * Today's real schedule still uses WordProgress; nothing here is stored or synced.
  */
 export type Skill = "recognition" | "recall";
-export const skillLabels: Record<Skill, string> = { recognition: "Nhận biết", recall: "Tự nhớ" };
+export const skillLabels: Record<Skill, string> = { recognition: "Nhận ra", recall: "Tự nhớ" };
 const RECALL: readonly Question["kind"][] = ["recall", "cloze", "word-form", "listen-type"];
 const RECOGNITION: readonly Question["kind"][] = [
   "meaning",

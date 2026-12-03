@@ -84,7 +84,7 @@
   .study-hero {
     border-radius: 20px;
     background: var(--hero);
-    color: #fbfff5;
+    color: var(--on-primary);
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     overflow: hidden;
@@ -102,13 +102,13 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #d0dfb9;
+    color: var(--on-primary);
   }
   .hero-label > span {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #dae6aa;
+    background: var(--surface);
   }
   .hero-copy h2 {
     font-family: var(--font-reading);
@@ -122,7 +122,7 @@
     font-size: var(--text-md);
     max-width: 310px;
     line-height: 1.8;
-    color: #f4f6ef;
+    color: var(--on-primary);
   }
   .hero-button {
     margin-top: 23px;
@@ -134,14 +134,14 @@
     gap: 30px;
   }
   .hero-button:hover:not(:disabled) {
-    background: #f2f5d2;
+    background: var(--surface);
   }
   .hero-footnote {
     display: flex;
     gap: 7px;
     align-items: center;
     font-size: var(--text-sm);
-    color: #d2dfc9;
+    color: var(--on-primary);
     margin-top: 13px;
   }
   .hero-art {
@@ -153,7 +153,7 @@
     isolation: isolate;
   }
   .orbit {
-    border: 1px solid #dce7b41c;
+    border: 1px solid var(--line);
     position: absolute;
     width: 310px;
     height: 310px;
@@ -168,7 +168,7 @@
     right: -85px;
   }
   .art-star {
-    color: #d9e5b7;
+    color: var(--on-primary);
     position: absolute;
     font-size: var(--text-xl);
     font-family: var(--font-reading);
@@ -189,11 +189,11 @@
     height: 260px;
     top: 59px;
     right: 55px;
-    background: #fafbf0;
-    color: #294a36;
+    background: var(--surface);
+    color: var(--ink);
     border-radius: 13px;
     transform: rotate(-8deg);
-    box-shadow: 5px 12px 25px #0b241828;
+    box-shadow: none;
     padding: 25px 22px;
   }
   .hero-art .front-vocab-card {
@@ -205,7 +205,7 @@
   .front-vocab-card .small-label {
     font-size: var(--text-sm);
     letter-spacing: 0.3px;
-    color: #68775f;
+    color: var(--ink);
   }
   .art-word {
     display: block;
@@ -217,11 +217,11 @@
   }
   .art-ipa {
     font-size: var(--text-sm);
-    color: #738064;
+    color: var(--ink);
   }
   .art-divider {
     height: 1px;
-    background: #dfe6cf;
+    background: var(--surface);
     margin: 15px 0 11px;
   }
   .art-meaning {
@@ -235,20 +235,20 @@
     font-family: var(--font-reading);
     font-style: italic;
     font-size: var(--text-sm);
-    color: #59664f;
+    color: var(--ink);
     display: flex;
     gap: 7px;
     align-items: center;
   }
   .back-vocab-card {
-    background: #b7cba0;
+    background: var(--surface);
     transform: rotate(9deg);
     top: 63px;
     right: 32px;
   }
   .back-vocab-card > span {
     font-size: var(--text-sm);
-    color: #436148;
+    color: var(--ink);
   }
   .card-lines {
     display: grid;
@@ -257,7 +257,7 @@
   }
   .card-lines i {
     height: 3px;
-    background: #8ca57b;
+    background: var(--surface);
     opacity: 0.65;
   }
   .card-lines i:last-child {
