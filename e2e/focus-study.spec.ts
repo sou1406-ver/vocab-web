@@ -4,7 +4,7 @@ import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
 
 test("study supports Enter, numbered choices, H hints and Escape without losing progress", async ({ page }, info) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu học" }).click();
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
   await expect(page.getByRole("region", { name: "Tu vi trong lượt", exact: true })).toBeVisible();
   await expect(page.getByRole("progressbar", { name: "Tiến độ lượt học", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại", exact: true }).press("Enter");

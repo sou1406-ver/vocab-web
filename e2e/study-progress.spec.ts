@@ -81,7 +81,7 @@ test("a real tenth learned word shows Luyện Khí once and survives reload with
   );
   await page.reload();
   await waitForSaved(page);
-  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await expect(page.getByRole("region", { name: "Tu vi trong lượt" })).toContainText("9 / 10 từ");
   await capture(page, info, "bar");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();

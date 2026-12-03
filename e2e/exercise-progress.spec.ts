@@ -31,9 +31,9 @@ test("grouped progress shows measured results and keeps untried groups empty", a
   await expect(recognition.locator(".exercise-result-value")).toHaveText("50%");
   if (testInfo.project.name === "desktop") {
     const sidebar = page.locator(".sidebar");
-    await expect(sidebar.getByText("HỌC TẬP", { exact: true })).toBeVisible();
-    await expect(sidebar.getByText("THEO DÕI", { exact: true })).toBeVisible();
-    await expect(sidebar.getByText("TÀI KHOẢN", { exact: true })).toBeVisible();
+    await expect(sidebar.getByText("Học tập", { exact: true })).toBeVisible();
+    await expect(sidebar.getByText("Theo dõi", { exact: true })).toBeVisible();
+    await expect(sidebar.getByText("Tài khoản", { exact: true })).toBeVisible();
   }
   expect((await scanAccessibility(page)).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

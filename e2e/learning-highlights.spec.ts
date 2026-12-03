@@ -87,8 +87,8 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   }
   await writeSnapshot(page, seed);
   await page.goto("/");
-  await expect(page.locator(".today-page .lessons-entry")).toHaveCount(3);
-  await expect(page.locator(".today-page .lesson-number, .today-page .eyebrow")).toHaveCount(0);
+  await expect(page.locator(".today-practice-grid button")).toHaveCount(4);
+  await expect(page.locator(".today-page .eyebrow")).toHaveCount(0);
   const card = page.getByRole("region", { name: "Từ của hôm nay" });
   await expect(card.locator(".daily-word-term")).toBeVisible();
   const word = await card.locator(".daily-word-term").innerText();

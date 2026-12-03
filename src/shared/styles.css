@@ -1521,7 +1521,8 @@ html.theme-switching *::after {
     letter-spacing: 0.1em;
   }
   .sidebar .nav-section-label {
-    color: var(--sidebar-fg);
+    color: color-mix(in srgb, var(--sidebar-fg) 85%, var(--sidebar-bg));
+    letter-spacing: normal;
     padding: 10px 12px 4px;
   }
   @media (max-width: 900px) {

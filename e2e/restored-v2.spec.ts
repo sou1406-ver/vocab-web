@@ -44,9 +44,9 @@ test("Today keeps its daily goal inside a compact responsive hero", async ({ pag
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
     await expect(page.locator(".goal-panel, .hero-art, .sidebar-note")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Bắt đầu học", exact: true })).toHaveCount(1);
-    const hero = (await page.locator(".today-hero").boundingBox())!;
-    const goal = (await page.locator(".goal-circle").boundingBox())!;
+    await expect(page.getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCount(1);
+    const hero = (await page.locator(".today-session").boundingBox())!;
+    const goal = (await page.locator(".today-meter").boundingBox())!;
     expect(hero.height).toBeLessThan(360);
     expect(goal.x).toBeGreaterThanOrEqual(hero.x);
     expect(goal.x + goal.width).toBeLessThanOrEqual(hero.x + hero.width);

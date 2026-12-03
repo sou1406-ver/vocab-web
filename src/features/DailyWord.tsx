@@ -2,18 +2,23 @@ import { useEffect, useState } from "react";
 import { Speak } from "../shared/ui";
 import type { Word } from "../domain/types";
 import { pickDailyWord } from "./learning-highlights";
+import { useApp } from "../state/provider";
+import { setWordSaved } from "../domain/personal";
 
 export function DailyWord({
   day,
   storageKey,
   words,
   dueIds,
+  onPractice,
 }: {
   day: string;
   storageKey: string;
   words: Word[];
   dueIds: readonly string[];
+  onPractice: (word: Word) => void;
 }) {
+  const { data, busy, change } = useApp();
   const [selectedId] = useState(() => {
     let savedId: string | undefined;
     try {
@@ -35,6 +40,7 @@ export function DailyWord({
     }
   }, [day, selectedId, storageKey]);
   if (!word) return null;
+  const saved = (data.savedWords ?? []).includes(word.id);
   return (
     <section className="panel daily-word" aria-labelledby="daily-word-heading">
       <h2 id="daily-word-heading">Từ của hôm nay</h2>
@@ -52,9 +58,29 @@ export function DailyWord({
       {example && (
         <div className="daily-word-example">
           <p lang="en">{example.text}</p>
-          <p className="muted">{example.translation}</p>
+          {example.translation && (
+            <details>
+              <summary>Xem bản dịch</summary>
+              <p className="muted">{example.translation}</p>
+            </details>
+          )}
         </div>
       )}
+      <div className="daily-word-actions">
+        <button
+          className="button secondary"
+          aria-pressed={saved}
+          disabled={busy}
+          onClick={() =>
+            void change((snapshot) => setWordSaved(snapshot, word.id, !(snapshot.savedWords ?? []).includes(word.id)))
+          }
+        >
+          {saved ? "Bỏ lưu" : "Lưu"}
+        </button>
+        <button className="button secondary" disabled={busy} onClick={() => onPractice(word)}>
+          Luyện
+        </button>
+      </div>
     </section>
   );
 }

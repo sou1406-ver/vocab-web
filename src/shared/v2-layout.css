@@ -31,9 +31,8 @@
     height: 33px;
   }
   .sidebar-caption {
-    font-size: 14px;
-    letter-spacing: 1.3px;
-    color: var(--sidebar-fg);
+    font-size: 12px;
+    color: color-mix(in srgb, var(--sidebar-fg) 85%, var(--sidebar-bg));
     margin: 0 12px 12px;
   }
   .sidebar-footer {

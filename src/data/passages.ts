@@ -4,7 +4,13 @@ import { validatePassage } from "../../scripts/lib/passage-content.mjs";
 import { appliedEdits, fingerprint } from "./content-edits";
 import { bookOfWord, type Book } from "./catalog";
 import { learningItems, studyWords } from "../domain/lexicon";
-import { isContextQuestion, type ContextQuestion, type ContextText } from "../domain/context";
+import {
+  containsForm,
+  isContextQuestion,
+  validContextQuestion,
+  type ContextQuestion,
+  type ContextText,
+} from "../domain/context";
 import { replaySkills } from "../domain/skills";
 import type { Question, Snapshot, Word } from "../domain/types";
 
@@ -96,6 +102,72 @@ export function contextQuestions(passage: Passage, book: Book): ContextQuestion[
       }),
     ),
   ];
+}
+
+// Quick writing can use authored book examples while a passage is still in draft.
+export function quickWritingQuestions(book: Book, progress: Snapshot["progress"], limit: number): ContextQuestion[] {
+  const lessons = new Map<number, Word[]>();
+  for (const word of book.catalog.words) {
+    const words = lessons.get(word.lesson) ?? [];
+    words.push(word);
+    lessons.set(word.lesson, words);
+  }
+  const questions: ContextQuestion[] = [];
+  for (const [lesson, words] of lessons) {
+    const learned = words.flatMap((word) =>
+      learningItems(word).filter(({ id }, index) => progress[id]?.tested || (index === 0 && progress[word.id]?.tested)),
+    );
+    if (!learned.length) continue;
+    const learnedIds = new Set(learned.map(({ id }) => id));
+    const passage = passageFor(book, lesson);
+    const authored = passage
+      ? contextQuestions(passage, book).filter(
+          (question) => question.kind === "write-sentence" && learnedIds.has(question.wordId),
+        )
+      : [];
+    questions.push(...authored);
+    if (questions.length >= limit) break;
+
+    const covered = new Set(authored.map(({ wordId }) => wordId));
+    for (const word of learned) {
+      if (covered.has(word.id)) continue;
+      const forms = [...new Set([word.text, ...word.family.map((form) => form.text)])].slice(0, 12);
+      const direct = word.examples.map(({ text }) => text).filter((text) => text.trim() && text.length <= 500);
+      const matches =
+        direct.length >= 2
+          ? []
+          : book.catalog.words.flatMap(({ examples }) =>
+              examples.map(({ text }) => text).filter((text) => text.length <= 500 && containsForm(text, forms)),
+            );
+      const models = [...new Set([...direct, ...matches])].slice(0, 2);
+      const targets = [
+        { wordId: word.id, forms },
+        ...words
+          .filter((item) => item.id !== (word.groupWordId ?? word.id))
+          .slice(0, 3)
+          .map((item) => ({ wordId: item.id, forms: [item.text] })),
+      ];
+      const question: ContextQuestion = {
+        kind: "write-sentence",
+        wordId: word.id,
+        prompt: `Viết một câu có “${word.text}”.`,
+        answer: word.text,
+        options: [],
+        context: {
+          passageId: `quick-sentence:${word.id}`,
+          version: book.catalog.version,
+          title: `Đặt câu · ${word.text}`,
+          body: models.join(" "),
+          targets,
+          models,
+        },
+      };
+      if (validContextQuestion(question)) questions.push(question);
+      if (questions.length >= limit) break;
+    }
+    if (questions.length >= limit) break;
+  }
+  return questions.slice(0, limit);
 }
 // Adds encounters after mandatory questions; their existing indexes never move.
 export function addSessionContext(next: Snapshot, before: Snapshot, words: readonly Word[]): Snapshot {

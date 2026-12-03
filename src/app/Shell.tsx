@@ -16,11 +16,11 @@ import { WordLookup } from "../components/WordLookup";
 import { Toaster } from "sonner";
 const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
-  { to: "/lessons", label: "Bài học", icon: "book", group: "HỌC TẬP" },
+  { to: "/lessons", label: "Bài học", icon: "book", group: "Học tập" },
   { to: "/library", label: "Thư viện", icon: "search" },
   { to: "/knowledge", label: "Kiến thức", icon: "leaf" },
-  { to: "/roots", label: "Gốc từ", icon: "leaf", group: "HỌC SÂU", deep: true },
-  { to: "/progress", label: "Tiến độ", icon: "chart", group: "THEO DÕI" },
+  { to: "/roots", label: "Gốc từ", icon: "leaf", group: "Học sâu", deep: true },
+  { to: "/progress", label: "Tiến độ", icon: "chart", group: "Theo dõi" },
   { to: "/leaderboard", label: "Bảng tu luyện", icon: "target" },
 ];
 export function Shell({ children }: { children: ReactNode }) {
@@ -104,7 +104,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Link className="brand" href="/" aria-label="Vocab Learn — Hôm nay">
             <Logo theme="dark" compact />
           </Link>
-          <div className="sidebar-caption">GÓC HỌC CỦA BẠN</div>
+          <div className="sidebar-caption">Góc học của bạn</div>
           <nav className="main-nav" aria-label="Điều hướng chính">
             {visibleLinks.map((link) => (
               <Fragment key={link.to}>
@@ -128,7 +128,7 @@ export function Shell({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="sidebar-footer">
-            <div className="nav-section-label">TÀI KHOẢN</div>
+            <div className="nav-section-label">Tài khoản</div>
             <Link
               href="/settings"
               className="sidebar-settings"

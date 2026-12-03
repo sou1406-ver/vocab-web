@@ -4,7 +4,7 @@ import { readSnapshot } from "./speech-mock";
 
 test("letter slots support native editing, phrase spaces and submission", async ({ page }, testInfo) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
@@ -88,7 +88,7 @@ test("hint letters stay locked, record assistance and native input styling is in
 }, testInfo) => {
   test.setTimeout(90000);
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
@@ -236,7 +236,7 @@ test("typing at End with a final hint fills an empty cell and keeps the hinted l
 
 test("correct answer with a hint within the allowance still receives credit", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();

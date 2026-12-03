@@ -1,174 +1,320 @@
 "use client";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Flame } from "lucide-react";
+import { Headphones, ListChecks, Pencil, Shuffle } from "lucide-react";
+import { useMemo, useState } from "react";
 import { activeBook } from "../data/catalog";
+import { makeListeningQuestions } from "../data/listening";
+import { makeMatchQuestions } from "../data/match";
+import { quickWritingQuestions } from "../data/passages";
 import { useApp } from "../state/provider";
-import { useMemo } from "react";
 import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
-import { planReviews, replaySkills } from "../domain/skills";
+import { needsLearning } from "../domain/lexicon";
 import { shuffleSeeded } from "../domain/random";
 import { learningStreak } from "../domain/streak";
+import type { Word } from "../domain/types";
 import { CultivationCard } from "../components/CultivationCard";
-import { LessonEntry } from "../components/LessonEntry";
+import { Illustration } from "../components/Illustration";
 import { Icon } from "../shared/ui";
-import { mergeReviewGroups, needsLearning, studyWords } from "../domain/lexicon";
 import { DailyWord } from "./DailyWord";
-import { getLessonOverview } from "./lessons-overview";
+import { wordOverview } from "./word-overview";
 
-export function Today() {
-  const { data, start, startReview, busy, ready, profileKey, clock } = useApp();
+const vietnamDate = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: TIMEZONE });
+const labels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
+
+export function Today({ doneArt }: { doneArt?: string }) {
+  const { data, start, startReview, startExercises, busy, ready, profileKey, clock } = useApp();
   const router = useRouter();
-  const at = Date.now();
+  const [error, setError] = useState("");
   const book = activeBook(data.settings);
-  const catalog = book.catalog;
-  const all = studyWords([...catalog.words, ...data.customWords]);
-  const skills = useMemo(
-    () => replaySkills(data.events, data.settings.timezone),
-    [data.events, data.settings.timezone],
-  );
-  const plan = planReviews(
-    data.progress,
-    skills,
-    all.map((word) => word.id),
-    at,
-    data.settings.timezone,
-  );
-  const grouped = mergeReviewGroups(plan.due, plan.extra, all);
-  const due = grouped.due;
-  const dailyWordDay = dayKey(clock, TIMEZONE);
-  const dailyWordKey = `vocab:daily-word:${profileKey}:${book.id}`;
-  const dailyWords = [...catalog.words, ...data.customWords];
-  const wordGroups = new Map(all.map((word) => [word.id, word.groupWordId ?? word.id]));
-  const dailyDueIds = due.map(({ wordId }) => wordGroups.get(wordId) ?? wordId);
-  const introduced = introducedToday(data, at);
+  const { catalog } = book;
+  const { words, overview } = useMemo(() => {
+    const words = [...catalog.words, ...data.customWords];
+    return { words, overview: wordOverview(words, data, clock) };
+  }, [catalog, data, clock]);
+  const { due, extra } = overview.reviews;
+  const active = data.session && data.session.phase !== "complete" ? data.session : null;
+  const introduced = introducedToday(data, clock);
   const remaining = Math.max(0, data.settings.dailyNew - introduced);
-  const active = data.session?.phase === "complete" ? null : data.session;
   const lesson =
     catalog.lessons.find((item) =>
       catalog.words.some((word) => word.lesson === item.id && needsLearning(word, data)),
     ) ?? catalog.lessons[0];
-  const nextWords = catalog.words.filter((word) => word.lesson === lesson.id && needsLearning(word, data)).slice(0, 5);
-  const lessonOverview = useMemo(
-    () => getLessonOverview(catalog, data.progress, data.events, data.settings.timezone, clock),
-    [catalog, data.progress, data.events, data.settings.timezone, clock],
-  );
-  const nextLessonIndex = lessonOverview.findIndex((item) => item.lesson.id === lesson.id);
-  const dailyGoal = Math.min(100, (introduced / data.settings.dailyNew) * 100);
-  const streak = learningStreak(data.events, at);
-  const studiedToday = data.events.some((event) => Number.isFinite(event.at) && dayKey(event.at) === dayKey(at));
-  const doPrimary = async () => {
+  const lessonWords = catalog.words.filter((word) => word.lesson === lesson?.id);
+  const nextWords = lessonWords.filter((word) => needsLearning(word, data)).slice(0, 5);
+  const done = !active && due.length === 0 && (remaining === 0 || nextWords.length === 0);
+  const minutes = Math.max(1, Math.ceil(due.length / 3 + remaining * 1.1));
+  const weak = words
+    .filter((word) => (overview.stats.get(word.id)?.incorrect ?? 0) > 0)
+    .sort((a, b) => overview.stats.get(b.id)!.incorrect - overview.stats.get(a.id)!.incorrect);
+  const learnableWriting = quickWritingQuestions(book, data.progress, 3);
+
+  const run = async (task: () => Promise<boolean>) => {
     if (active) return router.push("/study");
-    if (due.length) {
-      // Up to 20 due words, plus a few older words quietly checked in the skill they have not been tested in yet.
-      const items = shuffleSeeded([...due.slice(0, 20), ...grouped.extra.slice(0, 3)], `review:${at}`).flatMap(
-        (item) => {
-          const word = all.find((candidate) => candidate.id === item.wordId);
-          return word ? [{ word, skill: item.skill }] : [];
-        },
-      );
-      if (await startReview(items, "Ôn từ đến hạn")) router.push("/study");
-      return;
+    setError("");
+    try {
+      if (await task()) router.push("/study");
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Chưa mở được lượt học.");
     }
-    if (!nextWords.length) return router.push("/lessons");
-    if (await start(nextWords, "learn", `Bài ${lesson.id} · ${lesson.title}`)) router.push("/study");
   };
+  const review = (onlyDue: boolean) =>
+    run(() => {
+      const items = shuffleSeeded(
+        [...due.slice(0, 20), ...(onlyDue ? [] : extra.slice(0, 3))],
+        `review:${Date.now()}`,
+      ).flatMap(({ wordId, skill }) => {
+        const word = overview.byItemId.get(wordId);
+        return word ? [{ word, skill }] : [];
+      });
+      return startReview(items, "Ôn từ đến hạn");
+    });
+  const begin = () => {
+    if (active) return router.push("/study");
+    if (due.length) return void review(false);
+    if (lesson && nextWords.length)
+      return void run(() => start(nextWords, "learn", `Bài ${lesson.id} · ${lesson.title}`));
+  };
+  const practiceWord = (word: Word) => void run(() => start([word], "practice", `Luyện từ · ${word.text}`));
+  const learned = catalog.words.filter((word) => overview.stats.get(word.id)?.learned);
+  const listening = learned.length ? learned.slice(0, 6) : lessonWords.slice(0, 6);
+  const quick = [
+    {
+      title: "Nghe 5 phút",
+      description: "Nghe rồi chọn từ",
+      Icon: Headphones,
+      available: listening.length > 0,
+      action: () =>
+        run(() =>
+          startExercises(
+            (id, snapshot) => makeListeningQuestions(listening, catalog, "listen-choice", id, snapshot.progress),
+            "Nghe 5 phút",
+          ),
+        ),
+    },
+    {
+      title: "Nối từ",
+      description: "Ghép từ với nghĩa",
+      Icon: Shuffle,
+      available: Boolean(lesson),
+      action: () =>
+        run(() =>
+          startExercises(
+            (id, snapshot) => makeMatchQuestions(catalog, lesson.topicId, snapshot.progress, id),
+            `Nối từ · ${lesson.title}`,
+          ),
+        ),
+    },
+    {
+      title: "Từ hay sai",
+      description: `${weak.length} từ từng làm sai`,
+      Icon: ListChecks,
+      available: weak.length > 0,
+      action: () => run(() => start(weak.slice(0, 5), "practice", "Luyện từ hay sai")),
+    },
+    {
+      title: "Đặt câu",
+      description: learnableWriting.length ? "Dùng từ đã học" : "Dùng từ có câu mẫu",
+      Icon: Pencil,
+      available: learnableWriting.length > 0,
+      action: () => run(() => startExercises(learnableWriting, "Đặt câu với từ đã học")),
+    },
+  ];
+
+  const dailyWordDay = dayKey(clock, TIMEZONE);
+  const dailyWordKey = `vocab:daily-word:${profileKey}:${book.id}`;
+  const todayUtc = new Date(`${dailyWordDay}T00:00:00Z`);
+  const monday = todayUtc.getTime() - ((todayUtc.getUTCDay() + 6) % 7) * 86_400_000;
+  const studied = new Set(data.events.filter(({ at }) => Number.isFinite(at)).map(({ at }) => dayKey(at, TIMEZONE)));
+  const streak = learningStreak(data.events, clock);
+  const dueWords = due.flatMap(({ wordId, skill }) => {
+    const canonical = overview.canonicalId(wordId);
+    const word = words.find((word) => word.id === canonical);
+    const box =
+      overview.skills[wordId]?.[skill]?.box ?? (overview.skills[wordId] ? undefined : data.progress[wordId]?.box);
+    return word ? [{ word, box }] : [];
+  });
+  const currentGoal = Math.min(introduced, data.settings.dailyNew);
+
   return (
-    <div className="page today-page">
-      <div className="page-heading">
+    <div className="page today-page today-dashboard">
+      <header className="today-heading">
         <h1 tabIndex={-1}>Hôm nay</h1>
-      </div>
-      <section className="study-hero today-hero" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <h2 id="hero-title">{active ? "Lượt học đang làm" : "Lượt học hôm nay"}</h2>
-          <p className="today-workload">
-            {remaining} từ mới
-            {due.length > 0 && (
+        <p className="muted">
+          {vietnamDate.format(clock)}, {Number(dailyWordDay.slice(8))}/{Number(dailyWordDay.slice(5, 7))}
+        </p>
+      </header>
+      <div className="today-columns">
+        <div className="today-main">
+          <section className="panel today-session" aria-labelledby="hero-title">
+            {done ? (
+              <div className="today-done">
+                <Illustration src={doneArt} size={72} alt="Minh họa hoàn thành mục tiêu hôm nay" />
+                <div>
+                  <h2 id="hero-title">Xong việc hôm nay</h2>
+                  <a className="text-link" href="#today-practice">
+                    Luyện thêm một lượt
+                  </a>
+                </div>
+              </div>
+            ) : (
               <>
-                <span aria-hidden="true"> · </span>
-                <span className="today-due">{due.length} từ cần ôn</span>
+                <h2 id="hero-title">
+                  {active
+                    ? `Đang dở: ${active.title} · ${active.index}/${active.questions.length} câu`
+                    : "Lượt hôm nay"}
+                </h2>
+                <p className="today-workload">
+                  <span className="today-review-count">
+                    <strong>{due.length}</strong> từ cần ôn
+                  </span>
+                  <span>
+                    <strong>{remaining}</strong> từ mới
+                  </span>
+                  <span>
+                    khoảng <strong>{minutes}</strong> phút
+                  </span>
+                </p>
+                <div className="today-meter">
+                  <div
+                    className="progress-track"
+                    role="progressbar"
+                    aria-label="Mục tiêu từ mới hôm nay"
+                    aria-valuenow={currentGoal}
+                    aria-valuemax={data.settings.dailyNew}
+                    aria-valuemin={0}
+                  >
+                    <span style={{ width: `${(currentGoal / data.settings.dailyNew) * 100}%` }} />
+                  </div>
+                  <span className="muted">
+                    {introduced}/{data.settings.dailyNew} từ mới
+                  </span>
+                </div>
+                <div className="today-session-actions">
+                  <button className="button primary" disabled={!ready || busy} onClick={begin}>
+                    {active ? "Tiếp tục học" : "Bắt đầu"} <Icon name="arrow" size={17} />
+                  </button>
+                  <button
+                    className="text-link"
+                    disabled={!!active || !due.length || busy}
+                    onClick={() => void review(true)}
+                  >
+                    Chỉ ôn
+                  </button>
+                  <Link className="text-link" href="/settings">
+                    Điều chỉnh mục tiêu
+                  </Link>
+                </div>
               </>
             )}
-          </p>
-          <button className="button hero-button" disabled={!ready || busy} onClick={() => void doPrimary()}>
-            {active ? "Tiếp tục học" : "Bắt đầu học"}
-            <Icon name="arrow" />
-          </button>
-          {active && (
-            <p className="hero-footnote">
-              {active.title} · Bạn đã làm {active.index}/{active.questions.length} câu.
-            </p>
+            {error && (
+              <p role="alert" className="inline-error">
+                {error}
+              </p>
+            )}
+          </section>
+          {dueWords.length > 0 && (
+            <section className="panel today-word-list" aria-labelledby="today-due-title">
+              <div className="section-heading">
+                <h2 id="today-due-title">Cần ôn hôm nay</h2>
+                <Link className="text-link" href="/library?filter=due">
+                  Xem tất cả
+                </Link>
+              </div>
+              <ul>
+                {dueWords.slice(0, 8).map(({ word, box }) => (
+                  <li key={word.id}>
+                    <Link href={`/library?filter=due&word=${encodeURIComponent(word.id)}`}>
+                      <strong lang="en">{word.text}</strong>
+                      <span className="muted">{word.meaning}</span>
+                      <small className="today-review-count">{box === undefined ? "Chưa kiểm tra" : `Hộp ${box}`}</small>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <section id="today-practice" className="today-practice" aria-labelledby="today-practice-title">
+            <h2 id="today-practice-title">Luyện nhanh</h2>
+            <div className="today-practice-grid">
+              {quick.map(({ title, description, Icon: PracticeIcon, available, action }) => (
+                <button key={title} type="button" disabled={busy || !available} onClick={() => void action()}>
+                  <PracticeIcon size={20} aria-hidden="true" />
+                  <strong>{title}</strong>
+                  <span className="muted">{description}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+          {weak.length > 0 && (
+            <section className="panel today-word-list" aria-labelledby="today-weak-title">
+              <h2 id="today-weak-title">Từ hay sai</h2>
+              <ul>
+                {weak.slice(0, 5).map((word) => (
+                  <li key={word.id}>
+                    <Link href={`/library?filter=weak&word=${encodeURIComponent(word.id)}`}>
+                      <strong lang="en">{word.text}</strong>
+                      <span className="muted">{word.meaning}</span>
+                      <small className="muted">sai {overview.stats.get(word.id)?.incorrect} lần</small>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           )}
         </div>
-        <div className="today-daily-goal">
-          <div
-            className="goal-circle"
-            role="progressbar"
-            aria-label="Mục tiêu từ mới hôm nay"
-            aria-valuenow={Math.min(introduced, data.settings.dailyNew)}
-            aria-valuemax={data.settings.dailyNew}
-            aria-valuemin={0}
-            aria-valuetext={`${introduced} trên ${data.settings.dailyNew} từ mới`}
+        <aside className="today-side" aria-label="Nhịp học và từ hôm nay">
+          <section
+            className={streak ? "panel today-streak" : "today-streak today-streak-empty"}
+            aria-labelledby="streak-title"
           >
-            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-              <circle cx="50" cy="50" r="46" />
-              <circle
-                className="goal-circle-progress"
-                cx="50"
-                cy="50"
-                r="46"
-                pathLength="100"
-                strokeDasharray={`${dailyGoal} 100`}
-                transform="rotate(-90 50 50)"
-              />
-            </svg>
-            <div>
-              <b>
-                {introduced}
-                <span>/{data.settings.dailyNew}</span>
-              </b>
-              <small>từ mới</small>
-            </div>
-          </div>
-          <Link href="/settings">Điều chỉnh mục tiêu</Link>
-        </div>
-      </section>
-      <DailyWord
-        key={`${dailyWordKey}:${dailyWordDay}`}
-        day={dailyWordDay}
-        storageKey={dailyWordKey}
-        words={dailyWords}
-        dueIds={dailyDueIds}
-      />
-      <div className="today-highlights">
-        <CultivationCard />
-        <section className="panel streak-card" aria-labelledby="streak-title">
-          <Flame className="streak-icon" size={28} aria-hidden="true" />
-          <h2 id="streak-title">
-            <span className="today-streak-count">{streak}</span> ngày liên tiếp
-          </h2>
-          <p className="muted">
-            {studiedToday
-              ? "Bạn đã giữ nhịp học hôm nay."
-              : streak
-                ? "Học một lượt hôm nay để nối dài chuỗi."
-                : "Bắt đầu hôm nay, từng chút thành thói quen."}
-          </p>
-        </section>
+            <h2 id="streak-title">
+              {streak ? (
+                <>
+                  <strong className="today-streak-count">{streak}</strong> ngày liên tiếp
+                </>
+              ) : (
+                <>
+                  Bắt đầu chuỗi hôm nay <span className="today-streak-count sr-only">0</span>
+                </>
+              )}
+            </h2>
+            <ol className="today-week" aria-label="Tuần này">
+              {labels.map((label, index) => {
+                const day = new Date(monday + index * 86_400_000).toISOString().slice(0, 10);
+                return (
+                  <li key={day}>
+                    <span
+                      className="today-week-dot"
+                      data-studied={studied.has(day) || undefined}
+                      aria-hidden="true"
+                      data-today={day === dailyWordDay || undefined}
+                    />
+                    <span>
+                      {label}
+                      <span className="sr-only">
+                        {" "}
+                        {studied.has(day) ? "đã học" : "chưa học"}
+                        {day === dailyWordDay ? ", hôm nay" : ""}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+          <DailyWord
+            key={`${dailyWordKey}:${dailyWordDay}`}
+            day={dailyWordDay}
+            storageKey={dailyWordKey}
+            words={words}
+            dueIds={due.map(({ wordId }) => overview.canonicalId(wordId))}
+            onPractice={practiceWord}
+          />
+          <CultivationCard compact />
+        </aside>
       </div>
-      <section className="panel learning-panel">
-        <div className="section-heading">
-          <h2>Tiếp tục hành trình</h2>
-          <Link className="text-link" href="/lessons">
-            Tất cả bài học <Icon name="arrow" size={17} />
-          </Link>
-        </div>
-        <ul className="lessons-entries">
-          {lessonOverview.slice(nextLessonIndex, nextLessonIndex + 3).map((item) => (
-            <LessonEntry key={item.lesson.id} item={item} bookId={book.id} next={item.lesson.id === lesson.id} />
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

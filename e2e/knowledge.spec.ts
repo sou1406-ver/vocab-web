@@ -16,7 +16,7 @@ test("pending Firebase authentication leaves public reading and guest learning u
   await page.goto(article);
   await expect(page.getByRole("heading", { name: "Đọc một thỏa thuận công việc" })).toBeVisible();
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
 });
 test("retry reopens local storage after a temporary opening failure clears", async ({ page }) => {
@@ -69,7 +69,7 @@ test("read, inspect inflection/phrase, save, learn and return to reading", async
   await expect
     .poll(() => page.evaluate(() => Number(sessionStorage.getItem("vocab:reading:reading-at-work:1"))))
     .toBeGreaterThan(0);
-  await expect(page.getByRole("heading", { name: "resolve", exact: true })).toBeVisible();
+  await expect(page.locator(".library-row-open").filter({ hasText: /^resolve/ })).toBeVisible();
   await page.getByRole("button", { name: "Học từ đã lưu", exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();

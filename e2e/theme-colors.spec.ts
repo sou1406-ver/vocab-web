@@ -74,7 +74,7 @@ for (const theme of ["light", "dark"] as const) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 920 });
     await page.emulateMedia({ colorScheme: theme });
     await page.goto("/");
-    await expect(page.locator(".today-highlights")).toBeVisible();
+    await expect(page.locator(".today-side")).toBeVisible();
     await setTheme(page, theme);
     const logo = page.locator(width === 390 ? ".mobile-brand img" : ".sidebar .brand img");
     await expect(logo).toHaveAttribute("src", `/brand/logo-${width === 390 ? theme : "dark"}.svg`);
@@ -104,9 +104,9 @@ for (const theme of ["light", "dark"] as const) {
       await expect(link).toHaveCSS("outline-color", rgb("#4cc9e0"));
       await link.evaluate((element) => (element as HTMLElement).blur());
     }
-    const primary = page.getByRole("button", { name: "Bắt đầu học", exact: true });
-    await expect(primary).toHaveCSS("background-color", rgb(buttonBackground));
-    await expect(primary).toHaveCSS("color", rgb(buttonText));
+    const primary = page.getByRole("button", { name: "Bắt đầu", exact: true });
+    await expect(primary).toHaveCSS("background-color", rgb(expected.accent));
+    await expect(primary).toHaveCSS("color", rgb(expected["on-accent"]));
 
     const tokens = await page.evaluate(
       (names) => {
