@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Speak } from "../shared/ui";
 import type { Word } from "../domain/types";
@@ -60,7 +61,9 @@ export function DailyWord({
           <p lang="en">{example.text}</p>
           {example.translation && (
             <details>
-              <summary>Xem bản dịch</summary>
+              <summary>
+                Xem bản dịch <ChevronDown size={14} aria-hidden="true" />
+              </summary>
               <p className="muted">{example.translation}</p>
             </details>
           )}

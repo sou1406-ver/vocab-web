@@ -1,6 +1,6 @@
 @layer components {
   .today-heading {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .today-heading h1 {
     font-size: clamp(28px, 3vw, 36px);
@@ -8,33 +8,54 @@
   .today-heading p {
     margin-top: 4px;
     font-size: 14px;
+    text-transform: capitalize;
   }
 
   .today-columns {
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(268px, 1fr);
-    gap: 22px;
+    gap: clamp(20px, 3vw, 36px);
     align-items: start;
   }
 
   .today-main,
   .today-side {
     display: grid;
-    gap: 18px;
     min-width: 0;
+  }
+  .today-main {
+    gap: 28px;
   }
   .today-side {
     position: sticky;
     top: 16px;
+    gap: 16px;
   }
   .today-columns .panel {
-    padding: 20px;
+    padding: 16px;
     margin: 0;
   }
+  .today-session {
+    padding: clamp(18px, 2.5vw, 28px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .today-session-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
   .today-session h2 {
-    font-size: clamp(18px, 2vw, 25px);
-    line-height: 1.4;
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.3;
     overflow-wrap: anywhere;
+  }
+  .today-session-position {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
   .today-review-count {
     color: var(--due-text);
@@ -43,24 +64,35 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 12px;
-    font-size: 14px;
+    margin-block: 22px 20px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .today-workload > span + span {
+    border-inline-start: 1px solid var(--border);
+    padding-inline-start: clamp(10px, 2vw, 24px);
   }
   .today-workload strong {
-    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--fg);
+    font-size: clamp(26px, 3vw, 34px);
     font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+  .today-workload .today-review-count strong {
+    color: inherit;
   }
   .today-meter {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-block: 14px;
-    font-size: 12px;
+    font-size: 13px;
     font-variant-numeric: tabular-nums;
   }
   .today-meter .progress-track {
     flex: 1;
-    height: 5px;
+    height: 6px;
   }
   .today-session-actions,
   .daily-word-actions {
@@ -69,15 +101,21 @@
     align-items: center;
     gap: 4px 12px;
   }
-  .today-session-actions .primary {
-    background: var(--accent);
-    color: var(--on-accent);
+  .today-session-actions {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 14px;
+    gap: 4px 16px;
   }
-  .today-session-actions .primary:hover:not(:disabled) {
-    background: var(--green-hover);
+  .today-session .today-start {
+    --primary: var(--accent);
+    --on-primary: var(--on-accent);
+    --primary-hover: var(--green-hover);
+    transition: transform var(--motion-fast) var(--ease-responsive);
   }
   .today-session-actions .text-link {
     min-height: 44px;
+    font-size: 13px;
   }
   .today-session-actions .text-link:disabled {
     color: var(--muted);
@@ -89,6 +127,13 @@
     align-items: center;
     gap: 14px;
   }
+  .today-done > svg {
+    color: var(--success);
+    flex-shrink: 0;
+  }
+  .today-done .text-link {
+    min-height: 44px;
+  }
   .today-practice h2,
   .today-word-list h2 {
     font-size: 18px;
@@ -97,32 +142,53 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: 1fr;
-    gap: 8px;
-    margin-top: 8px;
-  }
-  .today-practice-grid button {
-    display: grid;
-    grid-template-columns: 20px minmax(0, 1fr);
-    align-items: center;
-    gap: 2px 8px;
-    padding: 10px;
-    min-height: 64px;
+    margin-top: 10px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 12px;
     background: var(--surface);
-    text-align: left;
-    font-size: 14px;
   }
-  .today-practice-grid button > span {
-    grid-column: 2;
+  .today-practice-grid .today-practice-action {
+    min-height: 68px;
+    gap: 10px;
+    transition: transform var(--motion-fast) var(--ease-responsive);
+  }
+  .today-practice-action:nth-child(odd) {
+    border-inline-end: 1px solid var(--border);
+  }
+  .today-practice-action:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border);
+  }
+  .today-practice-action:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+  }
+  .today-practice-icon {
+    display: grid;
+    flex: 0 0 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--surface-2);
+  }
+  .today-practice-label {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    color: var(--fg);
+    line-height: 1.35;
+  }
+  .today-practice-label strong {
+    font-weight: 600;
+  }
+  .today-practice-label .muted {
     font-size: 12px;
   }
-  .today-practice-grid button:disabled {
-    background: var(--surface-2);
+  .today-practice-action:disabled .today-practice-label,
+  .today-practice-action:disabled .today-practice-icon {
     color: var(--muted);
   }
-  .today-practice-grid button:hover:not(:disabled) {
-    border-color: var(--accent);
+  .today-practice-action:disabled .today-practice-icon {
+    background: var(--surface);
   }
 
   .today-word-list ul {
@@ -157,7 +223,7 @@
     font-size: 32px;
   }
   .today-streak-empty {
-    padding: 4px 0;
+    padding: 10px 0;
   }
   .today-week {
     display: grid;
@@ -165,7 +231,7 @@
     gap: 5px;
     list-style: none;
     padding: 0;
-    margin: 6px 0 0;
+    margin: 10px 0 0;
   }
   .today-week li {
     display: grid;
@@ -190,22 +256,40 @@
   }
 
   .today-dashboard .daily-word {
-    background: var(--surface);
-    border-color: var(--border);
+    background: var(--accent-soft);
+    border-color: transparent;
     font-size: 14px;
+  }
+  .today-dashboard .daily-word h2 {
+    color: var(--muted);
+    font-weight: 600;
   }
   .today-dashboard .daily-word-term {
     font-size: 28px;
   }
+  .today-dashboard .daily-word-line .sound-button {
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
   .today-dashboard .daily-word-example {
-    margin-top: 8px;
+    margin-block: 12px 6px;
+    padding: 10px 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
   }
   .daily-word-example summary {
     min-height: 44px;
     display: flex;
     align-items: center;
+    gap: 6px;
     color: var(--accent);
     cursor: pointer;
+  }
+  .daily-word-example summary svg {
+    transition: transform var(--motion-fast) var(--ease-responsive);
+  }
+  .daily-word-example details[open] summary svg {
+    transform: rotate(180deg);
   }
   .daily-word-actions .button {
     min-height: 44px;
@@ -216,7 +300,8 @@
   .today-side .cultivation-card-compact {
     display: grid;
     grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 12px;
+    align-items: start;
+    gap: 0 12px;
   }
   .today-side .cultivation-card-compact .cultivation-avatar {
     width: 48px;
@@ -246,14 +331,34 @@
     .today-side {
       position: static;
     }
-    .today-columns .panel {
-      padding: 16px;
+  }
+
+  @media (max-width: 480px) {
+    .today-main {
+      gap: 24px;
+    }
+    .today-session-actions {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 12px;
+      padding-top: 12px;
     }
     .today-workload {
-      font-size: 12px;
+      margin-block: 18px 16px;
     }
-    .today-practice-grid button {
-      padding: 8px;
+    .today-session-actions .today-start {
+      grid-column: 1 / -1;
+    }
+    .today-session-actions > a {
+      justify-self: end;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .today-session .today-start,
+    .today-practice-grid .today-practice-action,
+    .daily-word-example summary svg {
+      transition: none;
     }
   }
 }

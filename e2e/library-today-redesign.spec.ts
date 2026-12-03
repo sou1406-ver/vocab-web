@@ -157,6 +157,16 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
   await shoot("new");
 
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const translation = page.locator(".daily-word-example summary");
+  await translation.focus();
+  await page.keyboard.press("Enter");
+  await expect(translation.locator("..")).toHaveAttribute("open", "");
+  await expect(translation.locator("svg")).toHaveCSS("transition-property", "none");
+  await page.keyboard.press("Enter");
+  await expect(translation.locator("..")).not.toHaveAttribute("open", "");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+
   await page.getByRole("button", { name: /^Nối từ/ }).click();
   await expect(page).toHaveURL(/\/study$/);
   const started = await readSnapshot(page);

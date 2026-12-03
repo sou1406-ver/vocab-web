@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Headphones, ListChecks, Pencil, Shuffle } from "lucide-react";
+import { ArrowRight, CircleCheck, Headphones, ListChecks, Pencil, Shuffle } from "lucide-react";
 import { useMemo, useState } from "react";
 import { activeBook } from "../data/catalog";
 import { makeListeningQuestions } from "../data/listening";
@@ -16,7 +16,7 @@ import { learningStreak } from "../domain/streak";
 import type { Word } from "../domain/types";
 import { CultivationCard } from "../components/CultivationCard";
 import { Illustration } from "../components/Illustration";
-import { Icon } from "../shared/ui";
+import { Button } from "../components/ui/button";
 import { DailyWord } from "./DailyWord";
 import { wordOverview } from "./word-overview";
 
@@ -115,7 +115,7 @@ export function Today({ doneArt }: { doneArt?: string }) {
     },
     {
       title: "Đặt câu",
-      description: learnableWriting.length ? "Dùng từ đã học" : "Dùng từ có câu mẫu",
+      description: learnableWriting.length ? "Dùng từ đã học" : "Mở sau khi học từ",
       Icon: Pencil,
       available: learnableWriting.length > 0,
       action: () => run(() => startExercises(learnableWriting, "Đặt câu với từ đã học")),
@@ -147,10 +147,14 @@ export function Today({ doneArt }: { doneArt?: string }) {
       </header>
       <div className="today-columns">
         <div className="today-main">
-          <section className="panel today-session" aria-labelledby="hero-title">
+          <section className="today-session" aria-labelledby="hero-title">
             {done ? (
               <div className="today-done">
-                <Illustration src={doneArt} size={72} alt="Minh họa hoàn thành mục tiêu hôm nay" />
+                {doneArt ? (
+                  <Illustration src={doneArt} size={72} alt="Minh họa hoàn thành mục tiêu hôm nay" />
+                ) : (
+                  <CircleCheck size={36} aria-hidden="true" />
+                )}
                 <div>
                   <h2 id="hero-title">Xong việc hôm nay</h2>
                   <a className="text-link" href="#today-practice">
@@ -160,20 +164,24 @@ export function Today({ doneArt }: { doneArt?: string }) {
               </div>
             ) : (
               <>
-                <h2 id="hero-title">
-                  {active
-                    ? `Đang dở: ${active.title} · ${active.index}/${active.questions.length} câu`
-                    : "Lượt hôm nay"}
-                </h2>
+                <header className="today-session-heading">
+                  <h2 id="hero-title">{active ? `Đang dở: ${active.title}` : "Lượt hôm nay"}</h2>
+                  {active && (
+                    <span className="today-session-position">
+                      {active.index}/{active.questions.length} câu
+                    </span>
+                  )}
+                </header>
                 <p className="today-workload">
-                  <span className="today-review-count">
-                    <strong>{due.length}</strong> từ cần ôn
+                  <span className={due.length ? "today-review-count" : "muted"}>
+                    <strong>{due.length}</strong> <span>từ cần ôn</span>
                   </span>
-                  <span>
-                    <strong>{remaining}</strong> từ mới
+                  <span className="muted">
+                    <strong>{remaining}</strong> <span>từ mới</span>
                   </span>
-                  <span>
-                    khoảng <strong>{minutes}</strong> phút
+                  <span className="muted">
+                    <strong aria-hidden="true">~{minutes}</strong> <span className="sr-only">khoảng {minutes} </span>
+                    <span>phút</span>
                   </span>
                 </p>
                 <div className="today-meter">
@@ -192,9 +200,14 @@ export function Today({ doneArt }: { doneArt?: string }) {
                   </span>
                 </div>
                 <div className="today-session-actions">
-                  <button className="button primary" disabled={!ready || busy} onClick={begin}>
-                    {active ? "Tiếp tục học" : "Bắt đầu"} <Icon name="arrow" size={17} />
-                  </button>
+                  <Button
+                    type="button"
+                    className="primary today-start min-h-11 font-semibold"
+                    disabled={!ready || busy}
+                    onClick={begin}
+                  >
+                    {active ? "Tiếp tục học" : "Bắt đầu"} <ArrowRight data-icon="inline-end" aria-hidden="true" />
+                  </Button>
                   <button
                     className="text-link"
                     disabled={!!active || !due.length || busy}
@@ -239,11 +252,22 @@ export function Today({ doneArt }: { doneArt?: string }) {
             <h2 id="today-practice-title">Luyện nhanh</h2>
             <div className="today-practice-grid">
               {quick.map(({ title, description, Icon: PracticeIcon, available, action }) => (
-                <button key={title} type="button" disabled={busy || !available} onClick={() => void action()}>
-                  <PracticeIcon size={20} aria-hidden="true" />
-                  <strong>{title}</strong>
-                  <span className="muted">{description}</span>
-                </button>
+                <Button
+                  key={title}
+                  type="button"
+                  variant="ghost"
+                  className="today-practice-action h-auto min-h-11 w-full justify-start rounded-none px-3 py-3 text-left whitespace-normal focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-100"
+                  disabled={busy || !available}
+                  onClick={() => void action()}
+                >
+                  <span className="today-practice-icon">
+                    <PracticeIcon data-icon="inline-start" aria-hidden="true" />
+                  </span>
+                  <span className="today-practice-label">
+                    <strong>{title}</strong>
+                    <span className="muted">{description}</span>
+                  </span>
+                </Button>
               ))}
             </div>
           </section>
