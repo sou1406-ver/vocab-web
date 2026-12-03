@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { activeBook, books } from "../data/catalog";
 import { makeMatchQuestions } from "../data/match";
 import { Illustration } from "../components/Illustration";
+import { LessonEntry } from "../components/LessonEntry";
 import { WordDots } from "../components/WordDots";
 import { needsLearning } from "../domain/lexicon";
 import type { Topic } from "../domain/types";
@@ -21,38 +22,6 @@ const filters = [
 ] as const;
 const lessonNumber = (id: number) => String(id).padStart(2, "0");
 
-function LessonEntry({ item, bookId, next }: { item: LessonOverview; bookId: string; next: boolean }) {
-  const { lesson, dots, total, learned, due, status } = item;
-  return (
-    <li>
-      <Link
-        className="lessons-entry"
-        data-status={status}
-        aria-current={next ? "step" : undefined}
-        href={`/books/${bookId}/lessons/${lesson.id}`}
-      >
-        <span className="lessons-number">{lessonNumber(lesson.id)}</span>
-        <span className="lessons-entry-title">
-          <strong lang="en">{lesson.title}</strong>
-          <span>{lesson.translation}</span>
-        </span>
-        <WordDots dots={dots} learned={learned} due={due} />
-        <span className="lessons-entry-status" data-due={due > 0 || undefined}>
-          {due > 0 ? (
-            `${due} từ đến hạn`
-          ) : status === "done" ? (
-            <>
-              <Icon name="check" size={16} /> Xong
-            </>
-          ) : (
-            `${total} từ`
-          )}
-        </span>
-      </Link>
-    </li>
-  );
-}
-
 function LessonTopic({
   topic,
   items,
@@ -60,7 +29,11 @@ function LessonTopic({
   bookId,
   nextId,
   filtered,
+  defaultOpen,
   art,
+  busy,
+  onMatch,
+  matchError,
 }: {
   topic: Topic;
   items: LessonOverview[];
@@ -68,11 +41,16 @@ function LessonTopic({
   bookId: string;
   nextId?: number;
   filtered: boolean;
+  defaultOpen: boolean;
   art?: string;
+  busy: boolean;
+  onMatch: () => void;
+  matchError?: string;
 }) {
   const [expanded, setExpanded] = useState<boolean>();
   const done = items.every((item) => item.status === "done");
-  const open = expanded ?? (filtered || !done);
+  const open = expanded ?? (filtered || defaultOpen);
+  const review = items.find((item) => item.due > 0) ?? items[0];
   const learned = items.reduce((sum, item) => sum + item.learned, 0);
   const total = items.reduce((sum, item) => sum + item.total, 0);
   const id = `lessons-topic-${topic.id}`;
@@ -106,16 +84,26 @@ function LessonTopic({
             <Icon name="chevron" size={16} />
           </button>
         </h2>
-        {done && (
-          <a
-            className="text-link lessons-topic-review"
-            href={`#match-topic-${topic.id}`}
-            aria-label={`Ôn lại ${topic.title} bằng Nối từ`}
-          >
-            <Icon name="check" size={16} /> Ôn lại
-          </a>
-        )}
+        <div className="lessons-topic-actions">
+          {done && (
+            <Link
+              className="text-link lessons-topic-review"
+              href={`/books/${bookId}/lessons/${review.lesson.id}`}
+              aria-label={`Ôn lại ${topic.title}`}
+            >
+              <Icon name="check" size={16} /> Ôn lại
+            </Link>
+          )}
+          <button className="text-link" aria-label={`Nối từ: ${topic.title}`} disabled={busy} onClick={onMatch}>
+            Nối từ
+          </button>
+        </div>
       </div>
+      {matchError && (
+        <p role="alert" className="inline-error">
+          {matchError}
+        </p>
+      )}
       <ul className="lessons-entries" id={id} hidden={!open}>
         {visible.map((item) => (
           <LessonEntry key={item.lesson.id} item={item} bookId={bookId} next={item.lesson.id === nextId} />
@@ -130,7 +118,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
   const router = useRouter();
   const [topic, setTopic] = useState("all");
   const [filter, setFilter] = useState<LessonStatus | "all">("all");
-  const [matchError, setMatchError] = useState("");
+  const [matchError, setMatchError] = useState<{ topicId: string; message: string }>();
   const book = activeBook(data.settings);
   const { catalog } = book;
   const { progress, events, settings } = data;
@@ -139,7 +127,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
     [catalog, progress, events, settings.timezone, clock],
   );
   const next =
-    overview.find((item) => item.learned > 0 && item.status !== "done") ??
+    overview.find((item) => item.status === "started") ??
     overview.find((item) => item.total > 0 && item.status !== "done");
   const learned = overview.reduce((sum, item) => sum + item.learned, 0);
   const done = overview.filter((item) => item.status === "done").length;
@@ -148,6 +136,11 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
     ? catalog.words.filter((word) => word.lesson === next.lesson.id && needsLearning(word, data)).slice(0, 5)
     : [];
   const nextTopic = next && catalog.topics.find((item) => item.id === next.lesson.topicId);
+  const upcomingTopic =
+    nextTopic &&
+    catalog.topics
+      .slice(catalog.topics.indexOf(nextTopic) + 1)
+      .find((item) => overview.some(({ lesson, status }) => lesson.topicId === item.id && status !== "done"));
   const topics = catalog.topics.filter((item) => topic === "all" || item.id === topic);
   const groups = topics
     .map((topic) => {
@@ -158,7 +151,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
 
   const practiceMatch = async (topicId: string) => {
     if (data.session && data.session.phase !== "complete") return router.push("/study");
-    setMatchError("");
+    setMatchError(undefined);
     try {
       if (
         await startExercises(
@@ -168,7 +161,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
       )
         router.push("/study");
     } catch (error) {
-      setMatchError(error instanceof Error ? error.message : "Chưa mở được bảng nối từ.");
+      setMatchError({ topicId, message: error instanceof Error ? error.message : "Chưa mở được bảng nối từ." });
     }
   };
 
@@ -194,7 +187,12 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
       {next && (
         <section className="lessons-resume" aria-labelledby="lessons-resume-title">
           {nextTopic && (
-            <Illustration src={art[nextTopic.id] ?? undefined} size={88} alt={`Minh họa chủ đề ${nextTopic.title}`} />
+            <Illustration
+              src={art[nextTopic.id] ?? undefined}
+              size={88}
+              alt={`Minh họa chủ đề ${nextTopic.title}`}
+              eager
+            />
           )}
           <div className="lessons-resume-copy">
             <p>Bài {lessonNumber(next.lesson.id)}</p>
@@ -280,7 +278,11 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
             bookId={book.id}
             nextId={next?.lesson.id}
             filtered={filter !== "all" || topic !== "all"}
+            defaultOpen={group.topic.id === nextTopic?.id || group.topic.id === upcomingTopic?.id}
             art={art[group.topic.id] ?? undefined}
+            busy={busy}
+            onMatch={() => void practiceMatch(group.topic.id)}
+            matchError={matchError?.topicId === group.topic.id ? matchError.message : undefined}
           />
         ))}
         {!groups.length && (
@@ -289,33 +291,6 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
           </p>
         )}
       </div>
-      <section className="topic-match-section" aria-label="Nối từ theo chủ đề">
-        <div className="section-heading">
-          <h2>Luyện theo chủ đề</h2>
-          <span className="muted">6 cặp · Luyện thêm không tăng bậc ôn</span>
-        </div>
-        <div className="topic-match-grid">
-          {topics.map((item) => (
-            <div className="panel topic-match-card" key={item.id}>
-              <h3>{item.title}</h3>
-              <button
-                className="button secondary"
-                id={`match-topic-${item.id}`}
-                aria-label={`Nối từ: ${item.title}`}
-                disabled={busy}
-                onClick={() => void practiceMatch(item.id)}
-              >
-                Nối từ <Icon name="arrow" size={16} />
-              </button>
-            </div>
-          ))}
-        </div>
-        {matchError && (
-          <p className="inline-error" role="alert">
-            {matchError}
-          </p>
-        )}
-      </section>
     </div>
   );
 }

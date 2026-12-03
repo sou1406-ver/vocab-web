@@ -50,6 +50,9 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   const resume = page.getByRole("link", { name: "Học tiếp", exact: true });
   await expect(resume).toHaveCount(1);
   await expect(resume).toHaveAttribute("href", "/books/toeic-600/lessons/2");
+  const topicArt = page.locator(".lessons-resume .illustration");
+  await expect(topicArt).toHaveAttribute("src", "/illustrations/topics/business.webp");
+  await expect.poll(() => topicArt.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(512);
   await expect(page.locator(".lessons-resume-meta")).toHaveText("3/12 từ · 1 từ đến hạn · khoảng 6 phút");
   await expect(page.locator(".lessons-next-words")).toHaveText(/^Tiếp theo: [^,]+, [^,]+, [^,]+$/);
   const current = page.locator('.lessons-entry[aria-current="step"]');
@@ -63,10 +66,13 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   await expect(rows.nth(2).locator(".lessons-entry-status")).toHaveText("12 từ");
 
   const office = page.getByRole("button", { name: /Văn phòng Office Issues 60\/60 từ$/ });
-  await expect(page.getByRole("link", { name: "Ôn lại Văn phòng bằng Nối từ" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Ôn lại Văn phòng", exact: true })).toHaveAttribute(
     "href",
-    "#match-topic-office",
+    "/books/toeic-600/lessons/6",
   );
+  await expect(page.locator(".lessons-topic-toggle[aria-expanded=true]")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /Nhân sự Personnel/ })).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("button", { name: /Du lịch Travel/ })).toHaveAttribute("aria-expanded", "false");
   await expect(office).toHaveAttribute("aria-expanded", "false");
   await office.press("Enter");
   await expect(office).toHaveAttribute("aria-expanded", "true");

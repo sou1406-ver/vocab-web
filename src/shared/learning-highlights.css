@@ -1,4 +1,98 @@
 @layer components {
+  :is(.lessons-index, .today-page, .progress-page) {
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  }
+
+  :is(.today-page, .progress-page) :is(h1, h2, h3) {
+    font-family: inherit;
+    font-weight: 600;
+  }
+
+  :is(.today-page, .progress-page) .page-heading h1 {
+    font-size: clamp(28px, 3vw, 36px);
+  }
+
+  :is(.lessons-number, .lessons-entry-status) {
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lessons-entry:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .lessons-entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lessons-entry {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 140px 94px;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--line);
+    border-inline-start: 2px solid transparent;
+  }
+
+  .lessons-entry[aria-current="step"] {
+    border-inline-start-color: var(--green);
+  }
+
+  .lessons-entry:hover {
+    background: var(--surface);
+  }
+
+  .lessons-entry-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 10px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .lessons-entry-title strong {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .lessons-entry[data-status="done"] strong {
+    color: var(--muted);
+  }
+
+  .lessons-entry[data-status="started"] strong,
+  .lessons-entry[aria-current="step"] strong {
+    font-weight: 700;
+  }
+
+  .lessons-entry-title > span {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .lessons-entry-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .lessons-entry-status > svg {
+    color: var(--green);
+  }
+
+  .lessons-entry-status[data-due] {
+    color: var(--amber);
+  }
+
   .illustration {
     flex-shrink: 0;
     object-fit: contain;
@@ -74,6 +168,35 @@
     margin-bottom: 22px;
   }
 
+  .progress-total {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  .progress-total > span {
+    white-space: nowrap;
+  }
+
+  .progress-total strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .exercise-unattempted {
+    margin-top: 8px;
+  }
+
+  .activity-calendar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    gap: 12px 24px;
+  }
+
+  .activity-calendar-chart {
+    --calendar-cell: clamp(8px, calc((100vw - 155px) / 12), 16px);
+    --calendar-gap: clamp(3px, 0.65vw, 8px);
+  }
+
   .activity-calendar [data-level="0"] {
     background: var(--line);
   }
@@ -91,22 +214,36 @@
   }
 
   .activity-calendar-body {
-    display: flex;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: end;
     gap: 8px;
-    margin-top: 12px;
   }
 
   .activity-calendar-weekdays,
   .activity-calendar-grid {
     display: grid;
-    grid-template-rows: repeat(7, 12px);
-    gap: 4px;
+    grid-template-rows: repeat(7, var(--calendar-cell));
+    gap: var(--calendar-gap);
+  }
+
+  .activity-calendar-months,
+  .activity-calendar-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .activity-calendar-months {
+    display: grid;
+    gap: var(--calendar-gap);
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 11px;
   }
 
   .activity-calendar-weekdays {
     color: var(--muted);
     font-size: 11px;
-    line-height: 12px;
+    line-height: var(--calendar-cell);
   }
 
   .activity-calendar-weekdays span:nth-child(2) {
@@ -121,7 +258,6 @@
 
   .activity-calendar-grid {
     grid-auto-flow: column;
-    grid-auto-columns: 12px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -132,9 +268,15 @@
     border-radius: 2px;
   }
 
+  .activity-calendar-grid li {
+    width: min(100%, var(--calendar-cell));
+    height: var(--calendar-cell);
+  }
+
   .activity-calendar-legend {
     display: flex;
     align-items: center;
+    justify-content: flex-end;
     gap: 4px;
     color: var(--muted);
     font-size: 12px;
@@ -212,5 +354,41 @@
     color: var(--ink);
     font-size: 12px;
     overflow-wrap: anywhere;
+  }
+}
+
+@layer responsive {
+  @media (max-width: 720px) {
+    .activity-calendar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lessons-entry {
+      grid-template-columns: 22px minmax(0, 1fr) max-content;
+      grid-template-areas: "number term term" ". translation status" ". dots status";
+      gap: 4px 8px;
+      padding-inline: 8px;
+    }
+
+    .lessons-number {
+      grid-area: number;
+    }
+    .lessons-entry-title {
+      display: contents;
+    }
+    .lessons-entry-title strong {
+      grid-area: term;
+      overflow-wrap: anywhere;
+    }
+    .lessons-entry-title > span {
+      grid-area: translation;
+      overflow-wrap: anywhere;
+    }
+    .lessons-entry > .lessons-dots {
+      grid-area: dots;
+    }
+    .lessons-entry-status {
+      grid-area: status;
+    }
   }
 }

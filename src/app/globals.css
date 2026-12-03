@@ -2,6 +2,9 @@
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "@fontsource-variable/noto-serif/index.css";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
 @import "../shared/styles.css";
 @import "../shared/learning-highlights.css";
 @import "../shared/v2-layout.css";

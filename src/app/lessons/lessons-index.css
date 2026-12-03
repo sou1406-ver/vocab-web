@@ -1,12 +1,4 @@
-@import "@fontsource/be-vietnam-pro/400.css";
-@import "@fontsource/be-vietnam-pro/600.css";
-@import "@fontsource/be-vietnam-pro/700.css";
-
 @layer components {
-  .lessons-index {
-    font-family: "Be Vietnam Pro", system-ui, sans-serif;
-  }
-
   .lessons-index :is(h1, h2, h3) {
     font-family: inherit;
     font-weight: 600;
@@ -175,13 +167,13 @@
   }
 
   .lessons-topic-heading {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 10px;
   }
 
   .lessons-topic-heading h2 {
-    flex: 1;
     min-width: 0;
   }
 
@@ -224,13 +216,20 @@
     font-weight: 400;
   }
 
-  .lessons-topic-review {
+  .lessons-topic-actions {
+    display: flex;
+    gap: 12px;
+  }
+
+  .lessons-topic-actions .text-link {
     display: inline-flex;
     align-items: center;
     gap: 4px;
     min-height: 44px;
+    min-width: 44px;
     font-size: 13px;
     white-space: nowrap;
+    cursor: pointer;
   }
 
   .lessons-topic-meter {
@@ -238,8 +237,6 @@
   }
 
   .lessons-topic-count,
-  .lessons-number,
-  .lessons-entry-status,
   .lessons-empty {
     color: var(--muted);
     font-size: 13px;
@@ -250,76 +247,6 @@
     display: block;
     height: 3px;
     background: color-mix(in srgb, var(--muted) 30%, var(--bg));
-  }
-
-  .lessons-entries {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .lessons-entry {
-    display: grid;
-    grid-template-columns: 28px minmax(0, 1fr) 140px 94px;
-    align-items: center;
-    gap: 12px;
-    min-height: 56px;
-    padding: 8px 12px;
-    border-bottom: 1px solid var(--line);
-    border-inline-start: 2px solid transparent;
-  }
-
-  .lessons-entry[aria-current="step"] {
-    border-inline-start-color: var(--green);
-  }
-
-  .lessons-entry:hover {
-    background: var(--surface);
-  }
-
-  .lessons-entry-title {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 10px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .lessons-entry-title strong {
-    font-size: 15px;
-    font-weight: 600;
-  }
-
-  .lessons-entry[data-status="done"] strong {
-    color: var(--muted);
-  }
-
-  .lessons-entry[data-status="started"] strong,
-  .lessons-entry[aria-current="step"] strong {
-    font-weight: 700;
-  }
-
-  .lessons-entry-title > span {
-    color: var(--muted);
-    font-size: 13px;
-  }
-
-  .lessons-entry-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 4px;
-    text-align: right;
-    white-space: nowrap;
-  }
-
-  .lessons-entry-status > svg {
-    color: var(--green);
-  }
-
-  .lessons-entry-status[data-due] {
-    color: var(--amber);
   }
 
   .lessons-empty {
@@ -340,6 +267,15 @@
       height: 56px;
     }
 
+    .lessons-resume:has(.illustration):not(.lessons-complete) {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+    }
+
+    .lessons-resume:has(.illustration) .button {
+      grid-column: 2;
+    }
+
     .lessons-resume .button {
       margin-inline-start: auto;
       font-size: 14px;
@@ -358,32 +294,9 @@
       gap: 6px;
     }
 
-    .lessons-entry {
-      grid-template-columns: 22px minmax(0, 1fr) max-content;
-      grid-template-areas: "number term term" ". translation status" ". dots status";
-      gap: 4px 8px;
-      padding-inline: 8px;
-    }
-
-    .lessons-number {
-      grid-area: number;
-    }
-    .lessons-entry-title {
-      display: contents;
-    }
-    .lessons-entry-title strong {
-      grid-area: term;
-      overflow-wrap: anywhere;
-    }
-    .lessons-entry-title > span {
-      grid-area: translation;
-      overflow-wrap: anywhere;
-    }
-    .lessons-entry > .lessons-dots {
-      grid-area: dots;
-    }
-    .lessons-entry-status {
-      grid-area: status;
+    .lessons-topic-heading:has(.lessons-topic-review) .lessons-topic-actions {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
     }
   }
 }

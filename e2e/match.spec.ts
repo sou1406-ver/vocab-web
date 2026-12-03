@@ -142,12 +142,12 @@ test("each pair saves its own score across wrong attempts, reload and two tabs w
 
 test("topic filtering, keyboard controls and dark Match remain accessible", async ({ page }, testInfo) => {
   await page.goto("/lessons");
-  const topics = page.getByRole("region", { name: "Nối từ theo chủ đề", exact: true });
-  await expect(page.locator(".lessons-entry").first()).toBeInViewport();
-  await expect(topics.getByRole("heading", { name: "Luyện theo chủ đề", exact: true })).toHaveCount(1);
-  const lessonBounds = await page.locator(".lessons-topics").boundingBox();
-  const practiceBounds = await topics.boundingBox();
-  expect(practiceBounds!.y).toBeGreaterThanOrEqual(lessonBounds!.y + lessonBounds!.height);
+  const topics = page.locator(".lessons-topics");
+  await expect(page.locator(".lessons-entry").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Luyện theo chủ đề", exact: true })).toHaveCount(0);
+  await expect(topics.locator(".lessons-topic-heading").getByRole("button", { name: /^Nối từ:/ })).toHaveCount(
+    catalog.topics.length,
+  );
   await page.screenshot({ path: testInfo.outputPath("lessons-first.png") });
   await expect(topics.getByRole("button", { name: /^Nối từ:/ })).toHaveCount(catalog.topics.length);
   await page.getByRole("combobox", { name: "Chủ đề", exact: true }).selectOption(topic.id);
