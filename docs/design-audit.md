@@ -24,3 +24,13 @@ Mốc khảo sát: `5b200d6`, sau nền tảng, palette và ba màn chính. Danh
 - `/prototype/hanh-trinh` cùng ảnh/palette riêng nằm ngoài phạm vi thay giao diện.
 - Admin thực sự cần claim reviewer: ảnh route khi chưa đăng nhập chỉ chứng minh trang chặn quyền. Công cụ bên trong được soát code; không thêm đường tắt quyền vào ứng dụng để chụp ảnh.
 - Kết quả và ảnh sau được ghi khi hoàn tất các màn; không đánh dấu đạt chỉ dựa trên việc đã sửa CSS.
+
+## Kết quả phần 4
+
+- Đã sửa từng màn trong bảng bằng commit riêng; giữ logo cam và prototype.
+- Ảnh sau: `outputs/redesign/part-4`, đủ light/dark × 1440/390px. Đã xem ảnh thư viện, gốc từ, kiến thức, cài đặt và cảnh giới; sửa thêm viền tối quá sáng và vị trí nhãn cảnh giới từ ảnh.
+- Typecheck, lint, Prettier và production build webpack pass; fingerprint vẫn `6beb23bf2d67`.
+- 38 unit test liên quan màn và dữ liệu pass; 16 test ô chữ/phím tắt pass.
+- E2E các màn: 55 pass, 3 bỏ qua theo thiết bị ở lượt đầu; 4 lỗi đã sửa, nhóm 14 ca chạy lại có 12 pass / 2 bỏ qua. Lượt kiểm tra palette/axe cuối có 4/4 pass trên Chromium.
+- Log CI người dùng gửi trùng hai lỗi drawer mobile. Đã dùng selector drawer, chờ drawer vào vị trí trước khi bấm và tắt chuyển động Vaul khi yêu cầu giảm chuyển động. Hai ca flaky được sửa bằng chờ hoàn tất lưu trước phím H và khôi phục caret trong layout effect thay vì frame kế tiếp. Chạy 3 spec liên quan lặp 3 lần trên Chromium: **54/54 pass, không retry**.
+- Admin bên trong vẫn chỉ được soát code do chưa có phiên reviewer; không thay quyền hoặc Firestore rules để kiểm chứng.
