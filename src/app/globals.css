@@ -8,6 +8,7 @@
 @import "../shared/v2-layout.css";
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
+@import "../shared/task-layout.css";
 
 @source ".";
 @source "../components";

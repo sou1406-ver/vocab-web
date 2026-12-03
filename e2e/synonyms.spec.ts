@@ -84,7 +84,7 @@ test("word relations label antonyms explicitly, save direction and retain the qu
   await page.reload();
   await expect(page.locator(".question-prompt .small-label")).toHaveText("TRÁI NGHĨA");
   await option(page, questions[ant].answer).click();
-  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(page.getByText("Đúng")).toBeVisible();
   expect((await readSnapshot(page)).events.at(-1)).toMatchObject({ direction: "antonym", correct: true });
 });
 test("context underlines the single original word and never replaces it with a synonym", async ({ page }, testInfo) => {
@@ -111,7 +111,7 @@ test("context underlines the single original word and never replaces it with a s
   await page.reload();
   await expect(page.locator(".answer-option")).toHaveText(labels);
   await option(page, q.answer).click();
-  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(page.getByText("Đúng")).toBeVisible();
   await expect(page.locator(".feedback-example")).toHaveText(q.prompt);
   const answered = await readSnapshot(page);
   expect(answered.events.at(-1)).toMatchObject({

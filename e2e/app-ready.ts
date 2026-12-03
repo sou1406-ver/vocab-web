@@ -34,12 +34,20 @@ export async function waitForVisualReady(page: Page) {
 }
 
 export async function toggleTheme(page: Page) {
+  const current = new URL(page.url());
+  const returnTo = current.pathname === "/study" ? current.pathname + current.search : null;
+  if (returnTo) await page.goto("/settings");
   const root = page.locator("html");
   await expect(root).toHaveAttribute("data-theme", /^(light|dark)$/);
   const next = (await root.getAttribute("data-theme")) === "dark" ? "light" : "dark";
   await page.getByRole("button", { name: "Đổi giao diện sáng tối", exact: true }).click();
   await expect(root).toHaveAttribute("data-theme", next);
   await waitForVisualReady(page);
+  if (returnTo) {
+    await waitForSaved(page);
+    await page.goto(returnTo);
+    await waitForVisualReady(page);
+  }
 }
 
 export async function setTheme(page: Page, theme: "light" | "dark") {

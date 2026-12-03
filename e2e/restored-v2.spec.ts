@@ -23,8 +23,8 @@ test("brand kit logo follows theme and viewport, with matching app icons", async
   await page.screenshot({ path: `test-results/vocab-logo-${testInfo.project.name}.png` });
   await toggleTheme(page);
   await expect(logo).toHaveAttribute("src", "/brand/logo-dark.svg");
-  await expect(page.locator('nav[aria-label="Điều hướng chính"] a[href="/library"] svg circle')).toHaveAttribute(
-    "fill",
+  await expect(page.locator('nav[aria-label="Điều hướng chính"] a[href="/library"] svg')).toHaveAttribute(
+    "stroke",
     "currentColor",
   );
   await page.screenshot({ path: `test-results/vocab-logo-dark-${testInfo.project.name}.png` });
@@ -38,19 +38,15 @@ test("brand kit logo follows theme and viewport, with matching app icons", async
   expect(box?.height).toBe(48);
 });
 
-test("Today keeps its daily goal inside a compact responsive hero", async ({ page }, testInfo) => {
+test("Today shows one primary action and three plain status lines", async ({ page }, testInfo) => {
   for (const width of [1440, 1024]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Hôm nay, học một chút." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
     await expect(page.locator(".goal-panel, .hero-art, .sidebar-note")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Bắt đầu học", exact: true })).toHaveCount(1);
-    const hero = (await page.locator(".today-hero").boundingBox())!;
-    const goal = (await page.locator(".goal-circle").boundingBox())!;
-    expect(hero.height).toBeLessThan(360);
-    expect(goal.x).toBeGreaterThanOrEqual(hero.x);
-    expect(goal.x + goal.width).toBeLessThanOrEqual(hero.x + hero.width);
-    expect(goal.y + goal.height).toBeLessThanOrEqual(hero.y + hero.height);
+    await expect(page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true })).toHaveCount(1);
+    await expect(page.locator(".today-lines p")).toHaveCount(3);
+    await expect(page.locator(".today-hero, .goal-circle")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width === 1440) await page.screenshot({ path: testInfo.outputPath("today-compact.png") });
   }

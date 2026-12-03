@@ -3,7 +3,7 @@ import { waitForVisualReady } from "./app-ready";
 
 test("Vietnamese headings use the bundled font and supporting text stays readable", async ({ page }) => {
   await page.goto("/progress");
-  const heading = page.getByRole("heading", { name: "Mỗi chút đều có giá trị." });
+  const heading = page.locator("main h1");
   await expect(heading).toBeVisible();
   await waitForVisualReady(page);
   const styles = await page.evaluate(() => {
@@ -14,18 +14,15 @@ test("Vietnamese headings use the bundled font and supporting text stays readabl
       label: parseFloat(css(".page-subtitle").fontSize),
     };
   });
-  expect(styles.font).toContain("Noto Serif");
+  expect(styles.font).toContain("Be Vietnam Pro");
   expect(styles.body).toBeGreaterThanOrEqual(16);
   expect(styles.label).toBeGreaterThanOrEqual(14);
   await page.goto("/lessons");
   await waitForVisualReady(page);
-  expect(
-    await page.locator(".page-heading .eyebrow").evaluate((node) => parseFloat(getComputedStyle(node).letterSpacing)),
-  ).toBeLessThanOrEqual(0.5);
+  await expect(page.locator(".eyebrow")).toHaveCount(0);
+  await expect(page.locator("main h1")).toHaveCSS("font-size", "28px");
   await page.goto("/");
   await waitForVisualReady(page);
-  expect(
-    await page.locator(".hero-label").evaluate((node) => parseFloat(getComputedStyle(node).letterSpacing)),
-  ).toBeLessThanOrEqual(0.5);
+  await expect(page.locator(".hero-label")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

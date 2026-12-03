@@ -14,7 +14,7 @@ async function openMenu(page: Page) {
 
 async function startRecall(page: Page) {
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
+  await page.getByRole("button", { name: /^Bắt đầu \(\d+ từ\)$/, exact: true }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
@@ -121,7 +121,7 @@ test("pronunciation stays silent until the confirmed cue has saved", async ({ pa
   const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
   await input.fill(question.answer as string);
   await input.press("Enter");
-  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
+  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
   expect((await readSnapshot(page)).events.at(-1)).toMatchObject({
     correct: false,
     assisted: true,
@@ -175,7 +175,7 @@ test("elimination confirms first, keeps two wrong choices disabled across reload
   await expect(options.nth(correctIndex)).toBeEnabled();
   expect((await readSnapshot(page)).events).toEqual([]);
   await options.nth(correctIndex).click();
-  await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
+  await expect(page.getByText("Có hỗ trợ")).toBeVisible();
   const answered = await readSnapshot(page);
   expect(answered.events.at(-1)).toMatchObject({
     correct: false,

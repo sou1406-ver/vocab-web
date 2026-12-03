@@ -191,12 +191,6 @@
     border: 1px solid var(--line);
     border-radius: 6px;
   }
-  html:not([data-interface="prototype"]) .brand-logo img {
-    filter: grayscale(1) brightness(0);
-  }
-  html[data-theme="dark"]:not([data-interface="prototype"]) .brand-logo img {
-    filter: grayscale(1) brightness(0) invert(1);
-  }
   input,
   select,
   textarea,

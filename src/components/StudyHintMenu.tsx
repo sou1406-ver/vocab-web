@@ -85,6 +85,7 @@ export function StudyHintMenu({
         type="button"
         ref={trigger}
         className="text-link study-hint-trigger"
+        aria-keyshortcuts="H"
         aria-expanded={open}
         aria-controls={open ? id : undefined}
         aria-disabled={busy || undefined}

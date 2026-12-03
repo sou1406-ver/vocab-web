@@ -88,8 +88,18 @@ export function StudySession() {
       if (breakthrough !== null) return;
       if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
       if (document.querySelector("[role='dialog'], [data-study-hint-open]")) return;
+      if (event.key === "Escape" && !sandbox) {
+        event.preventDefault();
+        router.push("/");
+        return;
+      }
+      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (event.key.toLowerCase() === "h" && session?.phase === "question") {
+        event.preventDefault();
+        document.querySelector<HTMLButtonElement>(".study-page .study-hint-trigger")?.click();
+        return;
+      }
       const current = session?.questions[session.index];
       if (!session || !current || busy) return;
       const listening = current.kind === "listen-choice" || current.kind === "listen-type";
@@ -108,7 +118,7 @@ export function StudySession() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, busy, voices.length, advance, answer, breakthrough]);
+  }, [session, busy, voices.length, advance, answer, breakthrough, router, sandbox]);
   if (!session)
     return (
       <div className="page">
@@ -369,10 +379,9 @@ export function StudySession() {
   };
   return (
     <div className="page study-page">
-      <StudyCultivation count={learnedCount} />
       <div className="study-top">
-        <Link className="back-link" href="/">
-          ← Tạm dừng
+        <Link className="back-link" href="/" aria-keyshortcuts="Escape">
+          <Icon name="close" size={20} /> Thoát
         </Link>
         <span>
           <Icon name="book" size={16} />
@@ -387,26 +396,7 @@ export function StudySession() {
         label="Tiến độ lượt học"
       />
       <div className="study-heading">
-        <p className="eyebrow">
-          {session.mode === "learn"
-            ? "HỌC MỘT TỪ, HIỂU MỘT CHÚT"
-            : session.mode === "review"
-              ? "GẶP LẠI ĐỂ NHỚ LÂU"
-              : "THÊM MỘT LẦN LUYỆN"}
-          {reviewSkill && (
-            <span
-              className="skill-tag"
-              data-skill={reviewSkill}
-              title={
-                reviewSkill === "recognition"
-                  ? "Câu này ôn kỹ năng nhận ra từ (chọn đáp án)."
-                  : "Câu này ôn kỹ năng tự nhớ ra từ (gõ đáp án)."
-              }
-            >
-              {skillLabels[reviewSkill]}
-            </span>
-          )}
-        </p>
+        {reviewSkill && <p className="study-skill">{skillLabels[reviewSkill]}</p>}
         <h1 tabIndex={-1}>
           {session.phase === "learn"
             ? question.senseCheck?.role === "repair"
@@ -631,18 +621,12 @@ export function StudySession() {
               >
                 <div className="feedback-title">
                   <StatusMark status={feedback.correct ? "done" : "failed"} size={22} decorative />
-                  <b>
-                    {feedback.correct
-                      ? "Chính xác. Bạn nhớ rồi!"
-                      : feedback.assisted
-                        ? "Gặp lại thêm một lần nhé."
-                        : "Chưa đúng, cùng xem lại nhé."}
-                  </b>
+                  <b>{feedback.correct ? "Đúng" : feedback.assisted ? "Có hỗ trợ" : "Chưa đúng"}</b>
+                  <span>
+                    Đáp án: <strong lang={question.kind === "meaning" ? "vi" : "en"}>{answerText}</strong>
+                    <Speak text={question.kind === "meaning" ? word.text : answerText} />
+                  </span>
                 </div>
-                <p>
-                  Đáp án: <strong lang={question.kind === "meaning" ? "vi" : "en"}>{answerText}</strong>
-                  <Speak text={question.kind === "meaning" ? word.text : answerText} />
-                </p>
                 {question.kind !== "build" && (
                   <p className="feedback-example" lang="en">
                     {question.kind === "synonym-context"

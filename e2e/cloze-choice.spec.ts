@@ -38,7 +38,7 @@ test("authored word form loads per lesson, retries failures and resumes without 
     .locator(".answer-option")
     .filter({ hasText: /agreement$/ })
     .click();
-  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(page.getByText("Đúng")).toBeVisible();
   const event = await page.evaluate(
     () =>
       new Promise<Record<string, unknown>>((resolve, reject) => {
@@ -63,12 +63,12 @@ test("authored word form loads per lesson, retries failures and resumes without 
   expect(event.sourceVersion).toBe(manifest.lessons.find((item) => item.lessonId === 1)!.version);
   await waitForSaved(page);
   await page.reload();
-  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(page.getByText("Đúng")).toBeVisible();
   expect(requests).toBe(2);
   const other = await context.newPage();
   await waitForSaved(page);
   await other.goto("/study");
-  await expect(other.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(other.getByText("Đúng")).toBeVisible();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
   await expect(other.locator(".answer-option")).toHaveCount(4);
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
@@ -92,7 +92,7 @@ test("non-family Part 5 stays cloze-choice with the matching event label", async
   await expect(page.locator(".question-prompt p")).toHaveText(question.prompt);
   const options = page.locator(".answer-option");
   await options.filter({ hasText: optionText(question.answer) }).click();
-  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(page.getByText("Đúng")).toBeVisible();
 });
 
 test("catalog cloze answers vary in position and keep their saved order after reload", async ({ page }) => {
@@ -154,5 +154,5 @@ test("catalog cloze answers vary in position and keep their saved order after re
   await page.reload();
   await expect(options).toHaveText(questions[0].options.map(optionText));
   await options.filter({ hasText: optionText(questions[0].answer) }).click();
-  await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
+  await expect(page.getByText("Đúng")).toBeVisible();
 });
