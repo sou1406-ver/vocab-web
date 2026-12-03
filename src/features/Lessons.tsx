@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { activeBook, bookById, books } from "../data/catalog";
@@ -16,13 +16,26 @@ import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
 import { contextQuestions, passageFor } from "../data/passages";
+import { lessonOverview } from "../domain/lesson-overview";
+import { WordDots, WordPreview } from "../components/WordDots";
 
 export default function Lessons({ bookId, lessonId: id }: { bookId?: string; lessonId?: string }) {
-  const { data, start, startExercises, busy, change } = useApp();
+  const { data, start, startExercises, busy, change, clock } = useApp();
   const statusBadge = useStatusBadge();
   // Lesson pages name their book in the URL; the list follows the learner's active book.
   const book = bookById(bookId) ?? activeBook(data.settings);
   const catalog = book.catalog;
+  const lessonStats = useMemo(
+    () =>
+      id
+        ? []
+        : lessonOverview(
+            catalog,
+            { progress: data.progress, events: data.events, settings: data.settings },
+            clock || Date.now(),
+          ),
+    [id, catalog, catalog.version, data.progress, data.events, data.settings, clock],
+  );
   const voices = useEnglishVoices();
   const [listeningError, setListeningError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -373,11 +386,6 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       </div>
     );
   }
-  const visible = catalog.lessons;
-  const lessonStats = visible.map((lesson) => {
-    const words = catalog.words.filter((w) => w.lesson === lesson.id);
-    return { lesson, total: words.length, learned: words.filter((w) => data.progress[w.id]?.tested).length };
-  });
   // The lesson to continue: the first one already started but unfinished, else the first not yet started.
   const nextLessonId = (
     lessonStats.find((item) => item.learned > 0 && item.learned < item.total) ??
@@ -411,7 +419,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     }
   };
   const learnedTotal = lessonStats.reduce((sum, stat) => sum + stat.learned, 0);
-  const nextLesson = catalog.lessons.find((item) => item.id === nextLessonId);
+  const next = lessonStats.find((item) => item.lesson.id === nextLessonId);
   return (
     <div className="page lessons-list-page">
       <div className="lessons-heading">
@@ -438,12 +446,21 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
           </select>
         </label>
       )}
-      {nextLesson && (
+      {next && (
         <div className="lessons-continue">
-          <p>
-            Tiếp tục: {String(nextLesson.id).padStart(2, "0")} · <span lang="en">{nextLesson.title}</span>
-          </p>
-          <Link className="button primary" href={active ? "/study" : `/books/${book.id}/lessons/${nextLesson.id}`}>
+          <div className="lessons-continue-content">
+            <h2>
+              Tiếp tục: {String(next.lesson.id).padStart(2, "0")} · <span lang="en">{next.lesson.title}</span>
+            </h2>
+            <div className="lessons-continue-progress">
+              <WordDots dots={next.dots} learned={next.learned} due={next.due} />
+              <span className="muted">
+                {next.learned}/{next.total} từ
+              </span>
+            </div>
+            <WordPreview words={next.words} mobileWords={4} />
+          </div>
+          <Link className="button primary" href={active ? "/study" : `/books/${book.id}/lessons/${next.lesson.id}`}>
             Học tiếp
           </Link>
         </div>
@@ -452,40 +469,50 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
         <section className="lesson-topic" aria-labelledby={`topic-${group.topic.id}`} key={group.topic.id}>
           <div className="lesson-list-heading">
             <h2 id={`topic-${group.topic.id}`}>{group.topic.title}</h2>
+            <span
+              className="topic-segments"
+              role="img"
+              aria-label={group.lessons
+                .map((item) => `Bài ${item.lesson.id}: ${item.learned}/${item.total} từ`)
+                .join(", ")}
+            >
+              {group.lessons.map((item) => (
+                <span
+                  className="topic-segment"
+                  key={item.lesson.id}
+                  data-state={item.learned === item.total ? "complete" : item.learned ? "started" : "new"}
+                >
+                  <span style={{ width: `${item.total ? (item.learned / item.total) * 100 : 0}%` }} />
+                </span>
+              ))}
+            </span>
             <span className="muted">
               {group.learned}/{group.total}
             </span>
           </div>
           <ul className="lesson-rows">
-            {group.lessons.map(({ lesson: l, learned, total }) => (
+            {group.lessons.map(({ lesson: l, learned, total, due, dots, words }) => (
               <li key={l.id}>
-                <Link className="lesson-row" href={`/books/${book.id}/lessons/${l.id}`}>
+                <Link
+                  className="lesson-row"
+                  data-current={l.id === nextLessonId || undefined}
+                  href={`/books/${book.id}/lessons/${l.id}`}
+                >
                   <span className="lesson-index">{String(l.id).padStart(2, "0")}</span>
-                  <span className="lesson-title" lang="en">
-                    {l.title}
+                  <span className="lesson-copy">
+                    <span className="lesson-names">
+                      <span className="lesson-title" lang="en">
+                        {l.title}
+                      </span>
+                      <span className="lesson-translation">{l.translation}</span>
+                    </span>
+                    <WordPreview words={words} />
                   </span>
-                  <span className="lesson-translation">{l.translation}</span>
                   <span className="lesson-row-progress">
-                    {learned === total ? (
-                      <>
-                        <Icon name="check" size={16} />
-                        <span>
-                          {learned}/{total}
-                        </span>
-                      </>
-                    ) : learned ? (
-                      <>
-                        <ProgressBar
-                          value={(learned / total) * 100}
-                          label={`Bài ${l.id}: ${learned} trên ${total} từ`}
-                        />
-                        <span>
-                          {learned}/{total}
-                        </span>
-                      </>
-                    ) : (
-                      <span>{total} từ</span>
-                    )}
+                    <WordDots dots={dots} learned={learned} due={due} />
+                    <span>
+                      {learned}/{total}
+                    </span>
                   </span>
                 </Link>
               </li>
