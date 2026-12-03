@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AppProvider } from "../state/provider";
 import { Shell } from "./Shell";
 import { ServiceWorker } from "./ServiceWorker";
+import { illustrationPath } from "./illustrations.server";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <AppProvider>
           <Shell>{children}</Shell>
         </AppProvider>
-        <ServiceWorker />
+        <ServiceWorker hasOfflineArt={Boolean(illustrationPath("states", "offline"))} />
       </body>
     </html>
   );

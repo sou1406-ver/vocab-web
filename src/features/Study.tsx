@@ -1,4 +1,6 @@
 "use client";
+
+import { Illustration } from "../components/Illustration";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -41,15 +43,15 @@ import { isContextQuestion, scoredAnswer } from "../domain/context";
 
 const isCatalogWord = (id: string) => Boolean(bookOfWord(id));
 
-export default function Study() {
+export default function Study({ reviewDoneArt }: { reviewDoneArt?: string }) {
   return (
     <GuestStudyNotice>
-      <StudySession />
+      <StudySession reviewDoneArt={reviewDoneArt} />
     </GuestStudyNotice>
   );
 }
 
-export function StudySession() {
+export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
   const { data, busy, advance, answer, finish, start, startExercises, saveHint, breakthrough, dismissBreakthrough } =
     useApp();
   const store = useAppStore();
@@ -211,9 +213,13 @@ export function StudySession() {
     return (
       <div className="page result-page">
         <StudyCultivation count={learnedCount} />
-        <div className="result-symbol">
-          <Icon name="leaf" size={35} />
-        </div>
+        {session.mode === "review" && reviewDoneArt ? (
+          <Illustration src={reviewDoneArt} size={88} alt="Minh họa hoàn thành lượt ôn" />
+        ) : (
+          <div className="result-symbol">
+            <Icon name="leaf" size={35} />
+          </div>
+        )}
         <h1 tabIndex={-1}>
           Một lượt học, thêm vững vàng<span className="heading-dot">.</span>
         </h1>

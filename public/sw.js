@@ -10,6 +10,7 @@
 const VERSION = new URL(self.location.href).searchParams.get("v") || "dev";
 const PAGES = `vocab-pages-${VERSION}`;
 const ASSETS = `vocab-assets-${VERSION}`;
+const OFFLINE_ART = "/illustrations/states/offline.webp";
 const CORE_ROUTES = ["/", "/lessons", "/library", "/study", "/progress", "/settings", "/leaderboard"];
 const STATIC_ASSET = /\/_next\/static\/[^"'\s)\\]+/g;
 // Lesson pages are listed by the app itself (it knows the catalog); only these paths are accepted.
@@ -60,6 +61,16 @@ async function cacheRoots() {
 
 self.addEventListener("message", (event) => {
   const { type, urls } = event.data || {};
+  if (type === "cache-offline-art") {
+    return event.waitUntil(
+      caches
+        .open(ASSETS)
+        .then(async (cache) => {
+          if (!(await cache.match(OFFLINE_ART))) await cache.add(OFFLINE_ART);
+        })
+        .catch(() => undefined),
+    );
+  }
   if (type === "cache-roots") return event.waitUntil(cacheRoots());
   if (type !== "cache-lessons" || !Array.isArray(urls)) return;
   const routes = urls.filter((url) => typeof url === "string" && LESSON_PATH.test(url)).slice(0, 500);
@@ -85,16 +96,18 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-const offlinePage = () =>
-  new Response(
+async function offlinePage() {
+  const art = await (await caches.open(ASSETS)).match(OFFLINE_ART);
+  return new Response(
     `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đang offline · Vocab Learn</title>
 <style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#e9eee4;color:#242e29}
-main{max-width:420px;padding:32px;text-align:center}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:12px;background:#2f7357;color:#fff;text-decoration:none;font-weight:600}
+main{max-width:420px;padding:32px;text-align:center}img{width:88px;height:88px;object-fit:contain}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:12px;background:#2f7357;color:#fff;text-decoration:none;font-weight:600}
 @media (prefers-color-scheme:dark){body{background:#0b110e;color:#f4f6ef}a{background:#6cc790;color:#0e1512}}</style></head>
-<body><main><h1>Bạn đang offline</h1><p>Trang này chưa được lưu trên máy. Tiến độ học vẫn an toàn và sẽ đồng bộ khi có mạng.</p><a href="/">Về Hôm nay</a></main></body></html>`,
+<body><main>${art ? `<img src="${OFFLINE_ART}" alt="Minh họa khi mất kết nối mạng" width="88" height="88">` : ""}<h1>Bạn đang offline</h1><p>Trang này chưa được lưu trên máy. Tiến độ học vẫn an toàn và sẽ đồng bộ khi có mạng.</p><a href="/">Về Hôm nay</a></main></body></html>`,
     { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
   );
+}
 
 async function networkFirst(request, cacheName, fallback) {
   const cache = await caches.open(cacheName);

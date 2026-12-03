@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { library } from "../data/catalog";
 
 // Registers the offline cache in production builds only; development unregisters it so stale caches never hide edits.
-export function ServiceWorker() {
+export function ServiceWorker({ hasOfflineArt }: { hasOfflineArt: boolean }) {
   useEffect(() => {
     if (!("serviceWorker" in navigator)) return;
     if (process.env.NODE_ENV !== "production") {
@@ -19,6 +19,7 @@ export function ServiceWorker() {
       .register(`/sw.js?v=${version}`, { scope: "/" })
       .then(() => navigator.serviceWorker.ready)
       .then((registration) => {
+        if (hasOfflineArt) registration.active?.postMessage({ type: "cache-offline-art" });
         // Lesson pages render their list on the client, so the app hands the worker their URLs once the page is idle.
         const urls = library.books.flatMap((book) =>
           book.catalog.lessons.map((lesson) => `/books/${book.id}/lessons/${lesson.id}`),
@@ -29,6 +30,6 @@ export function ServiceWorker() {
         /* Offline caching is optional; the app keeps working online without it. */
       });
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [hasOfflineArt]);
   return null;
 }
