@@ -11,7 +11,7 @@ test("Vietnamese headings use the bundled font and supporting text stays readabl
     return {
       font: css("main h1").fontFamily,
       body: parseFloat(css("body").fontSize),
-      label: parseFloat(css(".page-subtitle").fontSize),
+      label: parseFloat(css(".cultivation-card .muted").fontSize),
     };
   });
   expect(styles.font).toContain("Be Vietnam Pro");

@@ -1,0 +1,56 @@
+@layer components {
+  .progress-page .panel {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 24px 0;
+    margin-bottom: 16px;
+  }
+  .progress-summary {
+    margin: 24px 0;
+  }
+  .progress-summary > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .progress-summary dt {
+    color: var(--muted);
+  }
+  .progress-summary dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+  .progress-page .progress-columns {
+    display: block;
+  }
+  .progress-page .exercise-results-grid {
+    display: block;
+  }
+  .progress-page .exercise-result-card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .progress-page .skills-grid {
+    gap: 24px;
+  }
+  .progress-page .skill-card {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+  .progress-page .skill-gaps {
+    padding-top: 24px;
+  }
+  .progress-page .compact-word-list button {
+    background: transparent;
+    border-radius: 0;
+  }
+}
