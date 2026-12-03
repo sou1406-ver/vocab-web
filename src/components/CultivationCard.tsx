@@ -24,13 +24,12 @@ export function CultivationCard({
         decorative
       />
       <div className="cultivation-card-copy">
-        <p className="eyebrow">HÀNH TRÌNH TU LUYỆN</p>
         <h2 id="cultivation-title">{realm.name}</h2>
         <p>
           <strong>
             {count}/{total}
           </strong>{" "}
-          đã ghi nhớ
+          từ đã học qua kiểm tra
         </p>
         <div className="cultivation-meter">
           <ProgressBar value={realm.progress} label={`Tiến tới cảnh giới tiếp theo: ${Math.round(realm.progress)}%`} />

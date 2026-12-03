@@ -10,9 +10,11 @@ import { planReviews, replaySkills } from "../domain/skills";
 import { shuffleSeeded } from "../domain/random";
 import { learningStreak } from "../domain/streak";
 import { CultivationCard } from "../components/CultivationCard";
-import { Icon, ProgressBar, toneClass } from "../shared/ui";
+import { LessonEntry } from "../components/LessonEntry";
+import { Icon } from "../shared/ui";
 import { mergeReviewGroups, needsLearning, studyWords } from "../domain/lexicon";
 import { DailyWord } from "./DailyWord";
+import { getLessonOverview } from "./lessons-overview";
 
 export function Today() {
   const { data, start, startReview, busy, ready, profileKey, clock } = useApp();
@@ -41,12 +43,17 @@ export function Today() {
   const dailyDueIds = due.map(({ wordId }) => wordGroups.get(wordId) ?? wordId);
   const introduced = introducedToday(data, at);
   const remaining = Math.max(0, data.settings.dailyNew - introduced);
-  const active = data.session && data.session.phase !== "complete";
+  const active = data.session?.phase === "complete" ? null : data.session;
   const lesson =
     catalog.lessons.find((item) =>
       catalog.words.some((word) => word.lesson === item.id && needsLearning(word, data)),
     ) ?? catalog.lessons[0];
   const nextWords = catalog.words.filter((word) => word.lesson === lesson.id && needsLearning(word, data)).slice(0, 5);
+  const lessonOverview = useMemo(
+    () => getLessonOverview(catalog, data.progress, data.events, data.settings.timezone, clock),
+    [catalog, data.progress, data.events, data.settings.timezone, clock],
+  );
+  const nextLessonIndex = lessonOverview.findIndex((item) => item.lesson.id === lesson.id);
   const dailyGoal = Math.min(100, (introduced / data.settings.dailyNew) * 100);
   const streak = learningStreak(data.events, at);
   const studiedToday = data.events.some((event) => Number.isFinite(event.at) && dayKey(event.at) === dayKey(at));
@@ -69,25 +76,11 @@ export function Today() {
   return (
     <div className="page today-page">
       <div className="page-heading">
-        <div>
-          <p className="eyebrow">MỖI NGÀY MỘT CHÚT</p>
-          <h1 tabIndex={-1}>
-            Hôm nay, học một chút<span className="heading-dot">.</span>
-          </h1>
-          <p className="page-subtitle">
-            {data.settings.name ? `${data.settings.name}, cùng` : "Cùng"} dành vài phút cho vốn từ của bạn nhé.
-          </p>
-        </div>
-        <span className="edition-label">
-          <Icon name="book" size={16} /> {book.shortTitle.toUpperCase()}
-        </span>
+        <h1 tabIndex={-1}>Hôm nay</h1>
       </div>
       <section className="study-hero today-hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <span className="hero-label">
-            <span /> {active ? "TIẾP NỐI NHỊP HỌC" : "VIỆC HỌC HÔM NAY"}
-          </span>
-          <h2 id="hero-title">{active ? "Tiếp nối hành trình." : "Thêm một bước tiến."}</h2>
+          <h2 id="hero-title">{active ? "Lượt học đang làm" : "Lượt học hôm nay"}</h2>
           <p className="today-workload">
             {remaining} từ mới
             {due.length > 0 && (
@@ -101,13 +94,11 @@ export function Today() {
             {active ? "Tiếp tục học" : "Bắt đầu học"}
             <Icon name="arrow" />
           </button>
-          <p className="hero-footnote">
-            {active
-              ? `${data.session!.title} · Bạn đã làm ${data.session!.index} / ${data.session!.questions.length} câu.`
-              : introduced >= data.settings.dailyNew
-                ? "Đã đạt mục tiêu hôm nay. Bạn vẫn có thể học thêm."
-                : "Một lượt ngắn · Lưu sau mỗi câu"}
-          </p>
+          {active && (
+            <p className="hero-footnote">
+              {active.title} · Bạn đã làm {active.index}/{active.questions.length} câu.
+            </p>
+          )}
         </div>
         <div className="today-daily-goal">
           <div
@@ -142,7 +133,6 @@ export function Today() {
         <CultivationCard />
         <section className="panel streak-card" aria-labelledby="streak-title">
           <Flame className="streak-icon" size={28} aria-hidden="true" />
-          <p className="eyebrow">ĐỀU ĐẶN MỖI NGÀY</p>
           <h2 id="streak-title">
             <span className="today-streak-count">{streak}</span> ngày liên tiếp
           </h2>
@@ -157,43 +147,16 @@ export function Today() {
       </div>
       <section className="panel learning-panel">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">TỪNG BƯỚC VỮNG VÀNG</p>
-            <h2>Tiếp tục hành trình</h2>
-          </div>
+          <h2>Tiếp tục hành trình</h2>
           <Link className="text-link" href="/lessons">
             Tất cả bài học <Icon name="arrow" size={17} />
           </Link>
         </div>
-        <div className="lesson-preview-list">
-          {catalog.lessons.slice(Math.max(0, lesson.id - 1), Math.max(0, lesson.id - 1) + 3).map((l, i) => {
-            const words = catalog.words.filter((w) => w.lesson === l.id);
-            const count = words.filter((w) => data.progress[w.id]?.tested).length;
-            return (
-              <Link className="lesson-preview" href={`/books/${book.id}/lessons/${l.id}`} key={l.id}>
-                <span
-                  className={`lesson-number ${toneClass(catalog.topics.findIndex((t) => t.id === l.topicId))} ${i === 0 ? "current" : ""}`}
-                >
-                  {String(l.id).padStart(2, "0")}
-                </span>
-                <div className="lesson-preview-body">
-                  <h3>{l.title}</h3>
-                  <span>
-                    {l.translation} <span className="dot-separator">·</span> {words.length} từ
-                  </span>
-                  <ProgressBar
-                    value={(count / words.length) * 100}
-                    label={`Bài ${l.id}: ${count} trên ${words.length} từ`}
-                  />
-                </div>
-                <span className="lesson-state">
-                  {count ? `${count}/${words.length}` : i === 0 ? "Học tiếp" : "Khám phá"}
-                </span>
-                <Icon name="chevron" size={17} />
-              </Link>
-            );
-          })}
-        </div>
+        <ul className="lessons-entries">
+          {lessonOverview.slice(nextLessonIndex, nextLessonIndex + 3).map((item) => (
+            <LessonEntry key={item.lesson.id} item={item} bookId={book.id} next={item.lesson.id === lesson.id} />
+          ))}
+        </ul>
       </section>
     </div>
   );

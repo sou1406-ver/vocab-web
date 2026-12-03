@@ -3778,6 +3778,8 @@ html.theme-switching *::after {
   .today-hero .hero-copy h2 {
     margin: 12px 0 8px;
     font-size: clamp(28px, 2.6vw, 38px);
+    font-family: inherit;
+    font-weight: 600;
   }
   .today-hero .hero-copy > .today-workload {
     max-width: none;

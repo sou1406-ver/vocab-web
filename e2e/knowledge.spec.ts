@@ -32,7 +32,7 @@ test("retry reopens local storage after a temporary opening failure clears", asy
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Thử lại", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
 });
 
 test("public article has server HTML with JavaScript disabled", async ({ browser }) => {

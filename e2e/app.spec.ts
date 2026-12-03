@@ -9,7 +9,7 @@ const catalog = JSON.parse(
 
 test("learn, reload, finish, and retry without duplicated credit", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu học", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
