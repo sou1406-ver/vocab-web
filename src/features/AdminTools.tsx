@@ -1,4 +1,5 @@
 "use client";
+import "./admin.css";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { SandboxProvider, useApp } from "../state/provider";
@@ -88,7 +89,6 @@ export default function AdminTools() {
     <div className="page admin-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">CHỈ DÀNH CHO ADMIN</p>
           <h1 tabIndex={-1}>Admin</h1>
           <p className="page-subtitle">Kiểm soát nội dung học và kiểm tra các tính năng của web.</p>
         </div>
@@ -304,8 +304,8 @@ function AvatarPanel() {
       <section className="panel admin-avatar-live" aria-labelledby="admin-realm-title">
         <CultivationAvatar words={words} seed={seed} />
         <div className="admin-avatar-controls">
-          <p className="eyebrow">
-            CẢNH GIỚI {realm.index + 1}/{cultivationRealms.length}
+          <p className="muted">
+            Cảnh giới {realm.index + 1}/{cultivationRealms.length}
           </p>
           <h2 id="admin-realm-title">{realm.name}</h2>
           <p className="muted">

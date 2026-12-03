@@ -1,0 +1,80 @@
+@layer components {
+  .admin-page .panel,
+  .admin-page .admin-panel {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 24px 0;
+  }
+  .admin-page .admin-columns {
+    display: block;
+  }
+  .admin-page .admin-columns > section {
+    border-bottom: 1px solid var(--line);
+  }
+  .admin-page .admin-areas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .admin-page .admin-areas button {
+    flex: 1;
+    min-width: 180px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 12px 0;
+    text-align: left;
+  }
+  .admin-page .admin-areas button[aria-selected="true"] {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+  .admin-page .admin-areas small {
+    color: var(--muted);
+  }
+  .admin-page .admin-tabs button {
+    border-radius: 0;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid transparent;
+  }
+  .admin-page .admin-tabs button[aria-selected="true"] {
+    border-bottom-color: var(--ink);
+  }
+  .admin-page .admin-realm-grid {
+    display: block;
+  }
+  .admin-page .admin-realm-grid button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 24px;
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+  }
+  .admin-page .admin-realm-grid button[aria-pressed="true"] {
+    font-weight: 600;
+  }
+  .admin-page .admin-realm-grid .cultivation-avatar {
+    width: 44px;
+    height: 44px;
+  }
+  .admin-page .admin-sandbox {
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+  .admin-page .admin-facts > div {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 8px 0;
+  }
+}
