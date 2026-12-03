@@ -1,0 +1,138 @@
+/* L3a · Navy + ngọc lam */
+:root {
+  color-scheme: light;
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --surface-2: #e8eef0;
+  --border: #d8e1e4;
+  --fg: #14213d;
+  --muted: #4e5a73;
+  --accent: #0b6e85;
+  --accent-soft: #ddeff4;
+  --on-accent: #ffffff;
+  --primary: var(--sidebar-bg);
+  --on-primary: var(--bg);
+  --primary-hover: var(--sidebar-active-bg);
+
+  --sidebar-bg: #14213d;
+  --sidebar-fg: #c9d0de;
+  --sidebar-active-bg: #22345a;
+  --sidebar-active-fg: #f3efe6;
+  --sidebar-accent: #4cc9e0;
+
+  --success: #2e7d4f;
+  --success-soft: #e3f2e8;
+  --success-text: #286d45;
+  --danger: #c0392b;
+  --danger-soft: #fbe5e2;
+  --due: #9a6b0f;
+  --due-text: #855b0c;
+  --due-soft: #faf0da;
+
+  --realm-jade: #3f8a63;
+  --realm-jade-hi: #a5d6b0;
+  --realm-silver: #56636c;
+  --realm-silver-hi: #b9c2c7;
+  --realm-gold: #a87414;
+  --realm-gold-hi: #f0cf72;
+  --realm-flame: #b23a2a;
+  --realm-flame-hi: #f3a35b;
+  --rank-gold: #8a5c05;
+  --rank-silver: #5b6674;
+  --rank-bronze: #96512e;
+  --rank-gold-bg: #fbf1d6;
+  --rank-silver-bg: #eef1f5;
+  --rank-bronze-bg: #f8e9df;
+
+  --garden-air: #e2e9d6;
+  --garden-ground: #c8d4ac;
+  --garden-bed: #e1d0b5;
+  --garden-edge: #ac9476;
+  --garden-plot: #f4ecde;
+  --garden-plot-ink: #59432d;
+  --garden-map-ink: #342116;
+  --garden-marker-ink: #193e24;
+  --garden-label-outline: #fff6dc;
+  --garden-bed-label: #2b1c11;
+  --garden-note-border: #a65e32;
+  --garden-note-ink: #fff1d9;
+  --garden-note-bg: #61391f;
+
+  --shadow: rgb(20 33 61 / 16%);
+  --scrim: rgb(20 33 61 / 48%);
+
+  /* Existing component token names resolve to the same palette. */
+  --ink: var(--fg);
+  --surface-soft: var(--surface-2);
+  --line: var(--border);
+  --card-top-line: var(--border);
+  --green: var(--accent);
+  --green-hover: color-mix(in srgb, var(--accent) 88%, var(--fg));
+  --on-green: var(--on-accent);
+  --soft-green: var(--accent-soft);
+  --accent-ink: var(--on-accent);
+  --brand: var(--accent);
+  --brand-ink: var(--accent);
+  --brand-soft: var(--accent-soft);
+  --amber: var(--due-text);
+  --amber-bg: var(--due-soft);
+  --blue: var(--muted);
+  --blue-bg: var(--surface-2);
+  --olive: var(--muted);
+  --olive-bg: var(--surface-2);
+  --red: var(--danger);
+  --red-bg: var(--danger-soft);
+  --hero: var(--surface);
+  --lift-shadow: 0 12px 28px var(--shadow);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111a2e;
+  --surface: #1a2742;
+  --surface-2: #22345a;
+  --border: #2a3a5c;
+  --fg: #f3efe6;
+  --muted: #a9b3c8;
+  --accent: #4cc9e0;
+  --accent-soft: #16354a;
+  --on-accent: #14213d;
+  --primary: var(--accent);
+  --on-primary: var(--on-accent);
+  --primary-hover: var(--green-hover);
+
+  --success: #8fd9a8;
+  --success-soft: #1f3b2c;
+  --success-text: var(--success);
+  --danger: #f48a8a;
+  --danger-soft: #45232a;
+  --due: #e0b04a;
+  --due-text: var(--due);
+  --due-soft: #372d1d;
+
+  --realm-jade: #5fbf88;
+  --realm-jade-hi: #c4ecce;
+  --realm-silver: #9aa6ad;
+  --realm-silver-hi: #dde3e6;
+  --realm-gold: #e0b64f;
+  --realm-gold-hi: #fbe7a6;
+  --realm-flame: #ef6a4f;
+  --realm-flame-hi: #ffc27a;
+  --rank-gold: #e9c76a;
+  --rank-silver: #c8d1dc;
+  --rank-bronze: #e3ad85;
+  --rank-gold-bg: #33291a;
+  --rank-silver-bg: #232a33;
+  --rank-bronze-bg: #33241c;
+
+  --garden-air: #263429;
+  --garden-ground: #354736;
+  --garden-bed: #3c3025;
+  --garden-edge: #806848;
+  --garden-plot: #433628;
+  --garden-plot-ink: #e8d4b9;
+  --garden-bed-label: #fff1d9;
+
+  --shadow: rgb(0 0 0 / 35%);
+  --scrim: rgb(0 0 0 / 60%);
+}

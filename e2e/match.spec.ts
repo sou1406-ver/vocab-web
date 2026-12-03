@@ -88,6 +88,7 @@ test("each pair saves its own score across wrong attempts, reload and two tabs w
   await left(page, questions[0]).click();
   await right(page, questions[1]).click();
   await expect(page.getByText("Chưa đúng. Chọn lại từ tiếng Anh rồi thử nghĩa khác.")).toBeVisible();
+  await expect(page.locator(".match-notice.needs-practice > svg")).toHaveCount(1);
   expect((await snapshot(page)).events).toHaveLength(0);
   await waitForSaved(page);
   await page.reload();

@@ -58,6 +58,9 @@ export function Shell({ children }: { children: ReactNode }) {
       // Apply the transition override before changing the color tokens.
       void root.offsetWidth;
       root.dataset.theme = theme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim());
       setResolvedTheme(theme);
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => root.classList.remove("theme-switching"));
@@ -99,7 +102,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className={`app-shell${studying ? " is-studying" : ""}`}>
         <aside className="sidebar">
           <Link className="brand" href="/" aria-label="Vocab Learn — Hôm nay">
-            <Logo theme={resolvedTheme} compact />
+            <Logo theme="dark" compact />
           </Link>
           <div className="sidebar-caption">GÓC HỌC CỦA BẠN</div>
           <nav className="main-nav" aria-label="Điều hướng chính">
@@ -120,14 +123,18 @@ export function Shell({ children }: { children: ReactNode }) {
                 >
                   <Icon name={link.icon} />
                   <span>{link.label}</span>
-                  <span className="nav-dot" />
                 </Link>
               </Fragment>
             ))}
           </nav>
           <div className="sidebar-footer">
             <div className="nav-section-label">TÀI KHOẢN</div>
-            <Link href="/settings" className="sidebar-settings" aria-label="Cài đặt và sao lưu">
+            <Link
+              href="/settings"
+              className="sidebar-settings"
+              aria-label="Cài đặt và sao lưu"
+              aria-current={pathname === "/settings" ? "page" : undefined}
+            >
               <Icon name="settings" />
               <span>Cài đặt & sao lưu</span>
             </Link>

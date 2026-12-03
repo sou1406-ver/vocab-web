@@ -24,7 +24,7 @@ const ROOTS_LINK = /href="(\/(?:roots\/[a-z0-9-]+|affixes\/(?:prefix|suffix)-[a-
 async function cachePages(routes, refresh) {
   const pages = await caches.open(PAGES);
   const assets = await caches.open(ASSETS);
-  const files = new Set();
+  const files = new Set(["/theme-tokens.css"]);
   for (const route of routes) {
     try {
       if (!refresh && (await pages.match(route))) continue;
@@ -101,9 +101,11 @@ async function offlinePage() {
   return new Response(
     `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đang offline · Vocab Learn</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:#e9eee4;color:#242e29}
-main{max-width:420px;padding:32px;text-align:center}img{width:88px;height:88px;object-fit:contain}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:12px;background:#2f7357;color:#fff;text-decoration:none;font-weight:600}
-@media (prefers-color-scheme:dark){body{background:#0b110e;color:#f4f6ef}a{background:#6cc790;color:#0e1512}}</style></head>
+<script>if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark"</script>
+<link rel="stylesheet" href="/theme-tokens.css">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,sans-serif;background:var(--bg,Canvas);color:var(--fg,CanvasText)}
+main{max-width:420px;padding:32px;text-align:center}img{width:88px;height:88px;object-fit:contain}a{display:inline-block;margin-top:16px;padding:12px 20px;border-radius:12px;background:var(--primary);color:var(--on-primary);font-weight:600}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}</style></head>
 <body><main>${art ? `<img src="${OFFLINE_ART}" alt="Minh họa khi mất kết nối mạng" width="88" height="88">` : ""}<h1>Bạn đang offline</h1><p>Trang này chưa được lưu trên máy. Tiến độ học vẫn an toàn và sẽ đồng bộ khi có mạng.</p><a href="/">Về Hôm nay</a></main></body></html>`,
     { status: 503, headers: { "Content-Type": "text/html; charset=utf-8" } },
   );

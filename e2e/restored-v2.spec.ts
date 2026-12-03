@@ -6,7 +6,7 @@ test("brand kit logo follows theme and viewport, with matching app icons", async
   await page.goto("/");
   const logo = page.getByRole("img", { name: "Vocab Learn", exact: true });
   await expect(logo).toBeVisible();
-  await expect(logo).toHaveAttribute("src", "/brand/logo-light.svg");
+  await expect(logo).toHaveAttribute("src", `/brand/logo-${testInfo.project.name === "mobile" ? "light" : "dark"}.svg`);
   const svg = readFileSync(new URL("../public/brand/logo-light.svg", import.meta.url), "utf8");
   const dimensions = svg.match(/viewBox="[^"]*?\s([\d.]+)\s+([\d.]+)"/)!;
   await expect

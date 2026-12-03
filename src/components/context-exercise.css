@@ -105,11 +105,9 @@
     gap: 8px;
     margin-bottom: 16px;
   }
-  .context-feedback .is-correct svg {
-    color: var(--green);
-  }
-  .context-feedback .needs-practice svg {
-    color: var(--red);
+  .context-feedback .is-correct {
+    background: var(--success-soft);
+    color: var(--success-text);
   }
 }
 @layer responsive {

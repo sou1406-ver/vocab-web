@@ -3,8 +3,8 @@
   .status-mark {
     --sm-size: 20px;
     --sm-color: var(--muted);
-    --sm-done: var(--green);
-    --sm-error: var(--red);
+    --sm-done: var(--success);
+    --sm-error: var(--danger);
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -77,11 +77,6 @@
   }
   .save-status.status-mark {
     gap: 6px;
-  }
-  .feedback-title .status-mark {
-    --sm-color: var(--green);
-    --sm-done: var(--green);
-    --sm-error: var(--amber);
   }
   @keyframes rb-status-spin {
     to {

@@ -575,7 +575,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                     ref={option === firstAvailableOption ? choiceRef : undefined}
                     key={option}
                     lang={question.kind === "meaning" ? "vi" : "en"}
-                    className={`answer-option${feedback && option === question.answer ? " correct-option" : ""}${feedback && !feedback.correct && option === feedback.input ? " wrong-option" : ""}${eliminated.includes(option) ? " eliminated-option" : ""}`}
+                    className={`answer-option${feedback && option === question.answer ? " correct-option" : ""}${feedback && !feedback.correct && option === feedback.input && option !== question.answer ? " wrong-option" : ""}${eliminated.includes(option) ? " eliminated-option" : ""}`}
                     aria-keyshortcuts={
                       eliminated.includes(option) ? undefined : `${i + 1} ${String.fromCharCode(65 + i)}`
                     }
@@ -585,6 +585,9 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                     <span>{String.fromCharCode(65 + i)}</span>
                     {eliminated.includes(option) ? "Đã loại" : option}
                     {feedback && option === question.answer && <Icon name="check" size={18} />}
+                    {feedback && !feedback.correct && option === feedback.input && option !== question.answer && (
+                      <Icon name="close" size={18} />
+                    )}
                   </button>
                 ))}
                 {session.phase === "question" && (

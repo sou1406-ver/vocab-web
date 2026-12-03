@@ -103,7 +103,6 @@ export function Today() {
         <div className="today-daily-goal">
           <div
             className="goal-circle"
-            style={{ "--progress": `${dailyGoal}%` } as React.CSSProperties}
             role="progressbar"
             aria-label="Mục tiêu từ mới hôm nay"
             aria-valuenow={Math.min(introduced, data.settings.dailyNew)}
@@ -111,6 +110,18 @@ export function Today() {
             aria-valuemin={0}
             aria-valuetext={`${introduced} trên ${data.settings.dailyNew} từ mới`}
           >
+            <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <circle cx="50" cy="50" r="46" />
+              <circle
+                className="goal-circle-progress"
+                cx="50"
+                cy="50"
+                r="46"
+                pathLength="100"
+                strokeDasharray={`${dailyGoal} 100`}
+                transform="rotate(-90 50 50)"
+              />
+            </svg>
             <div>
               <b>
                 {introduced}

@@ -1,20 +1,5 @@
 .journey-v2 {
   max-width: 52rem;
-  --garden-air: #e2e9d6;
-  --garden-ground: #c8d4ac;
-  --garden-bed: #e1d0b5;
-  --garden-edge: #ac9476;
-  --garden-plot: #f4ecde;
-  --garden-plot-ink: #59432d;
-}
-
-html[data-theme="dark"] .journey-v2 {
-  --garden-air: #263429;
-  --garden-ground: #354736;
-  --garden-bed: #3c3025;
-  --garden-edge: #806848;
-  --garden-plot: #433628;
-  --garden-plot-ink: #e8d4b9;
 }
 
 .journey-v2 ol {
@@ -250,7 +235,6 @@ html[data-theme="dark"] .journey-v2 {
   padding: 0;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  --map-label-ink: #342116;
 }
 
 .journey-trail[data-painted] .journey-stop {
@@ -344,7 +328,7 @@ html[data-theme="dark"] .journey-v2 {
   min-height: 0;
   margin-top: 0;
   padding: 0 2px;
-  color: var(--map-label-ink);
+  color: var(--garden-map-ink);
   background: transparent;
   font-size: clamp(11px, 2.9vw, 14px);
   line-height: 1.18;
@@ -368,14 +352,14 @@ html[data-theme="dark"] .journey-v2 {
   width: min(31%, 175px);
   padding: 2px;
   border: 0;
-  color: var(--map-label-ink);
+  color: var(--garden-map-ink);
   background: transparent;
   font-size: clamp(11px, 2.9vw, 14px);
 }
 
 .journey-trail[data-painted] .journey-furnace small,
 .journey-trail[data-painted] .journey-furnace[data-complete="true"] strong {
-  color: #193e24;
+  color: var(--garden-marker-ink);
 }
 
 .journey-trail[data-painted] .journey-furnace:hover strong {
@@ -387,8 +371,8 @@ html[data-theme="dark"] .journey-v2 {
   inset: auto 50% 9px auto;
   translate: 50% 0;
   white-space: nowrap;
-  color: var(--map-label-ink);
-  -webkit-text-stroke: 2px #fff6dc;
+  color: var(--garden-map-ink);
+  -webkit-text-stroke: 2px var(--garden-label-outline);
   paint-order: stroke fill;
 }
 
@@ -477,11 +461,6 @@ html[data-theme="dark"] .journey-v2 {
   padding: 12px clamp(4px, 1.8vw, 16px);
   border-radius: 18px;
   background: var(--garden-air);
-  --bed-label: #2b1c11;
-}
-
-html[data-theme="dark"] .journey-v2 .journey-field {
-  --bed-label: #fff1d9;
 }
 
 .journey-v2 .journey-bed {
@@ -602,7 +581,7 @@ html[data-theme="dark"] .journey-bed-row::before {
   min-height: 113px;
   padding: 3px 0 6px;
   border: 0;
-  color: var(--bed-label);
+  color: var(--garden-bed-label);
   background: transparent;
 }
 
@@ -712,7 +691,7 @@ html[data-theme="dark"] .journey-bed-row::before {
 
 .journey-plot-health {
   padding-inline: 2px;
-  color: var(--bed-label);
+  color: var(--garden-bed-label);
   line-height: 1.25;
   font-size: 11px;
 }
@@ -772,14 +751,14 @@ html[data-theme="dark"] .journey-bed-row::before {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--bed-label);
+  color: var(--garden-bed-label);
   margin-inline-start: 6%;
   padding-inline: 4px;
   font-size: 14px;
 }
 
 .journey-v2 .journey-sow {
-  color: var(--bed-label);
+  color: var(--garden-bed-label);
   margin-inline-start: 6%;
   padding-inline: 4px;
   text-decoration: underline;
@@ -805,7 +784,7 @@ html[data-theme="dark"] .journey-bed-row::before {
 }
 
 .journey-dialog::backdrop {
-  background: rgb(0 0 0 / 42%);
+  background: var(--scrim);
 }
 
 .journey-dialog header {
@@ -864,8 +843,8 @@ html[data-theme="dark"] .journey-bed-row::before {
   width: min(67%, 55px);
   height: 26px;
   margin-bottom: 5px;
-  border: 3px solid #a65e32;
+  border: 3px solid var(--garden-note-border);
   border-bottom-width: 1px;
-  color: #fff1d9;
-  background: #61391f;
+  color: var(--garden-note-ink);
+  background: var(--garden-note-bg);
 }

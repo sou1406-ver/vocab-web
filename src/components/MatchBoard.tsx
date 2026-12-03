@@ -10,7 +10,7 @@ import type { StudySession } from "../domain/types";
 export function MatchBoard({ session }: { session: StudySession }) {
   const { data, busy, change, advance, finish } = useApp();
   const [selected, setSelected] = useState<number | null>(null);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<boolean | null>(null);
   const boardRef = useRef<HTMLDivElement>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const pairs = matchGroup(session).map((question, offset) => ({ question, index: session.index + offset }));
@@ -42,7 +42,7 @@ export function MatchBoard({ session }: { session: StudySession }) {
     const correct = leftIndex === rightIndex;
     if (await change((snapshot) => answerMatchPair(snapshot, session.id, session.index, leftIndex, rightIndex))) {
       setSelected(null);
-      setNotice(correct ? "Đã nối đúng và khóa cặp." : "Chưa đúng. Chọn lại từ tiếng Anh rồi thử nghĩa khác.");
+      setNotice(correct);
       if (correct) focusLeft();
       else focusLeft(leftIndex);
     }
@@ -82,7 +82,7 @@ export function MatchBoard({ session }: { session: StudySession }) {
                   aria-pressed={selected === index}
                   onClick={() => {
                     setSelected(selected === index ? null : index);
-                    setNotice("");
+                    setNotice(null);
                   }}
                 >
                   {question.prompt}
@@ -124,9 +124,14 @@ export function MatchBoard({ session }: { session: StudySession }) {
         </div>
         {!complete && (
           <div className="match-status" role="status">
-            <p>
-              {notice || (selected === null ? "Chọn một từ tiếng Anh để bắt đầu." : "Chọn nghĩa tiếng Việt phù hợp.")}
-            </p>
+            {notice === null ? (
+              <p>{selected === null ? "Chọn một từ tiếng Anh để bắt đầu." : "Chọn nghĩa tiếng Việt phù hợp."}</p>
+            ) : (
+              <p className={`match-notice ${notice ? "is-correct" : "needs-practice"}`}>
+                <Icon name={notice ? "check" : "close"} size={18} />
+                {notice ? "Đã nối đúng và khóa cặp." : "Chưa đúng. Chọn lại từ tiếng Anh rồi thử nghĩa khác."}
+              </p>
+            )}
             <p className="muted">
               {pairs.filter(({ index }) => session.matchMistakes?.includes(index)).length} cặp đã có lần nối sai.
             </p>
@@ -134,7 +139,9 @@ export function MatchBoard({ session }: { session: StudySession }) {
         )}
         {complete && (
           <div ref={feedbackRef} tabIndex={-1} className="answer-feedback" role="status">
-            <h2>Đã nối đủ 6 cặp</h2>
+            <h2 className="feedback-title">
+              <Icon name="check" size={18} /> Đã nối đủ 6 cặp
+            </h2>
             <p>{clean}/6 cặp đúng từ lần đầu.</p>
             <ul className="match-feedback-list">
               {pairs.map(({ question, index }) => (

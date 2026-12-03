@@ -46,31 +46,6 @@ html.theme-switching *::after {
 }
 @layer base {
   :root {
-    color-scheme: light;
-    --bg: #e9eee4;
-    --surface: #fff;
-    --surface-soft: #f1f3ec;
-    --ink: #242e29;
-    --muted: #5d675d;
-    --green: #2f7357;
-    --green-hover: #16432f;
-    --on-green: #fff;
-    --soft-green: #e9f0df;
-    --accent-soft: #deebdf;
-    --brand: #e04a2f;
-    --brand-ink: #b83a22;
-    --brand-soft: #fdece6;
-    --line: #e2e6dd;
-    --card-top-line: var(--line);
-    --accent: #e6edb7;
-    --accent-ink: #234a37;
-    --amber-bg: #faf0da;
-    --amber: #85611e;
-    --blue-bg: #edf0f9;
-    --blue: #4d6582;
-    --red: #a2392c;
-    --red-bg: #fff1eb;
-    --hero: #1b4e3b;
     --radius: 18px;
     --motion-fast: 120ms;
     --motion-enter: 160ms;
@@ -86,35 +61,6 @@ html.theme-switching *::after {
     font-size: 16px;
     line-height: 1.6;
     font-synthesis: none;
-  }
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #0b110e;
-    --surface: #151f1a;
-    --surface-soft: #1b2721;
-    --ink: #f4f6ef;
-    --muted: #b0bcac;
-    --green: #6cc790;
-    --green-hover: #84d6a3;
-    --on-green: #0e1512;
-    --soft-green: #183024;
-    --accent-soft: #183326;
-    --brand: #ff6a4d;
-    --brand-ink: #ff6a4d;
-    --brand-soft: #2e201c;
-    --line: rgba(255, 255, 255, 0.07);
-    --card-top-line: rgba(255, 255, 255, 0.09);
-    --accent: #e6edb7;
-    --accent-ink: #234a37;
-    --amber-bg: #372d1d;
-    --amber: #efd092;
-    --blue-bg: #1f2a38;
-    --blue: #bdd1e8;
-    --red: #ffb4a4;
-    --red-bg: #3a2321;
-    --hero: #143a2c;
-    color: var(--ink);
-    background: var(--bg);
   }
   body {
     min-width: 320px;
@@ -231,11 +177,11 @@ html.theme-switching *::after {
     text-align: center;
   }
   .primary {
-    background: var(--green);
-    color: var(--on-green);
+    background: var(--primary);
+    color: var(--on-primary);
   }
   .primary:hover:not(:disabled) {
-    background: var(--green-hover);
+    background: var(--primary-hover);
   }
   .secondary {
     background: var(--surface);
@@ -354,7 +300,8 @@ html.theme-switching *::after {
     position: sticky;
     top: 0;
     height: 100dvh;
-    background: var(--surface);
+    background: var(--sidebar-bg);
+    color: var(--sidebar-fg);
     border-right: 1px solid var(--line);
     display: flex;
     flex-direction: column;
@@ -398,18 +345,20 @@ html.theme-switching *::after {
     align-items: center;
     gap: 13px;
     min-height: 44px;
-    padding: 8px 14px;
+    padding: 8px 14px 8px 12px;
+    border-inline-start: 2px solid transparent;
     font-size: 15px;
     font-weight: 500;
     border-radius: 9px;
-    color: var(--muted);
+    color: var(--sidebar-fg);
   }
   .nav-item:hover {
-    background: var(--surface-soft);
+    background: var(--sidebar-active-bg);
   }
   .nav-item.active {
-    background: var(--soft-green);
-    color: var(--green);
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-fg);
+    border-inline-start-color: var(--sidebar-accent);
     font-weight: 650;
   }
   .workspace {
@@ -1016,7 +965,7 @@ html.theme-switching *::after {
     box-shadow: none;
   }
   .word-dialog::backdrop {
-    background: #12241b70;
+    background: var(--scrim);
   }
   .dialog-close {
     position: absolute;
@@ -1572,6 +1521,7 @@ html.theme-switching *::after {
     letter-spacing: 0.1em;
   }
   .sidebar .nav-section-label {
+    color: var(--sidebar-fg);
     padding: 10px 12px 4px;
   }
   @media (max-width: 900px) {
@@ -1585,30 +1535,10 @@ html.theme-switching *::after {
   }
   /* Realm frames climb four tiers (jade, silver, gold, flame); each tier goes plain ring, two-tone ring, double ring.
      Tones stay earthy and low-saturation, and no tier glows, so the frames read as metal and stone, not neon. */
-  :root {
-    --realm-jade: #3f8a63;
-    --realm-jade-hi: #a5d6b0;
-    --realm-silver: #56636c;
-    --realm-silver-hi: #b9c2c7;
-    --realm-gold: #a87414;
-    --realm-gold-hi: #f0cf72;
-    --realm-flame: #b23a2a;
-    --realm-flame-hi: #f3a35b;
-  }
-  :root[data-theme="dark"] {
-    --realm-jade: #5fbf88;
-    --realm-jade-hi: #c4ecce;
-    --realm-silver: #9aa6ad;
-    --realm-silver-hi: #dde3e6;
-    --realm-gold: #e0b64f;
-    --realm-gold-hi: #fbe7a6;
-    --realm-flame: #ef6a4f;
-    --realm-flame-hi: #ffc27a;
-  }
   .cultivation-avatar {
     --realm-color: var(--muted);
     --realm-hi: var(--realm-color);
-    --ring: var(--realm-color);
+    --ring-highlight: var(--realm-color);
     --ring-width: 2px;
     display: inline-flex;
     position: relative;
@@ -1625,7 +1555,8 @@ html.theme-switching *::after {
     z-index: -1;
     inset: 0;
     border-radius: 50%;
-    background: var(--ring);
+    border: var(--ring-width) solid var(--realm-color);
+    border-block-start-color: var(--ring-highlight);
   }
   .cultivation-avatar > .user-avatar {
     box-sizing: border-box;
@@ -1698,33 +1629,19 @@ html.theme-switching *::after {
   .cultivation-avatar--5,
   .cultivation-avatar--8 {
     --ring-width: 3px;
-    --ring: conic-gradient(from 210deg, var(--realm-color), var(--realm-hi), var(--realm-color));
+    --ring-highlight: var(--realm-hi);
   }
   .cultivation-avatar--3,
   .cultivation-avatar--6,
   .cultivation-avatar--9,
   .cultivation-avatar--10 {
     --ring-width: 4px;
-    --ring: conic-gradient(
-      from 210deg,
-      var(--realm-color),
-      var(--realm-hi),
-      var(--realm-color),
-      var(--realm-hi),
-      var(--realm-color)
-    );
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--realm-color) 20%, transparent);
+    --ring-highlight: var(--realm-hi);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--realm-hi) 75%, transparent);
   }
   .cultivation-avatar--11 {
     --ring-width: 4px;
-    --ring: conic-gradient(
-      from 0deg,
-      var(--realm-gold-hi),
-      var(--realm-flame),
-      var(--realm-gold),
-      var(--realm-flame-hi),
-      var(--realm-gold-hi)
-    );
+    --ring-highlight: var(--realm-gold-hi);
     /* A second solid gold rim marks the top realm instead of a blurred glow. */
     box-shadow:
       0 0 0 2px var(--surface),
@@ -1942,12 +1859,6 @@ html.theme-switching *::after {
   }
   .exercise-result-card > p {
     margin-top: 12px;
-  }
-  .exercise-result-card--forms .progress-track > span {
-    background: var(--brand);
-  }
-  .exercise-result-card--listening .progress-track > span {
-    background: var(--blue);
   }
   @media (max-width: 720px) {
     .exercise-results-grid {
@@ -2179,9 +2090,9 @@ html.theme-switching *::after {
     opacity: 0.8;
   }
   .answer-option.correct-option {
-    color: var(--green);
-    border-color: var(--green);
-    background: var(--soft-green);
+    color: var(--success-text);
+    border-color: var(--success);
+    background: var(--success-soft);
     opacity: 1;
   }
   .answer-option.wrong-option {
@@ -2247,7 +2158,7 @@ html.theme-switching *::after {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 12px;
-    box-shadow: 0 8px 22px rgb(0 0 0 / 14%);
+    box-shadow: 0 8px 22px var(--shadow);
     display: grid;
     padding: 5px;
     position: absolute;
@@ -2317,7 +2228,7 @@ html.theme-switching *::after {
     border-radius: 12px;
   }
   .study-hint-confirm::backdrop {
-    background: rgb(0 0 0 / 48%);
+    background: var(--scrim);
   }
   .study-hint-confirm p {
     font-size: 17px;
@@ -2359,15 +2270,15 @@ html.theme-switching *::after {
     margin-top: 25px;
     padding: 23px;
     border-radius: 12px;
-    background: var(--soft-green);
-    color: var(--green);
+    background: var(--success-soft);
+    color: var(--success-text);
   }
   .needs-practice {
-    background: var(--amber-bg);
-    color: var(--amber);
+    background: var(--danger-soft);
+    color: var(--danger);
   }
   .feedback-title {
-    color: var(--green);
+    color: var(--success-text);
     display: flex;
     align-items: center;
     gap: 10px;
@@ -2375,7 +2286,7 @@ html.theme-switching *::after {
     font-size: 16px;
   }
   .needs-practice .feedback-title {
-    color: var(--amber);
+    color: var(--danger);
   }
   .answer-feedback > p {
     margin-top: 8px;
@@ -2955,7 +2866,7 @@ html.theme-switching *::after {
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--surface);
+      background: var(--bg);
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-around;
@@ -3460,18 +3371,29 @@ html.theme-switching *::after {
   .match-tile:disabled {
     opacity: 1;
   }
-  .match-tile[aria-pressed="true"],
   .match-tile.is-matched {
-    border-color: var(--green);
-    background: var(--soft-green);
-    color: var(--green);
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--success-text);
   }
   .match-tile[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
     outline: 2px solid var(--green);
     outline-offset: 2px;
   }
   .match-status {
     margin-top: 20px;
+  }
+  .match-notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .match-notice.is-correct {
+    background: var(--success-soft);
+    color: var(--success-text);
   }
   .match-feedback-list {
     margin: 16px 0;
@@ -3540,10 +3462,7 @@ html.theme-switching *::after {
     animation: content-arrive var(--motion-enter) var(--ease-responsive);
   }
   .dialog-overlay {
-    background: #12241b70;
-  }
-  :root[data-theme="dark"] .dialog-overlay {
-    background: #0009;
+    background: var(--scrim);
   }
   .dialog-overlay[data-state="open"],
   .dialog-surface[data-state="open"] {
@@ -3678,7 +3597,7 @@ html.theme-switching *::after {
     border-radius: 16px;
     background: var(--surface);
     color: var(--ink);
-    box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+    box-shadow: 0 12px 32px var(--shadow);
   }
   .account-menu-identity {
     display: grid;
@@ -3754,16 +3673,6 @@ html.theme-switching *::after {
 }
 
 @layer components {
-  :root {
-    --rank-gold: #8a5c05;
-    --rank-silver: #5b6674;
-    --rank-bronze: #96512e;
-  }
-  :root[data-theme="dark"] {
-    --rank-gold: #e9c76a;
-    --rank-silver: #c8d1dc;
-    --rank-bronze: #e3ad85;
-  }
   .today-page .today-hero {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
@@ -3785,10 +3694,10 @@ html.theme-switching *::after {
     max-width: none;
     font-size: 20px;
     line-height: 1.5;
-    color: #f4f6ef;
+    color: var(--fg);
   }
   .today-due {
-    color: var(--accent);
+    color: var(--due-text);
   }
   .today-hero .hero-button {
     margin-top: 18px;
@@ -3798,7 +3707,7 @@ html.theme-switching *::after {
     font-size: 14px;
     line-height: 1.5;
     max-width: 520px;
-    color: #d2dfc9;
+    color: var(--muted);
   }
   .today-daily-goal {
     padding: 24px 36px;
@@ -3811,7 +3720,7 @@ html.theme-switching *::after {
     align-items: center;
     min-height: 44px;
     font-size: 14px;
-    color: #f4f6ef;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -3819,15 +3728,14 @@ html.theme-switching *::after {
     width: 154px;
     height: 154px;
     margin: 0;
-    background: conic-gradient(var(--accent) var(--progress), #ffffff26 0);
   }
   .today-page .goal-circle > div {
     background: var(--hero);
-    color: #f4f6ef;
+    color: var(--fg);
   }
   .today-page .goal-circle b span,
   .today-page .goal-circle small {
-    color: #d2dfc9;
+    color: var(--muted);
   }
   .today-highlights {
     display: grid;
@@ -3984,7 +3892,7 @@ html.theme-switching *::after {
     margin-block: 16px;
   }
   .review-option-correct {
-    color: var(--green);
+    color: var(--success-text);
     font-weight: 700;
   }
   .review-question summary {
@@ -4216,16 +4124,6 @@ html.theme-switching *::after {
 }
 /* Colour accents: topic tones, part of speech, learning stage and gentle depth. */
 @layer components {
-  :root {
-    --olive: #56652a;
-    --olive-bg: #eef2df;
-    --lift-shadow: 0 12px 28px #263d281a;
-  }
-  :root[data-theme="dark"] {
-    --olive: #c6d58e;
-    --olive-bg: #232a17;
-    --lift-shadow: 0 12px 28px #00000059;
-  }
   .tone-0 {
     --tone: var(--green);
     --tone-bg: var(--soft-green);
@@ -4316,24 +4214,6 @@ html.theme-switching *::after {
     isolation: isolate;
     background: var(--hero);
   }
-  .today-page .today-hero::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    right: -70px;
-    bottom: -110px;
-    width: 300px;
-    height: 300px;
-    border: 1px solid #ffffff14;
-    border-radius: 50%;
-    box-shadow:
-      0 0 0 34px #ffffff07,
-      0 0 0 68px #ffffff05;
-    pointer-events: none;
-  }
-  .today-page .goal-circle {
-    box-shadow: 0 0 0 8px #ffffff0d;
-  }
   .today-hero .hero-button {
     transition:
       transform var(--motion-fast) var(--ease-responsive),
@@ -4341,7 +4221,7 @@ html.theme-switching *::after {
   }
   .today-hero .hero-button:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 10px 24px #00000038;
+    box-shadow: 0 10px 24px var(--shadow);
   }
   .streak-icon {
     box-sizing: content-box;
@@ -4410,16 +4290,6 @@ html.theme-switching *::after {
 }
 /* Leaderboard: podium for the top three, progress bars and the realm journey. */
 @layer components {
-  :root {
-    --rank-gold-bg: #fbf1d6;
-    --rank-silver-bg: #eef1f5;
-    --rank-bronze-bg: #f8e9df;
-  }
-  :root[data-theme="dark"] {
-    --rank-gold-bg: #33291a;
-    --rank-silver-bg: #232a33;
-    --rank-bronze-bg: #33241c;
-  }
   .cultivator-list {
     margin-top: 20px;
   }
@@ -4452,7 +4322,7 @@ html.theme-switching *::after {
     border: 1px solid var(--line);
     border-top: 4px solid var(--medal);
     border-radius: var(--radius);
-    background: linear-gradient(to bottom, var(--medal-bg), var(--surface) 75%);
+    background: var(--medal-bg);
     text-align: center;
   }
   .honour-spot[data-rank="1"] {
@@ -4471,7 +4341,7 @@ html.theme-switching *::after {
     order: 3;
   }
   .honour-spot.is-self {
-    background: linear-gradient(to bottom, var(--medal-bg), var(--soft-green) 85%);
+    background: var(--accent-soft);
     border-radius: var(--radius);
   }
   .honour-spot .cultivation-avatar {

@@ -90,7 +90,7 @@
   }
 
   .lessons-entry-status[data-due] {
-    color: var(--amber);
+    color: var(--due-text);
   }
 
   .illustration {
@@ -115,13 +115,13 @@
   }
 
   .lessons-dot[data-state="learned"] {
-    border-color: var(--green);
-    background: var(--green);
+    border-color: var(--accent);
+    background: var(--accent);
   }
 
   .lessons-dot[data-state="due"] {
-    border-color: var(--amber);
-    background: var(--amber);
+    border-color: var(--due);
+    background: var(--due);
   }
 
   .today-page .daily-word {

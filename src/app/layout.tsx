@@ -19,10 +19,14 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#205840" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning>
+      <head>
+        <link rel="stylesheet" href="/theme-tokens.css" precedence="theme" />
+        <meta name="theme-color" content="" />
+      </head>
       <body>
         <AppProvider>
           <Shell>{children}</Shell>
