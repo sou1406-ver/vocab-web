@@ -1,6 +1,7 @@
 import { createStore, type StoreApi } from "zustand/vanilla";
 import { readSnapshot, changeSnapshot } from "../data/repository";
 import { validateSnapshot } from "../data/validation";
+import { addSessionContext } from "../data/passages";
 import { activeBook, bookOfWord } from "../data/catalog";
 import {
   emptySnapshot,
@@ -116,20 +117,28 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
           data,
           words.map((word) => word.id),
         );
-        const next = beginSession(data, catalog, words, mode, title, crypto.randomUUID());
+        const next = addSessionContext(
+          beginSession(data, catalog, words, mode, title, crypto.randomUUID()),
+          data,
+          words,
+        );
         return returnTo && next.session ? { ...next, session: { ...next.session, returnTo } } : next;
       }),
     startReview: (items, title) =>
       get().change((data) =>
-        beginSkillReview(
-          data,
-          sessionCatalog(
+        addSessionContext(
+          beginSkillReview(
             data,
-            items.map((item) => item.word.id),
+            sessionCatalog(
+              data,
+              items.map((item) => item.word.id),
+            ),
+            items,
+            title,
+            crypto.randomUUID(),
           ),
-          items,
-          title,
-          crypto.randomUUID(),
+          data,
+          items.map((item) => item.word),
         ),
       ),
     startExercises: (questions, title, returnTo) =>

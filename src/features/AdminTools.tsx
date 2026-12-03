@@ -24,6 +24,9 @@ import { auditFlagLabels, auditLeaderboard, type RawLeaderboardEntry } from "../
 const ContentPreview = dynamic(() => import("./ContentReviewTools"), {
   loading: () => <p role="status">Đang mở nội dung…</p>,
 });
+const PassageReview = dynamic(() => import("./AdminPassages"), {
+  loading: () => <p role="status">Đang mở passages…</p>,
+});
 const WordEditor = dynamic(() => import("./AdminContent").then((module) => module.WordEditor), {
   loading: () => <p role="status">Đang mở trình sửa từ vựng…</p>,
 });
@@ -43,6 +46,7 @@ const areas = [
       ["words", "Từ vựng"],
       ["lessons", "Bài & chủ đề"],
       ["exercises", "Câu bài tập"],
+      ["passages", "Ngữ cảnh"],
       ["preview", "Xem trước bài tập"],
     ],
   },
@@ -61,6 +65,7 @@ const areas = [
 ] as const;
 type Area = (typeof areas)[number]["id"];
 const panels: Record<string, () => ReactNode> = {
+  passages: () => <PassageReview />,
   preview: () => <ContentPreview />,
   words: () => <WordEditor />,
   lessons: () => <LessonEditor />,

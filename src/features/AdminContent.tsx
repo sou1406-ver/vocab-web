@@ -17,7 +17,7 @@ import { isWord } from "../data/validation";
 import type { ClozeChoiceQuestion, Word } from "../domain/types";
 
 // Shared save/revert plumbing: writes to Firestore, then re-reads and applies at once in this browser.
-function useEditActions() {
+export function useEditActions() {
   const store = useAppStore();
   const cloud = useCloud();
   const [busy, setBusy] = useState(false);
@@ -698,7 +698,13 @@ export function ExerciseEditor() {
   }, [book, lessonId, key]);
   const edits = new Map(
     appliedEdits()
-      .filter((edit) => edit.bookId === book.id && edit.kind === "exercise" && edit.lessonId === lessonId)
+      .filter(
+        (edit) =>
+          edit.bookId === book.id &&
+          edit.kind === "exercise" &&
+          edit.lessonId === lessonId &&
+          !edit.target.startsWith("context:"),
+      )
       .map((edit) => [edit.target, edit]),
   );
   const base = pack?.key === key ? pack.questions : [];

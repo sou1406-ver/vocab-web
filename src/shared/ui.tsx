@@ -183,7 +183,7 @@ export function WordContent({ word, study = false }: { word: Word; study?: boole
         <p className="muted" lang="en">
           {word.definition}
         </p>
-        {word.examples.slice(0, 2).map((example, i) => (
+        {word.examples.slice(0, study ? 1 : 2).map((example, i) => (
           <blockquote key={i}>
             <p lang="en">{example.text}</p>
             {example.translation && <footer>{example.translation}</footer>}

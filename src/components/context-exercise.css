@@ -1,0 +1,120 @@
+@layer components {
+  .context-stage h1 {
+    margin-bottom: 24px;
+  }
+  .context-stage h2 {
+    margin-block: 24px 16px;
+  }
+  .context-stage .context-body {
+    max-width: 38em;
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: 1.85;
+    white-space: pre-wrap;
+    margin-block: 24px;
+  }
+  .context-term {
+    display: inline;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0;
+    color: var(--ink);
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-weight: 600;
+  }
+  .context-choices {
+    display: grid;
+    gap: 12px;
+    margin-block: 24px;
+  }
+  .context-choices .answer-option {
+    display: flex;
+    gap: 16px;
+    text-align: left;
+    border-color: var(--control-border);
+    border-radius: 6px;
+    min-height: 44px;
+  }
+  .context-choices .answer-option > span {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 0;
+    background: transparent;
+    border-radius: 0;
+    font-size: var(--text-md);
+    color: var(--ink);
+  }
+  .context-choices .answer-option > span:first-child {
+    width: 24px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .context-choices .answer-option > span[lang] {
+    flex: 1;
+  }
+  .context-stage form {
+    display: grid;
+    gap: 16px;
+    margin-block: 24px;
+  }
+  .context-stage form .button {
+    justify-self: start;
+  }
+  .context-stage textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--control-border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 6px;
+    resize: vertical;
+    font-size: var(--text-md);
+  }
+  .context-models {
+    margin-block: 24px;
+  }
+  .context-models h3 {
+    margin-block: 24px 12px;
+  }
+  .context-models ul {
+    padding-left: 24px;
+  }
+  .context-models li {
+    margin-block: 12px;
+  }
+  .context-assessment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 16px;
+  }
+  .context-listening summary {
+    min-height: 44px;
+    padding-block: 12px;
+    cursor: pointer;
+  }
+  .context-feedback {
+    margin-top: 24px;
+  }
+  .context-feedback > p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .context-feedback .is-correct svg {
+    color: var(--success);
+  }
+  .context-feedback .needs-practice svg {
+    color: var(--danger);
+  }
+}
+@layer responsive {
+  .context-stage .study-top > span {
+    margin: 0 0 0 auto;
+    max-width: none;
+  }
+}

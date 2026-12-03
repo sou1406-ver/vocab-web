@@ -1,0 +1,163 @@
+import pilot1 from "../../content/books/toeic-600/passages/1.json";
+import pilot19 from "../../content/books/toeic-600/passages/19.json";
+import { validatePassage } from "../../scripts/lib/passage-content.mjs";
+import { appliedEdits, fingerprint } from "./content-edits";
+import { bookOfWord, type Book } from "./catalog";
+import { learningItems, studyWords } from "../domain/lexicon";
+import { isContextQuestion, type ContextQuestion, type ContextText } from "../domain/context";
+import { replaySkills } from "../domain/skills";
+import type { Question, Snapshot, Word } from "../domain/types";
+
+interface AuthoredQuestion {
+  id: string;
+  wordId?: string;
+  prompt: string;
+  answer: string;
+  options: string[];
+  pattern?: string;
+}
+export interface Passage {
+  id: string;
+  bookId: string;
+  lessonId: number;
+  version: string;
+  status: "draft" | "reviewed";
+  title: string;
+  text: string;
+  targets: { wordId: string; senseId?: string; forms: string[]; models: string[] }[];
+  questions: AuthoredQuestion[];
+  clozes: AuthoredQuestion[];
+  collocations: AuthoredQuestion[];
+  responses: AuthoredQuestion[];
+  listening: { script: string; questions: AuthoredQuestion[] };
+}
+export const bundledPassages = [pilot1, pilot19] as Passage[];
+export function validPassage(value: unknown, book: Book): value is Passage {
+  try {
+    validatePassage(value, book.catalog.words);
+    return (value as Passage).bookId === book.id;
+  } catch {
+    return false;
+  }
+}
+export function passageFor(book: Book, lessonId: number, includeDraft = false): Passage | undefined {
+  const edit = appliedEdits().find(
+    (item) => item.bookId === book.id && item.kind === "exercise" && item.target === `context:${book.id}:${lessonId}`,
+  );
+  if (edit?.hidden) return;
+  const passage = edit?.data ?? bundledPassages.find((item) => item.bookId === book.id && item.lessonId === lessonId);
+  if (validPassage(passage, book) && (includeDraft || passage.status === "reviewed")) return passage;
+}
+function resolvedTargets(passage: Passage, book: Book) {
+  return passage.targets.map((target) => {
+    const word = book.catalog.words.find((item) => item.id === target.wordId)!;
+    return { ...target, wordId: learningItems(word).find((item) => item.senseId === target.senseId)?.id ?? word.id };
+  });
+}
+export function contextText(passage: Passage, book: Book): ContextText {
+  return {
+    passageId: passage.id,
+    version: `${passage.version}:${fingerprint(passage)}`,
+    title: passage.title,
+    body: passage.text,
+    targets: resolvedTargets(passage, book).map(({ wordId, forms }) => ({ wordId, forms })),
+  };
+}
+export function contextQuestions(passage: Passage, book: Book): ContextQuestion[] {
+  const context = contextText(passage, book),
+    targets = resolvedTargets(passage, book);
+  const wordId = (id?: string) =>
+    targets[passage.targets.findIndex((target) => target.wordId === id)]?.wordId ?? targets[0].wordId;
+  const questions = (kind: ContextQuestion["kind"], list: AuthoredQuestion[]) =>
+    list.map(
+      (q): ContextQuestion => ({
+        kind,
+        wordId: wordId(q.wordId),
+        prompt: q.prompt,
+        answer: q.answer,
+        options: q.options,
+        context: { ...context, ...(kind === "listen-question" ? { body: passage.listening.script } : {}) },
+      }),
+    );
+  return [
+    ...questions("email-cloze", passage.clozes),
+    ...questions("passage-question", passage.questions),
+    ...questions("collocation", passage.collocations),
+    ...questions("response-choice", passage.responses),
+    ...questions("listen-question", passage.listening.questions),
+    ...targets.map(
+      (target): ContextQuestion => ({
+        kind: "write-sentence",
+        wordId: target.wordId,
+        prompt: `Viết một câu có “${target.forms[0]}”.`,
+        answer: target.forms[0],
+        options: [],
+        context: { ...context, models: target.models },
+      }),
+    ),
+  ];
+}
+// Adds encounters after mandatory questions; their existing indexes never move.
+export function addSessionContext(next: Snapshot, before: Snapshot, words: readonly Word[]): Snapshot {
+  const session = next.session;
+  if (!session || session.mode === "practice") return next;
+  const ids = new Set(words.flatMap((word) => learningItems(word).map((item) => item.id)));
+  const books = [...new Set(words.flatMap((word) => bookOfWord(word.id) ?? []))];
+  const skills = replaySkills(before.events, before.settings.timezone);
+  const candidates = books
+    .flatMap((book) =>
+      [...new Set(words.filter((word) => bookOfWord(word.id)?.id === book.id).map((word) => word.lesson))].flatMap(
+        (lesson) => {
+          const passage = passageFor(book, lesson);
+          if (!passage) return [];
+          const targets = resolvedTargets(passage, book).filter((target) => ids.has(target.wordId));
+          if (!targets.length) return [];
+          const priority = targets.reduce(
+            (sum, target) =>
+              sum +
+              (Math.max(
+                skills[target.wordId]?.recognition?.box ?? 0,
+                skills[target.wordId]?.recall?.box ?? 0,
+                before.progress[target.wordId]?.box ?? 0,
+              ) >= 4
+                ? 10
+                : 1),
+            0,
+          );
+          return [{ passage, book, priority }];
+        },
+      ),
+    )
+    .sort((a, b) => b.priority - a.priority);
+  const selected = candidates[0];
+  if (!selected) return next;
+  const { passage, book } = selected;
+  const extra = contextQuestions(passage, book).filter(
+    (q) => q.kind === "passage-question" || (session.mode === "learn" && q.kind === "email-cloze" && ids.has(q.wordId)),
+  );
+  const items = new Map(studyWords(book.catalog.words).map((word) => [word.id, word]));
+  const mandatory =
+    session.mode !== "learn"
+      ? session.questions
+      : session.questions.map((q): Question => {
+          const word = items.get(q.wordId);
+          return word && !isContextQuestion(q)
+            ? {
+                wordId: q.wordId,
+                ...(q.senseCheck ? { senseCheck: q.senseCheck } : {}),
+                kind: "recall",
+                prompt: word.meaning,
+                answer: word.text,
+                options: [],
+              }
+            : q;
+        });
+  return {
+    ...next,
+    session: {
+      ...session,
+      questions: [...mandatory, ...extra],
+      ...(session.mode === "learn" ? { contextPrelude: { ...contextText(passage, book), read: false } } : {}),
+    },
+  };
+}

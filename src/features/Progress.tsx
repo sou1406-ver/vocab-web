@@ -11,6 +11,8 @@ import { CultivationCard } from "../components/CultivationCard";
 import { isWordStable, replaySkills, skillGaps, skillLabels, summariseSkills } from "../domain/skills";
 import { needsLearning } from "../domain/lexicon";
 import "./progress.css";
+import { WrittenSentences } from "../components/WrittenSentences";
+import { scoredAnswer } from "../domain/context";
 
 export default function Progress() {
   const { data, start, busy } = useApp();
@@ -25,7 +27,8 @@ export default function Progress() {
   const stable = catalog.words.filter(
     (w) => !needsLearning(w, data) && isWordStable(w, data.progress, replayed),
   ).length;
-  const correct = data.events.filter((e) => e.correct).length;
+  const scored = data.events.filter(scoredAnswer);
+  const correct = scored.filter((e) => e.correct).length;
   const skills = summariseSkills(
     replayed,
     catalog.words.map((word) => word.id),
@@ -63,6 +66,7 @@ export default function Progress() {
         </div>
       </div>
       <CultivationCard />
+      <WrittenSentences />
       {!data.events.length ? (
         <section className="panel empty-state" aria-labelledby="progress-empty-title">
           <Icon name="leaf" size={32} />
@@ -87,7 +91,7 @@ export default function Progress() {
             </div>
             <div>
               <dt>Tự trả lời đúng</dt>
-              <dd>{Math.round((correct / data.events.length) * 100)}%</dd>
+              <dd>{scored.length ? `${Math.round((correct / scored.length) * 100)}%` : "Chưa có câu được chấm"}</dd>
             </div>
           </dl>
           <div className="progress-columns">

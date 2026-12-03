@@ -57,5 +57,5 @@ export function queueSenseRepair(session: StudySession, events: readonly AnswerE
   };
 }
 
-export const schedulesAnswer = (event: { senseCheck?: { role: string } }) =>
-  !event.senseCheck || event.senseCheck.role === "scheduled";
+export const schedulesAnswer = (event: { senseCheck?: { role: string }; contextEvidence?: unknown }) =>
+  event.contextEvidence === undefined && (!event.senseCheck || event.senseCheck.role === "scheduled");

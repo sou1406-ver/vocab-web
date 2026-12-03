@@ -1,4 +1,5 @@
 import type { Lexeme, SenseCheck } from "./lexicon";
+import type { ContextEvidence, ContextQuestion, ContextText } from "./context";
 
 export interface Word {
   id: string;
@@ -96,6 +97,7 @@ export type ListeningQuestion = QuestionBase & {
   sourceVersion?: string;
 } & ({ kind: "listen-choice"; options: string[] } | { kind: "listen-type"; options?: [] });
 export type Question =
+  | ContextQuestion
   | ClozeChoiceQuestion
   | RecognitionQuestion
   | SynonymQuestion
@@ -123,6 +125,7 @@ export type StudyHint =
 export type StudyHintKind = StudyHint["kind"];
 
 export interface StudySession {
+  contextPrelude?: ContextText & { read: boolean };
   progressBaseline?: import("./study-progress").StudyBaseline;
   id: string;
   contentVersion: string;
@@ -141,6 +144,7 @@ export interface StudySession {
   matchMistakes?: number[];
 }
 export interface AnswerEvent {
+  contextEvidence?: ContextEvidence;
   senseCheck?: SenseCheck;
   id: string;
   sessionId: string;
@@ -155,7 +159,7 @@ export interface AnswerEvent {
   questionKind?: Question["kind"];
   contentVersion?: string;
   skill?: "vocabulary";
-  scoringVersion?: 1 | 2 | 3 | 4 | 5 | 6;
+  scoringVersion?: 1 | 2 | 3 | 4 | 5 | 6 | 7;
   hintKinds?: StudyHintKind[];
   sourceQuestionId?: string;
   sourceVersion?: string;

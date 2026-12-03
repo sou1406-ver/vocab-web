@@ -1,0 +1,166 @@
+{
+  "id": "context:toeic-600:19",
+  "bookId": "toeic-600",
+  "lessonId": 19,
+  "version": "pilot-1",
+  "status": "draft",
+  "title": "Office chair orders",
+  "text": "Dear Sales Team, Please compile a list of all customers who placed an order this week. We will offer a discount on office chairs until Friday. There is no extra charge for local delivery. To keep the process efficient, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+  "targets": [
+    {
+      "wordId": "charge-19",
+      "forms": ["charge", "charges"],
+      "models": ["There is an extra charge for weekend delivery.", "The service charge is included in the bill."],
+      "senseId": "fee"
+    },
+    {
+      "wordId": "compile-19",
+      "forms": ["compile", "compiles", "compiled"],
+      "models": ["Please compile a list of all orders.", "She compiled a report for the sales team."],
+      "senseId": "gather"
+    },
+    {
+      "wordId": "customer-19",
+      "forms": ["customer", "customers"],
+      "models": ["A regular customer called this morning.", "Our customer needs twenty office chairs."],
+      "senseId": "buyer"
+    },
+    {
+      "wordId": "discount-19",
+      "forms": ["discount", "discounts"],
+      "models": ["We offer a discount on office chairs.", "The store gives a discount on large orders."],
+      "senseId": "price-reduction"
+    },
+    {
+      "wordId": "efficient-19",
+      "forms": ["efficient"],
+      "models": ["An efficient system saves time and paper.", "The new process is more efficient than before."],
+      "senseId": "little-waste"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-1",
+      "prompt": "What should the team send before noon on Thursday?",
+      "answer": "One combined list of customers.",
+      "options": ["One combined list of customers.", "A payment for local delivery.", "A new design for office chairs."]
+    },
+    {
+      "id": "read-2",
+      "prompt": "Which delivery information belongs on the list?",
+      "answer": "Each customer's address and chair quantity.",
+      "options": [
+        "Each customer's address and chair quantity.",
+        "The size of the sales desk.",
+        "The name of the chair designer."
+      ]
+    }
+  ],
+  "listening": {
+    "script": "Dear Sales Team, Please compile a list of all customers who placed an order this week. We will offer a discount on office chairs until Friday. There is no extra charge for local delivery. To keep the process efficient, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+    "questions": [
+      {
+        "id": "listen-1",
+        "prompt": "How long is the discount available?",
+        "answer": "Until Friday.",
+        "options": ["Until Friday.", "Until Monday.", "Until the end of next month."]
+      },
+      {
+        "id": "listen-2",
+        "prompt": "What happens if delivery details are missing?",
+        "answer": "The sales desk will contact the customer.",
+        "options": [
+          "The sales desk will contact the customer.",
+          "The order is automatically cancelled.",
+          "The local delivery charge is doubled."
+        ]
+      }
+    ]
+  },
+  "collocations": [
+    {
+      "id": "pattern-1",
+      "wordId": "compile-19",
+      "pattern": "compile a list",
+      "prompt": "compile a ___",
+      "answer": "list",
+      "options": ["list", "discount", "customer"]
+    },
+    {
+      "id": "pattern-2",
+      "wordId": "customer-19",
+      "pattern": "a regular customer",
+      "prompt": "a regular ___",
+      "answer": "customer",
+      "options": []
+    },
+    {
+      "id": "pattern-3",
+      "wordId": "discount-19",
+      "pattern": "a discount on something",
+      "prompt": "a discount ___ something",
+      "answer": "on",
+      "options": ["on", "at", "by"]
+    }
+  ],
+  "responses": [
+    {
+      "id": "response-1",
+      "prompt": "Is there an extra charge for local delivery?",
+      "answer": "No, local delivery is free.",
+      "options": ["No, local delivery is free.", "Yes, it arrived last Friday.", "There are ten customers."],
+      "wordId": "charge-19"
+    },
+    {
+      "id": "response-2",
+      "prompt": "Could you compile the customer list by noon?",
+      "answer": "Yes, I will send it this morning.",
+      "options": ["Yes, I will send it this morning.", "The chairs are near the window.", "No, the discount is blue."],
+      "wordId": "compile-19"
+    },
+    {
+      "id": "response-3",
+      "prompt": "Can I get a discount on this order?",
+      "answer": "Yes, the offer applies until Friday.",
+      "options": ["Yes, the offer applies until Friday.", "Please take the next train.", "It was delivered upstairs."],
+      "wordId": "discount-19"
+    }
+  ],
+  "clozes": [
+    {
+      "id": "cloze-1",
+      "wordId": "charge-19",
+      "prompt": "Dear Sales Team, Please compile a list of all customers who placed an order this week. We will offer a discount on office chairs until Friday. There is no extra ________ for local delivery. To keep the process efficient, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+      "answer": "charge",
+      "options": []
+    },
+    {
+      "id": "cloze-2",
+      "wordId": "compile-19",
+      "prompt": "Dear Sales Team, Please ________ a list of all customers who placed an order this week. We will offer a discount on office chairs until Friday. There is no extra charge for local delivery. To keep the process efficient, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+      "answer": "compile",
+      "options": []
+    },
+    {
+      "id": "cloze-3",
+      "wordId": "customer-19",
+      "prompt": "Dear Sales Team, Please compile a list of all ________ who placed an order this week. We will offer a discount on office chairs until Friday. There is no extra charge for local delivery. To keep the process efficient, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+      "answer": "customers",
+      "options": []
+    },
+    {
+      "id": "cloze-4",
+      "wordId": "discount-19",
+      "prompt": "Dear Sales Team, Please compile a list of all customers who placed an order this week. We will offer a ________ on office chairs until Friday. There is no extra charge for local delivery. To keep the process efficient, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+      "answer": "discount",
+      "options": []
+    },
+    {
+      "id": "cloze-5",
+      "wordId": "efficient-19",
+      "prompt": "Dear Sales Team, Please compile a list of all customers who placed an order this week. We will offer a discount on office chairs until Friday. There is no extra charge for local delivery. To keep the process ________, send one combined list to our sales desk before noon on Thursday. Include each customer's address and the number of chairs requested. We will check the list and contact anyone whose delivery details are missing. Thank you for your help.",
+      "answer": "efficient",
+      "options": []
+    }
+  ]
+}

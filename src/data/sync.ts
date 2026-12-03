@@ -175,6 +175,7 @@ export function createChange(
   return Object.keys(patch).length ? { version: 1, id, deviceId, generation, kind: "patch", patch } : null;
 }
 function applyEvent(snapshot: Snapshot, event: AnswerEvent, at: number) {
+  if (event.contextEvidence !== undefined) return;
   if (event.questionKind === "match" || (event.senseCheck && event.senseCheck.role !== "scheduled")) return;
   const previous = snapshot.progress[event.wordId];
   if (!previous && event.mode === "practice") return;

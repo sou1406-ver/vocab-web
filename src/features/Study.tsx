@@ -36,6 +36,8 @@ import { countLearnedWords } from "../domain/cultivation";
 import { studySummary } from "../domain/study-progress";
 import { selectStudyRootFeedback } from "../domain/study-root-feedback";
 import { StudyBreakthrough, StudyCultivation } from "../components/StudyCultivation";
+import { ContextExercise, ContextPrelude } from "../components/ContextExercise";
+import { isContextQuestion, scoredAnswer } from "../domain/context";
 
 const isCatalogWord = (id: string) => Boolean(bookOfWord(id));
 
@@ -140,7 +142,7 @@ export function StudySession() {
     );
   const all = wordsForSession(session, data.settings, data.customWords);
   const learnedCount = countLearnedWords(data.progress, isCatalogWord);
-  const events = data.events.filter((e) => e.sessionId === session.id);
+  const events = data.events.filter((e) => e.sessionId === session.id && scoredAnswer(e));
   const correct = events.filter((e) => e.correct).length;
   if (session.phase === "complete") {
     const summary = studySummary(data, all, isCatalogWord, session.finishedAt ?? Date.now());
@@ -155,7 +157,9 @@ export function StudySession() {
         events
           .filter(
             (e) =>
-              !e.correct && (!e.senseCheck || senseOutcome(session, data.events, e.senseCheck.wordId) !== "passed"),
+              !e.contextEvidence &&
+              !e.correct &&
+              (!e.senseCheck || senseOutcome(session, data.events, e.senseCheck.wordId) !== "passed"),
           )
           .map((e) => e.senseCheck?.wordId ?? e.wordId),
       ),
@@ -316,6 +320,10 @@ export function StudySession() {
       </div>
     );
   const question = session.questions[session.index];
+  if (session.contextPrelude && !session.contextPrelude.read)
+    return <ContextPrelude context={session.contextPrelude} words={all} />;
+  if (isContextQuestion(question))
+    return <ContextExercise key={`${session.id}:${session.index}`} question={question} />;
   if (question.kind === "match") return <MatchBoard key={`${session.id}:${session.index}`} session={session} />;
   const word = all.find((w) => w.id === question.wordId);
   if (!word)

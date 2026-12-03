@@ -1,6 +1,7 @@
 import { countLearnedWords, cultivationOf, cultivationRealms } from "./cultivation";
 import { isWordStable, replaySkills } from "./skills";
 import { learningStreak } from "./streak";
+import { scoredAnswer } from "./context";
 import type { Snapshot, Word } from "./types";
 
 export interface StudyBaseline {
@@ -53,7 +54,7 @@ export function studySummary(
   at = Date.now(),
 ) {
   const session = snapshot.session;
-  const events = snapshot.events.filter((event) => event.sessionId === session?.id);
+  const events = snapshot.events.filter((event) => event.sessionId === session?.id && scoredAnswer(event));
   const answered = new Set(
     events.map((event) => event.senseCheck?.wordId ?? snapshot.progress[event.wordId]?.groupWordId ?? event.wordId),
   );

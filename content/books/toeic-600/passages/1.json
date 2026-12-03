@@ -1,0 +1,154 @@
+{
+  "id": "context:toeic-600:1",
+  "bookId": "toeic-600",
+  "lessonId": 1,
+  "version": "pilot-1",
+  "status": "draft",
+  "title": "Delivery terms for a new company",
+  "text": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached agreement before Friday. Both teams must abide by its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+  "targets": [
+    {
+      "wordId": "abide-by-1",
+      "forms": ["abide by"],
+      "models": ["All visitors must abide by the safety rules.", "We agree to abide by the payment terms."]
+    },
+    {
+      "wordId": "agreement-1",
+      "forms": ["agreement", "agreements"],
+      "models": ["Please sign the agreement before Friday.", "Our agreement covers delivery and installation."]
+    },
+    {
+      "wordId": "assurance-1",
+      "forms": ["assurance", "assurances"],
+      "models": ["We need your assurance that delivery is on time.", "Her assurance helped the team feel confident."]
+    },
+    {
+      "wordId": "cancellation-1",
+      "forms": ["cancellation", "cancellations"],
+      "models": ["A cancellation must be sent in writing.", "Please tell us the reason for the cancellation."]
+    },
+    {
+      "wordId": "determine-1",
+      "forms": ["determine", "determines", "determined"],
+      "models": ["We will determine the delivery date tomorrow.", "The manager determined the cause of the delay."]
+    },
+    {
+      "wordId": "establish-1",
+      "forms": ["establish", "established"],
+      "models": ["They plan to establish a company next year.", "We established a small business in Hanoi."],
+      "senseId": "found"
+    }
+  ],
+  "questions": [
+    {
+      "id": "read-1",
+      "prompt": "What should Ms. Tran do before Friday?",
+      "answer": "Read the attached agreement.",
+      "options": ["Read the attached agreement.", "Pay for the office building.", "Cancel the delivery."]
+    },
+    {
+      "id": "read-2",
+      "prompt": "When must a cancellation reach the office?",
+      "answer": "At least two days before delivery.",
+      "options": ["At least two days before delivery.", "On the day of delivery.", "A week after the company opens."]
+    }
+  ],
+  "listening": {
+    "script": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached agreement before Friday. Both teams must abide by its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+    "questions": [
+      {
+        "id": "listen-1",
+        "prompt": "When should the equipment arrive?",
+        "answer": "On Monday.",
+        "options": ["On Monday.", "On Thursday.", "On Friday."]
+      },
+      {
+        "id": "listen-2",
+        "prompt": "Why is a reply needed by Thursday?",
+        "answer": "To confirm the final arrangements.",
+        "options": ["To confirm the final arrangements.", "To cancel all payment rules.", "To advertise a new product."]
+      }
+    ]
+  },
+  "collocations": [
+    {
+      "id": "pattern-1",
+      "wordId": "establish-1",
+      "pattern": "establish a company",
+      "prompt": "establish a ___",
+      "answer": "company",
+      "options": ["company", "delivery", "assurance"]
+    }
+  ],
+  "responses": [
+    {
+      "id": "response-1",
+      "prompt": "Could you send me the agreement today?",
+      "answer": "Yes, I will email it this afternoon.",
+      "options": ["Yes, I will email it this afternoon.", "No, the office is on Monday.", "It is next to the airport."],
+      "wordId": "agreement-1"
+    },
+    {
+      "id": "response-2",
+      "prompt": "How can I request a cancellation?",
+      "answer": "Please email our office before the deadline.",
+      "options": [
+        "Please email our office before the deadline.",
+        "The equipment is blue.",
+        "Yes, I arrived yesterday."
+      ],
+      "wordId": "cancellation-1"
+    },
+    {
+      "id": "response-3",
+      "prompt": "When will you determine the opening date?",
+      "answer": "After we confirm the delivery schedule.",
+      "options": ["After we confirm the delivery schedule.", "At the front entrance.", "Three office chairs, please."],
+      "wordId": "determine-1"
+    }
+  ],
+  "clozes": [
+    {
+      "id": "cloze-1",
+      "wordId": "abide-by-1",
+      "prompt": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached agreement before Friday. Both teams must ________ its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+      "answer": "abide by",
+      "options": []
+    },
+    {
+      "id": "cloze-2",
+      "wordId": "agreement-1",
+      "prompt": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached ________ before Friday. Both teams must abide by its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+      "answer": "agreement",
+      "options": []
+    },
+    {
+      "id": "cloze-3",
+      "wordId": "assurance-1",
+      "prompt": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached agreement before Friday. Both teams must abide by its payment rules. We need your ________ that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+      "answer": "assurance",
+      "options": []
+    },
+    {
+      "id": "cloze-4",
+      "wordId": "cancellation-1",
+      "prompt": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached agreement before Friday. Both teams must abide by its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A ________ must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+      "answer": "cancellation",
+      "options": []
+    },
+    {
+      "id": "cloze-5",
+      "wordId": "determine-1",
+      "prompt": "Dear Ms. Tran, Thank you for helping us establish a company in Hanoi. Please read the attached agreement before Friday. Both teams must abide by its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will ________ a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+      "answer": "determine",
+      "options": []
+    },
+    {
+      "id": "cloze-6",
+      "wordId": "establish-1",
+      "prompt": "Dear Ms. Tran, Thank you for helping us ________ a company in Hanoi. Please read the attached agreement before Friday. Both teams must abide by its payment rules. We need your assurance that the equipment will arrive on Monday. If delivery is delayed, we will determine a new opening date together. A cancellation must reach our office at least two days before delivery. Please reply by Thursday so we can confirm the final arrangements. Best regards, Mai.",
+      "answer": "establish",
+      "options": []
+    }
+  ]
+}

@@ -1,4 +1,9 @@
 @layer components {
+  .progress-page details > summary {
+    min-height: 44px;
+    padding-block: 12px;
+    cursor: pointer;
+  }
   .progress-page .panel {
     background: transparent;
     border: 0;

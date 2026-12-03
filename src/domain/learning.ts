@@ -17,6 +17,7 @@ import { learningItems, studyWords } from "./lexicon";
 import { captureStudyBaseline } from "./study-progress";
 import { queueSenseRepair, schedulesAnswer } from "./sense-check";
 import { replaySkills } from "./skills";
+import { answerContext, isContextQuestion, scoredAnswer } from "./context";
 
 import {
   eliminatedOptions,
@@ -417,10 +418,13 @@ export function answerQuestion(
   if (!session || session.id !== sessionId || session.index !== index)
     throw new Error("Lượt học đã thay đổi ở cửa sổ khác. Hãy mở lại lượt hiện tại.");
   if (session.phase === "feedback" || session.phase === "complete") return snapshot;
+  if (session.contextPrelude && !session.contextPrelude.read) throw new Error("Hãy đọc đoạn trước khi học từ.");
   if (session.phase !== "question") throw new Error("Hãy xem từ trước khi trả lời.");
   const id = `${sessionId}:${index}`;
   if (snapshot.events.some((event) => event.id === id)) return snapshot;
   const q = session.questions[index];
+  if (isContextQuestion(q))
+    return answerContext(snapshot, session, q, input, at, dayKey(at, snapshot.settings.timezone));
   if (typeof input === "string" && eliminatedOptions(session).includes(input)) return snapshot;
   const hintCount = session.revealed?.length ?? 0;
   const hintKinds = session.hints?.map(({ kind }) => kind) ?? [];
@@ -525,6 +529,8 @@ export function advanceSession(
   const session = snapshot.session;
   if (!session || session.id !== sessionId || session.index !== expectedIndex)
     throw new Error("Lượt học đã thay đổi. Hãy tiếp tục từ vị trí mới nhất.");
+  if (session.contextPrelude && !session.contextPrelude.read)
+    return { ...snapshot, session: { ...session, contextPrelude: { ...session.contextPrelude, read: true } } };
   if (session.phase === "learn") return { ...snapshot, session: { ...session, phase: "question" } };
   if (session.phase !== "feedback") return snapshot;
   const nextIndex = session.index + (session.questions[session.index].kind === "match" ? 6 : 1);
@@ -536,19 +542,24 @@ export function advanceSession(
       ...session,
       index: nextIndex,
       phase:
-        session.mode === "learn" || session.questions[nextIndex].senseCheck?.role === "repair" ? "learn" : "question",
+        (session.mode === "learn" && !isContextQuestion(session.questions[nextIndex])) ||
+        session.questions[nextIndex].senseCheck?.role === "repair"
+          ? "learn"
+          : "question",
       feedback: null,
       peeked: false,
       revealed: [],
       hints: [],
     },
   };
-  return session.mode === "learn" ? introduce(next, wordId, at, session.questions[nextIndex].senseCheck?.wordId) : next;
+  return session.mode === "learn" && !isContextQuestion(session.questions[nextIndex])
+    ? introduce(next, wordId, at, session.questions[nextIndex].senseCheck?.wordId)
+    : next;
 }
 export function finishSession(snapshot: Snapshot, finished: boolean, at = Date.now()): Snapshot {
   const session = snapshot.session;
   if (!session || session.phase === "complete") return snapshot;
-  const answers = snapshot.events.filter((event) => event.sessionId === session.id);
+  const answers = snapshot.events.filter((event) => event.sessionId === session.id && scoredAnswer(event));
   return {
     ...snapshot,
     session: { ...session, phase: "complete", finishedAt: at },

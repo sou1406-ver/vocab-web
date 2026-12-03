@@ -15,6 +15,7 @@ import { makeMatchQuestions } from "../data/match";
 import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
+import { contextQuestions, passageFor } from "../data/passages";
 
 export default function Lessons({ bookId, lessonId: id }: { bookId?: string; lessonId?: string }) {
   const { data, start, startExercises, busy, change } = useApp();
@@ -142,6 +143,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       }
     };
     const untested = words.filter((w) => needsLearning(w, data));
+    const passage = passageFor(book, lesson.id);
     const learned = words.length - untested.length;
     const practiceRecognition = async () => {
       if (active) return router.push("/study");
@@ -193,6 +195,25 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
             <Icon name="arrow" />
           </button>
         </div>
+        {passage && (
+          <section className="panel cloze-practice" aria-label="Ngữ cảnh">
+            <div>
+              <h2>Ngữ cảnh</h2>
+              <p>Đọc, nghe, dùng cụm từ và tự viết câu. Luyện thêm không đổi lịch ôn.</p>
+            </div>
+            <button
+              className="button secondary"
+              disabled={busy || Boolean(active)}
+              onClick={() =>
+                void startExercises(contextQuestions(passage, book), `Ngữ cảnh · ${lesson.title}`).then((saved) => {
+                  if (saved) router.push("/study");
+                })
+              }
+            >
+              Luyện trong ngữ cảnh
+            </button>
+          </section>
+        )}
         <div className="lesson-overview panel">
           <div>
             <b>

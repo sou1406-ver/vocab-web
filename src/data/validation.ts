@@ -10,6 +10,13 @@ import { matchGlosses, matchMeaningsOverlap } from "./match";
 import { LISTEN_PROMPTS } from "./listening";
 import { validateLexicon } from "../../scripts/lib/lexicon-content.mjs";
 import { cultivationRealms } from "../domain/cultivation";
+import {
+  CONTEXT_KINDS,
+  isContextKind,
+  validContextEvidence,
+  validContextQuestion,
+  validContextText,
+} from "../domain/context";
 
 export function record(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("Dữ liệu không đúng định dạng.");
@@ -19,6 +26,7 @@ const number = (v: unknown) => typeof v === "number" && Number.isFinite(v) && v 
 const string = (v: unknown) => typeof v === "string";
 const nonempty = (v: unknown) => typeof v === "string" && v.trim().length > 0 && v.length <= 500;
 const questionKinds = [
+  ...CONTEXT_KINDS,
   "meaning",
   "cloze",
   "recall",
@@ -204,6 +212,18 @@ export function validateSnapshot(value: unknown): Snapshot {
     )
       fail();
     eventIds.add(e.id);
+    if (isContextKind(e.questionKind)) {
+      if (
+        e.scoringVersion !== 7 ||
+        e.mode !== "practice" ||
+        e.assisted !== false ||
+        e.hintCount !== 0 ||
+        e.hintLimit !== 0 ||
+        e.senseCheck !== undefined ||
+        !validContextEvidence(e.contextEvidence, e.questionKind, e.correct)
+      )
+        fail();
+    } else if (e.contextEvidence !== undefined || e.scoringVersion === 7) fail();
     if (
       !senseCheckValid(e.senseCheck, e.wordId) ||
       (e.senseCheck !== undefined && ((e.scoringVersion !== 5 && e.scoringVersion !== 6) || e.mode === "practice")) ||
@@ -217,7 +237,7 @@ export function validateSnapshot(value: unknown): Snapshot {
           (e.questionKind === "synonym-context" && e.direction !== "synonym"))) ||
       (e.contentVersion !== undefined && !nonempty(e.contentVersion)) ||
       (e.skill !== undefined && e.skill !== "vocabulary") ||
-      (e.scoringVersion !== undefined && ![1, 2, 3, 4, 5, 6].includes(e.scoringVersion as number)) ||
+      (e.scoringVersion !== undefined && ![1, 2, 3, 4, 5, 6, 7].includes(e.scoringVersion as number)) ||
       (e.scoringVersion === 3 &&
         (e.questionKind !== "build" || e.mode !== "practice" || e.hintCount !== 0 || e.hintLimit !== 0)) ||
       (e.scoringVersion === 4 &&
@@ -232,15 +252,16 @@ export function validateSnapshot(value: unknown): Snapshot {
       (e.sourceVersion !== undefined && !nonempty(e.sourceVersion)) ||
       (e.hintCount !== undefined && !count(e.hintCount)) ||
       (e.hintLimit !== undefined && !count(e.hintLimit)) ||
-      (e.scoringVersion === 6 &&
+      ((e.scoringVersion === 6 || e.scoringVersion === 7) &&
         (!questionKinds.includes(e.questionKind as string) ||
           !validEventHints(e.hintKinds, e.questionKind, e.hintCount, e.assisted))) ||
-      (e.scoringVersion !== 6 && e.hintKinds !== undefined) ||
+      (e.scoringVersion !== 6 && e.scoringVersion !== 7 && e.hintKinds !== undefined) ||
       ((e.scoringVersion === 2 ||
         e.scoringVersion === 3 ||
         e.scoringVersion === 4 ||
         e.scoringVersion === 5 ||
-        e.scoringVersion === 6) &&
+        e.scoringVersion === 6 ||
+        e.scoringVersion === 7) &&
         (!count(e.hintCount) ||
           !count(e.hintLimit) ||
           ((e.hintCount as number) > (e.hintLimit as number) && !e.assisted) ||
@@ -268,6 +289,16 @@ export function validateSnapshot(value: unknown): Snapshot {
   }
   if (s.session !== null) {
     const session = record(s.session);
+    if (
+      session.contextPrelude !== undefined &&
+      (!validContextText(session.contextPrelude) ||
+        typeof record(session.contextPrelude).read !== "boolean" ||
+        (record(session.contextPrelude).read === false &&
+          (session.mode !== "learn" ||
+            session.index !== 0 ||
+            !["learn", "complete"].includes(session.phase as string))))
+    )
+      fail();
     if (session.progressBaseline !== undefined) {
       const baseline = record(session.progressBaseline);
       const validIds = (value: unknown) =>
@@ -304,6 +335,7 @@ export function validateSnapshot(value: unknown): Snapshot {
       )
         fail();
       if (![q.wordId, q.prompt].every(string) || !questionKinds.includes(q.kind as string)) fail();
+      if (isContextKind(q.kind) ? !validContextQuestion(q) : q.context !== undefined) fail();
       if (q.kind === "build") {
         if (
           session.mode !== "practice" ||
@@ -429,7 +461,7 @@ export function validateSnapshot(value: unknown): Snapshot {
     const questions = session.questions as unknown[];
     const eventPrefix = `${session.id}:`;
     for (const event of s.events as Record<string, unknown>[]) {
-      if (event.scoringVersion !== 6 || event.sessionId !== session.id) continue;
+      if ((event.scoringVersion !== 6 && event.scoringVersion !== 7) || event.sessionId !== session.id) continue;
       const index =
         typeof event.id === "string" && event.id.startsWith(eventPrefix)
           ? Number(event.id.slice(eventPrefix.length))
