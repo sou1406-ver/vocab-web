@@ -46,10 +46,12 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   );
   await page.reload();
   await waitForSaved(page);
-  await expect(page.getByText("75/600 từ đã học · 6/50 bài xong", { exact: true })).toBeVisible();
+  await expect(page.locator(".lessons-stats dd")).toHaveText(["75", "6", "1"]);
   const resume = page.getByRole("link", { name: "Học tiếp", exact: true });
   await expect(resume).toHaveCount(1);
   await expect(resume).toHaveAttribute("href", "/books/toeic-600/lessons/2");
+  await expect(page.locator(".lessons-resume-meta")).toHaveText("3/12 từ · 1 từ đến hạn · khoảng 6 phút");
+  await expect(page.locator(".lessons-next-words")).toHaveText(/^Tiếp theo: [^,]+, [^,]+, [^,]+$/);
   const current = page.locator('.lessons-entry[aria-current="step"]');
   await expect(current).toHaveCount(1);
   await expect(current).toContainText("1 từ đến hạn");
@@ -60,7 +62,11 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   await expect(rows.first().locator(".lessons-entry-status svg")).toHaveCount(1);
   await expect(rows.nth(2).locator(".lessons-entry-status")).toHaveText("12 từ");
 
-  const office = page.getByRole("button", { name: /^Văn phòng 5 bài · 60\/60 từ$/ });
+  const office = page.getByRole("button", { name: /Văn phòng Office Issues 60\/60 từ$/ });
+  await expect(page.getByRole("link", { name: "Ôn lại Văn phòng bằng Nối từ" })).toHaveAttribute(
+    "href",
+    "#match-topic-office",
+  );
   await expect(office).toHaveAttribute("aria-expanded", "false");
   await office.press("Enter");
   await expect(office).toHaveAttribute("aria-expanded", "true");
@@ -85,11 +91,13 @@ test("lessons shows real progress, filters and collapsible topics in both themes
 
   const width = info.project.name === "mobile" ? 390 : 1366;
   await page.setViewportSize({ width, height: width === 390 ? 844 : 920 });
-  const titleBox = (await current.locator(".lessons-entry-title").boundingBox())!;
+  const titleBox = (await current.locator(".lessons-entry-title strong").boundingBox())!;
+  const translationBox = (await current.locator(".lessons-entry-title > span").boundingBox())!;
   const dotsBox = (await current.locator(".lessons-dots").boundingBox())!;
   if (width === 390) {
-    expect(dotsBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
-    await expect(rows.nth(3).locator(".lessons-entry-title")).toHaveCSS("flex-wrap", "nowrap");
+    expect(translationBox.y).toBeGreaterThanOrEqual(titleBox.y + titleBox.height);
+    expect(dotsBox.y).toBeGreaterThanOrEqual(translationBox.y + translationBox.height);
+    await expect(rows.nth(3).locator(".lessons-entry-title strong")).toHaveCSS("text-overflow", "clip");
   } else expect(dotsBox.x).toBeGreaterThanOrEqual(titleBox.x + titleBox.width);
   await current.focus();
   await page.keyboard.press("Tab");
@@ -105,7 +113,12 @@ test("lessons shows real progress, filters and collapsible topics in both themes
       (document.activeElement as HTMLElement | null)?.blur();
       window.scrollTo(0, 0);
     });
-    await page.screenshot({ path: info.outputPath(`lessons-${width}-${theme}.png`), animations: "disabled" });
+    await page.screenshot({
+      path: info.outputPath(`lessons-${width}-${theme}.png`),
+      animations: "disabled",
+      fullPage: true,
+      style: "body { position: relative; } .mobile-nav { position: absolute; }",
+    });
   }
   await resume.click();
   await expect(page.getByRole("heading", { name: "Marketing", exact: true })).toBeVisible();

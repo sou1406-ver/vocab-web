@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { memo, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { activeBook, books } from "../data/catalog";
 import { makeMatchQuestions } from "../data/match";
+import { Illustration } from "../components/Illustration";
+import { WordDots } from "../components/WordDots";
+import { needsLearning } from "../domain/lexicon";
 import type { Topic } from "../domain/types";
 import { Icon } from "../shared/ui";
 import { useApp } from "../state/provider";
@@ -18,22 +21,13 @@ const filters = [
 ] as const;
 const lessonNumber = (id: number) => String(id).padStart(2, "0");
 
-const WordDots = memo(function WordDots({ dots, learned, due }: Pick<LessonOverview, "dots" | "learned" | "due">) {
-  return (
-    <span className="lessons-dots" role="img" aria-label={`${learned}/${dots.length} từ đã học, ${due} từ đến hạn`}>
-      {dots.map(({ wordId, state }) => (
-        <span className="lessons-dot" data-word-id={wordId} data-state={state} aria-hidden="true" key={wordId} />
-      ))}
-    </span>
-  );
-});
-
 function LessonEntry({ item, bookId, next }: { item: LessonOverview; bookId: string; next: boolean }) {
   const { lesson, dots, total, learned, due, status } = item;
   return (
     <li>
       <Link
         className="lessons-entry"
+        data-status={status}
         aria-current={next ? "step" : undefined}
         href={`/books/${bookId}/lessons/${lesson.id}`}
       >
@@ -66,6 +60,7 @@ function LessonTopic({
   bookId,
   nextId,
   filtered,
+  art,
 }: {
   topic: Topic;
   items: LessonOverview[];
@@ -73,31 +68,54 @@ function LessonTopic({
   bookId: string;
   nextId?: number;
   filtered: boolean;
+  art?: string;
 }) {
   const [expanded, setExpanded] = useState<boolean>();
-  const open = expanded ?? (filtered || items.some((item) => item.status !== "done"));
+  const done = items.every((item) => item.status === "done");
+  const open = expanded ?? (filtered || !done);
   const learned = items.reduce((sum, item) => sum + item.learned, 0);
   const total = items.reduce((sum, item) => sum + item.total, 0);
   const id = `lessons-topic-${topic.id}`;
   return (
     <section className="lessons-topic" aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`}>
-        <button
-          className="lessons-topic-toggle"
-          aria-expanded={open}
-          aria-controls={id}
-          onClick={() => setExpanded(!open)}
-        >
-          <span className="lessons-topic-name">{topic.title}</span>
-          <span className="lessons-topic-count">
-            {items.length} bài · {learned}/{total} từ
-          </span>
-          <span className="progress-track" aria-hidden="true">
-            <span style={{ width: `${total ? (learned / total) * 100 : 0}%` }} />
-          </span>
-          <Icon name="chevron" size={16} />
-        </button>
-      </h2>
+      <div className="lessons-topic-heading">
+        <h2 id={`${id}-title`}>
+          <button
+            className="lessons-topic-toggle"
+            aria-expanded={open}
+            aria-controls={id}
+            onClick={() => setExpanded(!open)}
+          >
+            <span className="lessons-topic-identity">
+              <Illustration src={art} size={32} alt={`Minh họa chủ đề ${topic.title}`} />
+              <span>
+                <span className="lessons-topic-name">{topic.title}</span>
+                <span className="lessons-topic-english" lang="en">
+                  {topic.english}
+                </span>
+              </span>
+            </span>
+            <span className="lessons-topic-meter">
+              <span className="lessons-topic-count">
+                {learned}/{total} từ
+              </span>
+              <span className="progress-track" aria-hidden="true">
+                <span style={{ width: `${total ? (learned / total) * 100 : 0}%` }} />
+              </span>
+            </span>
+            <Icon name="chevron" size={16} />
+          </button>
+        </h2>
+        {done && (
+          <a
+            className="text-link lessons-topic-review"
+            href={`#match-topic-${topic.id}`}
+            aria-label={`Ôn lại ${topic.title} bằng Nối từ`}
+          >
+            <Icon name="check" size={16} /> Ôn lại
+          </a>
+        )}
+      </div>
       <ul className="lessons-entries" id={id} hidden={!open}>
         {visible.map((item) => (
           <LessonEntry key={item.lesson.id} item={item} bookId={bookId} next={item.lesson.id === nextId} />
@@ -107,7 +125,7 @@ function LessonTopic({
   );
 }
 
-export default function LessonsIndex() {
+export default function LessonsIndex({ art, doneArt }: { art: Record<string, string | null>; doneArt?: string }) {
   const { data, busy, change, clock, startExercises } = useApp();
   const router = useRouter();
   const [topic, setTopic] = useState("all");
@@ -125,6 +143,11 @@ export default function LessonsIndex() {
     overview.find((item) => item.total > 0 && item.status !== "done");
   const learned = overview.reduce((sum, item) => sum + item.learned, 0);
   const done = overview.filter((item) => item.status === "done").length;
+  const due = overview.reduce((sum, item) => sum + item.due, 0);
+  const nextWords = next
+    ? catalog.words.filter((word) => word.lesson === next.lesson.id && needsLearning(word, data)).slice(0, 5)
+    : [];
+  const nextTopic = next && catalog.topics.find((item) => item.id === next.lesson.topicId);
   const topics = catalog.topics.filter((item) => topic === "all" || item.id === topic);
   const groups = topics
     .map((topic) => {
@@ -153,22 +176,58 @@ export default function LessonsIndex() {
     <div className="page lessons-index">
       <header className="lessons-index-heading">
         <h1 tabIndex={-1}>Bài học</h1>
-        <p>
-          {learned}/{catalog.words.length} từ đã học · {done}/{catalog.lessons.length} bài xong
-        </p>
+        <dl className="lessons-stats">
+          <div>
+            <dt>từ đã học</dt>
+            <dd>{learned}</dd>
+          </div>
+          <div>
+            <dt>bài xong</dt>
+            <dd>{done}</dd>
+          </div>
+          <div>
+            <dt>từ đến hạn hôm nay</dt>
+            <dd>{due}</dd>
+          </div>
+        </dl>
       </header>
       {next && (
         <section className="lessons-resume" aria-labelledby="lessons-resume-title">
-          <div>
-            <h2 id="lessons-resume-title">
-              Bài {lessonNumber(next.lesson.id)} · <span lang="en">{next.lesson.title}</span> —{" "}
-              {next.lesson.translation}
+          {nextTopic && (
+            <Illustration src={art[nextTopic.id] ?? undefined} size={88} alt={`Minh họa chủ đề ${nextTopic.title}`} />
+          )}
+          <div className="lessons-resume-copy">
+            <p>Bài {lessonNumber(next.lesson.id)}</p>
+            <h2 id="lessons-resume-title" lang="en">
+              {next.lesson.title}
             </h2>
+            <p>{next.lesson.translation}</p>
+            <p className="lessons-resume-meta">
+              {next.learned}/{next.total} từ · {next.due} từ đến hạn
+              {nextWords.length > 0 && ` · khoảng ${Math.ceil(nextWords.length * 1.2)} phút`}
+            </p>
             <WordDots dots={next.dots} learned={next.learned} due={next.due} />
+            {nextWords.length > 0 && (
+              <p className="lessons-next-words">
+                Tiếp theo:{" "}
+                <span lang="en">
+                  {nextWords
+                    .slice(0, 3)
+                    .map((word) => word.text.toLowerCase())
+                    .join(", ")}
+                </span>
+              </p>
+            )}
           </div>
           <Link className="button primary" href={`/books/${book.id}/lessons/${next.lesson.id}`}>
             Học tiếp
           </Link>
+        </section>
+      )}
+      {!next && done === overview.length && doneArt && (
+        <section className="lessons-resume lessons-complete">
+          <Illustration src={doneArt} size={88} alt="Minh họa hoàn thành toàn bộ bài học" />
+          <h2>Đã học xong {done} bài</h2>
         </section>
       )}
       <div className="lessons-filters">
@@ -221,6 +280,7 @@ export default function LessonsIndex() {
             bookId={book.id}
             nextId={next?.lesson.id}
             filtered={filter !== "all" || topic !== "all"}
+            art={art[group.topic.id] ?? undefined}
           />
         ))}
         {!groups.length && (
@@ -240,6 +300,7 @@ export default function LessonsIndex() {
               <h3>{item.title}</h3>
               <button
                 className="button secondary"
+                id={`match-topic-${item.id}`}
                 aria-label={`Nối từ: ${item.title}`}
                 disabled={busy}
                 onClick={() => void practiceMatch(item.id)}
