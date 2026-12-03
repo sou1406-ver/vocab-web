@@ -19,9 +19,8 @@ test("Vietnamese headings use the bundled font and supporting text stays readabl
   expect(styles.label).toBeGreaterThanOrEqual(14);
   await page.goto("/lessons");
   await waitForVisualReady(page);
-  expect(
-    await page.locator(".page-heading .eyebrow").evaluate((node) => parseFloat(getComputedStyle(node).letterSpacing)),
-  ).toBeLessThanOrEqual(0.5);
+  await expect(page.getByRole("heading", { name: "Bài học", exact: true })).toHaveCSS("font-family", /Be Vietnam Pro/);
+  await expect(page.locator(".lessons-index .eyebrow")).toHaveCount(0);
   await page.goto("/");
   await waitForVisualReady(page);
   expect(

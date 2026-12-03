@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Lessons from "../../features/Lessons";
+import LessonsIndex from "../../features/LessonsIndex";
 import { LocalReady } from "../LocalReady";
-export const metadata: Metadata = { title: "Bộ học", robots: { index: false, follow: false } };
+import "./lessons-index.css";
+export const metadata: Metadata = { title: "Bài học", robots: { index: false, follow: false } };
 export default function Page() {
   return (
     <LocalReady>
-      <Lessons />
+      <LessonsIndex />
     </LocalReady>
   );
 }
