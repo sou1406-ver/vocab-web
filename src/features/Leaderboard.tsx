@@ -1,4 +1,5 @@
 "use client";
+import "./leaderboard.css";
 
 import { useEffect, useState } from "react";
 import { Crown } from "lucide-react";
@@ -88,11 +89,7 @@ export default function Leaderboard() {
     <div className="page leaderboard-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">MỖI TỪ MỘT BƯỚC TIẾN</p>
-          <h1 tabIndex={-1}>
-            Bảng tu luyện<span className="heading-dot">.</span>
-          </h1>
-          <p className="page-subtitle">Cùng tích lũy vốn từ, từng bước tiến cảnh giới.</p>
+          <h1 tabIndex={-1}>Bảng tu luyện</h1>
         </div>
       </div>
       <CultivationCard action={{ href: "/lessons", label: "Học thêm từ" }} />
@@ -100,7 +97,6 @@ export default function Leaderboard() {
         <section className="panel honour-panel" aria-labelledby="honour-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">VINH DANH</p>
               <h2 id="honour-title">Top {podium.length} đạo hữu</h2>
             </div>
           </div>
