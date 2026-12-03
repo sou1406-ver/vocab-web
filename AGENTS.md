@@ -52,14 +52,19 @@ Rút từ taste-skill (Leonxlnx/taste-skill) và các lần quét impeccable, ch
 - Dùng tiêu đề mô tả nội dung. Bỏ eyebrow in hoa, tagline, chấm tô màu ở tiêu đề và ô số bài theo màu chủ đề. Chỉ chạy taste-skill đầy đủ cho trang giới thiệu/marketing riêng nếu có.
 - Kiểm tra: chụp màn hình sáng và tối ở 1440 và 390 trước khi commit đổi giao diện.
 
-### Skill tham chiếu
+### Bắt buộc dùng skill
+
+- Mỗi lượt làm việc trong repo phải chọn và áp dụng ít nhất một skill phù hợp. Nêu tên skill ở cập nhật đầu, đọc `SKILL.md` trước khi triển khai và ghi ngắn gọn skill đã áp dụng trong báo cáo cuối.
+- Ưu tiên skill đã cài. Nếu skill phù hợp chưa được cài, đọc `SKILL.md` từ repo chính thức hoặc chọn một skill phù hợp khác có thể đọc được.
 
 - Dùng [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) khi cần chọn bố cục, phân cấp chữ hoặc cách hiển thị trên nhiều kích thước màn hình.
 - Dùng [Impeccable](https://github.com/pbakaus/impeccable) để rà giao diện đã chạy, gồm khoảng cách, tương phản, thao tác bàn phím và tràn ngang.
+- Dùng [shadcn/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) khi thêm, chỉnh hoặc rà component shadcn hay registry. Ưu tiên component và token sẵn có của app.
+- Dùng [Animate UI](https://github.com/imskyleen/animate-ui/tree/main/skills/animate-ui) khi thiết kế hoặc rà chuyển động. Tuân thủ quy tắc `prefers-reduced-motion` và các giới hạn chuyển động của repo.
 - Dùng [Superpowers](https://github.com/obra/superpowers) để tìm nguyên nhân lỗi, thiết kế test hồi quy và kiểm tra bản sửa khi công việc cần đến.
 - Dùng [Ponytail](https://github.com/DietrichGebert/ponytail) để ưu tiên component, token và logic sẵn có, giảm code mới trong phạm vi yêu cầu.
 
-Khi skill có sẵn trong phiên, đọc `SKILL.md` thực tế trước khi dùng. Luôn ưu tiên brief của người dùng, phạm vi thay đổi và hợp đồng dữ liệu của repo.
+Luôn ưu tiên yêu cầu của người dùng, phạm vi thay đổi và hợp đồng dữ liệu của repo.
 
 ### Git
 
