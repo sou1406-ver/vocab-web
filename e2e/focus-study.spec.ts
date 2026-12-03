@@ -20,6 +20,7 @@ test("focus mode supports Enter, numbered choices, H hints and Escape without lo
   await expect(page.locator(".topbar")).not.toBeVisible();
   await expect(page.getByRole("progressbar", { name: "Tiến độ lượt học", exact: true })).toHaveCSS("height", "2px");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại", exact: true }).press("Enter");
+  await waitForSaved(page);
   await page.locator(".study-heading h1").focus();
   await page.keyboard.press("h");
   await expect(page.getByRole("group", { name: "Các loại gợi ý" })).toBeVisible();

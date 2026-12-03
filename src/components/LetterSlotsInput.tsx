@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import {
   editRevealed,
   isFixedSeparator,
@@ -25,6 +25,7 @@ interface Props {
 export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputRef, revealed = [] }: Props) {
   const native = useRef<HTMLInputElement | null>(null);
   const nativeEdit = useRef<NativeSlotEdit | undefined>(undefined);
+  const pendingCaret = useRef<number | null>(null);
   const [selection, setSelection] = useState({ start: 0, end: 0 });
   const template = Array.from(answer);
   const displayed = projectRevealed(value, answer, revealed);
@@ -41,6 +42,12 @@ export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputR
     node.addEventListener("beforeinput", beforeInput);
     return () => node.removeEventListener("beforeinput", beforeInput);
   }, []);
+  useLayoutEffect(() => {
+    const caret = pendingCaret.current;
+    pendingCaret.current = null;
+    const node = native.current;
+    if (caret !== null && node && document.activeElement === node) node.setSelectionRange(caret, caret);
+  });
 
   return (
     <div className={`letter-slots${disabled ? " is-disabled" : ""}`}>
@@ -63,13 +70,9 @@ export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputR
         onChange={(event) => {
           const edited = editRevealed(displayed, event.target.value, answer, revealed, nativeEdit.current);
           nativeEdit.current = undefined;
+          pendingCaret.current = edited.caret;
+          setSelection({ start: edited.caret, end: edited.caret });
           onChange(edited.value);
-          requestAnimationFrame(() => {
-            if (native.current && document.activeElement === native.current) {
-              native.current.setSelectionRange(edited.caret, edited.caret);
-              setSelection({ start: edited.caret, end: edited.caret });
-            }
-          });
         }}
         onClick={(event) => {
           // Native pointer focus happens first: no preventDefault/programmatic focus on tap.
