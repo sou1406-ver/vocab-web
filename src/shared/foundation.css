@@ -1,0 +1,202 @@
+@layer base {
+  :root {
+    --font-ui: "Be Vietnam Pro", system-ui, sans-serif;
+    --font-ipa: "JetBrains Mono", monospace;
+    --font-reading: var(--font-ui);
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-md: 16px;
+    --text-lg: 20px;
+    --text-xl: 28px;
+    --weight-regular: 400;
+    --weight-semibold: 600;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --radius: 8px;
+    --radius-control: 6px;
+    --motion-fast: 150ms;
+    --motion-enter: 180ms;
+    --motion-exit: 150ms;
+    font-family: var(--font-ui);
+  }
+  body,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--font-ui);
+  }
+  h1 {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+  }
+  h3,
+  button,
+  input,
+  select {
+    font-size: var(--text-md);
+  }
+  input,
+  select,
+  textarea,
+  .button,
+  .icon-button {
+    border-radius: var(--radius-control);
+  }
+  .word-meta > span[lang="en"] {
+    font-family: var(--font-ipa);
+    font-size: var(--text-sm);
+  }
+  :where(button, a, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lookup-dialog,
+    .word-drawer,
+    .dialog-overlay {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+@layer components {
+  .lookup-trigger {
+    display: inline-flex;
+    width: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+  .lookup-trigger kbd {
+    font: inherit;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .lookup-overlay,
+  .drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+  }
+  .lookup-dialog {
+    position: fixed;
+    top: 15dvh;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 71;
+    width: min(600px, calc(100% - 32px));
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: var(--space-4);
+  }
+  .lookup-input-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .lookup-input-row input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+  }
+  [cmdk-list] {
+    max-height: 50dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block: var(--space-2);
+  }
+  [cmdk-empty] {
+    padding: var(--space-4);
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  [cmdk-item] {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    min-height: 44px;
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  [cmdk-item] span {
+    color: var(--muted);
+    font-size: var(--text-sm);
+  }
+  [cmdk-item][data-selected="true"] {
+    background: var(--surface-soft);
+    outline: 2px solid var(--ink);
+    outline-offset: -2px;
+  }
+  .word-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 80;
+    max-height: 90dvh;
+    padding: 24px 16px max(24px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    border-radius: 8px 8px 0 0;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .drawer-body {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .word-drawer::after {
+    pointer-events: none;
+  }
+  .word-dialog {
+    width: min(900px, calc(100% - 32px));
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 40px 32px 32px;
+    border-radius: var(--radius);
+  }
+  .drawer-handle {
+    width: 32px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--muted);
+    margin: 0 auto 24px;
+  }
+  .drawer-dismiss {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  [data-sonner-toast] {
+    font-family: var(--font-ui);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+}
+@layer responsive {
+  @media (max-width: 680px) {
+    .lookup-trigger span,
+    .lookup-trigger kbd {
+      display: none;
+    }
+  }
+}

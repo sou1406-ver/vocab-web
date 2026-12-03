@@ -1,73 +1,90 @@
 "use client";
-import { type ReactNode, type RefObject } from "react";
+import { useEffect, useState, type ReactNode, type RefObject } from "react";
+import { Drawer } from "vaul";
+import { toast } from "sonner";
+import {
+  Home,
+  BookOpen,
+  Search,
+  ChartNoAxesColumn,
+  ArrowRight,
+  RotateCcw,
+  Volume2,
+  Leaf,
+  ChevronRight,
+  Download,
+  Upload,
+  Target,
+  CircleHelp,
+  Check,
+  CircleCheck,
+  PanelsTopLeft,
+  ListChecks,
+  Calendar,
+  Flame,
+  Star,
+  Clock,
+  Sun,
+  Moon,
+  Monitor,
+  User,
+  Settings,
+  Plus,
+  X,
+  Menu,
+} from "lucide-react";
 import type { Word, WordProgress } from "../domain/types";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useApp } from "../state/provider";
-import { brandIcons } from "./brand-icons";
 import { setWordSaved } from "../domain/personal";
 import { speak } from "../lib/speech";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { WordAnalysis } from "../components/WordAnalysis";
 
-const iconAliases = {
-  book: "lessons",
-  search: "library",
-  chart: "progress",
-  arrow: "arrow-right",
-  repeat: "review",
-  sound: "audio",
-  leaf: "knowledge",
-  chevron: "chevron-right",
-} as const;
-const supplementalIcons = {
-  download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />,
-  upload: <path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5" />,
-  target: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5" />
-      <circle cx="12" cy="12" r="1" />
-    </>
-  ),
-  help: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01" />
-    </>
-  ),
+const icons = {
+  home: Home,
+  lessons: BookOpen,
+  book: BookOpen,
+  library: Search,
+  search: Search,
+  knowledge: Leaf,
+  leaf: Leaf,
+  progress: ChartNoAxesColumn,
+  chart: ChartNoAxesColumn,
+  "arrow-right": ArrowRight,
+  arrow: ArrowRight,
+  review: RotateCcw,
+  repeat: RotateCcw,
+  audio: Volume2,
+  sound: Volume2,
+  "chevron-right": ChevronRight,
+  chevron: ChevronRight,
+  download: Download,
+  upload: Upload,
+  target: Target,
+  help: CircleHelp,
+  memorized: CircleCheck,
+  flashcards: PanelsTopLeft,
+  quiz: ListChecks,
+  calendar: Calendar,
+  streak: Flame,
+  star: Star,
+  clock: Clock,
+  sun: Sun,
+  moon: Moon,
+  device: Monitor,
+  user: User,
+  settings: Settings,
+  check: Check,
+  plus: Plus,
+  close: X,
+  menu: Menu,
 };
-export type IconName = keyof typeof brandIcons | keyof typeof iconAliases | keyof typeof supplementalIcons;
+export type IconName = keyof typeof icons;
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const canonical = iconAliases[name as keyof typeof iconAliases] ?? name;
-  const shape = brandIcons[canonical as keyof typeof brandIcons];
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={size <= 16 ? 1.5 : 1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {shape ? (
-        <>
-          {shape.p.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-          {shape.d.map(([cx, cy, r], i) => (
-            <circle key={i} cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />
-          ))}
-        </>
-      ) : (
-        supplementalIcons[name as keyof typeof supplementalIcons]
-      )}
-    </svg>
-  );
+  const Component = icons[name];
+  return <Component size={size} strokeWidth={1.75} aria-hidden="true" focusable="false" />;
 }
 export function Logo({ theme = "light", compact = false }: { theme?: string; compact?: boolean }) {
   const variant = theme === "dark" ? "dark" : "light";
@@ -246,7 +263,65 @@ export function WordDialog({
   opener: RefObject<HTMLElement | null>;
 }) {
   const { ready, data, busy, change } = useApp();
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    const media = matchMedia("(max-width: 680px)");
+    const sync = () => setMobile(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   const saved = word ? (data.savedWords ?? []).includes(word.id) : false;
+  const restoreFocus = (event: Event) => {
+    event.preventDefault();
+    opener.current?.focus({ preventScroll: true });
+  };
+  const content = word && (
+    <>
+      <WordContent word={word} />
+      <div className="word-save">
+        <Button
+          disabled={!ready || busy}
+          variant={saved ? "secondary" : "default"}
+          className="min-h-11"
+          onClick={async () => {
+            if (await change((s) => setWordSaved(s, word.id, !saved))) toast(saved ? "Đã bỏ lưu" : "Đã lưu");
+          }}
+        >
+          {saved ? "Bỏ lưu từ" : "Lưu vào bộ cá nhân"}
+        </Button>
+        <span className="saved-notice" role="status">
+          {!ready
+            ? "Cần mở được dữ liệu trên máy để lưu."
+            : saved
+              ? "Đã lưu trên máy · chưa tính là đã học."
+              : "Lưu để học sau, chưa thay đổi lịch ôn."}
+        </span>
+      </div>
+    </>
+  );
+  if (mobile)
+    return (
+      <Drawer.Root
+        open={Boolean(word)}
+        onOpenChange={(open) => {
+          if (!open) close();
+        }}
+      >
+        <Drawer.Portal>
+          <Drawer.Overlay className="dialog-overlay drawer-overlay" />
+          <Drawer.Content className="word-drawer" onCloseAutoFocus={restoreFocus}>
+            <div className="drawer-handle" aria-hidden="true" />
+            <Drawer.Title className="sr-only">Chi tiết từ</Drawer.Title>
+            <Drawer.Description className="sr-only">Nghĩa, ví dụ và lưu vào bộ cá nhân.</Drawer.Description>
+            <Drawer.Close className="icon-button drawer-dismiss" aria-label="Đóng chi tiết từ">
+              <Icon name="close" />
+            </Drawer.Close>
+            <div className="drawer-body">{content}</div>
+          </Drawer.Content>
+        </Drawer.Portal>
+      </Drawer.Root>
+    );
   return (
     <Dialog
       open={Boolean(word)}
@@ -254,37 +329,10 @@ export function WordDialog({
         if (!open) close();
       }}
     >
-      <DialogContent
-        className="word-dialog max-h-[85dvh] w-[calc(100%-30px)] max-w-[900px] overflow-y-auto rounded-[20px] bg-card p-7 pt-10 sm:p-9"
-        onCloseAutoFocus={(event) => {
-          event.preventDefault();
-          opener.current?.focus({ preventScroll: true });
-        }}
-      >
+      <DialogContent className="word-dialog" onCloseAutoFocus={restoreFocus}>
         <DialogTitle className="sr-only">Chi tiết từ</DialogTitle>
         <DialogDescription className="sr-only">Nghĩa, ví dụ và lưu vào bộ cá nhân.</DialogDescription>
-        {word && (
-          <>
-            <WordContent word={word} />
-            <div className="word-save">
-              <Button
-                disabled={!ready || busy}
-                variant={saved ? "secondary" : "default"}
-                className="min-h-11"
-                onClick={() => void change((s) => setWordSaved(s, word.id, !saved))}
-              >
-                {saved ? "Bỏ lưu từ" : "Lưu vào bộ cá nhân"}
-              </Button>
-              <span className="saved-notice" role="status">
-                {!ready
-                  ? "Cần mở được dữ liệu trên máy để lưu."
-                  : saved
-                    ? "Đã lưu trên máy · chưa tính là đã học."
-                    : "Lưu để học sau, chưa thay đổi lịch ôn."}
-              </span>
-            </div>
-          </>
-        )}
+        {content}
       </DialogContent>
     </Dialog>
   );

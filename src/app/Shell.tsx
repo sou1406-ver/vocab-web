@@ -12,6 +12,8 @@ import StatusMark from "../components/react-bits/StatusMark";
 import { useCloud } from "../state/cloud-provider";
 import { syncLabels } from "../components/AccountPanel";
 import { LeaderboardSync } from "../components/LeaderboardSync";
+import { WordLookup } from "../components/WordLookup";
+import { Toaster } from "sonner";
 const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
   { to: "/lessons", label: "Bài học", icon: "book", group: "HỌC TẬP" },
@@ -146,6 +148,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </span>
             </span>
             <div className="topbar-actions">
+              <WordLookup inspect={(selected) => void inspect(selected)} />
               <StatusMark
                 className="save-status"
                 size={16}
@@ -232,6 +235,7 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
       </div>
       <WordDialog word={word} close={() => setWord(null)} opener={opener} />
+      <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} position="bottom-center" />
     </WordContext.Provider>
   );
 }

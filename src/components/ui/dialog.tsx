@@ -1,4 +1,4 @@
-// Adapted from shadcn/ui (MIT): https://ui.shadcn.com/r/styles/new-york/dialog.json
+// Radix provides focus trapping, Escape dismissal and focus return; appearance belongs to the app.
 "use client";
 
 import * as React from "react";
@@ -32,13 +32,13 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "dialog-surface fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg sm:rounded-lg",
+        "dialog-surface fixed left-[50%] top-[50%] z-50 grid translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background",
         className,
       )}
       {...props}
     >
       {children}
-      <DialogPrimitive.Close className="icon-button dialog-dismiss absolute right-1 top-1 opacity-75 hover:opacity-100 disabled:pointer-events-none">
+      <DialogPrimitive.Close className="icon-button dialog-dismiss absolute right-1 top-1 disabled:pointer-events-none">
         <X className="h-4 w-4" />
         <span className="sr-only">Đóng chi tiết từ</span>
       </DialogPrimitive.Close>
