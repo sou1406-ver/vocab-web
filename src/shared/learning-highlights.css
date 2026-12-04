@@ -188,16 +188,22 @@
     margin-top: 8px;
   }
 
-  .activity-calendar {
+  .progress-review-layout {
     display: grid;
-    grid-template-columns: minmax(min-content, 16rem) max-content;
-    gap: 12px 24px;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .progress-review-layout > .panel {
+    min-width: 0;
+    margin-bottom: 0;
+    padding: 18px;
   }
 
   .activity-calendar-chart {
-    --calendar-cell: clamp(8px, calc((100vw - 155px) / 12), 16px);
+    --calendar-cell: clamp(10px, calc((100vw - 156px) / 12), 18px);
     --calendar-gap: 4px;
-    justify-self: start;
+    margin-top: 16px;
   }
 
   .activity-calendar [data-level="0"] {
@@ -232,7 +238,8 @@
 
   .activity-calendar-months,
   .activity-calendar-grid {
-    grid-template-columns: repeat(12, var(--calendar-cell));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    justify-items: center;
   }
 
   .activity-calendar-months {
@@ -289,6 +296,158 @@
   .activity-calendar-legend i {
     width: 12px;
     height: 12px;
+  }
+
+  .review-forecast-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+    padding: 0;
+    margin: 18px 0 0;
+    list-style: none;
+  }
+
+  .review-forecast-days li {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .review-forecast-days strong {
+    color: var(--due-text);
+    font-size: 16px;
+  }
+
+  .review-forecast-track {
+    display: flex;
+    align-items: end;
+    inline-size: min(100%, 24px);
+    block-size: 72px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .review-forecast-track > span {
+    inline-size: 100%;
+    border-radius: 3px 3px 0 0;
+    background: var(--due);
+  }
+
+  .progress-page .cultivation-card-progress {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+  }
+
+  .progress-page .cultivation-card-progress > .cultivation-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .cultivation-card-progress .cultivation-card-copy {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    min-width: min(144px, 100%);
+  }
+
+  .progress-page .cultivation-card-progress :is(h2, p) {
+    margin: 0;
+  }
+
+  .progress-page .cultivation-card-progress h2 {
+    font-size: 16px;
+  }
+
+  .cultivation-card-progress .button {
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+
+  .progress-page .skills-panel {
+    margin-bottom: 20px;
+  }
+
+  .progress-skill-rows {
+    display: grid;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .progress-skill-row {
+    display: grid;
+    grid-template-columns: minmax(60px, 0.6fr) minmax(100px, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .progress-skill-row :is(h3, p) {
+    font-size: 13px;
+  }
+
+  .progress-skill-bar {
+    display: flex;
+    gap: 2px;
+    overflow: hidden;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--surface-2);
+  }
+
+  .progress-skill-bar > span {
+    flex-basis: 0;
+  }
+
+  .progress-skill-legend,
+  .progress-skill-legend > span {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .progress-skill-legend {
+    margin-top: 12px;
+  }
+
+  .progress-skill-legend > span {
+    gap: 4px;
+  }
+
+  .progress-skill-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+  }
+
+  .skills-panel [data-box] {
+    background: color-mix(in srgb, var(--accent) var(--box-tint), var(--surface-2));
+  }
+  .skills-panel [data-box="1"] {
+    --box-tint: 25%;
+  }
+  .skills-panel [data-box="2"] {
+    --box-tint: 40%;
+  }
+  .skills-panel [data-box="3"] {
+    --box-tint: 55%;
+  }
+  .skills-panel [data-box="4"] {
+    --box-tint: 70%;
+  }
+  .skills-panel [data-box="5"] {
+    --box-tint: 85%;
+  }
+  .skills-panel [data-box="6"] {
+    --box-tint: 100%;
   }
 
   .vocabulary-map {
@@ -413,9 +572,19 @@
 }
 
 @layer responsive {
+  @media (min-width: 980px) {
+    .progress-review-layout {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+  }
+
   @media (max-width: 720px) {
-    .activity-calendar {
-      grid-template-columns: minmax(0, 1fr);
+    .progress-skill-row {
+      grid-template-columns: minmax(60px, 1fr) minmax(0, 2fr);
+    }
+    .progress-skill-bar {
+      grid-row: 2;
+      grid-column: 1 / -1;
     }
 
     .lessons-entry {

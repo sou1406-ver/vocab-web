@@ -1,7 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { bookById } from "../data/catalog";
-import { dayKey, TIMEZONE } from "../domain/learning";
-import { pickDailyWord, progressTotals, twelveWeekActivity, weekComparison } from "./learning-highlights";
+import { dayKey, emptySnapshot, nextDue, TIMEZONE } from "../domain/learning";
+import {
+  pickDailyWord,
+  progressTotals,
+  recentSkillBreakdown,
+  sevenDayForecast,
+  twelveWeekActivity,
+  weekComparison,
+} from "./learning-highlights";
+import { wordOverview } from "./word-overview";
 
 describe("daily word", () => {
   const words = bookById("toeic-600")!.catalog.words.slice(0, 3);
@@ -76,4 +84,62 @@ it("counts seen words once and shows stable only with both skills at box five", 
       [second.id]: { recognition: skill },
     }),
   ).toEqual({ learned: 3, stable: 1 });
+});
+
+it("previews the next seven local days without counting a word twice or reviewing it again today", () => {
+  const words = bookById("toeic-600")!
+    .catalog.words.slice(0, 5)
+    .map((word) => ({
+      ...word,
+      learningItems: undefined,
+    }));
+  const at = Date.parse("2026-12-03T18:00:00Z");
+  const baseline = {
+    startedAt: at - 86400000,
+    startedDay: "2026-12-03",
+    tested: true,
+    box: 1,
+    dueAt: at - 1000,
+    correct: 1,
+    incorrect: 0,
+    policyVersion: 1 as const,
+  };
+  const data = emptySnapshot();
+  data.progress = {
+    [words[0].id]: { ...baseline, dueAt: nextDue(at, -1) },
+    [words[1].id]: { ...baseline, reviewedDay: "2026-12-04" },
+    [words[2].id]: { ...baseline, dueAt: nextDue(at, 6) },
+    [words[3].id]: { ...baseline, dueAt: nextDue(at, 7) },
+    [words[4].id]: { ...baseline, tested: false },
+  };
+  const { nextReview } = wordOverview(words, data, at);
+  const forecast = sevenDayForecast([...words, words[0]], nextReview, at, TIMEZONE);
+  expect(forecast.days.map(({ count }) => count)).toEqual([1, 1, 0, 0, 0, 0, 1]);
+  expect(forecast.days[0].day).toBe("2026-12-04");
+  expect(forecast).toMatchObject({ total: 3, minutesPerDay: 1 });
+  expect(sevenDayForecast([], nextReview, at, TIMEZONE)).toMatchObject({ total: 0, minutesPerDay: 0 });
+});
+
+it("separates box counts and scored answers from the last 30 calendar days by skill", () => {
+  const at = Date.parse("2026-12-04T03:00:00Z");
+  const id = "word";
+  const box = { box: 3, dueAt: at, correct: 1, incorrect: 0 };
+  const result = recentSkillBreakdown(
+    { [id]: { recognition: box, recall: { ...box, box: 6 } } },
+    new Set([id]),
+    [
+      { at: nextDue(at, -30), wordId: id, questionKind: "recall", correct: false },
+      { at: nextDue(at, -29), wordId: id, questionKind: "recall", correct: true },
+      { at, wordId: id, questionKind: "meaning", correct: false },
+      { at, wordId: id, questionKind: "write-sentence", correct: true },
+      { at, wordId: "other-book", questionKind: "recall", correct: false },
+      { at: at + 1, wordId: id, questionKind: "meaning", correct: true },
+    ],
+    at,
+    TIMEZONE,
+  );
+  expect(result).toEqual({
+    recognition: { boxes: [0, 0, 1, 0, 0, 0], correct: 0, total: 1 },
+    recall: { boxes: [0, 0, 0, 0, 0, 1], correct: 1, total: 1 },
+  });
 });

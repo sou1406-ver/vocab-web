@@ -5,7 +5,7 @@ import { WordDots } from "../components/WordDots";
 import type { Snapshot } from "../domain/types";
 import { getLessonOverview } from "./lessons-overview";
 import { WeeklyDelta } from "../shared/ui";
-import { twelveWeekActivity, weekComparison } from "./learning-highlights";
+import { type sevenDayForecast, twelveWeekActivity, weekComparison } from "./learning-highlights";
 
 const dateLabel = new Intl.DateTimeFormat("vi", { day: "numeric", month: "numeric", timeZone: "UTC" });
 
@@ -68,6 +68,35 @@ export function ActivityCalendar({ events, today }: { events: Snapshot["events"]
           <span>Nhiều</span>
         </div>
       </div>
+    </section>
+  );
+}
+
+export function ReviewForecast({ forecast }: { forecast: ReturnType<typeof sevenDayForecast> }) {
+  const { days, total, minutesPerDay } = forecast;
+  const maximum = Math.max(1, ...days.map(({ count }) => count));
+  return (
+    <section className="panel review-forecast" aria-labelledby="review-forecast-title">
+      <h2 id="review-forecast-title" className="ui-section-title">
+        7 ngày tới
+      </h2>
+      <p className="muted">
+        Tuần tới cần ôn {total} từ, khoảng {minutesPerDay} phút/ngày.
+      </p>
+      <ol className="review-forecast-days" aria-label="Số từ cần ôn theo ngày">
+        {days.map(({ day, count }, index) => {
+          const label = dateLabel.format(new Date(day));
+          return (
+            <li key={day} aria-label={`${index === 0 ? "Hôm nay, " : ""}${label}: ${count} từ đến hạn`}>
+              <strong>{count}</strong>
+              <span className="review-forecast-track" aria-hidden="true">
+                <span style={{ blockSize: `${(100 * count) / maximum}%` }} />
+              </span>
+              <span className="muted">{index === 0 ? "Hôm nay" : label}</span>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

@@ -56,13 +56,13 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   const nextDue = ids[13];
   const day = (timestamp: number) =>
     new Intl.DateTimeFormat("sv-SE", { timeZone: seed.settings.timezone }).format(timestamp);
-  for (const id of ids.slice(0, 15)) {
+  for (const [index, id] of ids.slice(0, 15).entries()) {
     seed.progress[id] = {
-      startedAt: at - 86400000,
-      startedDay: day(at - 86400000),
+      startedAt: index < 2 ? at : at - 86400000,
+      startedDay: day(index < 2 ? at : at - 86400000),
       tested: true,
       box: 2,
-      dueAt: id === originalDue ? at - 60000 : at + 86400000,
+      dueAt: id === originalDue ? at - 60000 : at + (3 + (index % 4)) * 86400000,
       correct: 1,
       incorrect: 0,
       policyVersion: 1,
@@ -84,6 +84,19 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
         questionKind: index % 2 === 0 ? "meaning" : "recall",
       });
     }
+  }
+  for (const [index, questionKind] of (["meaning", "recall"] as const).entries()) {
+    seed.events.push({
+      id: `skills:${index}`,
+      sessionId: "skills",
+      wordId: ids[index],
+      at,
+      day: day(at),
+      correct: true,
+      assisted: false,
+      mode: "learn",
+      questionKind,
+    });
   }
   await writeSnapshot(page, seed);
   await page.goto("/");
@@ -115,6 +128,16 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
 
   await page.goto("/progress");
   await expect(page.locator(".progress-total")).toHaveText("15 đã học · 0 nhớ ổn định · 100% đúng");
+  await expect(page.locator(".cultivation-card-progress")).toContainText("15/600 đã học");
+  await expect(page.locator(".cultivation-card-progress .cultivation-avatar")).toHaveCSS("width", "40px");
+  await expect(page.getByRole("heading", { name: "Những từ cần thêm thời gian" })).toHaveCount(0);
+  const forecast = page.getByRole("region", { name: "7 ngày tới" });
+  await expect(forecast.getByRole("listitem")).toHaveCount(7);
+  await expect(forecast).toContainText("Tuần tới cần ôn 15 từ, khoảng 1 phút/ngày.");
+  const skills = page.getByRole("region", { name: "Kỹ năng", exact: true });
+  await expect(skills.getByRole("img", { name: /^Nhận ra · Bậc 1: 1/ })).toBeVisible();
+  await expect(skills.getByRole("img", { name: /^Tự nhớ · Bậc 1: 1/ })).toBeVisible();
+  await expect(skills.getByText("100% đúng trong 30 ngày", { exact: true })).toHaveCount(2);
   await expect(page.locator(".exercise-result-card")).toHaveCount(2);
   await expect(page.getByRole("heading", { name: "Nhịp học 7 ngày" })).toHaveCount(0);
   const map = page.getByRole("region", { name: "Bản đồ 600 từ" });
@@ -134,11 +157,11 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   const calendar = page.getByRole("region", { name: "Nhịp học 12 tuần" });
   await expect(calendar.locator("li")).toHaveCount(84);
   await expect(calendar.locator(".activity-calendar-months span")).toHaveCount(4);
-  await expect(calendar.locator("li").first()).toHaveCSS("width", "16px");
-  const calendarGap = await calendar.locator("li").evaluateAll(([first, , , , , , , nextWeek]) => {
-    return nextWeek.getBoundingClientRect().left - first.getBoundingClientRect().right;
+  await expect(calendar.locator("li").first()).toHaveCSS("width", "18px");
+  const trailingGap = await calendar.locator("li").evaluateAll((cells) => {
+    return cells[77].parentElement!.getBoundingClientRect().right - cells[77].getBoundingClientRect().right;
   });
-  expect(calendarGap).toBe(4);
+  expect(trailingGap).toBeLessThan(20);
   for (let level = 1; level <= 4; level++)
     await expect(calendar.locator(`li[data-level="${level}"]`).first()).toBeVisible();
   for (const theme of ["light", "dark"] as const) {

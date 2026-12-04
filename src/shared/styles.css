@@ -1910,18 +1910,18 @@ html.theme-switching *::after {
     }
   }
   @media (max-width: 600px) {
-    .cultivation-card {
+    .cultivation-card:not(.cultivation-card-progress) {
       flex-wrap: wrap;
       gap: 16px;
     }
-    .cultivation-card > .cultivation-avatar {
+    .cultivation-card:not(.cultivation-card-progress) > .cultivation-avatar {
       width: 88px;
       height: 88px;
     }
-    .cultivation-card > .button {
+    .cultivation-card:not(.cultivation-card-progress) > .button {
       width: 100%;
     }
-    .cultivation-card-copy {
+    .cultivation-card:not(.cultivation-card-progress) .cultivation-card-copy {
       min-width: min(100%, 170px);
     }
     .cultivation-realms ol {
@@ -5106,60 +5106,6 @@ html.theme-switching *::after {
     font-size: 16px;
   }
 }
-/* Progress: read-only two-skill preview. */
-@layer components {
-  .skills-panel {
-    margin-top: 28px;
-  }
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 14px;
-  }
-  .skill-card {
-    --tone: var(--realm-silver);
-    display: grid;
-    gap: 10px;
-    padding: 18px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface);
-  }
-  .skill-card--recall {
-    --tone: var(--green);
-  }
-  .skill-card h3 {
-    color: var(--tone);
-    font-size: 18px;
-  }
-  .skill-card .progress-track > span {
-    background: var(--tone);
-  }
-  .skill-card dl {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin: 0;
-  }
-  .skill-card dt {
-    color: var(--muted);
-    font-size: 13px;
-  }
-  .skill-card dd {
-    margin: 2px 0 0;
-    font-size: 22px;
-    font-weight: 700;
-  }
-}
-@layer responsive {
-  @media (max-width: 600px) {
-    .skills-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-}
-
 /* Real progress inside a study session. */
 .study-cultivation {
   width: 100%;

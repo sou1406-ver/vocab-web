@@ -1,19 +1,22 @@
 "use client";
 import { WrittenSentences } from "../components/WrittenSentences";
 import { scoredAnswer } from "../domain/context";
+import { useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useApp } from "../state/provider";
 import { activeBook } from "../data/catalog";
 import { dayKey, statusOf } from "../domain/learning";
+import { learningItems } from "../domain/lexicon";
 import { Chip, Icon, IconTile, ProgressBar } from "../shared/ui";
 import { useWord } from "../app/context";
 import { exerciseProgress } from "../domain/exercise-progress";
 import { CultivationCard } from "../components/CultivationCard";
-import { replaySkills, skillGaps, skillLabels, summariseSkills } from "../domain/skills";
+import { skillGaps } from "../domain/skills";
 import { Illustration } from "../components/Illustration";
-import { ActivityCalendar, VocabularyMap } from "./ProgressMaps";
-import { progressTotals, hasStableSkills } from "./learning-highlights";
+import { ActivityCalendar, ReviewForecast, VocabularyMap } from "./ProgressMaps";
+import { progressTotals, hasStableSkills, recentSkillBreakdown, sevenDayForecast } from "./learning-highlights";
+import { wordOverview } from "./word-overview";
 
 export default function Progress({ emptyArt }: { emptyArt?: string }) {
   const { data, start, busy, clock } = useApp();
@@ -21,17 +24,24 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
   const inspect = useWord();
   const book = activeBook(data.settings);
   const { catalog } = book;
-  const all = [...catalog.words, ...data.customWords];
+  const { all, overview } = useMemo(() => {
+    const all = [...catalog.words, ...data.customWords];
+    return { all, overview: wordOverview(all, data, clock) };
+  }, [catalog, data, clock]);
   const exerciseGroups = exerciseProgress(data.events, new Set(all.map((word) => word.id)));
-  const replayed = replaySkills(data.events, data.settings.timezone);
+  const replayed = overview.skills;
   const { learned, stable } = progressTotals(catalog.words, data.progress, replayed);
   const attemptedGroups = exerciseGroups.filter((group) => group.accuracy !== null);
   const unattemptedGroups = exerciseGroups.filter((group) => group.total === 0);
   const scored = data.events.filter(scoredAnswer);
   const correct = scored.filter((e) => e.correct).length;
-  const skills = summariseSkills(
+  const forecast = sevenDayForecast(all, overview.nextReview, clock, data.settings.timezone);
+  const skills = recentSkillBreakdown(
     replayed,
-    catalog.words.map((word) => word.id),
+    new Set(catalog.words.flatMap(learningItems).map((item) => item.id)),
+    data.events,
+    clock,
+    data.settings.timezone,
   );
   const wordById = new Map(catalog.words.map((word) => [word.id, word]));
   const gaps = skillGaps(
@@ -74,9 +84,112 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
           </p>
         </div>
       </header>
-      <CultivationCard />
-      <ActivityCalendar events={data.events} today={dayKey(clock, data.settings.timezone)} />
+      <CultivationCard progressCount={learned} />
+      <div className="progress-review-layout">
+        <ActivityCalendar events={data.events} today={dayKey(clock, data.settings.timezone)} />
+        <ReviewForecast forecast={forecast} />
+      </div>
+      <section className="panel skills-panel" aria-labelledby="skills-title">
+        <h2 id="skills-title" className="ui-section-title">
+          Kỹ năng
+        </h2>
+        <div className="progress-skill-rows">
+          {(["recognition", "recall"] as const).map((skill) => {
+            const name = skill === "recognition" ? "Nhận ra" : "Tự nhớ";
+            const { boxes, total, correct } = skills[skill];
+            const distribution = boxes.map((count, index) => `Bậc ${index + 1}: ${count}`);
+            return (
+              <div className="progress-skill-row" key={skill}>
+                <h3>{name}</h3>
+                <div className="progress-skill-bar" role="img" aria-label={`${name} · ${distribution.join(", ")}`}>
+                  {boxes.map(
+                    (count, index) =>
+                      count > 0 && (
+                        <span
+                          key={index}
+                          data-box={index + 1}
+                          title={distribution[index]}
+                          style={{ flexGrow: count }}
+                        />
+                      ),
+                  )}
+                </div>
+                <p className="muted">
+                  {total
+                    ? `${Math.round((100 * correct) / total)}% đúng trong 30 ngày`
+                    : "Chưa có câu trả lời trong 30 ngày"}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+        <div className="progress-skill-legend" aria-label="Chú giải bậc ôn">
+          <span>Bậc</span>
+          {skills.recognition.boxes.map((_, index) => (
+            <span key={index}>
+              <i aria-hidden="true" data-box={index + 1} />
+              {index + 1}
+            </span>
+          ))}
+        </div>
+        {gaps.length > 0 && (
+          <div className="skill-gaps">
+            <div className="section-heading">
+              <h3>Lệch kỹ năng</h3>
+              <button className="button secondary" disabled={busy} onClick={() => void practiseGaps()}>
+                Luyện thêm {gaps.length} từ
+              </button>
+            </div>
+            <div className="compact-word-list">
+              {gaps.map((gap) => {
+                const word = wordById.get(gap.wordId);
+                if (!word) return null;
+                return (
+                  <button key={gap.wordId} onClick={() => inspect(word)}>
+                    <span>
+                      <b lang="en">{word.text}</b>
+                      <small>{word.meaning}</small>
+                    </span>
+                    <span className="status-badge">
+                      Nhận ra bậc {gap.recognition} · Tự nhớ bậc {gap.recall}
+                    </span>
+                    <Icon name="chevron" size={16} />
+                  </button>
+                );
+              })}
+            </div>
+            <p className="quiet-note">
+              Kỹ năng yếu hơn kém kỹ năng kia từ 2 bậc trở lên. Luyện thêm không đổi lịch ôn.
+            </p>
+          </div>
+        )}
+      </section>
       <VocabularyMap book={book} data={data} clock={clock} />
+      {weak.length > 0 && (
+        <section className="panel">
+          <div className="section-heading">
+            <h2>Những từ cần thêm thời gian</h2>
+            <Link className="text-link" href="/library?filter=weak">
+              Xem tất cả <Icon name="arrow" size={16} />
+            </Link>
+          </div>
+          <div className="compact-word-list">
+            {weak.map((word) => (
+              <button key={word.id} onClick={() => inspect(word)}>
+                <span>
+                  <b lang="en">{word.text}</b>
+                  <small>{word.meaning}</small>
+                </span>
+                <Chip tone="danger">
+                  {statusOf(data.progress[word.id], hasStableSkills(word, data.progress, replayed))} · Sai{" "}
+                  {data.progress[word.id].incorrect} lần
+                </Chip>
+                <Icon name="chevron" size={16} />
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
       {!data.events.length ? (
         <section className="panel empty-state" aria-labelledby="progress-empty-title">
           {emptyArt ? (
@@ -94,102 +207,6 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
         </section>
       ) : (
         <>
-          <section className="panel">
-            <div className="section-heading">
-              <h2>Những từ cần thêm thời gian</h2>
-              <Link className="text-link" href="/library?filter=weak">
-                Xem tất cả <Icon name="arrow" size={16} />
-              </Link>
-            </div>
-            {weak.length ? (
-              <div className="compact-word-list">
-                {weak.map((word) => (
-                  <button key={word.id} onClick={() => inspect(word)}>
-                    <span>
-                      <b lang="en">{word.text}</b>
-                      <small>{word.meaning}</small>
-                    </span>
-                    <Chip tone="danger">
-                      {statusOf(data.progress[word.id], hasStableSkills(word, data.progress, replayed))} · Sai{" "}
-                      {data.progress[word.id].incorrect} lần
-                    </Chip>
-                    <Icon name="chevron" size={16} />
-                  </button>
-                ))}
-              </div>
-            ) : (
-              <p className="muted">Chưa có từ cần luyện lại.</p>
-            )}
-          </section>
-          {(skills.recognition.tested > 0 || skills.recall.tested > 0) && (
-            <section className="panel skills-panel" aria-labelledby="skills-title">
-              <div className="section-heading">
-                <h2 id="skills-title">Hai kỹ năng</h2>
-                <span className="muted">Lịch ôn riêng</span>
-              </div>
-              <div className="skills-grid">
-                {(["recognition", "recall"] as const).map((skill) => (
-                  <div className={`skill-card skill-card--${skill}`} key={skill}>
-                    <h3>{skillLabels[skill]}</h3>
-                    <p className="muted">{skill === "recognition" ? "Chọn đúng đáp án" : "Tự gõ ra đáp án"}</p>
-                    <ProgressBar
-                      value={(skills[skill].tested / catalog.words.length) * 100}
-                      label={`${skillLabels[skill]}: ${skills[skill].tested} trên ${catalog.words.length} từ đã kiểm tra`}
-                    />
-                    <dl>
-                      <div>
-                        <dt>Đã kiểm tra</dt>
-                        <dd>{skills[skill].tested}</dd>
-                      </div>
-                      <div>
-                        <dt>Nhớ ổn định</dt>
-                        <dd>{skills[skill].stable}</dd>
-                      </div>
-                      <div>
-                        <dt>Đến hạn</dt>
-                        <dd>{skills[skill].due}</dd>
-                      </div>
-                    </dl>
-                  </div>
-                ))}
-              </div>
-              {gaps.length > 0 && (
-                <div className="skill-gaps">
-                  <div className="section-heading">
-                    <h3>Lệch kỹ năng</h3>
-                    <button className="button secondary" disabled={busy} onClick={() => void practiseGaps()}>
-                      Luyện thêm {gaps.length} từ
-                    </button>
-                  </div>
-                  <div className="compact-word-list">
-                    {gaps.map((gap) => {
-                      const word = wordById.get(gap.wordId);
-                      if (!word) return null;
-                      return (
-                        <button key={gap.wordId} onClick={() => inspect(word)}>
-                          <span>
-                            <b lang="en">{word.text}</b>
-                            <small>{word.meaning}</small>
-                          </span>
-                          <span className="status-badge">
-                            Nhận biết bậc {gap.recognition} · Tự nhớ bậc {gap.recall}
-                          </span>
-                          <Icon name="chevron" size={16} />
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <p className="quiet-note">
-                    Kỹ năng yếu hơn kém kỹ năng kia từ 2 bậc trở lên. Luyện thêm không đổi lịch ôn.
-                  </p>
-                </div>
-              )}
-              <p className="quiet-note">
-                Mỗi kỹ năng có lịch ôn riêng; mỗi ngày một từ chỉ ôn một kỹ năng. Từ “nhớ ổn định” khi cả hai kỹ năng
-                đạt bậc 5.
-              </p>
-            </section>
-          )}
           <section className="exercise-results" aria-labelledby="exercise-results-title">
             <div className="section-heading">
               <h2 id="exercise-results-title">Theo nhóm bài tập</h2>
