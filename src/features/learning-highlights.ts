@@ -46,3 +46,11 @@ export function twelveWeekActivity(
     return { day, count, level, future: day > today };
   });
 }
+
+export function weekComparison(days: ReturnType<typeof twelveWeekActivity>) {
+  const current = days.slice(-7);
+  const elapsed = current.filter(({ future }) => !future).length;
+  const count = current.slice(0, elapsed).reduce((sum, day) => sum + day.count, 0);
+  const previous = days.slice(-14, -14 + elapsed).reduce((sum, day) => sum + day.count, 0);
+  return { current, count, previous };
+}

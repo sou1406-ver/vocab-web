@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { bookById } from "../data/catalog";
 import { dayKey, TIMEZONE } from "../domain/learning";
-import { pickDailyWord, progressTotals, twelveWeekActivity } from "./learning-highlights";
+import { pickDailyWord, progressTotals, twelveWeekActivity, weekComparison } from "./learning-highlights";
 
 describe("daily word", () => {
   const words = bookById("toeic-600")!.catalog.words.slice(0, 3);
@@ -42,6 +42,17 @@ it("groups 12 Monday-based weeks and counts correct scored answers in four level
     [6, 3],
     [10, 4],
   ]);
+});
+
+it("compares the same elapsed weekdays in the current and previous week", () => {
+  const days = twelveWeekActivity(
+    ["2026-11-23", "2026-11-27", "2026-11-30", "2026-12-02", "2026-12-04"].map((day) => ({
+      day,
+      correct: true,
+    })),
+    "2026-12-03",
+  );
+  expect(weekComparison(days)).toMatchObject({ count: 2, previous: 1 });
 });
 
 it("counts seen words once and shows stable only with both skills at box five", () => {

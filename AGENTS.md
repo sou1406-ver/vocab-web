@@ -50,6 +50,12 @@ Rút từ taste-skill (Leonxlnx/taste-skill) và các lần quét impeccable, ch
 - Chuyển động: chỉ `transform`/`opacity`, luôn có `prefers-reduced-motion`. Màn học giữ yên để tập trung; không thêm animation cho đủ số lượng.
 - Bố cục: chạy được ở 360px, không cuộn ngang. Vùng bấm tối thiểu 44px. Ô tìm kiếm tự vẽ nút xoá thì dùng `type="text"` + `role="searchbox"` để không trùng nút của trình duyệt.
 - Dùng tiêu đề mô tả nội dung. Bỏ eyebrow in hoa, tagline, chấm tô màu ở tiêu đề và ô số bài theo màu chủ đề. Chỉ chạy taste-skill đầy đủ cho trang giới thiệu/marketing riêng nếu có.
+- Dùng thang chữ chung: số chính 48px/500, tối đa một điểm nhấn số mỗi trang; tiêu đề 26px/500, tracking −0,02em; tiêu đề mục 15px/500; nội dung 14px; thông tin phụ 12px màu muted. Số dùng tabular-nums.
+- Ba tầng nền: `bg`, `surface`, `surface-emphasis` (accent-soft). Mỗi trang tối đa một khối nhấn. Đánh dấu khối chính bằng viền trái accent 3px.
+- Dùng `IconTile` 34px, bo 9px. Nền tint theo ý nghĩa: ngọc cho học/nghe, hổ phách cho ôn, danger cho sai, success cho tự viết, surface-2 cho trung tính.
+- Dùng `Chip` 11px có viền, bo 5px cho trạng thái, loại từ/bài và số lần sai. Chỉ dùng tint khi màu mang nghĩa.
+- Dùng `SegmentedProgress` với nhãn Ôn, Mới, Xong. Thể hiện số lượng bằng chữ cho trình đọc màn hình và không phụ thuộc riêng vào màu.
+- Hiện gợi ý phím tắt ở tác vụ có hỗ trợ. So sánh nhịp học với cùng kỳ tuần trước từ số câu đúng thực tế. Tô từ đích trong câu ví dụ bằng accent.
 - Kiểm tra: chụp màn hình sáng và tối ở 1440 và 390 trước khi commit đổi giao diện.
 
 ### Bắt buộc dùng skill

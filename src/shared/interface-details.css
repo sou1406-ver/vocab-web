@@ -1,0 +1,198 @@
+@layer base {
+  :root {
+    --ui-display-size: 48px;
+    --ui-title-size: 26px;
+    --ui-section-size: 15px;
+    --ui-body-size: 14px;
+    --ui-meta-size: 12px;
+    --ui-heading-weight: 500;
+    --surface-emphasis: var(--accent-soft);
+  }
+}
+
+@layer components {
+  .ui-styled-page,
+  .library-detail {
+    font-size: var(--ui-body-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-styled-page {
+    font-size: var(--ui-body-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ui-styled-page h1,
+  .ui-styled-page .ui-title {
+    font-family: inherit;
+    font-size: var(--ui-title-size);
+    font-weight: var(--ui-heading-weight);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .ui-styled-page .ui-section-title {
+    font-family: inherit;
+    font-size: var(--ui-section-size);
+    font-weight: var(--ui-heading-weight);
+  }
+
+  .ui-display {
+    font-size: var(--ui-display-size);
+    font-weight: var(--ui-heading-weight);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .ui-anchor {
+    border-inline-start: 3px solid var(--accent);
+  }
+
+  .ui-emphasis {
+    background: var(--surface-emphasis);
+  }
+
+  :is(.ui-icon-tile, .ui-chip, .ui-segmented-progress [data-tone], .ui-progress-legend [data-tone]) {
+    --ui-tint: var(--surface-2);
+    --ui-tone-ink: var(--muted);
+    --ui-tone-fill: var(--surface-2);
+  }
+
+  :is(
+      .ui-icon-tile,
+      .ui-chip,
+      .ui-segmented-progress [data-tone],
+      .ui-progress-legend [data-tone]
+    )[data-tone="accent"] {
+    --ui-tint: var(--accent-soft);
+    --ui-tone-ink: var(--accent);
+    --ui-tone-fill: var(--accent);
+  }
+
+  :is(.ui-icon-tile, .ui-chip, .ui-segmented-progress [data-tone], .ui-progress-legend [data-tone])[data-tone="due"] {
+    --ui-tint: var(--due-soft);
+    --ui-tone-ink: var(--due-text);
+    --ui-tone-fill: var(--due);
+  }
+
+  :is(
+      .ui-icon-tile,
+      .ui-chip,
+      .ui-segmented-progress [data-tone],
+      .ui-progress-legend [data-tone]
+    )[data-tone="danger"] {
+    --ui-tint: var(--danger-soft);
+    --ui-tone-ink: var(--danger);
+    --ui-tone-fill: var(--danger);
+  }
+
+  :is(
+      .ui-icon-tile,
+      .ui-chip,
+      .ui-segmented-progress [data-tone],
+      .ui-progress-legend [data-tone]
+    )[data-tone="success"] {
+    --ui-tint: var(--success-soft);
+    --ui-tone-ink: var(--success-text);
+    --ui-tone-fill: var(--success);
+  }
+
+  .ui-icon-tile {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: var(--ui-tint);
+    color: var(--ui-tone-ink);
+  }
+
+  .ui-icon-tile .illustration {
+    background: transparent;
+  }
+
+  .ui-chip,
+  .ui-kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3px 6px;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  .ui-chip:not([data-tone="neutral"]) {
+    background: var(--ui-tint);
+    color: var(--ui-tone-ink);
+  }
+
+  .ui-segmented-progress {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .ui-segmented-track {
+    display: flex;
+    gap: 2px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+
+  .ui-segmented-track > span {
+    min-width: 2px;
+    flex-basis: 0;
+    background: var(--ui-tone-fill);
+  }
+
+  .ui-progress-legend,
+  .ui-weekly-delta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 12px;
+    color: var(--muted);
+    font-size: var(--ui-meta-size);
+  }
+
+  .ui-progress-legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .ui-progress-legend i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ui-tone-fill);
+  }
+  .ui-progress-legend [data-tone="neutral"] i {
+    border: 1px solid var(--muted);
+  }
+
+  .ui-example-target {
+    background: transparent;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .ui-heading-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}

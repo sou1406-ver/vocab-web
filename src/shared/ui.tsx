@@ -103,6 +103,108 @@ export function ProgressBar({ value, label }: { value: number; label: string }) 
     </div>
   );
 }
+
+export type UiTone = "accent" | "due" | "danger" | "success" | "neutral";
+
+export function IconTile({ tone = "neutral", children }: { tone?: UiTone; children: ReactNode }) {
+  return (
+    <span className="ui-icon-tile" data-tone={tone} aria-hidden="true">
+      {children}
+    </span>
+  );
+}
+
+export function Chip({ tone = "neutral", children }: { tone?: UiTone; children: ReactNode }) {
+  return (
+    <span className="ui-chip" data-tone={tone}>
+      {children}
+    </span>
+  );
+}
+
+export function KbdHint({ children }: { children: ReactNode }) {
+  return (
+    <kbd className="ui-kbd" aria-hidden="true">
+      {children}
+    </kbd>
+  );
+}
+
+export function WeeklyDelta({ count, previous }: { count: number; previous: number }) {
+  if (!count && !previous) return null;
+  const delta = previous ? Math.round((100 * (count - previous)) / previous) : null;
+  return (
+    <span className="ui-weekly-delta">
+      <Chip tone={count > previous ? "success" : "neutral"}>
+        {delta === null ? `+${count} câu đúng` : delta === 0 ? "0%" : `${delta > 0 ? "↑" : "↓"} ${Math.abs(delta)}%`}
+      </Chip>
+      <span>so với cùng kỳ tuần trước</span>
+    </span>
+  );
+}
+
+type ProgressSegment = { label: string; count: number; tone: UiTone };
+
+export function ProgressLegend({
+  segments,
+  counts = true,
+}: {
+  segments: readonly ProgressSegment[];
+  counts?: boolean;
+}) {
+  return (
+    <span className="ui-progress-legend">
+      {segments.map(({ label, count, tone }) => (
+        <span key={tone} data-tone={tone}>
+          <i aria-hidden="true" />
+          {label}
+          {counts ? ` ${count}` : ""}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+export function SegmentedProgress({
+  segments,
+  legend = true,
+}: {
+  segments: readonly ProgressSegment[];
+  legend?: boolean;
+}) {
+  return (
+    <span className="ui-segmented-progress">
+      <span className="ui-segmented-track" aria-hidden="true">
+        {segments
+          .filter(({ count }) => count > 0)
+          .map(({ tone, count }) => (
+            <span key={tone} data-tone={tone} style={{ flexGrow: count }} />
+          ))}
+      </span>
+      {legend ? (
+        <ProgressLegend segments={segments} />
+      ) : (
+        <span className="sr-only">{segments.map(({ label, count }) => `${label} ${count}`).join(", ")}</span>
+      )}
+    </span>
+  );
+}
+
+export function ExampleText({ text, target }: { text: string; target: string }) {
+  if (!target.trim()) return text;
+  const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+  const parts = text.split(new RegExp(`(?<![\\p{L}\\p{N}])(${escaped})(?![\\p{L}\\p{N}])`, "giu"));
+  return parts.map((part, index) =>
+    index % 2 ? (
+      <mark className="ui-example-target" key={index}>
+        {part}
+      </mark>
+    ) : (
+      part
+    ),
+  );
+}
+
 export function Empty({
   title,
   children,
@@ -115,9 +217,9 @@ export function Empty({
 }) {
   return (
     <div className="empty-state">
-      <span className="empty-icon">
-        <Icon name="leaf" size={28} />
-      </span>
+      <IconTile tone="accent">
+        <Icon name="leaf" size={18} />
+      </IconTile>
       <Heading className="empty-title">{title}</Heading>
       {children}
     </div>
@@ -161,9 +263,16 @@ export function WordContent({
           <Speak text={word.text} />
         </div>
         <div className="word-meta">
-          <span className="pos" data-pos={word.pos}>
-            {word.pos}
-          </span>
+          {library ? (
+            <Chip>
+              {word.pos.toLowerCase()}
+              {word.lesson > 0 && ` · Bài ${word.lesson}`}
+            </Chip>
+          ) : (
+            <span className="pos" data-pos={word.pos}>
+              {word.pos}
+            </span>
+          )}
           <span lang="en">{word.ipa}</span>
         </div>
       </header>
@@ -181,7 +290,9 @@ export function WordContent({
         </p>
         {word.examples.slice(0, 2).map((example, i) => (
           <blockquote key={i}>
-            <p lang="en">{example.text}</p>
+            <p lang="en">
+              <ExampleText text={example.text} target={word.text} />
+            </p>
             {example.translation && <footer>{example.translation}</footer>}
           </blockquote>
         ))}
@@ -203,7 +314,9 @@ export function WordContent({
                 </p>
                 {sense.examples.slice(0, 2).map((example, index) => (
                   <blockquote key={index}>
-                    <p lang="en">{example.text}</p>
+                    <p lang="en">
+                      <ExampleText text={example.text} target={word.text} />
+                    </p>
                     <footer>{example.translation}</footer>
                   </blockquote>
                 ))}
