@@ -15,12 +15,15 @@ describe("realm ornaments", () => {
       for (const [, angle] of ornamentPlacements(realm))
         expect(clockwise(angle) > 100 && clockwise(angle) < 170, `realm ${realm} at ${angle}°`).toBe(false);
   });
-  it("grow richer within each tier", () => {
-    for (const tier of [
-      [1, 2, 3],
-      [4, 5, 6],
-    ])
-      for (let i = 1; i < tier.length; i++)
-        expect(ornamentPlacements(tier[i]).length).toBeGreaterThan(ornamentPlacements(tier[i - 1]).length);
+  it("add a detail at every promotion, including across materials", () => {
+    for (let realm = 1; realm < cultivationRealms.length; realm++) {
+      expect(ornamentPlacements(realm).length).toBeGreaterThan(ornamentPlacements(realm - 1).length);
+    }
+  });
+  it("reserve the crown for the highest realm", () => {
+    const crowned = cultivationRealms.flatMap(({ name }, index) =>
+      ornamentPlacements(index).some(([motif]) => motif === "crown") ? [name] : [],
+    );
+    expect(crowned).toEqual(["Tiên Đế"]);
   });
 });

@@ -1540,6 +1540,7 @@ html.theme-switching *::after {
     --realm-hi: var(--realm-color);
     --rim-edge: var(--realm-color);
     --rim-width: 5px;
+    --rim-line: 1.5px;
     display: inline-flex;
     position: relative;
     isolation: isolate;
@@ -1555,7 +1556,7 @@ html.theme-switching *::after {
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 1px solid var(--rim-edge);
+    border: var(--rim-line) solid var(--rim-edge);
     pointer-events: none;
   }
   .cultivation-avatar > .user-avatar {
@@ -1573,6 +1574,7 @@ html.theme-switching *::after {
   }
   .cultivation-avatar--0 {
     --rim-width: 3px;
+    --rim-line: 1px;
   }
   .cultivation-avatar-badge {
     position: absolute;
@@ -1605,17 +1607,23 @@ html.theme-switching *::after {
   .cultivation-avatar--6 {
     --realm-color: var(--realm-silver);
     --realm-hi: var(--realm-silver-hi);
+    --rim-line: 2px;
+    --rim-width: 6px;
   }
   .cultivation-avatar--7,
   .cultivation-avatar--8,
   .cultivation-avatar--9 {
     --realm-color: var(--realm-gold);
     --realm-hi: var(--realm-gold-hi);
+    --rim-line: 2.5px;
+    --rim-width: 7px;
   }
   .cultivation-avatar--10,
   .cultivation-avatar--11 {
     --realm-color: var(--realm-flame);
     --realm-hi: var(--realm-flame-hi);
+    --rim-line: 3px;
+    --rim-width: 8px;
   }
   .cultivation-avatar--11 {
     --rim-edge: var(--realm-gold);
@@ -4394,7 +4402,6 @@ html.theme-switching *::after {
     box-shadow: 0 0 0 2px var(--soft-green);
   }
   .cultivation-realms li.is-locked .cultivation-avatar {
-    filter: saturate(0.55);
     opacity: 0.8;
   }
   .realm-here {
@@ -4535,11 +4542,18 @@ html.theme-switching *::after {
 @layer components {
   .realm-ornament {
     position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    inset: -17%;
+    width: 134%;
+    height: 134%;
     pointer-events: none;
     fill: var(--realm-color);
+  }
+  .realm-ornament .realm-trim {
+    fill: none;
+    stroke: var(--realm-hi);
+  }
+  .realm-ornament .realm-crown {
+    fill: var(--realm-gold);
   }
 }
 /* Word-part chips that open the root or affix page, and the affix pages themselves. */
