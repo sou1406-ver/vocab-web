@@ -61,6 +61,7 @@ Rút từ taste-skill (Leonxlnx/taste-skill) và các lần quét impeccable, ch
 - Dùng [Impeccable](https://github.com/pbakaus/impeccable) để rà giao diện đã chạy, gồm khoảng cách, tương phản, thao tác bàn phím và tràn ngang.
 - Dùng [shadcn/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) khi thêm, chỉnh hoặc rà component shadcn hay registry. Ưu tiên component và token sẵn có của app.
 - Dùng [Animate UI](https://github.com/imskyleen/animate-ui/tree/main/skills/animate-ui) khi thiết kế hoặc rà chuyển động. Tuân thủ quy tắc `prefers-reduced-motion` và các giới hạn chuyển động của repo.
+- Dùng [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) (`design-taste-frontend`) để tham khảo phân cấp thị giác, khoảng cách và bước kiểm tra trên trình duyệt. Áp dụng quy trình đầy đủ cho trang giới thiệu hoặc marketing riêng.
 - Dùng [Superpowers](https://github.com/obra/superpowers) để tìm nguyên nhân lỗi, thiết kế test hồi quy và kiểm tra bản sửa khi công việc cần đến.
 - Dùng [Ponytail](https://github.com/DietrichGebert/ponytail) để ưu tiên component, token và logic sẵn có, giảm code mới trong phạm vi yêu cầu.
 
