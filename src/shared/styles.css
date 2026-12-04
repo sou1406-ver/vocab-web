@@ -1567,8 +1567,9 @@ html.theme-switching *::after {
   }
   .root-detail-page .root-word {
     display: grid;
-    gap: 10px 22px;
-    padding: 16px;
+    align-content: start;
+    gap: 10px;
+    padding: 14px;
   }
   .root-detail-page .root-word-heading {
     justify-content: flex-start;
@@ -1576,6 +1577,14 @@ html.theme-switching *::after {
   }
   .root-detail-page .root-word-heading > div {
     gap: 8px;
+  }
+  .root-detail-page .root-word-heading h2 {
+    font-size: 22px;
+  }
+  .root-detail-page .root-expansion-badge {
+    background: transparent;
+    padding: 0;
+    font-size: 12px;
   }
   .root-detail-page .root-word-meaning {
     margin: 4px 0 0;
@@ -1588,6 +1597,14 @@ html.theme-switching *::after {
   }
   .root-detail-page .root-word .part-chip-link {
     padding: 6px 24px 6px 8px;
+  }
+  .root-detail-page .root-word :is(.part-chip:not(:has(> .part-chip-link)), .part-chip-link) {
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 2px 6px;
+  }
+  .root-detail-page .root-word .part-meaning {
+    grid-column: 1 / -1;
   }
   .root-detail-page .root-word :is(.root-word-intro, .root-word-details) {
     min-width: 0;
@@ -1612,14 +1629,10 @@ html.theme-switching *::after {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (min-width: 900px) {
-    .root-detail-page .root-word {
-      grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
-      padding: 18px 20px;
-    }
-    .root-detail-page .root-word-intro {
-      border-inline-end: 1px solid var(--border);
-      padding-inline-end: 16px;
+  @media (min-width: 980px) {
+    .root-detail-page .root-word-list {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+      align-items: start;
     }
   }
   .word-family {
