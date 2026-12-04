@@ -262,7 +262,11 @@ export function Shell({ children }: { children: ReactNode }) {
         )}
       </div>
       <WordDialog word={word} close={() => setWord(null)} opener={opener} />
-      <Toaster theme={resolvedTheme === "dark" ? "dark" : "light"} position="bottom-center" />
+      <Toaster
+        theme={resolvedTheme === "dark" ? "dark" : "light"}
+        position="bottom-center"
+        toastOptions={{ style: { transitionProperty: "transform, opacity" } }}
+      />
     </WordContext.Provider>
   );
 }
