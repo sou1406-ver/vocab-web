@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useApp } from "../state/provider";
 import { defaultBook } from "../data/catalog";
 import { applyImport, previewImport, type ImportPreview } from "../data/imports";
-import { Icon } from "../shared/ui";
+import { Icon, IconTile } from "../shared/ui";
 import { dayKey } from "../domain/learning";
 import { UserAvatar } from "../components/UserAvatar";
 import { avatarSeeds, avatarSource } from "../lib/avatar";
@@ -94,7 +94,12 @@ export default function Settings() {
         <AccountPanel />
         <section className="panel settings-preferences">
           <div className="section-heading">
-            <h2>Nhịp học & giao diện</h2>
+            <h2 className="ui-heading-with-icon">
+              <IconTile>
+                <Icon name="settings" size={18} />
+              </IconTile>
+              Nhịp học & giao diện
+            </h2>
             <Icon name="settings" />
           </div>
           <form className="settings-form" onSubmit={(e) => void save(e)}>
@@ -170,7 +175,12 @@ export default function Settings() {
         </section>
         <section className="panel backup-panel">
           <div className="section-heading">
-            <h2>Giữ lại hành trình</h2>
+            <h2 className="ui-heading-with-icon">
+              <IconTile>
+                <Icon name="download" size={18} />
+              </IconTile>
+              Giữ lại hành trình
+            </h2>
             <Icon name="download" />
           </div>
           <p className="muted">Bản sao gồm tiến độ, lịch ôn, lượt dang dở và dữ liệu đã nhập từ web cũ.</p>

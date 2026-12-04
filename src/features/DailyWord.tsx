@@ -1,6 +1,6 @@
 import { ChevronDown } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Speak } from "../shared/ui";
+import { Chip, ExampleText, Speak } from "../shared/ui";
 import type { Word } from "../domain/types";
 import { pickDailyWord } from "./learning-highlights";
 import { useApp } from "../state/provider";
@@ -53,12 +53,17 @@ export function DailyWord({
       </div>
       <p className="daily-word-details muted">
         <span>{word.ipa}</span>
-        <span>{word.pos}</span>
+        <Chip>
+          {word.pos.toLowerCase()}
+          {word.lesson > 0 && ` · Bài ${word.lesson}`}
+        </Chip>
       </p>
       <p>{word.meaning}</p>
       {example && (
         <div className="daily-word-example">
-          <p lang="en">{example.text}</p>
+          <p lang="en">
+            <ExampleText text={example.text} target={word.text} />
+          </p>
           {example.translation && (
             <details>
               <summary>

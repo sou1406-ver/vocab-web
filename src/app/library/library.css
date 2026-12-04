@@ -6,7 +6,7 @@
 
   :is(.library-page, .library-detail) :is(h1, h2, h3) {
     font-family: inherit;
-    font-weight: 600;
+    font-weight: var(--ui-heading-weight);
   }
 
   .library-heading {
@@ -19,7 +19,14 @@
   }
 
   .library-heading h1 {
-    font-size: clamp(28px, 3vw, 36px);
+    font-size: var(--ui-title-size);
+  }
+
+  .library-heading .ui-display {
+    display: inline-block;
+    margin-block-start: 5px;
+    margin-inline-end: 4px;
+    color: var(--fg);
   }
 
   .library-heading p,
@@ -34,9 +41,10 @@
     z-index: 3;
     display: grid;
     gap: 8px;
-    padding-block: 8px 14px;
+    padding: 8px 10px 14px;
     border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    background: var(--surface-emphasis);
+    border-radius: 0 8px 8px 0;
   }
   .library-desktop-filters {
     display: grid;
@@ -428,6 +436,9 @@
     }
     .library-query input {
       font-size: 13px;
+    }
+    .library-query input:placeholder-shown {
+      text-overflow: ellipsis;
     }
     .library-desktop-filters,
     .library-query kbd {

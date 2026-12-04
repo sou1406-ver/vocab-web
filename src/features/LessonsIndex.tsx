@@ -13,7 +13,7 @@ import { WordDots } from "../components/WordDots";
 import { Button } from "../components/ui/button";
 import { needsLearning } from "../domain/lexicon";
 import type { Topic } from "../domain/types";
-import { Icon } from "../shared/ui";
+import { Icon, IconTile, ProgressLegend, SegmentedProgress } from "../shared/ui";
 import { useApp } from "../state/provider";
 import { getLessonOverview, type LessonOverview, type LessonStatus } from "./lessons-overview";
 
@@ -24,6 +24,11 @@ const filters = [
   ["done", "Đã xong"],
 ] as const;
 const lessonNumber = (id: number) => String(id).padStart(2, "0");
+const topicLegend = [
+  { label: "Ôn", count: 0, tone: "due" },
+  { label: "Mới", count: 0, tone: "neutral" },
+  { label: "Xong", count: 0, tone: "success" },
+] as const;
 
 function LessonTopic({
   topic,
@@ -58,6 +63,9 @@ function LessonTopic({
   const reviewHref = review && `/books/${bookId}/lessons/${review.lesson.id}`;
   const learned = items.reduce((sum, item) => sum + item.learned, 0);
   const total = items.reduce((sum, item) => sum + item.total, 0);
+  const dots = items.flatMap((item) => item.dots);
+  const due = dots.filter((dot) => dot.state === "due").length;
+  const finished = dots.filter((dot) => dot.state === "learned").length;
   const id = `lessons-topic-${topic.id}`;
   return (
     <section className="lessons-topic" aria-labelledby={`${id}-title`}>
@@ -70,7 +78,9 @@ function LessonTopic({
             onClick={() => setExpanded(!open)}
           >
             <span className="lessons-topic-identity">
-              <Illustration src={art} size={32} alt={`Minh họa chủ đề ${topic.title}`} />
+              <IconTile tone={currentTopic ? "accent" : "neutral"}>
+                {art ? <Illustration src={art} size={32} alt="" /> : <Icon name="book" size={18} />}
+              </IconTile>
               <span>
                 <span className="lessons-topic-name">{topic.title}</span>
                 <span className="lessons-topic-english" lang="en">
@@ -82,9 +92,14 @@ function LessonTopic({
               <span className="lessons-topic-count">
                 {learned}/{total} từ
               </span>
-              <span className="progress-track" aria-hidden="true">
-                <span style={{ width: `${total ? (learned / total) * 100 : 0}%` }} />
-              </span>
+              <SegmentedProgress
+                legend={false}
+                segments={[
+                  { label: "Ôn", count: due, tone: "due" },
+                  { label: "Mới", count: total - due - finished, tone: "neutral" },
+                  { label: "Xong", count: finished, tone: "success" },
+                ]}
+              />
             </span>
             <Icon name="chevron" size={16} />
           </button>
@@ -187,13 +202,13 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
   };
 
   return (
-    <div className="page lessons-index">
+    <div className="page lessons-index ui-styled-page">
       <header className="lessons-index-heading">
         <h1 tabIndex={-1}>Bài học</h1>
         <dl className="lessons-stats">
           <div>
             <dt>từ đã học</dt>
-            <dd>{learned}</dd>
+            <dd className="ui-display">{learned}</dd>
           </div>
           <div>
             <dt>bài xong</dt>
@@ -206,7 +221,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
         </dl>
       </header>
       {next && (
-        <section className="lessons-resume" aria-labelledby="lessons-resume-title">
+        <section className="lessons-resume ui-emphasis ui-anchor" aria-labelledby="lessons-resume-title">
           {nextTopic && (
             <Illustration
               src={art[nextTopic.id] ?? undefined}
@@ -244,7 +259,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
         </section>
       )}
       {!next && done === overview.length && doneArt && (
-        <section className="lessons-resume lessons-complete">
+        <section className="lessons-resume lessons-complete ui-emphasis ui-anchor">
           <Illustration src={doneArt} size={88} alt="Minh họa hoàn thành toàn bộ bài học" />
           <h2>Đã học xong {done} bài</h2>
         </section>
@@ -292,6 +307,11 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
         </div>
       </div>
       <div className="lessons-topics">
+        {groups.length > 0 && (
+          <p className="lessons-topic-legend">
+            <ProgressLegend segments={topicLegend} counts={false} />
+          </p>
+        )}
         {groups.map((group) => (
           <LessonTopic
             key={`${book.id}:${group.topic.id}`}

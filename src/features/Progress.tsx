@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useApp } from "../state/provider";
 import { activeBook } from "../data/catalog";
 import { dayKey, statusOf } from "../domain/learning";
-import { Icon, ProgressBar } from "../shared/ui";
+import { Chip, Icon, IconTile, ProgressBar } from "../shared/ui";
 import { useWord } from "../app/context";
 import { exerciseProgress } from "../domain/exercise-progress";
 import { CultivationCard } from "../components/CultivationCard";
@@ -49,13 +49,13 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
     .sort((a, b) => data.progress[b.id].incorrect - data.progress[a.id].incorrect)
     .slice(0, 5);
   return (
-    <div className="page progress-page">
+    <div className="page progress-page ui-styled-page">
       <header className="page-heading">
         <div>
           <h1 tabIndex={-1}>Tiến độ</h1>
           <p className="progress-total muted">
             <span>
-              <strong>{learned}</strong> đã học
+              <strong className="ui-display">{learned}</strong> đã học
             </span>
             <span aria-hidden="true"> · </span>
             <span>
@@ -79,7 +79,13 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
       <VocabularyMap book={book} data={data} clock={clock} />
       {!data.events.length ? (
         <section className="panel empty-state" aria-labelledby="progress-empty-title">
-          <Illustration src={emptyArt} size={88} alt="Minh họa trước lượt học đầu tiên" />
+          {emptyArt ? (
+            <Illustration src={emptyArt} size={88} alt="Minh họa trước lượt học đầu tiên" />
+          ) : (
+            <IconTile tone="accent">
+              <Icon name="chart" size={18} />
+            </IconTile>
+          )}
           <h2 id="progress-empty-title">Chưa có lượt học nào</h2>
           <p className="muted">Làm một lượt ngắn để thấy kết quả và nhịp học của bạn ở đây.</p>
           <Link href="/" className="button primary">
@@ -103,10 +109,10 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
                       <b lang="en">{word.text}</b>
                       <small>{word.meaning}</small>
                     </span>
-                    <span className="status-badge">
+                    <Chip tone="danger">
                       {statusOf(data.progress[word.id], hasStableSkills(word, data.progress, replayed))} · Sai{" "}
                       {data.progress[word.id].incorrect} lần
-                    </span>
+                    </Chip>
                     <Icon name="chevron" size={16} />
                   </button>
                 ))}

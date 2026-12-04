@@ -10,7 +10,7 @@ import { learningItems, needsLearning } from "../domain/lexicon";
 import { setWordSaved } from "../domain/personal";
 import { skillLabels } from "../domain/skills";
 import type { Word } from "../domain/types";
-import { Icon, Speak, WordDialog } from "../shared/ui";
+import { Chip, Empty, Icon, KbdHint, Speak, WordDialog } from "../shared/ui";
 import { useApp } from "../state/provider";
 import { findArticle } from "./knowledge/articles";
 import { wordOverview } from "./word-overview";
@@ -309,12 +309,12 @@ export default function Library() {
   );
 
   return (
-    <div className="page library-page">
+    <div className="page library-page ui-styled-page">
       <header className="library-heading">
         <div>
           <h1 tabIndex={-1}>Thư viện</h1>
           <p className="muted">
-            {words.length} từ · {covered} đã học · {savedCount} đã lưu
+            <span className="ui-display">{words.length}</span> từ · {covered} đã học · {savedCount} đã lưu
           </p>
         </div>
         {filter === "saved" && found.length > 0 && (
@@ -328,7 +328,7 @@ export default function Library() {
           ← Quay lại bài đang đọc
         </Link>
       )}
-      <div className="library-tools">
+      <div className="library-tools ui-anchor">
         <div className="library-query">
           <Icon name="search" size={20} />
           <input
@@ -354,7 +354,7 @@ export default function Library() {
               <Icon name="close" size={18} />
             </button>
           ) : (
-            <kbd aria-hidden="true">/</kbd>
+            <KbdHint>/</KbdHint>
           )}
         </div>
         <div className="library-desktop-filters">{filterControls}</div>
@@ -431,9 +431,11 @@ export default function Library() {
                           />
                           <span className="library-state" data-due={Boolean(info.due) || undefined}>
                             {info.due ? (
-                              <span aria-hidden="true">đến hạn</span>
+                              <span aria-hidden="true">
+                                <Chip tone="due">đến hạn</Chip>
+                              </span>
                             ) : info.incorrect > 0 ? (
-                              `sai ${info.incorrect} lần`
+                              <Chip tone="danger">sai {info.incorrect} lần</Chip>
                             ) : (
                               ""
                             )}
@@ -505,16 +507,17 @@ export default function Library() {
         </div>
       ) : (
         <div className="library-empty">
-          <h2>Không có từ khớp</h2>
-          <button
-            className="button secondary"
-            onClick={() => {
-              setDraft("");
-              update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
-            }}
-          >
-            Xoá bộ lọc
-          </button>
+          <Empty title="Không có từ khớp">
+            <button
+              className="button secondary"
+              onClick={() => {
+                setDraft("");
+                update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
+              }}
+            >
+              Xoá bộ lọc
+            </button>
+          </Empty>
         </div>
       )}
       <WordDialog

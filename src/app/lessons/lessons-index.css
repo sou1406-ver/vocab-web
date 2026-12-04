@@ -1,7 +1,7 @@
 @layer components {
   .lessons-index :is(h1, h2, h3) {
     font-family: inherit;
-    font-weight: 600;
+    font-weight: var(--ui-heading-weight);
   }
 
   .lessons-index :is(a, button, select):focus-visible {
@@ -14,7 +14,7 @@
   }
 
   .lessons-index-heading h1 {
-    font-size: clamp(28px, 3vw, 36px);
+    font-size: var(--ui-title-size);
   }
 
   .lessons-stats {
@@ -28,19 +28,23 @@
   .lessons-stats > div {
     display: flex;
     flex-direction: column-reverse;
-    justify-content: flex-end;
+    justify-content: flex-start;
   }
 
   .lessons-stats dt {
     color: var(--muted);
-    font-size: 13px;
+    font-size: var(--ui-meta-size);
   }
 
   .lessons-stats dd {
-    font-size: 32px;
-    font-weight: 700;
+    font-size: var(--ui-title-size);
+    font-weight: var(--ui-heading-weight);
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
+  }
+
+  .lessons-stats dd.ui-display {
+    font-size: var(--ui-display-size);
   }
 
   .lessons-resume {
@@ -48,7 +52,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: var(--accent-soft);
+    background: var(--surface-emphasis);
     border-radius: 12px;
     min-height: 140px;
     padding: 12px 20px;
@@ -65,8 +69,9 @@
 
   .lessons-index .lessons-resume h2 {
     color: var(--ink);
-    font-size: 28px;
-    font-weight: 700;
+    font-size: var(--ui-title-size);
+    font-weight: var(--ui-heading-weight);
+    letter-spacing: -0.02em;
     line-height: 1.2;
     overflow-wrap: anywhere;
   }
@@ -199,7 +204,7 @@
 
   .lessons-topic-name {
     display: block;
-    font-size: 18px;
+    font-size: var(--ui-section-size);
     line-height: 1.35;
   }
 
@@ -273,10 +278,13 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .lessons-topic-toggle .progress-track {
-    display: block;
-    height: 3px;
-    background: color-mix(in srgb, var(--muted) 30%, var(--bg));
+  .lessons-topic-toggle .ui-segmented-track {
+    height: 4px;
+  }
+
+  .lessons-topic-legend {
+    justify-self: end;
+    margin-bottom: -22px;
   }
 
   .lessons-empty {

@@ -65,7 +65,7 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   await expect(rows.first().locator(".lessons-entry-status svg")).toHaveCount(1);
   await expect(rows.nth(2).locator(".lessons-entry-status")).toHaveText("12 từ");
 
-  const office = page.getByRole("button", { name: /Văn phòng Office Issues 60\/60 từ$/ });
+  const office = page.getByRole("button", { name: /Văn phòng Office Issues 60\/60 từ/ });
   await expect(page.locator(".lessons-topic-review")).toHaveCount(1);
   await expect(page.getByRole("link", { name: "Ôn lại Kinh doanh tổng quát", exact: true })).toHaveAttribute(
     "href",

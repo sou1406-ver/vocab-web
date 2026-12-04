@@ -8,7 +8,7 @@ import { bookByVersion, bookOfWord, wordsForSession } from "../data/catalog";
 import { coreWords, roots } from "../data/roots";
 import { senseOutcome } from "../domain/sense-check";
 import { useApp, useAppStore, useSandbox } from "../state/provider";
-import { Empty, Icon, ProgressBar, WordContent, Speak } from "../shared/ui";
+import { Empty, ExampleText, Icon, ProgressBar, WordContent, Speak } from "../shared/ui";
 import { useWord } from "../app/context";
 import type { Word } from "../domain/types";
 import { LetterSlotsInput } from "../components/LetterSlotsInput";
@@ -672,16 +672,21 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                 </p>
                 {question.kind !== "build" && (
                   <p className="feedback-example" lang="en">
-                    {question.kind === "synonym-context"
-                      ? question.prompt
-                      : question.kind === "cloze-choice" ||
-                          question.kind === "word-form-choice" ||
-                          question.kind === "word-form"
-                        ? (question.kind === "word-form"
-                            ? question.prompt.replace(/\s+\([^()]*\)\s*$/, "")
-                            : question.prompt
-                          ).replace(/_{3,}/, question.answer)
-                        : word.examples[0]?.text}
+                    <ExampleText
+                      target={answerText}
+                      text={
+                        (question.kind === "synonym-context"
+                          ? question.prompt
+                          : question.kind === "cloze-choice" ||
+                              question.kind === "word-form-choice" ||
+                              question.kind === "word-form"
+                            ? (question.kind === "word-form"
+                                ? question.prompt.replace(/\s+\([^()]*\)\s*$/, "")
+                                : question.prompt
+                              ).replace(/_{3,}/, question.answer)
+                            : word.examples[0]?.text) ?? ""
+                      }
+                    />
                   </p>
                 )}
                 {question.kind !== "cloze-choice" &&

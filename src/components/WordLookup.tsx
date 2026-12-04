@@ -7,6 +7,7 @@ import { Search, X } from "lucide-react";
 import { activeBook, findWords } from "../data/catalog";
 import { useApp } from "../state/provider";
 import type { Word } from "../domain/types";
+import { KbdHint } from "../shared/ui";
 
 export function WordLookup({ inspect }: { inspect: (word: Word) => void }) {
   const { data } = useApp();
@@ -47,7 +48,7 @@ export function WordLookup({ inspect }: { inspect: (word: Word) => void }) {
       >
         <Search size={20} aria-hidden="true" />
         <span>Tra từ</span>
-        <kbd>⌘ / Ctrl K</kbd>
+        <KbdHint>⌘ / Ctrl K</KbdHint>
       </button>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay lookup-overlay" />

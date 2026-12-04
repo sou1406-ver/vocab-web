@@ -4,12 +4,14 @@ import type { Book } from "../data/catalog";
 import { WordDots } from "../components/WordDots";
 import type { Snapshot } from "../domain/types";
 import { getLessonOverview } from "./lessons-overview";
-import { twelveWeekActivity } from "./learning-highlights";
+import { WeeklyDelta } from "../shared/ui";
+import { twelveWeekActivity, weekComparison } from "./learning-highlights";
 
 const dateLabel = new Intl.DateTimeFormat("vi", { day: "numeric", month: "numeric", timeZone: "UTC" });
 
 export function ActivityCalendar({ events, today }: { events: Snapshot["events"]; today: string }) {
   const days = useMemo(() => twelveWeekActivity(events, today), [events, today]);
+  const week = weekComparison(days);
   const months = new Map<number, string>();
   days.forEach(({ day, future }, index) => {
     if (!future && (index === 0 || day.endsWith("-01"))) {
@@ -17,10 +19,13 @@ export function ActivityCalendar({ events, today }: { events: Snapshot["events"]
     }
   });
   return (
-    <section className="panel activity-calendar" aria-labelledby="activity-calendar-title">
+    <section className="panel activity-calendar ui-emphasis ui-anchor" aria-labelledby="activity-calendar-title">
       <div>
-        <h2 id="activity-calendar-title">Nhịp học 12 tuần</h2>
+        <h2 id="activity-calendar-title" className="ui-section-title">
+          Nhịp học 12 tuần
+        </h2>
         <p className="muted">Số câu đúng mỗi ngày</p>
+        <WeeklyDelta count={week.count} previous={week.previous} />
       </div>
       <div className="activity-calendar-chart">
         <div className="activity-calendar-body">

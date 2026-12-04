@@ -195,7 +195,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await expect(page.getByText("Không có từ cần ôn", { exact: true })).toBeVisible();
   await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Bắt đầu chuỗi hôm nay" })).toBeVisible();
+  await expect(page.getByText("Bắt đầu chuỗi hôm nay", { exact: true })).toBeVisible();
   await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
   await shoot("new");
 
@@ -214,7 +214,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   const started = await readSnapshot(page);
   expect(started.session!.questions[0].kind).toBe("match");
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /^Đang dở:/ })).toBeVisible();
+  await expect(page.getByText(/^Đang dở ·/)).toBeVisible();
   await shoot("active");
   await page.getByRole("button", { name: "Tiếp tục học" }).click();
   expect((await readSnapshot(page)).session!.id).toBe(started.session!.id);
