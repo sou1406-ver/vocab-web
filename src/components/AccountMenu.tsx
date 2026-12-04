@@ -86,6 +86,7 @@ export function AccountMenu() {
           words={countLearnedWords(data.progress, (wordId) => Boolean(bookOfWord(wordId)))}
           seed={data.settings.avatarSeed ?? (data.settings.name.trim() || "Vocab guest")}
           decorative
+          compact
         />
       </button>
       {open && (

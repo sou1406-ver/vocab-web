@@ -1534,65 +1534,61 @@ html.theme-switching *::after {
     margin-top: 28px;
     margin-bottom: 28px;
   }
-  /* Realm frames climb four tiers (jade, silver, gold, flame); each tier goes plain ring, two-tone ring, double ring.
-     Tones stay earthy and low-saturation, and no tier glows, so the frames read as metal and stone, not neon. */
+  /* Matte rims carry the tier color. The inlays mark progress within each tier. */
   .cultivation-avatar {
     --realm-color: var(--muted);
     --realm-hi: var(--realm-color);
-    --ring-highlight: var(--realm-color);
-    --ring-width: 2px;
+    --rim-edge: var(--realm-color);
+    --rim-width: 5px;
     display: inline-flex;
     position: relative;
     isolation: isolate;
     flex-shrink: 0;
     width: 64px;
     height: 64px;
-    padding: var(--ring-width);
+    padding: var(--rim-width);
     border-radius: 50%;
+    background: color-mix(in srgb, var(--realm-hi) 21%, var(--surface));
   }
   .cultivation-avatar::before {
     content: "";
     position: absolute;
-    z-index: -1;
     inset: 0;
     border-radius: 50%;
-    border: var(--ring-width) solid var(--realm-color);
-    border-block-start-color: var(--ring-highlight);
+    border: 1px solid var(--rim-edge);
+    pointer-events: none;
   }
   .cultivation-avatar > .user-avatar {
     box-sizing: border-box;
-    border: 3px solid var(--surface);
+    border: 1px solid color-mix(in srgb, var(--rim-edge) 58%, var(--surface));
     background: var(--surface);
   }
   .avatar > .cultivation-avatar {
     width: 100%;
     height: 100%;
-    --ring-width: 2px;
-  }
-  .avatar > .cultivation-avatar > .user-avatar {
-    border-width: 1px;
+    --rim-width: 3px;
   }
   .avatar {
     padding: 0;
   }
-  .cultivation-avatar--0 .cultivation-avatar-badge {
-    display: none;
+  .cultivation-avatar--0 {
+    --rim-width: 3px;
   }
   .cultivation-avatar-badge {
     position: absolute;
     z-index: 1;
     display: grid;
     place-items: center;
-    right: -3px;
-    bottom: -3px;
+    right: -1px;
+    bottom: -1px;
     width: 28%;
     height: 28%;
     min-width: 15px;
     min-height: 15px;
-    border: 1px solid var(--realm-color);
-    border-radius: 50%;
+    border: 1px solid var(--rim-edge);
+    border-radius: 6px;
     background: var(--surface);
-    color: var(--realm-color);
+    color: var(--fg);
   }
   .cultivation-avatar-badge svg {
     width: 70%;
@@ -1621,46 +1617,8 @@ html.theme-switching *::after {
     --realm-color: var(--realm-flame);
     --realm-hi: var(--realm-flame-hi);
   }
-  .cultivation-avatar--1,
-  .cultivation-avatar--4,
-  .cultivation-avatar--7 {
-    --ring-width: 3px;
-  }
-  .cultivation-avatar--2,
-  .cultivation-avatar--5,
-  .cultivation-avatar--8 {
-    --ring-width: 3px;
-    --ring-highlight: var(--realm-hi);
-  }
-  .cultivation-avatar--3,
-  .cultivation-avatar--6,
-  .cultivation-avatar--9,
-  .cultivation-avatar--10 {
-    --ring-width: 4px;
-    --ring-highlight: var(--realm-hi);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--realm-hi) 75%, transparent);
-  }
   .cultivation-avatar--11 {
-    --ring-width: 4px;
-    --ring-highlight: var(--realm-gold-hi);
-    /* A second solid gold rim marks the top realm instead of a blurred glow. */
-    box-shadow:
-      0 0 0 2px var(--surface),
-      0 0 0 4px var(--realm-gold);
-  }
-  .cultivation-avatar--11 .cultivation-avatar-badge {
-    border-color: var(--realm-gold);
-    color: var(--realm-gold);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .cultivation-avatar--11::before {
-      animation: realm-halo 8s linear infinite;
-    }
-  }
-  @keyframes realm-halo {
-    to {
-      transform: rotate(1turn);
-    }
+    --rim-edge: var(--realm-gold);
   }
   .cultivation-card {
     display: flex;
@@ -4436,8 +4394,8 @@ html.theme-switching *::after {
     box-shadow: 0 0 0 2px var(--soft-green);
   }
   .cultivation-realms li.is-locked .cultivation-avatar {
-    filter: grayscale(0.85);
-    opacity: 0.55;
+    filter: saturate(0.55);
+    opacity: 0.8;
   }
   .realm-here {
     position: absolute;
@@ -4573,35 +4531,15 @@ html.theme-switching *::after {
     }
   }
 }
-/* Realm ornaments: tier motifs drawn just outside the ring (see RealmOrnament). */
+/* The inlays sit inside the rim at every avatar size. */
 @layer components {
   .realm-ornament {
     position: absolute;
-    z-index: 0;
-    inset: -16%;
-    width: 132%;
-    height: 132%;
-    overflow: visible;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
-  }
-  .realm-ornament .ornament-fill {
     fill: var(--realm-color);
-  }
-  .realm-ornament .ornament-hi {
-    fill: var(--realm-hi);
-  }
-  .realm-ornament .ornament-stroke {
-    fill: none;
-    stroke: var(--realm-color);
-    stroke-width: 1.6;
-    stroke-linecap: round;
-  }
-  .realm-ornament .ornament-crown {
-    fill: var(--realm-gold);
-  }
-  /* Too small to read in the top bar avatar. */
-  .avatar > .cultivation-avatar .realm-ornament {
-    display: none;
   }
 }
 /* Word-part chips that open the root or affix page, and the affix pages themselves. */
