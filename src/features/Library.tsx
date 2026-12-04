@@ -3,7 +3,8 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Bookmark } from "lucide-react";
+import { Bookmark, SlidersHorizontal } from "lucide-react";
+import { Drawer } from "vaul";
 import { activeBook, bookOfWord, findWords, normalize, wordsById } from "../data/catalog";
 import { learningItems, needsLearning } from "../domain/lexicon";
 import { setWordSaved } from "../domain/personal";
@@ -59,6 +60,7 @@ export default function Library() {
   const article = findArticle(params.get("from") ?? "");
   const from = article ? `/knowledge/${article.slug}` : undefined;
   const [draft, setDraft] = useState(query);
+  const [filterOpen, setFilterOpen] = useState(false);
   const input = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -80,6 +82,15 @@ export default function Library() {
   useEffect(() => {
     setDraft(query);
   }, [query]);
+  useEffect(() => {
+    if (!filterOpen) return;
+    const mobile = matchMedia("(max-width: 760px)");
+    const closeOnDesktop = () => {
+      if (!mobile.matches) setFilterOpen(false);
+    };
+    mobile.addEventListener("change", closeOnDesktop);
+    return () => mobile.removeEventListener("change", closeOnDesktop);
+  }, [filterOpen]);
   useEffect(() => {
     const cancel = () => clearTimeout(timer.current);
     const shortcut = (event: globalThis.KeyboardEvent) => {
@@ -190,7 +201,8 @@ export default function Library() {
     groups.at(-1)!.words.push(word);
   }
 
-  const hasFilters = Boolean(query || filter !== "all" || topic || lesson);
+  const filterCount = [filter !== "all", topic, lesson, sort !== "lesson"].filter(Boolean).length;
+  const hasFilters = Boolean(query || filterCount);
   const lookup = words.find((word) => word.id === wordId) ?? (bookOfWord(wordId) ? wordsById.get(wordId) : undefined);
   const word = lookup && (learningItems(lookup)[0] ?? lookup);
   const reviewAt = lookup && overview.nextReview(lookup);
@@ -232,14 +244,69 @@ export default function Library() {
     const next = found[index + (event.key === "ArrowDown" ? 1 : -1)];
     event.preventDefault();
     if (next) {
-      event.currentTarget.scrollTop = 0;
-      event.currentTarget.querySelector(".drawer-body")?.scrollTo(0, 0);
+      event.currentTarget.querySelector(".library-detail-body")?.scrollTo(0, 0);
       changeLibraryUrl({ word: next.id }, true, Boolean(window.history.state?.libraryWordEntry));
     }
   };
   const fallbackFocus = () => input.current?.focus({ preventScroll: true });
   const covered = words.filter((item) => overview.stats.get(item.id)?.learned).length;
   const savedCount = words.filter((item) => saved.has(item.id)).length;
+  const filterControls = (
+    <>
+      <div className="library-filters" role="group" aria-label="Lọc thư viện">
+        {filters.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => update({ filter: value === "all" ? "" : value })}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="library-selects">
+        <label>
+          Chủ đề{" "}
+          <select
+            aria-label="Chủ đề"
+            value={topic}
+            onChange={(event) => update({ topic: event.target.value, lesson: "" })}
+          >
+            <option value="">Tất cả chủ đề</option>
+            {book.catalog.topics.map(({ id, title }) => (
+              <option key={id} value={id}>
+                {title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Bài{" "}
+          <select aria-label="Bài" value={lesson} onChange={(event) => update({ lesson: event.target.value })}>
+            <option value="">Tất cả bài</option>
+            {book.catalog.lessons
+              .filter((item) => !topic || item.topicId === topic)
+              .map(({ id, title }) => (
+                <option key={id} value={id}>
+                  {id} · {title}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label>
+          Sắp xếp{" "}
+          <select aria-label="Sắp xếp" value={sort} onChange={(event) => update({ sort: event.target.value })}>
+            {sorts.map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </>
+  );
 
   return (
     <div className="page library-page">
@@ -290,57 +357,31 @@ export default function Library() {
             <kbd aria-hidden="true">/</kbd>
           )}
         </div>
-        <div className="library-filters" role="group" aria-label="Lọc thư viện">
-          {filters.map(([value, label]) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={filter === value}
-              onClick={() => update({ filter: value === "all" ? "" : value })}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="library-selects">
-          <label>
-            Chủ đề{" "}
-            <select
-              aria-label="Chủ đề"
-              value={topic}
-              onChange={(event) => update({ topic: event.target.value, lesson: "" })}
-            >
-              <option value="">Tất cả chủ đề</option>
-              {book.catalog.topics.map(({ id, title }) => (
-                <option key={id} value={id}>
-                  {title}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Bài{" "}
-            <select aria-label="Bài" value={lesson} onChange={(event) => update({ lesson: event.target.value })}>
-              <option value="">Tất cả bài</option>
-              {book.catalog.lessons
-                .filter((item) => !topic || item.topicId === topic)
-                .map(({ id, title }) => (
-                  <option key={id} value={id}>
-                    {id} · {title}
-                  </option>
-                ))}
-            </select>
-          </label>
-          <label>
-            Sắp xếp{" "}
-            <select aria-label="Sắp xếp" value={sort} onChange={(event) => update({ sort: event.target.value })}>
-              {sorts.map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
+        <div className="library-desktop-filters">{filterControls}</div>
+        <div className="library-mobile-filters">
+          <Drawer.Root open={filterOpen} onOpenChange={setFilterOpen} autoFocus>
+            <Drawer.Trigger asChild>
+              <button className="button secondary library-filter-trigger" type="button">
+                <SlidersHorizontal size={16} aria-hidden="true" /> Lọc ({filterCount})
+              </button>
+            </Drawer.Trigger>
+            <Drawer.Portal>
+              <Drawer.Overlay className="dialog-overlay drawer-overlay" />
+              <Drawer.Content className="word-drawer library-filter-sheet">
+                <div className="drawer-handle" aria-hidden="true" />
+                <Drawer.Title>Bộ lọc thư viện</Drawer.Title>
+                <Drawer.Description className="sr-only">
+                  Chọn trạng thái, chủ đề, bài và thứ tự hiển thị.
+                </Drawer.Description>
+                <div className="drawer-body">{filterControls}</div>
+                <Drawer.Close asChild>
+                  <button className="button primary" type="button">
+                    Xem kết quả
+                  </button>
+                </Drawer.Close>
+              </Drawer.Content>
+            </Drawer.Portal>
+          </Drawer.Root>
         </div>
       </div>
       <div className="library-result-count muted" role="status" ref={listStart} tabIndex={-1}>
@@ -375,18 +416,20 @@ export default function Library() {
                           onClick={(event) => openWord(item.id, event.currentTarget)}
                         >
                           <strong lang="en">{item.text}</strong>
-                          <span className="library-ipa" lang="en">
-                            {item.ipa}
+                          <span className="library-pronunciation">
+                            <span className="library-ipa" lang="en">
+                              {item.ipa}
+                            </span>
+                            <span className="library-pos">{item.pos.toLowerCase()}</span>
                           </span>
-                          <span className="library-pos">{item.pos.toLowerCase()}</span>
                           <span className="library-meaning">{item.meaning}</span>
-                          <span className="library-state">
-                            <span
-                              className="library-dot"
-                              data-state={info.due ? "due" : info.learned ? "learned" : "new"}
-                              aria-label={info.due ? "Đến hạn" : info.learned ? "Đã học" : "Chưa kiểm tra"}
-                              role="img"
-                            />
+                          <span
+                            className="library-dot"
+                            data-state={info.due ? "due" : info.learned ? "learned" : "new"}
+                            aria-label={info.due ? "Đến hạn" : info.learned ? "Đã học" : "Chưa kiểm tra"}
+                            role="img"
+                          />
+                          <span className="library-state" data-due={Boolean(info.due) || undefined}>
                             {info.due ? (
                               <span aria-hidden="true">đến hạn</span>
                             ) : info.incorrect > 0 ? (
@@ -467,7 +510,7 @@ export default function Library() {
             className="button secondary"
             onClick={() => {
               setDraft("");
-              update({ q: "", filter: "", topic: "", lesson: "" });
+              update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
             }}
           >
             Xoá bộ lọc

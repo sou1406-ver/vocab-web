@@ -309,32 +309,45 @@ export function WordDialog({
           {library.history}
         </>
       )}
-      <div className="word-save">
-        {library && (
-          <Button className="min-h-11" disabled={!ready || busy} onClick={library.practice}>
-            Luyện từ này
-          </Button>
-        )}
-        <Button
-          disabled={!ready || busy}
-          variant={saved || library ? "secondary" : "default"}
-          className="min-h-11"
-          onClick={async () => {
-            if (saveId && (await change((s) => setWordSaved(s, saveId, !saved)))) toast(saved ? "Đã bỏ lưu" : "Đã lưu");
-          }}
-        >
-          {saved ? "Bỏ lưu từ" : library ? "Lưu" : "Lưu vào bộ cá nhân"}
+    </>
+  );
+  const actions = word && (
+    <div className="word-save">
+      {library && (
+        <Button className="min-h-11" disabled={!ready || busy} onClick={library.practice}>
+          Luyện từ này
         </Button>
-        {!library && (
-          <span className="saved-notice" role="status">
-            {!ready
-              ? "Cần mở được dữ liệu trên máy để lưu."
-              : saved
-                ? "Đã lưu trên máy · chưa tính là đã học."
-                : "Lưu để học sau, chưa thay đổi lịch ôn."}
-          </span>
-        )}
-      </div>
+      )}
+      <Button
+        disabled={!ready || busy}
+        variant={saved || library ? "secondary" : "default"}
+        className="min-h-11"
+        onClick={async () => {
+          if (saveId && (await change((s) => setWordSaved(s, saveId, !saved)))) toast(saved ? "Đã bỏ lưu" : "Đã lưu");
+        }}
+      >
+        {saved ? "Bỏ lưu từ" : library ? "Lưu" : "Lưu vào bộ cá nhân"}
+      </Button>
+      {!library && (
+        <span className="saved-notice" role="status">
+          {!ready
+            ? "Cần mở được dữ liệu trên máy để lưu."
+            : saved
+              ? "Đã lưu trên máy · chưa tính là đã học."
+              : "Lưu để học sau, chưa thay đổi lịch ôn."}
+        </span>
+      )}
+    </div>
+  );
+  const body = library ? (
+    <>
+      <div className="library-detail-body drawer-body">{content}</div>
+      {actions}
+    </>
+  ) : (
+    <>
+      {content}
+      {actions}
     </>
   );
   if (mobile)
@@ -359,7 +372,7 @@ export function WordDialog({
             <Drawer.Close className="icon-button drawer-dismiss" aria-label="Đóng chi tiết từ">
               <Icon name="close" />
             </Drawer.Close>
-            <div className="drawer-body">{content}</div>
+            {library ? body : <div className="drawer-body">{body}</div>}
           </Drawer.Content>
         </Drawer.Portal>
       </Drawer.Root>
@@ -378,7 +391,7 @@ export function WordDialog({
       >
         <DialogTitle className="sr-only">Chi tiết từ</DialogTitle>
         <DialogDescription className="sr-only">Nghĩa, ví dụ và lưu vào bộ cá nhân.</DialogDescription>
-        {content}
+        {body}
       </DialogContent>
     </Dialog>
   );
