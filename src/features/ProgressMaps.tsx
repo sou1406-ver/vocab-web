@@ -81,8 +81,23 @@ export function VocabularyMap({ book, data, clock }: { book: Book; data: Snapsho
   );
   return (
     <section className="panel vocabulary-map" aria-labelledby="vocabulary-map-title">
-      <h2 id="vocabulary-map-title">Bản đồ {catalog.words.length} từ</h2>
-      <p className="muted">{catalog.lessons.length} bài · Chọn một hàng để mở bài học</p>
+      <header className="vocabulary-map-header">
+        <div>
+          <h2 id="vocabulary-map-title">Bản đồ {catalog.words.length} từ</h2>
+          <p className="muted">{catalog.lessons.length} bài · Chọn một hàng để mở bài học</p>
+        </div>
+        <ul className="vocabulary-map-key" aria-label="Trạng thái từ">
+          <li>
+            <span className="lessons-dot" data-state="learned" aria-hidden="true" /> Đã học
+          </li>
+          <li>
+            <span className="lessons-dot" data-state="due" aria-hidden="true" /> Đến hạn
+          </li>
+          <li>
+            <span className="lessons-dot" aria-hidden="true" /> Chưa học
+          </li>
+        </ul>
+      </header>
       <div className="vocabulary-map-groups">
         {catalog.topics.map((topic) => (
           <section key={topic.id}>

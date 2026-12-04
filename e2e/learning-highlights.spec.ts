@@ -119,7 +119,12 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await expect(page.getByRole("heading", { name: "Nhịp học 7 ngày" })).toHaveCount(0);
   const map = page.getByRole("region", { name: "Bản đồ 600 từ" });
   await expect(map.getByRole("link")).toHaveCount(50);
-  await expect(map.locator(".lessons-dot")).toHaveCount(600);
+  const groups = map.locator(".vocabulary-map-groups");
+  await expect(groups.locator(".lessons-dot")).toHaveCount(600);
+  await expect
+    .poll(() => groups.evaluate((grid) => getComputedStyle(grid).gridTemplateColumns.split(" ").length))
+    .toBe(width === 390 ? 2 : 5);
+  await expect(map.getByRole("list", { name: "Trạng thái từ" })).toBeVisible();
   const first = map.getByRole("link", { name: /Contracts/ });
   await first.focus();
   await page.keyboard.press("Tab");
@@ -130,6 +135,10 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await expect(calendar.locator("li")).toHaveCount(84);
   await expect(calendar.locator(".activity-calendar-months span")).toHaveCount(4);
   await expect(calendar.locator("li").first()).toHaveCSS("width", "16px");
+  const calendarGap = await calendar.locator("li").evaluateAll(([first, , , , , , , nextWeek]) => {
+    return nextWeek.getBoundingClientRect().left - first.getBoundingClientRect().right;
+  });
+  expect(calendarGap).toBe(4);
   for (let level = 1; level <= 4; level++)
     await expect(calendar.locator(`li[data-level="${level}"]`).first()).toBeVisible();
   for (const theme of ["light", "dark"] as const) {

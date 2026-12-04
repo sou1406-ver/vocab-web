@@ -190,13 +190,14 @@
 
   .activity-calendar {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.5fr);
+    grid-template-columns: minmax(min-content, 16rem) max-content;
     gap: 12px 24px;
   }
 
   .activity-calendar-chart {
     --calendar-cell: clamp(8px, calc((100vw - 155px) / 12), 16px);
-    --calendar-gap: clamp(3px, 0.65vw, 8px);
+    --calendar-gap: 4px;
+    justify-self: start;
   }
 
   .activity-calendar [data-level="0"] {
@@ -231,7 +232,7 @@
 
   .activity-calendar-months,
   .activity-calendar-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(12, var(--calendar-cell));
   }
 
   .activity-calendar-months {
@@ -271,7 +272,7 @@
   }
 
   .activity-calendar-grid li {
-    width: min(100%, var(--calendar-cell));
+    width: var(--calendar-cell);
     height: var(--calendar-cell);
   }
 
@@ -290,11 +291,60 @@
     height: 12px;
   }
 
+  .vocabulary-map {
+    container-type: inline-size;
+    --word-dot-size: 7px;
+    --word-dot-gap: 3px;
+  }
+
+  .vocabulary-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .vocabulary-map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .vocabulary-map-key li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
   .vocabulary-map-groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
-    gap: 16px 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 16px;
     margin-top: 16px;
+  }
+
+  .vocabulary-map-groups > section {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 8px;
+  }
+
+  @container (min-width: 780px) {
+    .vocabulary-map-groups {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+
+  @container (max-width: 310px) {
+    .vocabulary-map-groups {
+      --word-dot-size: 6px;
+      --word-dot-gap: 2px;
+      column-gap: 12px;
+    }
   }
 
   .vocabulary-map-groups h3 {
@@ -312,15 +362,18 @@
   }
 
   .vocabulary-map a {
-    display: flex;
+    display: grid;
+    grid-template-columns: 2ch max-content;
     align-items: center;
     gap: 5px;
     position: relative;
     min-height: 44px;
     border-radius: 4px;
     border-bottom: 1px solid var(--line);
-    --word-dot-size: 6px;
-    --word-dot-gap: 3px;
+  }
+
+  .vocabulary-map a .lessons-dots {
+    flex-wrap: nowrap;
   }
 
   .vocabulary-map a:is(:hover, :focus-visible) {
