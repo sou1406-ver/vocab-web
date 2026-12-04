@@ -44,21 +44,23 @@ export function DailyWord({
   const saved = (data.savedWords ?? []).includes(word.id);
   return (
     <section className="panel daily-word" aria-labelledby="daily-word-heading">
-      <h2 id="daily-word-heading">Từ của hôm nay</h2>
-      <div className="daily-word-line">
-        <strong className="daily-word-term" lang="en">
-          {word.text}
-        </strong>
-        <Speak text={word.text} />
+      <div className="daily-word-summary">
+        <h2 id="daily-word-heading">Từ của hôm nay</h2>
+        <div className="daily-word-line">
+          <strong className="daily-word-term" lang="en">
+            {word.text}
+          </strong>
+          <Speak text={word.text} />
+        </div>
+        <p className="daily-word-details muted">
+          <span>{word.ipa}</span>
+          <Chip>
+            {word.pos.toLowerCase()}
+            {word.lesson > 0 && ` · Bài ${word.lesson}`}
+          </Chip>
+        </p>
+        <p>{word.meaning}</p>
       </div>
-      <p className="daily-word-details muted">
-        <span>{word.ipa}</span>
-        <Chip>
-          {word.pos.toLowerCase()}
-          {word.lesson > 0 && ` · Bài ${word.lesson}`}
-        </Chip>
-      </p>
-      <p>{word.meaning}</p>
       {example && (
         <div className="daily-word-example">
           <p lang="en">

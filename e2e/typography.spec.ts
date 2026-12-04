@@ -12,7 +12,7 @@ test("Today, Lessons and Progress use the same Vietnamese heading styles", async
     const heading = page.getByRole("heading", { name: title, level: 1, exact: true });
     await expect(heading).toHaveCSS("font-family", /Be Vietnam Pro/);
     if (path === "/") {
-      await expect(page.getByRole("heading", { name: "Lượt hôm nay", exact: true })).toHaveCSS(
+      await expect(page.getByRole("heading", { name: "Thêm một bước tiến", exact: true })).toHaveCSS(
         "font-family",
         /Be Vietnam Pro/,
       );

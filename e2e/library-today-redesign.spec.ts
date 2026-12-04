@@ -188,15 +188,25 @@ test("Today shows new, in-progress and completed states in both themes", async (
       expect((await scanAccessibility(page)).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await capture(page, info.outputPath(`today-${state}-${width}-${theme}.png`));
+      await page.screenshot({
+        path: info.outputPath(`today-${state}-${width}-${theme}-viewport.png`),
+        style: ".skip-link { visibility: hidden; }",
+      });
     }
   };
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Lượt hôm nay" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Thêm một bước tiến" })).toBeVisible();
   await expect(page.getByText("Không có từ cần ôn", { exact: true })).toBeVisible();
   await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
   await expect(page.getByText("Bắt đầu chuỗi hôm nay", { exact: true })).toBeVisible();
   await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
+  const ring = page.getByRole("progressbar", { name: "Số câu đã làm hôm nay" });
+  await expect(ring).toHaveCSS("width", width === 390 ? "96px" : "132px");
+  const goalPosition = (await ring.boundingBox())!;
+  const copyPosition = (await page.getByRole("heading", { name: "Thêm một bước tiến" }).boundingBox())!;
+  if (width === 390) expect(goalPosition.y + goalPosition.height).toBeLessThan(copyPosition.y);
+  else expect(goalPosition.x).toBeGreaterThan(copyPosition.x + copyPosition.width);
   await shoot("new");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -214,7 +224,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   const started = await readSnapshot(page);
   expect(started.session!.questions[0].kind).toBe("match");
   await page.goto("/");
-  await expect(page.getByText(/^Đang dở ·/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Còn 6 câu nữa", exact: true })).toBeVisible();
   await shoot("active");
   await page.getByRole("button", { name: "Tiếp tục học" }).click();
   expect((await readSnapshot(page)).session!.id).toBe(started.session!.id);
@@ -226,21 +236,39 @@ test("Today shows new, in-progress and completed states in both themes", async (
     .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-word-id")!));
   const completed = structuredClone(baseline);
   for (const id of ids.slice(0, completed.settings.dailyNew)) completed.progress[id] = entry({ introduced: true });
-  completed.events.push({
-    id: "sample:0",
-    sessionId: "sample",
-    wordId: ids[0],
-    at,
-    day: today,
-    mode: "practice",
-    correct: true,
-    assisted: false,
-  });
+  completed.events.push(
+    ...ids.slice(0, completed.settings.dailyNew).map((wordId, index) => ({
+      id: `sample:${index}`,
+      sessionId: "sample",
+      wordId,
+      at,
+      day: today,
+      mode: "learn" as const,
+      correct: true,
+      assisted: false,
+    })),
+  );
+  completed.events.push(
+    ...ids.slice(0, 8).map((wordId, index) => ({
+      id: `previous-week:${index}`,
+      sessionId: "previous-week",
+      wordId,
+      at: at - 7 * day,
+      day: "2026-11-27",
+      mode: "practice" as const,
+      correct: true,
+      assisted: false,
+    })),
+  );
   await seed(page, completed);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Xong việc hôm nay" })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Minh họa hoàn thành mục tiêu hôm nay" })).toBeVisible();
+  await expect(page.getByRole("progressbar", { name: "Số câu đã làm hôm nay" })).toHaveAttribute(
+    "aria-valuenow",
+    String(completed.settings.dailyNew),
+  );
   await expect(page.locator(".today-week-dot[data-studied]")).toHaveCount(1);
+  await expect(page.getByText("↑ 25% tuần này", { exact: true })).toBeVisible();
   await shoot("done");
 });
 
@@ -257,9 +285,8 @@ test("Only review and quick practice start directly using the existing study mod
   for (const id of ids) baseline.progress[id] = entry({ due: true, incorrect: 3 });
   await seed(page, baseline);
   await page.goto("/");
-  const due = page.getByRole("region", { name: "Cần ôn hôm nay" });
-  await expect(due.getByRole("listitem")).toHaveCount(8);
-  await expect(due.getByRole("link", { name: "Xem tất cả" })).toHaveAttribute("href", "/library?filter=due");
+  await expect(page.getByText("12 cần ôn", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Cần ôn hôm nay" })).toHaveCount(0);
   await page.getByRole("button", { name: "Chỉ ôn", exact: true }).click();
   await expect(page).toHaveURL(/\/study$/);
   const review = (await readSnapshot(page)).session!;

@@ -15,7 +15,8 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
   await page.goto("/");
   await expect(page.locator(".today-workload")).toContainText("15 từ mới");
   await expect(page.locator(".today-side > section")).toHaveCount(2);
-  await expect(page.locator(".today-columns > .daily-word")).toBeVisible();
+  await expect(page.locator(".today-dashboard > .daily-word")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Tiếp tục hành trình" }).getByRole("listitem")).toHaveCount(3);
   await expect(page.locator(".ui-progress-legend")).toContainText("Mới 15");
   await expect(page.locator(".today-streak-value")).toContainText("0");
   await expect(page.locator(".goal-panel, .today-page .stats-grid, .hero-art")).toHaveCount(0);
@@ -28,7 +29,7 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
   await page.goto("/");
   await expect(page.locator(".today-workload")).toContainText("14 từ mới");
   await expect(page.locator(".today-streak-value")).toContainText("1");
-  await expect(page.getByRole("progressbar", { name: "Mục tiêu từ mới hôm nay", exact: true })).toHaveAttribute(
+  await expect(page.getByRole("progressbar", { name: "Số câu đã làm trong lượt", exact: true })).toHaveAttribute(
     "aria-valuenow",
     "1",
   );

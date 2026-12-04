@@ -9,18 +9,19 @@ import { ProgressBar } from "../shared/ui";
 
 export function CultivationCard({
   action = { href: "/leaderboard", label: "Bảng tu luyện" },
-  compact = false,
+  stableCount,
 }: {
   action?: { href: string; label: string };
-  compact?: boolean;
+  stableCount?: number;
 }) {
   const { data } = useApp();
   const count = countLearnedWords(data.progress, (id) => Boolean(bookOfWord(id)));
   const realm = cultivationOf(count);
   const total = activeBook(data.settings).catalog.words.length;
+  const onToday = stableCount !== undefined;
   return (
     <section
-      className={`panel cultivation-card${compact ? " cultivation-card-compact" : ""}`}
+      className={`panel cultivation-card${onToday ? " cultivation-card-today" : ""}`}
       aria-labelledby="cultivation-title"
     >
       <CultivationAvatar
@@ -29,15 +30,14 @@ export function CultivationCard({
         decorative
       />
       <div className="cultivation-card-copy">
+        {onToday && <p className="today-realm-label">Cảnh giới</p>}
         <h2 id="cultivation-title">{realm.name}</h2>
-        {!compact && (
-          <p>
-            <strong>
-              {count}/{total}
-            </strong>{" "}
-            từ đã học qua kiểm tra
-          </p>
-        )}
+        <p>
+          <strong>
+            {stableCount ?? count}/{total}
+          </strong>{" "}
+          {onToday ? "nhớ ổn định" : "từ đã học qua kiểm tra"}
+        </p>
         <div className="cultivation-meter">
           <ProgressBar value={realm.progress} label={`Tiến tới cảnh giới tiếp theo: ${Math.round(realm.progress)}%`} />
         </div>
@@ -47,7 +47,7 @@ export function CultivationCard({
             : `Còn ${realm.next - count} từ tới ${cultivationOf(realm.next).name}.`}
         </p>
       </div>
-      <Link href={action.href} className={compact ? "text-link" : "button primary"}>
+      <Link href={action.href} className={onToday ? "button secondary" : "button primary"}>
         {action.label}
       </Link>
     </section>
