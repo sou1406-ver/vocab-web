@@ -1489,6 +1489,70 @@ html.theme-switching *::after {
     gap: 10px;
     padding: 10px 0;
   }
+  .root-detail-page .root-origin {
+    margin-block: 12px;
+  }
+  .root-detail-page .root-word-list {
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .root-detail-page .root-word {
+    display: grid;
+    gap: 10px 22px;
+    padding: 16px;
+  }
+  .root-detail-page .root-word-heading {
+    justify-content: flex-start;
+    gap: 4px 8px;
+  }
+  .root-detail-page .root-word-heading > div {
+    gap: 8px;
+  }
+  .root-detail-page .root-word-meaning {
+    margin: 4px 0 0;
+  }
+  .root-detail-page .root-word .part-chips {
+    margin: 0;
+  }
+  .root-detail-page .root-word .part-chip:not(:has(> .part-chip-link)) {
+    padding: 6px 8px;
+  }
+  .root-detail-page .root-word .part-chip-link {
+    padding: 6px 24px 6px 8px;
+  }
+  .root-detail-page .root-word :is(.root-word-intro, .root-word-details) {
+    min-width: 0;
+  }
+  .root-detail-page .root-word .root-logic {
+    margin: 8px 0 0;
+  }
+  .root-detail-page .root-word-family {
+    margin-top: 10px;
+    padding-top: 8px;
+  }
+  .root-detail-page .root-word-family ul {
+    margin-top: 4px;
+  }
+  .root-detail-page .root-word-family li {
+    gap: 4px 8px;
+    padding: 4px 0;
+  }
+  @media (max-width: 899px) {
+    .root-detail-page .root-word .part-chips:has(> li:nth-child(2)) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 900px) {
+    .root-detail-page .root-word {
+      grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+      padding: 18px 20px;
+    }
+    .root-detail-page .root-word-intro {
+      border-inline-end: 1px solid var(--border);
+      padding-inline-end: 16px;
+    }
+  }
   .word-family {
     border-top: 1px solid var(--line);
     padding-top: 19px;

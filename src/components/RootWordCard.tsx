@@ -15,35 +15,39 @@ export function RootWordCard({ word, root }: { word: RootWord; root?: RootEntry 
   });
   return (
     <article className="panel root-word">
-      <div className="root-word-heading">
-        <div>
-          <h2 lang="en">{word.text}</h2>
-          <span className="pos" data-pos={word.pos}>
-            {word.pos}
-          </span>
+      <div className="root-word-intro">
+        <div className="root-word-heading">
+          <div>
+            <h2 lang="en">{word.text}</h2>
+            <span className="pos" data-pos={word.pos}>
+              {word.pos}
+            </span>
+          </div>
+          <RootBookBadge book={word.book} />
         </div>
-        <RootBookBadge book={word.book} />
+        <p className="root-word-meaning">{word.meaning}</p>
       </div>
-      <p className="root-word-meaning">{word.meaning}</p>
-      <PartChips label={word.text} parts={parts} />
-      <p className="root-logic">{word.logic}</p>
-      {word.family.length > 0 && (
-        <section className="root-word-family" aria-label={`Họ từ của ${word.text}`}>
-          <h3>Họ từ</h3>
-          <ul>
-            {word.family.map((form, familyIndex) => (
-              <li key={`${form.text}:${familyIndex}`}>
-                <b lang="en">{form.text}</b>
-                <span className="pos" data-pos={form.pos}>
-                  {form.pos}
-                </span>
-                <span>{form.meaning}</span>
-                <RootBookBadge book={form.book} />
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div className="root-word-details">
+        <PartChips label={word.text} parts={parts} />
+        <p className="root-logic">{word.logic}</p>
+        {word.family.length > 0 && (
+          <section className="root-word-family" aria-label={`Họ từ của ${word.text}`}>
+            <h3>Họ từ</h3>
+            <ul>
+              {word.family.map((form, familyIndex) => (
+                <li key={`${form.text}:${familyIndex}`}>
+                  <b lang="en">{form.text}</b>
+                  <span className="pos" data-pos={form.pos}>
+                    {form.pos}
+                  </span>
+                  <span>{form.meaning}</span>
+                  <RootBookBadge book={form.book} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
     </article>
   );
 }
