@@ -54,16 +54,22 @@ Rút từ taste-skill (Leonxlnx/taste-skill) và các lần quét impeccable, ch
 
 ### Bắt buộc dùng skill
 
-- Mỗi lượt làm việc trong repo phải chọn và áp dụng ít nhất một skill phù hợp. Nêu tên skill ở cập nhật đầu, đọc `SKILL.md` trước khi triển khai và ghi ngắn gọn skill đã áp dụng trong báo cáo cuối.
-- Ưu tiên skill đã cài. Nếu skill phù hợp chưa được cài, đọc `SKILL.md` từ repo chính thức hoặc chọn một skill phù hợp khác có thể đọc được.
+- Mỗi lượt chỉ đọc và áp dụng skill khớp với việc đang làm, tối đa 2 skill. Nêu tên skill ở cập nhật đầu, đọc `SKILL.md` trước khi triển khai và ghi skill đã áp dụng trong báo cáo cuối.
+- Việc nhỏ như sửa chữ hoặc đổi một con số được bỏ qua skill. Ghi “không cần skill” trong báo cáo.
+- Ưu tiên bản đã cài. Nếu chưa có, đọc `SKILL.md` từ nguồn của skill.
 
-- Dùng [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) khi cần chọn bố cục, phân cấp chữ hoặc cách hiển thị trên nhiều kích thước màn hình.
-- Dùng [Impeccable](https://github.com/pbakaus/impeccable) để rà giao diện đã chạy, gồm khoảng cách, tương phản, thao tác bàn phím và tràn ngang.
-- Dùng [shadcn/ui](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn) khi thêm, chỉnh hoặc rà component shadcn hay registry. Ưu tiên component và token sẵn có của app.
-- Dùng [Animate UI](https://github.com/imskyleen/animate-ui/tree/main/skills/animate-ui) khi thiết kế hoặc rà chuyển động. Tuân thủ quy tắc `prefers-reduced-motion` và các giới hạn chuyển động của repo.
-- Dùng [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill) (`design-taste-frontend`) để tham khảo phân cấp thị giác, khoảng cách và bước kiểm tra trên trình duyệt. Áp dụng quy trình đầy đủ cho trang giới thiệu hoặc marketing riêng.
-- Dùng [Superpowers](https://github.com/obra/superpowers) để tìm nguyên nhân lỗi, thiết kế test hồi quy và kiểm tra bản sửa khi công việc cần đến.
-- Dùng [Ponytail](https://github.com/DietrichGebert/ponytail) để ưu tiên component, token và logic sẵn có, giảm code mới trong phạm vi yêu cầu.
+| Việc                                                     | Skill                                                                                                                                                                                                                                    |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bố cục, phân cấp thị giác, responsive                    | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)                                                                                                                                                                 |
+| Component React/Next.js, hiệu năng render                | [Vercel `react-best-practices`](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices)                                                                                                                       |
+| Rà UI sau khi làm                                        | [Vercel `web-design-guidelines`](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) + [Impeccable](https://github.com/pbakaus/impeccable)                                                               |
+| Component shadcn                                         | [shadcn](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn)                                                                                                                                                                        |
+| Chuyển động                                              | [Animate UI](https://github.com/imskyleen/animate-ui/tree/main/skills/animate-ui)                                                                                                                                                        |
+| Trước khi merge thay đổi giao diện                       | [`web-quality-audit`](https://github.com/addyosmani/web-quality-skills/tree/main/skills/web-quality-audit) để kiểm tra khả năng truy cập và Core Web Vitals. Ghi LCP và CLS của Today, Lessons, Library trong báo cáo, kèm điều kiện đo. |
+| Viết hoặc sửa E2E Playwright                             | [Anthropic `webapp-testing`](https://github.com/anthropics/skills/tree/main/skills/webapp-testing)                                                                                                                                       |
+| Debug, test hồi quy                                      | [Superpowers](https://github.com/obra/superpowers)                                                                                                                                                                                       |
+| Giảm code mới, tái sử dụng component, token và logic     | [Ponytail](https://github.com/DietrichGebert/ponytail)                                                                                                                                                                                   |
+| Rà phân cấp thị giác, khoảng cách và giao diện đã render | [Taste Skill `design-taste-frontend`](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill). Áp dụng quy trình đầy đủ cho trang giới thiệu hoặc marketing riêng.                                                         |
 
 Luôn ưu tiên yêu cầu của người dùng, phạm vi thay đổi và hợp đồng dữ liệu của repo.
 
