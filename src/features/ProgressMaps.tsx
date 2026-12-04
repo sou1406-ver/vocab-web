@@ -19,7 +19,7 @@ export function ActivityCalendar({ events, today }: { events: Snapshot["events"]
     }
   });
   return (
-    <section className="panel activity-calendar ui-emphasis ui-anchor" aria-labelledby="activity-calendar-title">
+    <section className="panel activity-calendar ui-emphasis" aria-labelledby="activity-calendar-title">
       <div>
         <h2 id="activity-calendar-title" className="ui-section-title">
           Nhịp học 12 tuần
@@ -43,7 +43,7 @@ export function ActivityCalendar({ events, today }: { events: Snapshot["events"]
                 </span>
               ))}
             </div>
-            <ul className="activity-calendar-grid" aria-label="Lịch câu trả lời đúng">
+            <ul className="activity-calendar-grid" role="list" aria-label="Lịch câu trả lời đúng">
               {days.map(({ day, count, level, future }) => {
                 const label = `${dateLabel.format(new Date(day))} · ${count} câu đúng`;
                 return (
@@ -52,10 +52,9 @@ export function ActivityCalendar({ events, today }: { events: Snapshot["events"]
                     data-day={day}
                     data-level={future ? undefined : level}
                     aria-hidden={future || undefined}
+                    aria-label={future ? undefined : label}
                     title={future ? undefined : label}
-                  >
-                    {!future && <span className="sr-only">{label}</span>}
-                  </li>
+                  />
                 );
               })}
             </ul>

@@ -67,7 +67,7 @@
     align-items: center;
     gap: 6px;
     margin-bottom: 7px;
-    color: var(--accent);
+    color: var(--muted);
     font-size: var(--ui-meta-size);
   }
 
@@ -150,6 +150,7 @@
     fill: none;
     stroke-width: 6;
     stroke: var(--accent);
+    pointer-events: none;
   }
 
   .today-question-ring circle:first-child {
@@ -157,6 +158,7 @@
   }
 
   .today-question-ring > span {
+    position: relative;
     display: grid;
     gap: 4px;
     text-align: center;
@@ -381,6 +383,7 @@
   .today-dashboard .daily-word-line .sound-button {
     background: var(--surface-2);
     border: 1px solid var(--border);
+    color: var(--fg);
   }
 
   .today-dashboard .daily-word-example {
@@ -394,7 +397,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    color: var(--accent);
+    color: var(--fg);
     cursor: pointer;
   }
 

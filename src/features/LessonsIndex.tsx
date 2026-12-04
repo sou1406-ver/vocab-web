@@ -221,7 +221,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
         </dl>
       </header>
       {next && (
-        <section className="lessons-resume ui-emphasis ui-anchor" aria-labelledby="lessons-resume-title">
+        <section className="lessons-resume ui-emphasis" aria-labelledby="lessons-resume-title">
           {nextTopic && (
             <Illustration
               src={art[nextTopic.id] ?? undefined}
@@ -259,7 +259,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
         </section>
       )}
       {!next && done === overview.length && doneArt && (
-        <section className="lessons-resume lessons-complete ui-emphasis ui-anchor">
+        <section className="lessons-resume lessons-complete ui-emphasis">
           <Illustration src={doneArt} size={88} alt="Minh họa hoàn thành toàn bộ bài học" />
           <h2>Đã học xong {done} bài</h2>
         </section>

@@ -45,10 +45,6 @@
     line-height: 1;
   }
 
-  .ui-anchor {
-    border-inline-start: 3px solid var(--accent);
-  }
-
   .ui-emphasis {
     background: var(--surface-emphasis);
   }
