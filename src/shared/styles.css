@@ -824,8 +824,77 @@ html.theme-switching *::after {
   .lesson-overview-progress {
     flex: 1;
   }
-  .lesson-overview-progress p {
+  .lesson-detail-page .page-heading h1 {
+    font-family: inherit;
+    font-size: clamp(28px, 2.6vw, 34px);
+  }
+  .lesson-detail-topic {
+    font-size: 13px;
+    margin-bottom: 4px;
+  }
+  .lesson-detail-page .lesson-overview {
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .lesson-detail-columns {
+    display: grid;
+    align-items: start;
+    gap: 20px;
+  }
+  .lesson-detail-columns > section {
+    min-width: 0;
+  }
+  .lesson-detail-page .lesson-words .section-heading {
+    gap: 4px 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .lesson-detail-page .word-row {
+    gap: 10px;
+    padding: 9px 12px;
+    min-height: 50px;
+  }
+  .lesson-detail-page .word-row-main b {
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .lesson-practice.panel {
+    padding: 14px 16px;
+  }
+  .lesson-practice > p,
+  .lesson-practice-row .muted {
+    font-size: 13px;
+  }
+  .lesson-practice-note {
+    margin-top: 6px;
+  }
+  .lesson-practice-rows {
     margin-top: 10px;
+  }
+  .lesson-practice-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 12px;
+    padding-block: 5px;
+    border-top: 1px solid var(--border);
+  }
+  .lesson-practice-row h3 {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .lesson-practice-row .button {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  @media (min-width: 980px) {
+    .lesson-detail-columns {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    }
   }
   .word-list {
     border: 1px solid var(--line);
