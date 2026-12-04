@@ -218,7 +218,37 @@
 
   .lessons-topic-actions {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 4px;
+  }
+  .lessons-topic-menu {
+    min-width: 132px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .lessons-topic-menu [role="menuitem"] {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .lessons-topic-menu [data-highlighted] {
+    background: var(--accent-soft);
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .lessons-topic-menu [data-disabled] {
+    color: var(--muted);
+    cursor: default;
   }
 
   .lessons-topic-actions .text-link {

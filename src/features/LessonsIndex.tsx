@@ -2,12 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { Ellipsis } from "lucide-react";
 import { useMemo, useState } from "react";
 import { activeBook, books } from "../data/catalog";
 import { makeMatchQuestions } from "../data/match";
 import { Illustration } from "../components/Illustration";
 import { LessonEntry } from "../components/LessonEntry";
 import { WordDots } from "../components/WordDots";
+import { Button } from "../components/ui/button";
 import { needsLearning } from "../domain/lexicon";
 import type { Topic } from "../domain/types";
 import { Icon } from "../shared/ui";
@@ -30,6 +33,7 @@ function LessonTopic({
   nextId,
   filtered,
   defaultOpen,
+  currentTopic,
   art,
   busy,
   onMatch,
@@ -42,15 +46,16 @@ function LessonTopic({
   nextId?: number;
   filtered: boolean;
   defaultOpen: boolean;
+  currentTopic: boolean;
   art?: string;
   busy: boolean;
   onMatch: () => void;
   matchError?: string;
 }) {
   const [expanded, setExpanded] = useState<boolean>();
-  const done = items.every((item) => item.status === "done");
   const open = expanded ?? (filtered || defaultOpen);
-  const review = items.find((item) => item.due > 0) ?? items[0];
+  const review = items.find((item) => item.due > 0) ?? items.find((item) => item.status !== "new");
+  const reviewHref = review && `/books/${bookId}/lessons/${review.lesson.id}`;
   const learned = items.reduce((sum, item) => sum + item.learned, 0);
   const total = items.reduce((sum, item) => sum + item.total, 0);
   const id = `lessons-topic-${topic.id}`;
@@ -85,18 +90,34 @@ function LessonTopic({
           </button>
         </h2>
         <div className="lessons-topic-actions">
-          {done && (
-            <Link
-              className="text-link lessons-topic-review"
-              href={`/books/${bookId}/lessons/${review.lesson.id}`}
-              aria-label={`Ôn lại ${topic.title}`}
-            >
-              <Icon name="check" size={16} /> Ôn lại
+          {currentTopic && reviewHref && (
+            <Link className="text-link lessons-topic-review" href={reviewHref} aria-label={`Ôn lại ${topic.title}`}>
+              Ôn lại
             </Link>
           )}
-          <button className="text-link" aria-label={`Nối từ: ${topic.title}`} disabled={busy} onClick={onMatch}>
-            Nối từ
-          </button>
+          <DropdownMenu.Root>
+            <DropdownMenu.Trigger asChild>
+              <Button variant="ghost" size="icon" className="size-11" aria-label={`Thao tác chủ đề: ${topic.title}`}>
+                <Ellipsis data-icon="inline-start" aria-hidden="true" />
+              </Button>
+            </DropdownMenu.Trigger>
+            <DropdownMenu.Portal>
+              <DropdownMenu.Content className="lessons-topic-menu z-50" align="end" sideOffset={4}>
+                <DropdownMenu.Group>
+                  {reviewHref ? (
+                    <DropdownMenu.Item asChild>
+                      <Link href={reviewHref}>Ôn lại</Link>
+                    </DropdownMenu.Item>
+                  ) : (
+                    <DropdownMenu.Item disabled>Ôn lại</DropdownMenu.Item>
+                  )}
+                  <DropdownMenu.Item onSelect={onMatch} disabled={busy}>
+                    Nối từ
+                  </DropdownMenu.Item>
+                </DropdownMenu.Group>
+              </DropdownMenu.Content>
+            </DropdownMenu.Portal>
+          </DropdownMenu.Root>
         </div>
       </div>
       {matchError && (
@@ -279,6 +300,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
             nextId={next?.lesson.id}
             filtered={filter !== "all" || topic !== "all"}
             defaultOpen={group.topic.id === nextTopic?.id || group.topic.id === upcomingTopic?.id}
+            currentTopic={next?.status === "started" && group.topic.id === nextTopic?.id}
             art={art[group.topic.id] ?? undefined}
             busy={busy}
             onMatch={() => void practiceMatch(group.topic.id)}
