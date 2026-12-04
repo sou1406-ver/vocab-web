@@ -251,61 +251,61 @@ export default function Library() {
   const fallbackFocus = () => input.current?.focus({ preventScroll: true });
   const covered = words.filter((item) => overview.stats.get(item.id)?.learned).length;
   const savedCount = words.filter((item) => saved.has(item.id)).length;
-  const filterControls = (
-    <>
-      <div className="library-filters" role="group" aria-label="Lọc thư viện">
-        {filters.map(([value, label]) => (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={filter === value}
-            onClick={() => update({ filter: value === "all" ? "" : value })}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-      <div className="library-selects">
-        <label>
-          Chủ đề{" "}
-          <select
-            aria-label="Chủ đề"
-            value={topic}
-            onChange={(event) => update({ topic: event.target.value, lesson: "" })}
-          >
-            <option value="">Tất cả chủ đề</option>
-            {book.catalog.topics.map(({ id, title }) => (
+  const statusFilters = (
+    <div className="library-filters" role="group" aria-label="Lọc thư viện">
+      {filters.map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          aria-pressed={filter === value}
+          onClick={() => update({ filter: value === "all" ? "" : value })}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+  const scopeFilters = (
+    <div className="library-selects">
+      <label>
+        Chủ đề{" "}
+        <select
+          aria-label="Chủ đề"
+          value={topic}
+          onChange={(event) => update({ topic: event.target.value, lesson: "" })}
+        >
+          <option value="">Tất cả chủ đề</option>
+          {book.catalog.topics.map(({ id, title }) => (
+            <option key={id} value={id}>
+              {title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Bài{" "}
+        <select aria-label="Bài" value={lesson} onChange={(event) => update({ lesson: event.target.value })}>
+          <option value="">Tất cả bài</option>
+          {book.catalog.lessons
+            .filter((item) => !topic || item.topicId === topic)
+            .map(({ id, title }) => (
               <option key={id} value={id}>
-                {title}
+                {id} · {title}
               </option>
             ))}
-          </select>
-        </label>
-        <label>
-          Bài{" "}
-          <select aria-label="Bài" value={lesson} onChange={(event) => update({ lesson: event.target.value })}>
-            <option value="">Tất cả bài</option>
-            {book.catalog.lessons
-              .filter((item) => !topic || item.topicId === topic)
-              .map(({ id, title }) => (
-                <option key={id} value={id}>
-                  {id} · {title}
-                </option>
-              ))}
-          </select>
-        </label>
-        <label>
-          Sắp xếp{" "}
-          <select aria-label="Sắp xếp" value={sort} onChange={(event) => update({ sort: event.target.value })}>
-            {sorts.map(([id, label]) => (
-              <option key={id} value={id}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-    </>
+        </select>
+      </label>
+      <label>
+        Sắp xếp{" "}
+        <select aria-label="Sắp xếp" value={sort} onChange={(event) => update({ sort: event.target.value })}>
+          {sorts.map(([id, label]) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
+    </div>
   );
 
   return (
@@ -357,7 +357,8 @@ export default function Library() {
             <KbdHint>/</KbdHint>
           )}
         </div>
-        <div className="library-desktop-filters">{filterControls}</div>
+        {scopeFilters}
+        {statusFilters}
         <div className="library-mobile-filters">
           <Drawer.Root open={filterOpen} onOpenChange={setFilterOpen} autoFocus>
             <Drawer.Trigger asChild>
@@ -373,7 +374,10 @@ export default function Library() {
                 <Drawer.Description className="sr-only">
                   Chọn trạng thái, chủ đề, bài và thứ tự hiển thị.
                 </Drawer.Description>
-                <div className="drawer-body">{filterControls}</div>
+                <div className="drawer-body">
+                  {statusFilters}
+                  {scopeFilters}
+                </div>
                 <Drawer.Close asChild>
                   <button className="button primary" type="button">
                     Xem kết quả

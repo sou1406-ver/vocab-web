@@ -78,6 +78,11 @@ test("Library searches, filters, pages, and keeps the word panel in browser hist
   const filterArea = mobile ? filterSheet : page;
   await expect(rows).toHaveCount(24);
   await expect(page.getByText("600 từ · 2 đã học · 1 đã lưu")).toBeVisible();
+  if (!mobile) {
+    await search.focus();
+    await page.keyboard.press("Tab");
+    await expect(page.getByLabel("Chủ đề", { exact: true })).toBeFocused();
+  }
   for (const theme of themes) {
     await setTheme(page, theme);
     expect((await scanAccessibility(page)).violations).toEqual([]);
