@@ -83,6 +83,13 @@
   .today-workload .today-review-count strong {
     color: inherit;
   }
+  .today-workload strong[data-zero] {
+    font-size: 18px;
+    color: var(--muted);
+  }
+  .today-no-review {
+    align-self: center;
+  }
   .today-meter {
     display: flex;
     align-items: center;
@@ -221,9 +228,6 @@
   }
   .today-streak .today-streak-count {
     font-size: 32px;
-  }
-  .today-streak-empty {
-    padding: 10px 0;
   }
   .today-week {
     display: grid;

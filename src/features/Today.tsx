@@ -173,11 +173,15 @@ export function Today({ doneArt }: { doneArt?: string }) {
                   )}
                 </header>
                 <p className="today-workload">
-                  <span className={due.length ? "today-review-count" : "muted"}>
-                    <strong>{due.length}</strong> <span>từ cần ôn</span>
-                  </span>
+                  {due.length ? (
+                    <span className="today-review-count">
+                      <strong>{due.length}</strong> <span>từ cần ôn</span>
+                    </span>
+                  ) : (
+                    <span className="today-no-review muted">Không có từ cần ôn</span>
+                  )}
                   <span className="muted">
-                    <strong>{remaining}</strong> <span>từ mới</span>
+                    <strong data-zero={remaining === 0 || undefined}>{remaining}</strong> <span>từ mới</span>
                   </span>
                   <span className="muted">
                     <strong aria-hidden="true">~{minutes}</strong> <span className="sr-only">khoảng {minutes} </span>
@@ -289,10 +293,7 @@ export function Today({ doneArt }: { doneArt?: string }) {
           )}
         </div>
         <aside className="today-side" aria-label="Nhịp học và từ hôm nay">
-          <section
-            className={streak ? "panel today-streak" : "today-streak today-streak-empty"}
-            aria-labelledby="streak-title"
-          >
+          <section className="panel today-streak" aria-labelledby="streak-title">
             <h2 id="streak-title">
               {streak ? (
                 <>
