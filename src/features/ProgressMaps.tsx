@@ -19,7 +19,7 @@ export function ActivityCalendar({ events, today }: { events: Snapshot["events"]
     }
   });
   return (
-    <section className="panel activity-calendar ui-emphasis" aria-labelledby="activity-calendar-title">
+    <section className="panel activity-calendar" aria-labelledby="activity-calendar-title">
       <div>
         <h2 id="activity-calendar-title" className="ui-section-title">
           Nhịp học 12 tuần

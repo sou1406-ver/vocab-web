@@ -207,19 +207,20 @@
   }
 
   .activity-calendar [data-level="0"] {
-    background: var(--line);
+    border: 1px solid var(--border);
+    background: var(--surface-2);
   }
   .activity-calendar [data-level="1"] {
-    background: color-mix(in srgb, var(--green) 30%, var(--surface));
+    background: color-mix(in oklab, var(--accent) 38%, var(--surface));
   }
   .activity-calendar [data-level="2"] {
-    background: color-mix(in srgb, var(--green) 53%, var(--surface));
+    background: color-mix(in oklab, var(--accent) 60%, var(--surface));
   }
   .activity-calendar [data-level="3"] {
-    background: color-mix(in srgb, var(--green) 76%, var(--surface));
+    background: color-mix(in oklab, var(--accent) 80%, var(--surface));
   }
   .activity-calendar [data-level="4"] {
-    background: var(--green);
+    background: var(--accent);
   }
 
   .activity-calendar-body {
