@@ -382,6 +382,9 @@
 
 @layer responsive {
   @media (max-width: 760px) {
+    :root:has(.library-page) {
+      scroll-padding-block-start: 72px;
+    }
     .library-alphabet {
       display: none;
     }
@@ -427,7 +430,7 @@
       padding: 7px;
     }
     .library-result-count {
-      scroll-margin-top: 72px;
+      scroll-margin-top: 0;
     }
     .library-tools {
       grid-template-columns: minmax(0, 1fr) auto;
@@ -435,7 +438,7 @@
       padding-block: 6px;
     }
     .library-query input {
-      font-size: 13px;
+      font-size: 16px;
     }
     .library-query input:placeholder-shown {
       text-overflow: ellipsis;

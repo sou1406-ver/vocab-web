@@ -1,5 +1,5 @@
 "use client";
-import { Fragment, useEffect, useState, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useState, useRef, type FocusEvent, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "../state/provider";
@@ -23,6 +23,19 @@ const links: { to: string; label: string; icon: IconName; end?: boolean; group?:
   { to: "/progress", label: "Tiến độ", icon: "chart", group: "Theo dõi" },
   { to: "/leaderboard", label: "Bảng tu luyện", icon: "target" },
 ];
+
+function keepFocusInView({ currentTarget, target }: FocusEvent<HTMLElement>) {
+  if (target.tabIndex < 0 || !currentTarget.contains(target) || !target.matches(":focus-visible")) return;
+  // A control can be inside the viewport but covered by a sticky toolbar or the bottom navigation.
+  const { scrollPaddingBlockStart, scrollPaddingBlockEnd } = getComputedStyle(document.documentElement);
+  const start = target.closest(".library-tools") ? 0 : parseFloat(scrollPaddingBlockStart) || 0;
+  const end = parseFloat(scrollPaddingBlockEnd) || 0;
+  const { top, bottom } = target.getBoundingClientRect();
+  if ((start && top < start) || (end && bottom > window.innerHeight - end)) {
+    target.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const { data, ready, error, busy, change, clearError } = useApp();
   const cloud = useCloud();
@@ -32,6 +45,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState(true);
   const [resolvedTheme, setResolvedTheme] = useState("light");
   const studying = pathname === "/study";
+  const sectionPath = /^\/books\/[^/]+\/lessons\/[^/]+(?:\/|$)/.test(pathname) ? "/lessons" : pathname;
+  const isCurrent = (to: string) => sectionPath === to || (to !== "/" && sectionPath.startsWith(to + "/"));
   const visibleLinks = links.filter((link) => !link.deep || data.settings.deepRoots === true);
   useEffect(() => {
     const sync = () => setOnline(navigator.onLine);
@@ -106,26 +121,23 @@ export function Shell({ children }: { children: ReactNode }) {
           </Link>
           <div className="sidebar-caption">Góc học của bạn</div>
           <nav className="main-nav" aria-label="Điều hướng chính">
-            {visibleLinks.map((link) => (
-              <Fragment key={link.to}>
-                {link.group && <div className="nav-section-label">{link.group}</div>}
-                <Link
-                  href={link.to}
-                  aria-current={
-                    pathname === link.to || (link.to !== "/" && pathname.startsWith(link.to + "/")) ? "page" : undefined
-                  }
-                  aria-label={link.label}
-                  className={
-                    pathname === link.to || (link.to !== "/" && pathname.startsWith(link.to + "/"))
-                      ? "nav-item active"
-                      : "nav-item"
-                  }
-                >
-                  <Icon name={link.icon} />
-                  <span>{link.label}</span>
-                </Link>
-              </Fragment>
-            ))}
+            {visibleLinks.map((link) => {
+              const active = isCurrent(link.to);
+              return (
+                <Fragment key={link.to}>
+                  {link.group && <div className="nav-section-label">{link.group}</div>}
+                  <Link
+                    href={link.to}
+                    aria-current={active ? "page" : undefined}
+                    aria-label={link.label}
+                    className={active ? "nav-item active" : "nav-item"}
+                  >
+                    <Icon name={link.icon} />
+                    <span>{link.label}</span>
+                  </Link>
+                </Fragment>
+              );
+            })}
           </nav>
           <div className="sidebar-footer">
             <div className="nav-section-label">Tài khoản</div>
@@ -220,7 +232,7 @@ export function Shell({ children }: { children: ReactNode }) {
               </button>
             </div>
           )}
-          <main id="main">
+          <main id="main" onFocusCapture={keepFocusInView}>
             <div key={cloud.user?.uid ?? "guest"}>{children}</div>
           </main>
           <footer className="app-footer">
@@ -232,12 +244,20 @@ export function Shell({ children }: { children: ReactNode }) {
           <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
             {visibleLinks
               .filter((link) => link.to !== "/progress" && link.to !== "/leaderboard")
-              .map((link) => (
-                <Link className={pathname === link.to ? "active" : undefined} key={link.to} href={link.to}>
-                  <Icon name={link.icon} />
-                  <span>{link.label}</span>
-                </Link>
-              ))}
+              .map((link) => {
+                const active = isCurrent(link.to);
+                return (
+                  <Link
+                    className={active ? "active" : undefined}
+                    aria-current={active ? "page" : undefined}
+                    key={link.to}
+                    href={link.to}
+                  >
+                    <Icon name={link.icon} />
+                    <span>{link.label}</span>
+                  </Link>
+                );
+              })}
           </nav>
         )}
       </div>
