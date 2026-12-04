@@ -72,6 +72,10 @@ test("Library searches, filters, pages, and keeps the word panel in browser hist
   const search = page.getByRole("searchbox");
   const rows = page.locator(".library-row-open");
   const dialog = page.getByRole("dialog", { name: "Chi tiết từ", exact: true });
+  const filterSheet = page.getByRole("dialog", { name: "Bộ lọc thư viện" });
+  const filterTrigger = page.getByRole("button", { name: /^Lọc \(\d+\)$/ });
+  const mobile = info.project.name === "mobile";
+  const filterArea = mobile ? filterSheet : page;
   await expect(rows).toHaveCount(24);
   await expect(page.getByText("600 từ · 2 đã học · 1 đã lưu")).toBeVisible();
   for (const theme of themes) {
@@ -84,28 +88,64 @@ test("Library searches, filters, pages, and keeps the word panel in browser hist
     await expect(dialog.getByRole("region", { name: "Lịch sử học" })).toBeVisible();
     await expect(page).toHaveURL(/word=agreement-1/);
     expect((await scanAccessibility(page)).violations).toEqual([]);
+    const body = dialog.locator(".library-detail-body");
+    const footer = dialog.locator(".word-save");
+    const last = dialog.getByRole("region", { name: "Lịch sử học" }).locator("dd").last();
+    const footerBefore = (await footer.boundingBox())!;
+    expect(await body.evaluate((panel) => panel.scrollHeight > panel.clientHeight)).toBe(true);
+    await body.evaluate((panel) => panel.scrollTo(0, panel.scrollHeight));
+    await expect(last).toBeInViewport({ ratio: 1 });
+    const lastBox = (await last.boundingBox())!;
+    const footerAfter = (await footer.boundingBox())!;
+    expect(lastBox.y + lastBox.height).toBeLessThanOrEqual(footerAfter.y);
+    expect(footerAfter.y).toBeCloseTo(footerBefore.y, 0);
+    await expect(footer).toHaveCSS("border-top-width", "1px");
     await page.screenshot({ path: info.outputPath(`library-detail-${width}-${theme}.png`) });
     await page.keyboard.press("Escape");
     await expect(dialog).toHaveCount(0);
     await expect(rows.filter({ hasText: /^agreement/ })).toBeFocused();
+    if (mobile) {
+      await filterTrigger.click();
+      await expect(filterSheet).toBeVisible();
+      expect((await scanAccessibility(page)).violations).toEqual([]);
+      await page.keyboard.press("Escape");
+      await expect(filterSheet).toHaveCount(0);
+      await expect(filterTrigger).toBeFocused();
+    }
   }
   await page.keyboard.press("/");
   await expect(search).toBeFocused();
   await search.fill("thoa thuan");
   await expect(page).toHaveURL(/q=thoa\+thuan/);
   await expect(rows.filter({ hasText: /^agreement/ })).toBeVisible();
-  await page.getByRole("button", { name: "Đã lưu", exact: true }).click();
+  if (mobile) {
+    await expect(filterTrigger).toHaveText("Lọc (0)");
+    await filterTrigger.click();
+    await expect(filterSheet).toBeVisible();
+  }
+  await filterArea.getByRole("button", { name: "Đã lưu", exact: true }).click();
   await expect(rows).toHaveCount(1);
+  if (mobile) {
+    await filterSheet.getByRole("button", { name: "Xem kết quả" }).click();
+    await expect(filterTrigger).toHaveText("Lọc (1)");
+    await expect(filterTrigger).toBeFocused();
+  }
   await page.getByRole("button", { name: "Xoá tìm kiếm" }).click();
-  await page.getByRole("button", { name: "Đến hạn", exact: true }).click();
+  if (mobile) await filterTrigger.click();
+  await filterArea.getByRole("button", { name: "Đến hạn", exact: true }).click();
   await expect(rows).toHaveCount(1);
-  await page.getByRole("button", { name: "Từng làm sai", exact: true }).click();
+  await filterArea.getByRole("button", { name: "Từng làm sai", exact: true }).click();
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText("sai 3 lần");
-  await page.getByRole("button", { name: "Tất cả", exact: true }).click();
-  await page.getByLabel("Bài", { exact: true }).selectOption("1");
+  await filterArea.getByRole("button", { name: "Tất cả", exact: true }).click();
+  await filterArea.getByLabel("Chủ đề", { exact: true }).selectOption("business");
+  await filterArea.getByLabel("Bài", { exact: true }).selectOption("1");
   await expect(rows).toHaveCount(12);
-  await page.getByLabel("Sắp xếp", { exact: true }).selectOption("az");
+  await filterArea.getByLabel("Sắp xếp", { exact: true }).selectOption("az");
+  if (mobile) {
+    await filterSheet.getByRole("button", { name: "Xem kết quả" }).click();
+    await expect(filterTrigger).toHaveText("Lọc (3)");
+  }
   const alphabet = page.getByRole("navigation", { name: "Nhảy đến chữ cái" });
   if (width === 1366) await expect(alphabet).toBeVisible();
   else await expect(alphabet).not.toBeVisible();
@@ -152,6 +192,8 @@ test("Today shows new, in-progress and completed states in both themes", async (
   };
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Lượt hôm nay" })).toBeVisible();
+  await expect(page.getByText("Không có từ cần ôn", { exact: true })).toBeVisible();
+  await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Bắt đầu chuỗi hôm nay" })).toBeVisible();
   await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
