@@ -42,7 +42,7 @@ test("Today keeps its daily goal inside a compact responsive hero", async ({ pag
   for (const width of [1440, 1024]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Hôm nay, học một chút", exact: true })).toBeVisible();
     await expect(page.locator(".goal-panel, .hero-art, .sidebar-note")).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCount(1);
     const hero = (await page.locator(".today-session").boundingBox())!;

@@ -32,7 +32,7 @@ test("retry reopens local storage after a temporary opening failure clears", asy
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Thử lại", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút", exact: true })).toBeVisible();
 });
 
 test("public article has server HTML with JavaScript disabled", async ({ browser }) => {
@@ -95,10 +95,7 @@ test("lookup/save do not count as learning, accessible dialog and blocked local 
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await page.goto("/");
-  await expect(page.getByRole("progressbar", { name: "Mục tiêu từ mới hôm nay", exact: true })).toHaveAttribute(
-    "aria-valuenow",
-    "0",
-  );
+  await expect(page.locator(".today-workload")).toContainText("10 từ mới");
   await page.addInitScript(() => {
     Object.defineProperty(window, "indexedDB", {
       get() {

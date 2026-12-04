@@ -3,7 +3,7 @@ import { waitForVisualReady } from "./app-ready";
 
 test("Today, Lessons and Progress use the same Vietnamese heading styles", async ({ page }) => {
   for (const [path, title] of [
-    ["/", "Hôm nay"],
+    ["/", "Hôm nay, học một chút"],
     ["/lessons", "Bài học"],
     ["/progress", "Tiến độ"],
   ]) {

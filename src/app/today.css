@@ -1,11 +1,16 @@
 @layer components {
   .today-heading {
-    margin-bottom: 18px;
+    margin-bottom: 20px;
+  }
+
+  .today-dashboard .today-heading h1 {
+    font-size: 32px;
+    font-weight: 500;
   }
 
   .today-heading p {
     margin-top: 4px;
-    font-size: var(--ui-meta-size);
+    font-size: 13px;
   }
 
   .today-heading p > span {
@@ -13,7 +18,7 @@
   }
 
   .today-dashboard > :is(.today-side, .today-practice, .daily-word, .today-journey) {
-    margin-block: 16px 0;
+    margin-block: 20px 0;
   }
 
   .today-session {
@@ -23,8 +28,8 @@
     grid-template: "copy goal" / minmax(0, 1fr) minmax(164px, 22%);
     align-items: center;
     gap: clamp(14px, 3vw, 36px);
-    min-height: 240px;
-    padding: 18px clamp(17px, 2.4vw, 28px);
+    min-height: 260px;
+    padding: 32px;
     overflow: hidden;
     border-radius: 16px;
     background: var(--accent-soft);
@@ -72,8 +77,8 @@
   }
 
   .today-session h2 {
-    font-size: 28px;
-    font-weight: var(--ui-heading-weight);
+    font-size: 34px;
+    font-weight: 500;
     letter-spacing: -0.02em;
     line-height: 1.24;
     overflow-wrap: anywhere;
@@ -108,6 +113,9 @@
     --primary: var(--accent);
     --on-primary: var(--on-accent);
     --primary-hover: var(--green-hover);
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 500;
     transition: transform var(--motion-fast) var(--ease-responsive);
   }
 
@@ -137,7 +145,7 @@
   .today-question-ring {
     position: relative;
     display: grid;
-    width: 132px;
+    width: 148px;
     aspect-ratio: 1;
     place-items: center;
     font-variant-numeric: tabular-nums;
@@ -148,13 +156,13 @@
     inset: 0;
     width: 100%;
     fill: none;
-    stroke-width: 6;
+    stroke-width: 10;
     stroke: var(--accent);
     pointer-events: none;
   }
 
   .today-question-ring circle:first-child {
-    opacity: 0.2;
+    opacity: 0.18;
   }
 
   .today-question-ring > span {
@@ -170,8 +178,8 @@
   }
 
   .today-question-ring b {
-    font-size: 38px;
-    font-weight: var(--ui-heading-weight);
+    font-size: 44px;
+    font-weight: 500;
     line-height: 1;
   }
 
@@ -183,7 +191,7 @@
   .today-side {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    gap: 16px;
+    gap: 20px;
   }
 
   .today-dashboard :is(.today-side > .panel, .daily-word, .today-journey) {
@@ -198,13 +206,13 @@
 
   .today-side .cultivation-card-today {
     display: grid;
-    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-columns: 72px minmax(0, 1fr) auto;
     column-gap: 14px;
   }
 
   .today-side .cultivation-card-today > .cultivation-avatar {
-    width: 64px;
-    height: 64px;
+    width: 72px;
+    height: 72px;
     outline: 1px solid var(--accent);
     outline-offset: 2px;
   }
@@ -215,8 +223,8 @@
 
   .today-side .cultivation-card-today h2 {
     margin: 2px 0 4px;
-    font-size: 20px;
-    font-weight: var(--ui-heading-weight);
+    font-size: 22px;
+    font-weight: 500;
   }
 
   .today-side .cultivation-card-today p,
@@ -238,7 +246,7 @@
 
   .today-side .cultivation-meter .progress-track {
     position: relative;
-    height: 5px;
+    height: 8px;
     margin-block: 8px;
     overflow: visible;
   }
@@ -278,8 +286,8 @@
 
   .today-streak-value {
     color: var(--due-text);
-    font-size: 34px;
-    font-weight: var(--ui-heading-weight);
+    font-size: 44px;
+    font-weight: 500;
     line-height: 1.1;
   }
 
@@ -301,8 +309,8 @@
   }
 
   .today-week-dot {
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
     border: 1px solid var(--muted);
     border-radius: 50%;
   }
@@ -458,18 +466,23 @@
     .today-session {
       grid-template: "goal" "copy" / minmax(0, 1fr);
       gap: 8px;
+      padding: 20px;
     }
     .today-question-ring {
-      width: 96px;
+      width: 120px;
     }
     .today-question-ring b {
-      font-size: 30px;
+      font-size: 36px;
     }
     .today-question-ring small {
       font-size: 13px;
     }
     .today-side .cultivation-card-today {
-      grid-template-columns: 64px minmax(0, 1fr);
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .today-side .cultivation-card-today > .cultivation-avatar {
+      width: 72px;
+      height: 72px;
     }
     .today-side .cultivation-card-today .button {
       grid-column: 2;

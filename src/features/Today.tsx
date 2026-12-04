@@ -216,7 +216,7 @@ export function Today() {
   return (
     <div className="page today-page today-dashboard ui-styled-page">
       <header className="today-heading">
-        <h1 tabIndex={-1}>Hôm nay</h1>
+        <h1 tabIndex={-1}>Hôm nay, học một chút</h1>
         <p className="muted">
           <span>
             {vietnamDate.format(clock)}, {Number(dailyWordDay.slice(8))}/{Number(dailyWordDay.slice(5, 7))}
@@ -236,10 +236,12 @@ export function Today() {
           <h2 id="hero-title">{headline}</h2>
           <p className="today-workload">
             <span>{remaining} từ mới</span>
-            <span aria-hidden="true">·</span>
-            <span className={due.length ? "today-review-count" : undefined}>
-              {due.length ? `${due.length} cần ôn` : "Không có từ cần ôn"}
-            </span>
+            {due.length > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="today-review-count">{due.length} cần ôn</span>
+              </>
+            )}
             {!done && (
               <>
                 <span aria-hidden="true">·</span>
@@ -267,7 +269,7 @@ export function Today() {
                   type="button"
                   ref={startButton}
                   aria-keyshortcuts="Enter"
-                  className="primary today-start min-h-11"
+                  className="primary today-start min-h-12 text-[15px]"
                   disabled={!ready || busy}
                   onClick={begin}
                 >
@@ -276,14 +278,16 @@ export function Today() {
                 <span className="today-enter-hint">
                   <KbdHint>Enter</KbdHint>
                 </span>
-                <button
-                  className="text-link"
-                  type="button"
-                  disabled={Boolean(active) || !due.length || busy}
-                  onClick={() => void review(true)}
-                >
-                  Chỉ ôn
-                </button>
+                {due.length > 0 && (
+                  <button
+                    className="text-link"
+                    type="button"
+                    disabled={Boolean(active) || busy}
+                    onClick={() => void review(true)}
+                  >
+                    Chỉ ôn
+                  </button>
+                )}
               </>
             )}
           </div>
@@ -312,15 +316,15 @@ export function Today() {
             aria-valuemax={roundTotal}
             aria-valuetext={`${roundDone}/${roundTotal} câu đã làm`}
           >
-            <svg viewBox="0 0 132 132" aria-hidden="true">
-              <circle cx="66" cy="66" r="60" />
+            <svg viewBox="0 0 148 148" aria-hidden="true">
+              <circle cx="74" cy="74" r="68" />
               <circle
-                cx="66"
-                cy="66"
-                r="60"
+                cx="74"
+                cy="74"
+                r="68"
                 pathLength="100"
                 strokeDasharray={`${(100 * roundDone) / roundTotal} 100`}
-                transform="rotate(-90 66 66)"
+                transform="rotate(-90 74 74)"
               />
             </svg>
             <span aria-hidden="true">

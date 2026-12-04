@@ -9,7 +9,7 @@ const catalog = JSON.parse(
 
 test("learn, reload, finish, and retry without duplicated credit", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Hôm nay", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -35,10 +35,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await waitForResult(page);
   await expect(page.getByText("Luyện thêm không tăng bậc ôn")).toBeVisible();
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.getByRole("progressbar", { name: "Mục tiêu từ mới hôm nay", exact: true })).toHaveAttribute(
-    "aria-valuenow",
-    "2",
-  );
+  await expect(page.locator(".today-workload")).toContainText("8 từ mới");
 });
 
 test("search, keyboard dialog, theme and no horizontal overflow", async ({ page }) => {
