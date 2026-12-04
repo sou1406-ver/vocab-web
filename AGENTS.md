@@ -60,13 +60,15 @@ Rút từ taste-skill (Leonxlnx/taste-skill) và các lần quét impeccable, ch
 
 ### Bắt buộc dùng skill
 
-- Mỗi lượt chỉ đọc và áp dụng skill khớp với việc đang làm, tối đa 2 skill. Nêu tên skill ở cập nhật đầu, đọc `SKILL.md` trước khi triển khai và ghi skill đã áp dụng trong báo cáo cuối.
-- Việc nhỏ như sửa chữ hoặc đổi một con số được bỏ qua skill. Ghi “không cần skill” trong báo cáo.
+- Mỗi lượt làm frontend dùng đủ Impeccable, UI UX Pro Max và Taste Skill. Dùng UI UX Pro Max cho bố cục, phân cấp và responsive, Taste Skill cho chi tiết thị giác, Impeccable để rà giao diện đã render.
+- Trao đổi và công việc chung ngoài frontend mặc định dùng Ponytail và Superpowers.
+- Nêu tên skill ở cập nhật đầu, đọc `SKILL.md` trước khi triển khai và ghi skill đã áp dụng trong báo cáo cuối.
 - Ưu tiên bản đã cài. Nếu chưa có, đọc `SKILL.md` từ nguồn của skill.
 
 | Việc                                                     | Skill                                                                                                                                                                                                                                    |
 | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bố cục, phân cấp thị giác, responsive                    | [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)                                                                                                                                                                 |
+| Mọi lượt làm frontend                                    | [Impeccable](https://github.com/pbakaus/impeccable) + [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) + [Taste Skill](https://github.com/Leonxlnx/taste-skill/tree/main/skills/taste-skill)                     |
+| Trao đổi và công việc chung                              | [Ponytail](https://github.com/DietrichGebert/ponytail) + [Superpowers](https://github.com/obra/superpowers)                                                                                                                              |
 | Component React/Next.js, hiệu năng render                | [Vercel `react-best-practices`](https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices)                                                                                                                       |
 | Rà UI sau khi làm                                        | [Vercel `web-design-guidelines`](https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines) + [Impeccable](https://github.com/pbakaus/impeccable)                                                               |
 | Component shadcn                                         | [shadcn](https://github.com/shadcn-ui/ui/tree/main/skills/shadcn)                                                                                                                                                                        |
