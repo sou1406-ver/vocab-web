@@ -110,9 +110,9 @@ test("React Bits save indicator follows actual save, failure and recovery withou
     "main .deep-roots-toggle strong",
     "main .secondary",
   ]) {
-    await expect(page.locator(selector).first(), selector).toHaveCSS("color", "rgb(244, 246, 239)");
+    await expect(page.locator(selector).first(), selector).toHaveCSS("color", "rgb(243, 239, 230)");
   }
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 17, 14)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(17, 26, 46)");
   await expect(mark).toHaveAttribute("data-status", "done");
   expect((await scanAccessibility(page)).violations).toEqual([]);
   await page.screenshot({ path: testInfo.outputPath("status-mark-dark.png") });

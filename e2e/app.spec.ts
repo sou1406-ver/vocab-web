@@ -151,7 +151,7 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await waitForSaved(page);
   await expect(page.getByText("Đã nhập dữ liệu.", { exact: false })).toBeVisible();
   await page.goto("/");
-  await expect(page.getByText("43 từ cần ôn", { exact: true })).toBeVisible();
+  await expect(page.getByText("43 cần ôn", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 20");
   // Legacy words with no skill history review recall first.
@@ -160,7 +160,7 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.getByText("42 từ cần ôn", { exact: true })).toBeVisible();
+  await expect(page.getByText("42 cần ôn", { exact: true })).toBeVisible();
 });
 
 test("dark mode and compact sidebar remain accessible", async ({ page }) => {
