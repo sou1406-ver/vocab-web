@@ -328,7 +328,7 @@ export default function Library() {
           ← Quay lại bài đang đọc
         </Link>
       )}
-      <div className="library-tools ui-anchor">
+      <div className="library-tools">
         <div className="library-query">
           <Icon name="search" size={20} />
           <input

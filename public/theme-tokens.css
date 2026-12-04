@@ -29,8 +29,8 @@
   --due-text: #855b0c;
   --due-soft: #faf0da;
 
-  --realm-jade: #3f8a63;
-  --realm-jade-hi: #a5d6b0;
+  --realm-jade: color-mix(in srgb, var(--accent) 72%, var(--muted));
+  --realm-jade-hi: color-mix(in srgb, var(--realm-jade) 73%, var(--surface));
   --realm-silver: #56636c;
   --realm-silver-hi: #b9c2c7;
   --realm-gold: #a87414;
@@ -110,8 +110,7 @@
   --due-text: var(--due);
   --due-soft: #372d1d;
 
-  --realm-jade: #5fbf88;
-  --realm-jade-hi: #c4ecce;
+  --realm-jade-hi: color-mix(in srgb, var(--realm-jade) 65%, var(--fg));
   --realm-silver: #9aa6ad;
   --realm-silver-hi: #dde3e6;
   --realm-gold: #e0b64f;

@@ -42,9 +42,9 @@
     display: grid;
     gap: 8px;
     padding: 8px 10px 14px;
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-emphasis);
-    border-radius: 0 8px 8px 0;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
   }
   .library-desktop-filters {
     display: grid;
@@ -107,8 +107,8 @@
 
   .library-filters button[aria-pressed="true"] {
     border-color: var(--accent);
-    color: var(--accent);
-    background: var(--accent-soft);
+    color: var(--fg);
+    background: var(--surface-2);
     font-weight: 600;
   }
 
@@ -246,8 +246,19 @@
     flex-shrink: 0;
   }
 
+  .library-row .sound-button {
+    background: transparent;
+    color: var(--muted);
+  }
+  @media (hover: hover) {
+    .library-row .sound-button:hover {
+      background: var(--surface-2);
+      color: var(--fg);
+    }
+  }
+
   .library-save[aria-pressed="true"] {
-    color: var(--accent);
+    color: var(--fg);
   }
   .library-save[aria-pressed="true"] svg {
     fill: currentColor;
@@ -418,10 +429,6 @@
       grid-area: state;
       align-self: end;
       white-space: nowrap;
-    }
-    .library-row .sound-button {
-      background: transparent;
-      color: var(--muted);
     }
     .library-row .sound-button svg {
       box-sizing: content-box;
