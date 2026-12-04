@@ -80,7 +80,7 @@ for (const theme of ["light", "dark"] as const) {
     await expect(logo).toHaveAttribute("src", `/brand/logo-${width === 390 ? theme : "dark"}.svg`);
     await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
       "href",
-      "/favicon.svg?v=pocket",
+      "/favicon.svg?v=word-card",
     );
     await expect(page.locator(".topbar")).toHaveCSS("background-color", rgb(expected.bg));
     if (width === 390) {

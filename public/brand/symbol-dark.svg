@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img"><title>Vocab — túi gom từ</title><path fill="#FFA766" d="M96 20 L192 40 C210 44 216 54 212 72 L205.03 98 C164 126 116 124 66 98 L76 42 C78 24 84 18 96 20 Z"/><path fill="#E65324" d="M48 76 C36 72 28 86 28 102 L28 172 C28 212 54 236 94 236 L162 236 C202 236 228 212 228 172 L228 102 C228 86 220 80 210 90 C182 116 156 132 128 132 C100 132 74 116 48 90 Q42 84 48 76 Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img">
+  <title>Vocab</title>
+  <g transform="rotate(10 134 83)">
+    <rect x="76" y="24" width="116" height="124" rx="18" fill="#FFA766"/>
+    <path d="M100 56h67m-67 22h43" fill="none" stroke="#E65324" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path fill="#E65324" d="M32 102c0-10 11-16 19-10l54 38c14 10 32 10 46 0l54-38c8-6 19 0 19 10v72c0 33-25 58-58 58H90c-33 0-58-25-58-58Z"/>
+</svg>

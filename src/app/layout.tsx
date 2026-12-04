@@ -11,11 +11,11 @@ export const metadata: Metadata = {
   description: "Đọc để hiểu, tra trong ngữ cảnh và luyện từ vựng theo nhịp của bạn.",
   icons: {
     icon: [
-      { url: "/favicon.ico?v=pocket", sizes: "any" },
-      { url: "/favicon.svg?v=pocket", type: "image/svg+xml" },
-      { url: "/favicon-32.png?v=pocket", sizes: "32x32", type: "image/png" },
+      { url: "/favicon.ico?v=word-card", sizes: "any" },
+      { url: "/favicon.svg?v=word-card", type: "image/svg+xml" },
+      { url: "/favicon-32.png?v=word-card", sizes: "32x32", type: "image/png" },
     ],
-    apple: { url: "/apple-touch-icon.png?v=pocket", sizes: "180x180", type: "image/png" },
+    apple: { url: "/apple-touch-icon.png?v=word-card", sizes: "180x180", type: "image/png" },
   },
   manifest: "/site.webmanifest",
 };
