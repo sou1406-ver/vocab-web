@@ -4,7 +4,7 @@ import { Illustration } from "../components/Illustration";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { bookByVersion, bookOfWord, wordsForSession } from "../data/catalog";
+import { bookById, bookByVersion, bookOfWord, wordsForSession } from "../data/catalog";
 import { coreWords, roots } from "../data/roots";
 import { senseOutcome } from "../domain/sense-check";
 import { useApp, useAppStore, useSandbox } from "../state/provider";
@@ -40,8 +40,52 @@ import { selectStudyRootFeedback } from "../domain/study-root-feedback";
 import { StudyBreakthrough, StudyCultivation } from "../components/StudyCultivation";
 import { ContextExercise, ContextPrelude } from "../components/ContextExercise";
 import { isContextQuestion, scoredAnswer } from "../domain/context";
+import { LearnFlowActivity } from "../components/LearnFlowActivity";
+import { lessonPilotFor } from "../data/lesson-pilot";
+import { withLessonWord } from "../domain/lesson-pilot";
 
 const isCatalogWord = (id: string) => Boolean(bookOfWord(id));
+
+function LearnFlowCard({
+  word,
+  guess,
+  busy,
+  audio,
+  onContinue,
+}: {
+  word: Word;
+  guess?: string;
+  busy: boolean;
+  audio: boolean;
+  onContinue: () => void;
+}) {
+  const next = useRef<HTMLButtonElement>(null);
+  const spoken = useRef(false);
+  useEffect(() => {
+    next.current?.focus({ preventScroll: true });
+  }, []);
+  useEffect(() => {
+    if (audio && !spoken.current) {
+      spoken.current = true;
+      speak(word.text);
+    }
+  }, [audio, word.text]);
+  return (
+    <>
+      {guess && (
+        <p className="field-hint">
+          Bạn đoán: {guess} · Nghĩa đúng: <strong>{word.meaning}</strong>
+        </p>
+      )}
+      <WordContent word={word} study showOtherSenses />
+      <div className="study-card-actions">
+        <button ref={next} className="button primary" disabled={busy} onClick={onContinue}>
+          Tiếp tục <Icon name="arrow" size={18} />
+        </button>
+      </div>
+    </>
+  );
+}
 
 export default function Study({ reviewDoneArt }: { reviewDoneArt?: string }) {
   return (
@@ -52,8 +96,20 @@ export default function Study({ reviewDoneArt }: { reviewDoneArt?: string }) {
 }
 
 export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
-  const { data, busy, advance, answer, finish, start, startExercises, saveHint, breakthrough, dismissBreakthrough } =
-    useApp();
+  const {
+    data,
+    busy,
+    error,
+    advance,
+    answer,
+    finish,
+    start,
+    startExercises,
+    saveHint,
+    breakthrough,
+    dismissBreakthrough,
+    advanceLearnActivity,
+  } = useApp();
   const store = useAppStore();
   const voices = useEnglishVoices();
   const router = useRouter();
@@ -70,6 +126,8 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
   const nextRef = useRef<HTMLButtonElement>(null);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const session = data.session;
+  const flow = session?.phase === "learn" ? session.learnFlow : undefined;
+  const activity = flow?.steps[flow.index];
   const revealed = session?.revealed ?? [];
   const eliminated = eliminatedOptions(session);
   const currentKind = session?.questions[session.index]?.kind;
@@ -86,6 +144,9 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
     else nextRef.current?.focus({ preventScroll: true });
     if (session?.phase === "feedback") feedbackRef.current?.scrollIntoView({ block: "nearest" });
   }, [session?.id, session?.index, session?.phase]);
+  useEffect(() => {
+    if (activity) window.scrollTo(0, 0);
+  }, [activity]);
   // Keyboard shortcuts: 1–4 / A–D choose, Enter moves on, R replays listening audio. Typing and open dialogs are left alone.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -98,7 +159,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
         router.push("/");
         return;
       }
-      if (target?.closest("input, textarea, select, [contenteditable='true']")) return;
+      if (activity || target?.closest("input, textarea, select, [contenteditable='true']")) return;
       if (event.key.toLowerCase() === "h" && session?.phase === "question") {
         event.preventDefault();
         document.querySelector<HTMLButtonElement>(".study-page .study-hint-trigger")?.click();
@@ -122,7 +183,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, busy, voices.length, advance, answer, breakthrough, router, sandbox]);
+  }, [session, activity, busy, voices.length, advance, answer, breakthrough, router, sandbox]);
   if (!session)
     return (
       <div className="page">
@@ -142,8 +203,109 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
         onContinue={dismissBreakthrough}
       />
     );
-  const all = wordsForSession(session, data.settings, data.customWords);
+  const pilotRoute = session.returnTo?.match(/^\/books\/toeic-600\/lessons\/(1|2)$/);
+  const pilotWords = pilotRoute ? lessonPilotFor(bookById("toeic-600")!, Number(pilotRoute[1]))?.words : undefined;
+  const all = wordsForSession(session, data.settings, data.customWords).map((word) =>
+    pilotWords?.status === "reviewed"
+      ? withLessonWord(
+          word,
+          pilotWords.items.find(({ wordId }) => wordId === (word.groupWordId ?? word.id)),
+        )
+      : word,
+  );
   const learnedCount = countLearnedWords(data.progress, isCatalogWord);
+  const versionAvailable = Boolean(bookByVersion(session.contentVersion));
+  if (activity && flow && versionAvailable && (!session.contextPrelude || session.contextPrelude.read)) {
+    const word = "wordId" in activity ? all.find(({ id }) => id === activity.wordId) : undefined;
+    const stage = ["guess", "card", "listen"].includes(activity.kind)
+      ? 0
+      : ["match", "tiles", "drag"].includes(activity.kind)
+        ? 1
+        : 2;
+    const stages = ["Làm quen", "Luyện", "Chốt"];
+    const headings = {
+      guess: "Đoán nghĩa trong câu",
+      card: "Làm quen với từ này",
+      listen: "Nghe và chọn từ",
+      match: "Nối từ với nghĩa",
+      tiles: "Ghép chữ",
+      drag: "Điền từ vào câu",
+      arrange: "Sắp xếp câu",
+      speak: "Luyện phát âm",
+    };
+    const groups = (flow.steps.at(-1)?.group ?? 0) + 1;
+    return (
+      <div className="page study-page" key={flow.index}>
+        <StudyCultivation count={learnedCount} />
+        <div className="study-top">
+          <Link className="back-link" href="/" aria-keyshortcuts="Escape">
+            ← Tạm dừng
+          </Link>
+          <span>{session.title}</span>
+          <span>
+            Nhóm {activity.group + 1}/{groups}
+          </span>
+        </div>
+        <ProgressBar label="Tiến độ làm quen theo nhóm" value={((activity.group * 3 + stage) / (groups * 3)) * 100} />
+        <div className="study-heading learn-flow-heading">
+          <p className="muted">
+            {stages
+              .map((item, index) =>
+                index === stage ? (
+                  <strong key={item} aria-current="step">
+                    {item}
+                  </strong>
+                ) : (
+                  <span key={item}>{item}</span>
+                ),
+              )
+              .reduce<React.ReactNode[]>((parts, item, index) => (index ? [...parts, " · ", item] : [item]), [])}
+          </p>
+          <h1>{headings[activity.kind]}</h1>
+        </div>
+        <section className="study-card study-step" aria-label="Nội dung lượt học">
+          {activity.kind === "card" && word ? (
+            <LearnFlowCard
+              word={word}
+              guess={flow.guess}
+              busy={busy}
+              audio={voices.length > 0}
+              onContinue={() => void advanceLearnActivity()}
+            />
+          ) : activity.kind !== "card" ? (
+            <LearnFlowActivity
+              step={activity}
+              busy={busy}
+              onDone={(missed) => void advanceLearnActivity(missed)}
+              onGuess={(guess) => void advanceLearnActivity([], guess)}
+              canSpeakEnglish={voices.length > 0}
+              example={word?.examples[0]?.text}
+              examplesById={
+                "items" in activity
+                  ? Object.fromEntries(
+                      activity.items.flatMap(({ wordId }) => {
+                        const example = all.find(({ id }) => id === wordId)?.examples[0]?.text;
+                        return example ? [[wordId, example]] : [];
+                      }),
+                    )
+                  : undefined
+              }
+            />
+          ) : (
+            <button className="button primary" disabled={busy} onClick={() => void advanceLearnActivity()}>
+              Tiếp tục
+            </button>
+          )}
+        </section>
+        <div className="study-card-actions">
+          <button className="text-button" disabled={busy} onClick={() => void finish()}>
+            Kết thúc tại đây
+          </button>
+        </div>
+        {error && <p role="alert">{error}</p>}
+      </div>
+    );
+  }
   const events = data.events.filter((e) => e.sessionId === session.id && scoredAnswer(e));
   const correct = events.filter((e) => e.correct).length;
   if (session.phase === "complete") {
@@ -223,19 +385,21 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
         <h1 tabIndex={-1}>
           Một lượt học, thêm vững vàng<span className="heading-dot">.</span>
         </h1>
-        {groups.length > 0 && (
+        {groups.length > 0 && !session.learnFlow && (
           <ul className="sense-results" aria-label="Kết quả theo từ">
             {groups.map((group) => (
               <li key={group.id}>
                 <strong lang="en">{group.word?.text}</strong>
                 <span>
-                  {group.result === "passed"
-                    ? "Đã qua các nghĩa cần học"
-                    : group.result === "unintroduced"
-                      ? "Còn nghĩa chưa học"
-                      : group.result === "pending"
-                        ? "Chưa kiểm tra đủ"
-                        : "Chưa thuộc"}
+                  {group.result === "unintroduced" && session.mode === "review"
+                    ? "Đã nhớ nghĩa vừa ôn"
+                    : group.result === "passed"
+                      ? "Đã qua các nghĩa cần học"
+                      : group.result === "unintroduced"
+                        ? "Còn nghĩa chưa học"
+                        : group.result === "pending"
+                          ? "Chưa kiểm tra đủ"
+                          : "Chưa thuộc"}
                 </span>
               </li>
             ))}
@@ -307,14 +471,14 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
         </div>
         {session.returnTo && (
           <Link className="reading-return" href={session.returnTo} scroll={false}>
-            Quay lại bài đang đọc
+            {session.returnTo.startsWith("/books/") ? "Quay lại bài học" : "Quay lại bài đang đọc"}
           </Link>
         )}
         <p className="quiet-note">Đây là kết quả của lượt học, không phải bài kiểm tra qua bài.</p>
       </div>
     );
   }
-  if (!bookByVersion(session.contentVersion))
+  if (!versionAvailable)
     return (
       <div className="page">
         <Empty as="h1" title="Nội dung bài học đã cập nhật">
@@ -429,11 +593,13 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
       />
       <div className="study-heading">
         <p className="eyebrow">
-          {session.mode === "learn"
-            ? "HỌC MỘT TỪ, HIỂU MỘT CHÚT"
-            : session.mode === "review"
-              ? "GẶP LẠI ĐỂ NHỚ LÂU"
-              : "THÊM MỘT LẦN LUYỆN"}
+          {session.learnFlow
+            ? "Chốt lượt học"
+            : session.mode === "learn"
+              ? "HỌC MỘT TỪ, HIỂU MỘT CHÚT"
+              : session.mode === "review"
+                ? "GẶP LẠI ĐỂ NHỚ LÂU"
+                : "THÊM MỘT LẦN LUYỆN"}
           {reviewSkill && (
             <span
               className="skill-tag"

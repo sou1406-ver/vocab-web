@@ -1,0 +1,164 @@
+@layer components {
+  .lesson-pilot {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .lesson-pilot :is(h1, h2, h3, h4) {
+    font-family: inherit;
+    font-weight: var(--ui-heading-weight, 500);
+    line-height: 1.35;
+  }
+
+  .pilot-header h1 {
+    font-size: var(--ui-title-size, 26px);
+    letter-spacing: -0.02em;
+    margin-block: 6px 14px;
+  }
+
+  .lesson-pilot :is(h2, h3, h4) {
+    font-size: 15px;
+  }
+
+  .pilot-panel {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    padding: clamp(16px, 3vw, 28px);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--accent);
+    border-radius: 12px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .lesson-pilot :is(p, legend) {
+    max-width: 38em;
+  }
+
+  .pilot-navigation,
+  .pilot-section-title,
+  .pilot-actions,
+  .pilot-audio,
+  .pilot-bank {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lesson-pilot :is(button, summary, select, .pilot-question label) {
+    min-height: 44px;
+  }
+  .lesson-pilot :is(button, summary, select):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .pilot-navigation button[aria-current="step"],
+  .pilot-bank button[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .pilot-section-title h2 {
+    margin-inline-end: auto;
+  }
+  .pilot-word-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pilot-word-list > li {
+    border-block-start: 1px solid var(--line);
+    padding-block: 16px;
+  }
+  .pilot-word-list ol {
+    padding-inline-start: 22px;
+  }
+  .lesson-pilot summary {
+    display: list-item;
+    align-content: center;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .pilot-word-list small {
+    font-size: 12px;
+  }
+  .pilot-passage {
+    line-height: 2;
+    white-space: pre-wrap;
+  }
+  .pilot-blank {
+    vertical-align: baseline;
+    padding: 4px 10px;
+    border-style: dashed;
+    margin: 2px;
+  }
+  .pilot-families {
+    width: 100%;
+    max-width: 48em;
+    border-collapse: collapse;
+  }
+  .pilot-families :is(th, td) {
+    text-align: start;
+    padding: 8px 6px;
+    border-block-end: 1px solid var(--line);
+  }
+  .pilot-families thead {
+    color: var(--muted);
+  }
+  .pilot-question {
+    min-width: 0;
+    border: 0;
+    padding: 0 0 12px;
+    margin: 0;
+  }
+  .pilot-question legend {
+    font-weight: 500;
+    margin-block: 6px;
+  }
+  .pilot-question label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 38em;
+    cursor: pointer;
+  }
+  .pilot-question input {
+    flex: none;
+    accent-color: var(--accent);
+  }
+  .pilot-document {
+    white-space: pre-wrap;
+  }
+  .pilot-reading {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .pilot-scores {
+    display: grid;
+    gap: 6px;
+  }
+  .pilot-scores div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    border-block-end: 1px solid var(--line);
+  }
+  .pilot-scores dd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 760px) {
+    .pilot-reading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    .pilot-navigation > button {
+      flex-grow: 1;
+    }
+  }
+}

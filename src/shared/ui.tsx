@@ -244,10 +244,12 @@ export function WordContent({
   word,
   study = false,
   library = false,
+  showOtherSenses = !study,
 }: {
   word: Word;
   study?: boolean;
   library?: boolean;
+  showOtherSenses?: boolean;
 }) {
   const senses = word.lexeme?.senses.filter((sense) => sense.status === "reviewed") ?? [];
   const current = senses.find((sense) => sense.id === word.senseId);
@@ -296,7 +298,7 @@ export function WordContent({
             {example.translation && <footer>{example.translation}</footer>}
           </blockquote>
         ))}
-        {!study && others.length > 0 && (
+        {showOtherSenses && others.length > 0 && (
           <details className="word-other-senses" open={library || undefined}>
             <summary>Các nghĩa khác · {others.length} nghĩa</summary>
             {others.map((sense) => (

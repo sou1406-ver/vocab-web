@@ -15,6 +15,7 @@ import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
 import { contextQuestions, passageFor } from "../data/passages";
+import { shuffleSeeded } from "../domain/random";
 
 interface LessonPractice {
   title: string;
@@ -135,7 +136,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
         setBuildError(error instanceof Error ? error.message : "Chưa mở được bài ghép từ.");
       }
     };
-    const untested = words.filter((w) => needsLearning(w, data));
+    const untested = words.filter((word) => needsLearning(word, data));
     const batch = (untested.length ? untested : words).slice(0, 5);
     const passage = passageFor(book, lesson.id);
     const learned = words.length - untested.length;
@@ -160,8 +161,8 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     };
     const begin = async () => {
       if (active) return router.push("/study");
-      if (await start(batch, untested.length ? "learn" : "practice", `Bài ${lesson.id} · ${lesson.title}`))
-        router.push("/study");
+      const title = `Bài ${lesson.id} · ${lesson.title}`;
+      if (await start(batch, untested.length ? "learn" : "practice", title)) router.push("/study");
     };
     const clozeGroups = [
       { kind: "cloze-choice", title: "Điền chỗ trống", button: "Luyện điền chỗ trống" },
@@ -302,6 +303,35 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
               </p>
             )}
             <div className="lesson-practice-rows">
+              {book.id === "toeic-600" && lesson.id % 5 === 0 && (
+                <section className="lesson-practice-row" aria-label="Word Review">
+                  <div>
+                    <h3 lang="en">Word Review</h3>
+                    <span className="muted">Từ vựng của 5 bài gần nhất</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={!ready || busy || Boolean(active)}
+                    onClick={async () => {
+                      const group = catalog.words.filter(
+                        (word) => word.lesson >= lesson.id - 4 && word.lesson <= lesson.id,
+                      );
+                      if (
+                        await start(
+                          shuffleSeeded(group, crypto.randomUUID()),
+                          "practice",
+                          "Word Review",
+                          `/books/${book.id}/lessons/${lesson.id}`,
+                        )
+                      )
+                        router.push("/study");
+                    }}
+                  >
+                    Ôn nhóm bài
+                  </button>
+                </section>
+              )}
               {practices.map((practice) => (
                 <section className="lesson-practice-row" aria-label={practice.title} key={practice.title}>
                   <div>

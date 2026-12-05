@@ -10,7 +10,7 @@ import { makeMatchQuestions } from "../data/match";
 import { quickWritingQuestions } from "../data/passages";
 import { useApp } from "../state/provider";
 import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
-import { needsLearning } from "../domain/lexicon";
+import { firstLearnSense } from "../domain/learn-flow";
 import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
 import { learningStreak } from "../domain/streak";
 import type { Word } from "../domain/types";
@@ -55,7 +55,7 @@ export function Today() {
   const remaining = Math.max(0, data.settings.dailyNew - introduced);
   const lesson =
     catalog.lessons.find((item) =>
-      catalog.words.some((word) => word.lesson === item.id && needsLearning(word, data)),
+      catalog.words.some((word) => word.lesson === item.id && !data.progress[firstLearnSense(word).id]?.tested),
     ) ?? catalog.lessons[0];
   const lessonWords = catalog.words.filter((word) => word.lesson === lesson?.id);
   const { newWords: nextWords } = useMemo(

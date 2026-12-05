@@ -35,6 +35,7 @@ export interface SenseCheck {
   itemIds: string[];
   requiredItemIds: string[];
   role: "scheduled" | "diagnostic" | "repair";
+  firstReview?: true;
 }
 export const studyWords = (words: readonly Word[]) => words.flatMap(learningItems);
 export function mergeReviewGroups<T extends { wordId: string }>(

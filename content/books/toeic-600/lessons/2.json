@@ -1,0 +1,605 @@
+{
+  "lesson": 2,
+  "words": {
+    "status": "draft",
+    "items": [
+      {
+        "wordId": "attract-2",
+        "pos": "v",
+        "definitionEn": "Draw attention or interest",
+        "glossVi": "thu hút",
+        "examples": [
+          {
+            "en": "A free trial can attract buyers who want to test the lamp at home.",
+            "vi": "Việc dùng thử miễn phí có thể thu hút những khách muốn thử đèn tại nhà."
+          },
+          {
+            "en": "The window display attracted several people on their lunch break.",
+            "vi": "Gian trưng bày bên cửa sổ đã thu hút vài người đang nghỉ trưa."
+          }
+        ]
+      },
+      {
+        "wordId": "compare-2",
+        "pos": "v",
+        "definitionEn": "Examine what is similar or different",
+        "glossVi": "so sánh",
+        "examples": [
+          {
+            "en": "You can compare both lamp models at the same brightness.",
+            "vi": "Bạn có thể so sánh hai mẫu đèn ở cùng một mức sáng."
+          },
+          {
+            "en": "We compared the costs of printing 100 and 250 brochures.",
+            "vi": "Chúng tôi đã so sánh chi phí in 100 và 250 cuốn giới thiệu."
+          }
+        ]
+      },
+      {
+        "wordId": "competition-2",
+        "pos": "n",
+        "definitionEn": "Rivalry for the same customers",
+        "glossVi": "sự cạnh tranh",
+        "examples": [
+          {
+            "en": "Competition among desk lamp brands is especially strong online.",
+            "vi": "Sự cạnh tranh giữa các thương hiệu đèn bàn đặc biệt gay gắt trên mạng."
+          },
+          {
+            "en": "A longer warranty may help us stand out from the competition.",
+            "vi": "Thời hạn bảo hành dài hơn có thể giúp chúng tôi nổi bật hơn các đối thủ."
+          }
+        ]
+      },
+      {
+        "wordId": "consume-2",
+        "pos": "v",
+        "definitionEn": "Use up a resource",
+        "glossVi": "tiêu thụ",
+        "examples": [
+          {
+            "en": "These lamps consume less electricity at the lowest setting.",
+            "vi": "Những chiếc đèn này tiêu thụ ít điện hơn ở mức sáng thấp nhất."
+          },
+          {
+            "en": "The overnight test consumed less energy than we expected.",
+            "vi": "Bài kiểm tra qua đêm tiêu thụ ít năng lượng hơn chúng tôi dự kiến."
+          }
+        ]
+      },
+      {
+        "wordId": "convince-2",
+        "pos": "v",
+        "definitionEn": "Make someone believe or do something",
+        "glossVi": "thuyết phục",
+        "examples": [
+          {
+            "en": "The test results convinced the retailer that the lamp was reliable.",
+            "vi": "Kết quả kiểm tra đã thuyết phục nhà bán lẻ rằng chiếc đèn đáng tin cậy."
+          },
+          {
+            "en": "Can we convince the shop owner to extend the trial by a week?",
+            "vi": "Chúng ta có thể thuyết phục chủ cửa hàng kéo dài đợt dùng thử thêm một tuần không?"
+          }
+        ]
+      },
+      {
+        "wordId": "currently-2",
+        "pos": "adv",
+        "definitionEn": "At the present time",
+        "glossVi": "hiện nay",
+        "examples": [
+          {
+            "en": "We currently sell the lamp in two colors.",
+            "vi": "Hiện tại chúng tôi bán đèn với hai màu."
+          },
+          {
+            "en": "The marketing team is currently reviewing customer comments.",
+            "vi": "Nhóm tiếp thị hiện đang xem xét ý kiến của khách hàng."
+          }
+        ]
+      },
+      {
+        "wordId": "fad-2",
+        "pos": "n",
+        "definitionEn": "A trend that quickly loses popularity",
+        "glossVi": "mốt nhất thời",
+        "examples": [
+          {
+            "en": "The design team worried that color-changing bases were a fad.",
+            "vi": "Nhóm thiết kế lo rằng đế đèn đổi màu chỉ là mốt nhất thời."
+          },
+          {
+            "en": "The fad for oversized desk accessories faded after one season.",
+            "vi": "Mốt dùng phụ kiện bàn làm việc cỡ lớn lắng xuống chỉ sau một mùa."
+          }
+        ]
+      },
+      {
+        "wordId": "inspiration-2",
+        "pos": "n",
+        "definitionEn": "A source of new ideas",
+        "glossVi": "nguồn cảm hứng",
+        "examples": [
+          {
+            "en": "A folding map provided inspiration for the lamp's compact box.",
+            "vi": "Một tấm bản đồ gấp là nguồn cảm hứng cho chiếc hộp đèn nhỏ gọn."
+          },
+          {
+            "en": "The photographer drew inspiration from the afternoon light in the showroom.",
+            "vi": "Nhiếp ảnh gia lấy cảm hứng từ ánh sáng buổi chiều trong phòng trưng bày."
+          }
+        ]
+      },
+      {
+        "wordId": "market-2",
+        "pos": "n",
+        "definitionEn": "Buyers for a product or service",
+        "glossVi": "thị trường",
+        "examples": [
+          {
+            "en": "Alder Desk sees a growing market for lamps with replaceable parts.",
+            "vi": "Alder Desk nhận thấy thị trường đèn có linh kiện thay thế đang phát triển."
+          },
+          {
+            "en": "The student market responds well to discounts at the start of term.",
+            "vi": "Nhóm khách hàng sinh viên hưởng ứng các đợt giảm giá vào đầu học kỳ."
+          }
+        ]
+      },
+      {
+        "wordId": "persuasion-2",
+        "pos": "n",
+        "definitionEn": "The act of influencing someone's decision",
+        "glossVi": "sự thuyết phục",
+        "examples": [
+          {
+            "en": "A little persuasion was needed to get the shop owner to move the display.",
+            "vi": "Cần thuyết phục đôi chút để chủ cửa hàng đồng ý chuyển chỗ trưng bày."
+          },
+          {
+            "en": "For Nora, the best form of persuasion was a demonstration at the customer's desk.",
+            "vi": "Với Nora, cách thuyết phục hiệu quả nhất là trình diễn sản phẩm ngay tại bàn làm việc của khách."
+          }
+        ]
+      },
+      {
+        "wordId": "productive-2",
+        "pos": "adj",
+        "definitionEn": "Achieving useful results",
+        "glossVi": "hiệu quả",
+        "examples": [
+          {
+            "en": "The team had a productive meeting and agreed on a launch date.",
+            "vi": "Nhóm có một cuộc họp hiệu quả và đã thống nhất ngày ra mắt."
+          },
+          {
+            "en": "A quiet morning in the showroom made for a productive photo session.",
+            "vi": "Buổi sáng yên tĩnh trong phòng trưng bày giúp buổi chụp ảnh diễn ra hiệu quả."
+          }
+        ]
+      },
+      {
+        "wordId": "satisfaction-2",
+        "pos": "n",
+        "definitionEn": "Pleasure with a result or experience",
+        "glossVi": "sự hài lòng",
+        "examples": [
+          {
+            "en": "The retailer measures customer satisfaction after each home trial.",
+            "vi": "Nhà bán lẻ đo lường mức độ hài lòng của khách hàng sau mỗi đợt dùng thử tại nhà."
+          },
+          {
+            "en": "To Nora's satisfaction, all of the sample lamps arrived safely.",
+            "vi": "Nora hài lòng khi tất cả đèn mẫu đều đến nơi nguyên vẹn."
+          }
+        ]
+      }
+    ]
+  },
+  "context": {
+    "status": "draft",
+    "title": "Testing a Lamp Campaign",
+    "passage": "Alder Desk is {{1}} testing a desk lamp for people who work in small apartments. Before setting a price, the team surveyed the local {{2}} for compact lamps and found five new brands. With so much {{3}} among sellers, a discount alone might not make the lamp stand out.\n\nThe engineers {{4}} power readings from three models and found that Alder Desk's lamp could {{5}} less electricity at the same brightness. Nora, the campaign lead, took {{6}} from a repair shop that invited people to try its tools. Her team set up a lamp station at a stationery shop. It {{7}} more than sixty visitors in one afternoon, although a few said the tiny lamps might be a passing {{8}}.\n\nA photograph of the smallest desk in the shop {{9}} the manager that the lamp could fit almost anywhere. With a little {{10}}, he agreed to run a trial. After a {{11}} planning session, the team left with a schedule and a survey to measure customer {{12}} after one week of use.",
+    "vi": "Alder Desk hiện đang thử nghiệm một mẫu đèn bàn dành cho những người làm việc trong căn hộ nhỏ. Trước khi định giá, nhóm đã khảo sát thị trường đèn nhỏ gọn tại địa phương và phát hiện năm thương hiệu mới. Khi các nhà bán hàng cạnh tranh gay gắt như vậy, chỉ giảm giá thôi có thể chưa đủ để chiếc đèn trở nên nổi bật.\n\nCác kỹ sư so sánh số liệu về điện năng của ba mẫu đèn và nhận thấy đèn của Alder Desk có thể tiêu thụ ít điện hơn ở cùng mức sáng. Nora, trưởng nhóm phụ trách chiến dịch, lấy cảm hứng từ một tiệm sửa chữa cho khách dùng thử dụng cụ. Nhóm cô lập một khu trải nghiệm đèn tại cửa hàng văn phòng phẩm. Khu này thu hút hơn sáu mươi khách chỉ trong một buổi chiều, dù một vài người cho rằng những chiếc đèn nhỏ có thể chỉ là mốt nhất thời.\n\nBức ảnh chụp chiếc bàn nhỏ nhất cửa hàng đã thuyết phục quản lý rằng chiếc đèn có thể đặt ở hầu như bất cứ đâu. Sau khi được thuyết phục thêm đôi chút, anh đồng ý tổ chức một đợt dùng thử. Sau buổi lên kế hoạch hiệu quả, nhóm ra về với lịch triển khai và một bảng khảo sát để đo mức độ hài lòng của khách hàng sau một tuần sử dụng.",
+    "wordBank": [
+      {
+        "wordId": "currently-2",
+        "form": "currently"
+      },
+      {
+        "wordId": "market-2",
+        "form": "market"
+      },
+      {
+        "wordId": "competition-2",
+        "form": "competition"
+      },
+      {
+        "wordId": "compare-2",
+        "form": "compared"
+      },
+      {
+        "wordId": "consume-2",
+        "form": "consume"
+      },
+      {
+        "wordId": "inspiration-2",
+        "form": "inspiration"
+      },
+      {
+        "wordId": "attract-2",
+        "form": "attracted"
+      },
+      {
+        "wordId": "fad-2",
+        "form": "fad"
+      },
+      {
+        "wordId": "convince-2",
+        "form": "convinced"
+      },
+      {
+        "wordId": "persuasion-2",
+        "form": "persuasion"
+      },
+      {
+        "wordId": "productive-2",
+        "form": "productive"
+      },
+      {
+        "wordId": "satisfaction-2",
+        "form": "satisfaction"
+      }
+    ]
+  },
+  "families": {
+    "status": "draft",
+    "items": [
+      {
+        "wordId": "attract-2",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "attract",
+            "sentenceEn": "A clear price tag can attract shoppers on a limited budget.",
+            "sentenceVi": "Nhãn giá rõ ràng có thể thu hút những người mua có ngân sách hạn chế."
+          },
+          {
+            "pos": "n",
+            "form": "attraction",
+            "sentenceEn": "The main attraction at our stand is the lamp repair demonstration.",
+            "sentenceVi": "Điểm thu hút chính tại gian hàng của chúng tôi là phần trình diễn sửa đèn."
+          },
+          {
+            "pos": "adj",
+            "form": "attractive",
+            "sentenceEn": "The shop offered an attractive discount on the floor model.",
+            "sentenceVi": "Cửa hàng giảm giá hấp dẫn cho mẫu đèn trưng bày."
+          }
+        ]
+      },
+      {
+        "wordId": "compare-2",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "compare",
+            "sentenceEn": "Compare the two warranty plans before signing up.",
+            "sentenceVi": "Hãy so sánh hai gói bảo hành trước khi đăng ký."
+          },
+          {
+            "pos": "n",
+            "form": "comparison",
+            "sentenceEn": "The comparison showed that both lamps offered the same brightness.",
+            "sentenceVi": "Kết quả so sánh cho thấy hai mẫu đèn có cùng độ sáng."
+          },
+          {
+            "pos": "adj",
+            "form": "comparable",
+            "sentenceEn": "The smaller lamp offers comparable performance at a lower price.",
+            "sentenceVi": "Mẫu đèn nhỏ hơn có hiệu năng tương đương với mức giá thấp hơn."
+          }
+        ]
+      },
+      {
+        "wordId": "competition-2",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "compete",
+            "sentenceEn": "Local retailers compete for space in the shopping center.",
+            "sentenceVi": "Các nhà bán lẻ địa phương cạnh tranh để có mặt bằng trong trung tâm mua sắm."
+          },
+          {
+            "pos": "n",
+            "form": "competition",
+            "sentenceEn": "Online competition keeps prices low during the holiday season.",
+            "sentenceVi": "Cạnh tranh trên mạng giữ giá ở mức thấp trong mùa lễ."
+          },
+          {
+            "pos": "adj",
+            "form": "competitive",
+            "sentenceEn": "We kept our prices competitive by simplifying the packaging.",
+            "sentenceVi": "Chúng tôi giữ giá ở mức cạnh tranh bằng cách đơn giản hóa bao bì."
+          }
+        ]
+      },
+      {
+        "wordId": "convince-2",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "convince",
+            "sentenceEn": "One more test might convince the buying team to place an order.",
+            "sentenceVi": "Thêm một lần kiểm tra nữa có thể thuyết phục bộ phận thu mua đặt hàng."
+          },
+          {
+            "pos": "adj",
+            "form": "convincing",
+            "sentenceEn": "The video offers convincing evidence that the hinge is durable.",
+            "sentenceVi": "Đoạn video đưa ra bằng chứng thuyết phục rằng bản lề có độ bền cao."
+          },
+          {
+            "pos": "adv",
+            "form": "convincingly",
+            "sentenceEn": "Nora argued convincingly for using a smaller display.",
+            "sentenceVi": "Nora đưa ra lý lẽ thuyết phục để dùng một gian trưng bày nhỏ hơn."
+          }
+        ]
+      },
+      {
+        "wordId": "market-2",
+        "forms": [
+          {
+            "pos": "n",
+            "form": "marketer",
+            "sentenceEn": "A marketer interviewed visitors as they left the showroom.",
+            "sentenceVi": "Một nhân viên tiếp thị phỏng vấn khách khi họ rời phòng trưng bày."
+          },
+          {
+            "pos": "v",
+            "form": "market",
+            "sentenceEn": "We market the lamp to people who work from home.",
+            "sentenceVi": "Chúng tôi tiếp thị chiếc đèn đến những người làm việc tại nhà."
+          },
+          {
+            "pos": "n",
+            "form": "marketing",
+            "sentenceEn": "The budget includes marketing as well as production costs.",
+            "sentenceVi": "Ngân sách bao gồm cả chi phí tiếp thị lẫn chi phí sản xuất."
+          }
+        ]
+      },
+      {
+        "wordId": "satisfaction-2",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "satisfy",
+            "sentenceEn": "The new warranty should satisfy buyers who requested extra coverage.",
+            "sentenceVi": "Chính sách bảo hành mới sẽ đáp ứng yêu cầu của những khách muốn được bảo hành thêm."
+          },
+          {
+            "pos": "n",
+            "form": "satisfaction",
+            "sentenceEn": "The pilot stores reported high satisfaction with the replacement service.",
+            "sentenceVi": "Các cửa hàng thí điểm cho biết họ rất hài lòng với dịch vụ thay thế."
+          },
+          {
+            "pos": "adj",
+            "form": "satisfactory",
+            "sentenceEn": "The inspection found the quality of the first batch satisfactory.",
+            "sentenceVi": "Kết quả kiểm tra cho thấy chất lượng lô đèn đầu tiên đạt yêu cầu."
+          }
+        ]
+      }
+    ],
+    "part5": [
+      {
+        "prompt": "The display was designed to ___ customers who visit the store during lunch.",
+        "options": ["attraction", "attract", "attractive", "attractively"],
+        "answer": "attract",
+        "wordId": "attract-2"
+      },
+      {
+        "prompt": "The report includes a direct ___ between the two lamps' warranty plans.",
+        "options": ["comparable", "compare", "compared", "comparison"],
+        "answer": "comparison",
+        "wordId": "compare-2"
+      },
+      {
+        "prompt": "The retailer must keep its delivery fees ___ to win orders from nearby offices.",
+        "options": ["competitive", "compete", "competition", "competes"],
+        "answer": "competitive",
+        "wordId": "competition-2"
+      },
+      {
+        "prompt": "When the manager questioned the power readings, Nora explained the testing process ___.",
+        "options": ["convince", "convinces", "convincingly", "convincing"],
+        "answer": "convincingly",
+        "wordId": "convince-2"
+      },
+      {
+        "prompt": "Until now, every Alder Desk product has been ___ through local retailers.",
+        "options": ["market", "marketed", "marketing", "markets"],
+        "answer": "marketed",
+        "wordId": "market-2"
+      },
+      {
+        "prompt": "The pilot will continue if customer ___ remains high through the end of March.",
+        "options": ["satisfactory", "satisfied", "satisfy", "satisfaction"],
+        "answer": "satisfaction",
+        "wordId": "satisfaction-2"
+      }
+    ]
+  },
+  "listening": {
+    "status": "draft",
+    "part2": [
+      {
+        "prompt": "Where should we set up the lamp display?",
+        "options": ["At four thirty this afternoon.", "On the table by the entrance.", "We ordered three lamps."],
+        "answer": "On the table by the entrance."
+      },
+      {
+        "prompt": "Didn't Nora send you the customer survey?",
+        "options": [
+          "Yes, it arrived this morning.",
+          "No, the lamp uses very little power.",
+          "The customers found the entrance."
+        ],
+        "answer": "Yes, it arrived this morning."
+      }
+    ],
+    "part3": {
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "The stationery shop has offered us its front table for the lamp trial on Friday. Can you bring the two samples from our office?"
+        },
+        {
+          "speaker": "B",
+          "text": "Yes. I picked up the black one this morning, but the white one is still in the photo studio. I can collect it after lunch."
+        },
+        {
+          "speaker": "A",
+          "text": "Thanks. There's another issue. The front table has no electrical outlet nearby. We'll need to borrow an extension cord from the shop."
+        },
+        {
+          "speaker": "B",
+          "text": "I'll call the manager now. If the shop doesn't have one, I can bring the cord from our meeting room."
+        },
+        {
+          "speaker": "A",
+          "text": "Great. Once that's settled, I'll e-mail the setup time to the sales team."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What are the speakers preparing for?",
+          "options": ["A product trial at a shop", "A photography class", "An office move", "A meeting with engineers"],
+          "answer": "A product trial at a shop"
+        },
+        {
+          "prompt": "Where is the white lamp?",
+          "options": ["In the meeting room", "At the stationery shop", "In the photo studio", "In the stockroom"],
+          "answer": "In the photo studio"
+        },
+        {
+          "prompt": "What will the second speaker do next?",
+          "options": ["Print the survey", "Test both lamps", "Choose a different table", "Call the shop manager"],
+          "answer": "Call the shop manager"
+        }
+      ]
+    },
+    "part4": {
+      "talk": "Hello, everyone. This is Nora from Alder Desk with a reminder for Friday's lamp trial. Staff should arrive at one o'clock, an hour before we open the display to visitors. Please leave your coats and bags behind the shop counter so that the table stays clear. When customers ask about power use, turn on both samples and show them the meters next to the lamps. The printed handouts have been delayed, so for this first afternoon, direct visitors to the sign on the table. It has a QR code that opens the product information on their phones. At closing, send me a photo of the sign-up sheet so I can count how many people want to take a lamp home.",
+      "questions": [
+        {
+          "prompt": "When will visitors be able to see the display?",
+          "options": ["At noon", "At one o'clock", "At two o'clock", "At closing time"],
+          "answer": "At two o'clock"
+        },
+        {
+          "prompt": "Why should staff direct visitors to a sign?",
+          "options": [
+            "The handouts have been delayed.",
+            "The product has sold out.",
+            "The meters have stopped working.",
+            "The shop has changed its hours."
+          ],
+          "answer": "The handouts have been delayed."
+        },
+        {
+          "prompt": "What should staff send to Nora at closing?",
+          "options": [
+            "A copy of the product information",
+            "A photo of the sign-up sheet",
+            "The results of an energy test",
+            "A list of missing coats and bags"
+          ],
+          "answer": "A photo of the sign-up sheet"
+        }
+      ]
+    }
+  },
+  "reading": {
+    "status": "draft",
+    "part6": {
+      "passage": "To: Alder Desk Sales Team\nFrom: Nora Patel\nSubject: Follow-up after the lamp trial\n\nThank you for helping with Friday's lamp trial. Many visitors wanted to {{1}} the cost of running each model, so I have attached an updated chart. It shows the estimated monthly cost for both lamps at the same setting.\n\nPlease bring the chart to the shop on Tuesday. {{2}} The store manager has offered to move the table closer to an outlet, so staff can plug the lamps in throughout the session.\n\nOur customer survey now asks whether the brightness controls are easy to use. We made this change because some visitors struggled to find the switch. The new responses will help us measure customer {{3}} with the controls before we decide whether to change the design.",
+      "blanks": [
+        {
+          "prompt": "Choose the best word for blank 1.",
+          "options": ["convince", "consume", "compare", "attract"],
+          "answer": "compare",
+          "wordId": "compare-2"
+        },
+        {
+          "prompt": "Choose the best sentence for blank 2.",
+          "options": [
+            "The survey closed two weeks ago.",
+            "The lamp will be sold online only.",
+            "The photo studio needs both models for the rest of the week.",
+            "We are holding a second demonstration there that afternoon."
+          ],
+          "answer": "We are holding a second demonstration there that afternoon."
+        },
+        {
+          "prompt": "Choose the best word for blank 3.",
+          "options": ["satisfaction", "satisfactory", "satisfy", "satisfied"],
+          "answer": "satisfaction",
+          "wordId": "satisfaction-2"
+        }
+      ]
+    },
+    "part7": {
+      "title": "Alder Desk Home Trial",
+      "document": "Thank you for visiting the Alder Desk display at Linden Stationery. If you would like to try the Alder Mini lamp at home, you may reserve one at the checkout counter. Our newsletter mentioned online reservations, but that service will begin after the trial. For now, reservations can only be made in person.\n\nThe trial lasts seven days from the date you collect the lamp. Bring your receipt when you pick it up. We will return the $20 deposit when you bring back the lamp and its power adapter. You can keep the quick-start guide. Please remove any personal labels you have placed on the base before returning the lamp.\n\nOur lamps are currently available in black or white. If your first choice is unavailable, the store can notify you when it becomes available. When you return your lamp, scan the code on your receipt to complete a short survey. Your feedback will help us decide whether to offer the lamp at more locations next month.",
+      "questions": [
+        {
+          "prompt": "What is the main purpose of the notice?",
+          "options": [
+            "To announce a new store location",
+            "To compare two desk lamps",
+            "To explain how to try a lamp at home",
+            "To recruit staff for a product launch"
+          ],
+          "answer": "To explain how to try a lamp at home"
+        },
+        {
+          "prompt": "How can customers reserve a lamp now?",
+          "options": [
+            "By replying to the newsletter",
+            "By visiting the checkout counter",
+            "By scanning the receipt",
+            "By calling the store manager"
+          ],
+          "answer": "By visiting the checkout counter"
+        },
+        {
+          "prompt": "What are participants allowed to keep?",
+          "options": ["The lamp base", "The power adapter", "The $20 deposit", "The quick-start guide"],
+          "answer": "The quick-start guide"
+        },
+        {
+          "prompt": "In the notice, the word “currently” is closest in meaning to",
+          "options": ["at present", "in turn", "on request", "by chance"],
+          "answer": "at present",
+          "wordId": "currently-2",
+          "kind": "closest-meaning"
+        },
+        {
+          "prompt": "What will Alder Desk use the survey responses to decide?",
+          "options": [
+            "Whether to charge for the guide",
+            "Whether to replace the lamp's adapter",
+            "Whether to make the lamp available at more stores",
+            "Whether to add an online reservation form"
+          ],
+          "answer": "Whether to make the lamp available at more stores"
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Lessons from "../../../../../features/Lessons";
+import LessonPilotPage from "../../../../../features/LessonPilot";
 import { bookById, books } from "../../../../../data/catalog";
 import { LocalReady } from "../../../../LocalReady";
 export const metadata = { title: "Bài học", robots: { index: false, follow: false } };
@@ -15,7 +15,7 @@ export default async function Page({ params }: { params: Promise<{ bookId: strin
   if (!book?.catalog.lessons.some((l) => String(l.id) === lessonId)) notFound();
   return (
     <LocalReady>
-      <Lessons bookId={book.id} lessonId={lessonId} />
+      <LessonPilotPage bookId={book.id} lesson={Number(lessonId)} />
     </LocalReady>
   );
 }

@@ -3,6 +3,7 @@ import { library, type Book, type ExerciseEntry } from "./catalog";
 import { isWord, record } from "./validation";
 import type { ClozeChoiceQuestion, Lesson, Topic, Word } from "../domain/types";
 import { validatePassage } from "../../scripts/lib/passage-content.mjs";
+import { validateLessonContent } from "../../scripts/lib/lesson-content.mjs";
 
 /*
  * Admin content edits stored in Firestore `contentEdits/{kind~bookId~target}` and layered over the bundled catalog.
@@ -84,7 +85,14 @@ export function readEdit(value: unknown): ContentEdit | null {
       if (!book.catalog.topics.some((t) => t.id === target) || !text(record(data).title, 80)) return null;
     } else {
       if (!lessonExists(lessonId)) return null;
-      if (target.startsWith("context:")) {
+      if (target.startsWith("lesson-pilot:")) {
+        if (book.id !== "toeic-600" || target !== `lesson-pilot:${lessonId}` || ![1, 2].includes(lessonId!))
+          return null;
+        if (!(raw.hidden && data == null)) {
+          validateLessonContent(data, book.catalog.words);
+          if (record(data).lesson !== lessonId) return null;
+        }
+      } else if (target.startsWith("context:")) {
         if (target !== `context:${book.id}:${lessonId}`) return null;
         if (!(raw.hidden && data == null)) {
           validatePassage(data, book.catalog.words);
@@ -187,7 +195,12 @@ export function applyContentEdits(edits: readonly ContentEdit[]) {
     const entries = base.exercises.map((entry) => ({ ...entry, kinds: { ...entry.kinds } }));
     const byLesson = new Map<number, ContentEdit[]>();
     for (const edit of mine)
-      if (edit.kind === "exercise" && edit.lessonId !== undefined && !edit.target.startsWith("context:"))
+      if (
+        edit.kind === "exercise" &&
+        edit.lessonId !== undefined &&
+        !edit.target.startsWith("context:") &&
+        !edit.target.startsWith("lesson-pilot:")
+      )
         byLesson.set(edit.lessonId, [...(byLesson.get(edit.lessonId) ?? []), edit]);
     for (const [lessonId, list] of byLesson) {
       let entry = entries.find((item) => item.lessonId === lessonId);

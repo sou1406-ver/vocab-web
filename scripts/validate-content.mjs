@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { validateRootsContent } from "./lib/roots-content.mjs";
 import { validateLexicon } from "./lib/lexicon-content.mjs";
 import { validatePassage } from "./lib/passage-content.mjs";
+import { validateLessonContent } from "./lib/lesson-content.mjs";
 const root = new URL("../", import.meta.url);
 const json = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
 const bookIds = (await readdir(new URL("src/content/books/", root), { withFileTypes: true }))
@@ -23,6 +24,8 @@ for (const id of bookIds) {
     console.log("Canonical lexicon", JSON.stringify(lexiconReport));
     for (const lesson of [1, 19])
       validatePassage(await json(`content/books/${id}/passages/${lesson}.json`), catalog.words);
+    for (const lesson of [1, 2])
+      validateLessonContent(await json(`content/books/${id}/lessons/${lesson}.json`), catalog.words);
   }
   assert.equal(book.id, id, `Book folder ${id} has id ${book.id}`);
   assert(registry.includes(`"./${id}/catalog.json"`), `Book ${id} missing from registry`);

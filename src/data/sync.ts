@@ -192,10 +192,11 @@ function applyEvent(snapshot: Snapshot, event: AnswerEvent, at: number) {
     policyVersion: 1,
   };
   const next = { ...p, correct: p.correct + Number(event.correct), incorrect: p.incorrect + Number(!event.correct) };
-  if (event.mode === "learn" && !p.tested) {
+  if ((event.mode === "learn" || (event.mode === "review" && event.senseCheck?.firstReview)) && !p.tested) {
     next.tested = true;
     next.box = 1;
     next.dueAt = nextDue(at, 1, snapshot.settings.timezone);
+    if (event.mode === "review") next.reviewedDay = day;
   } else if (event.mode === "review" && p.tested && p.dueAt <= at && p.reviewedDay !== day) {
     next.box = event.correct ? Math.min(6, p.box + 1) : 1;
     next.dueAt = nextDue(at, INTERVALS[next.box - 1], snapshot.settings.timezone);
@@ -232,7 +233,7 @@ export function materialize(confirmed: CommittedChange[], pending: Change[] = []
       );
     }
     if (patch.settings) {
-      const fields = ["name", "dailyNew", "timezone", "theme", "avatarSeed", "bookId", "deepRoots"];
+      const fields = ["name", "dailyNew", "timezone", "theme", "avatarSeed", "bookId", "deepRoots", "shortLearn"];
       if (Object.keys(patch.settings).some((key) => !fields.includes(key)))
         throw new Error("Cài đặt đồng bộ không hợp lệ.");
       // Importing guest data must not overwrite preferences already set on the account.

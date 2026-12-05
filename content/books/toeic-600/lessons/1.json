@@ -1,0 +1,575 @@
+{
+  "lesson": 1,
+  "words": {
+    "status": "draft",
+    "items": [
+      {
+        "wordId": "abide-by-1",
+        "pos": "v",
+        "definitionEn": "follow a rule or honor an agreement",
+        "glossVi": "tuân thủ",
+        "examples": [
+          {
+            "en": "Clearline's captioners must abide by the venue's privacy rules.",
+            "vi": "Nhân viên phụ đề của Clearline phải tuân thủ quy định về quyền riêng tư của địa điểm."
+          },
+          {
+            "en": "Fern Works agreed to abide by the new booking terms.",
+            "vi": "Fern Works đồng ý tuân thủ các điều khoản đặt lịch mới."
+          }
+        ]
+      },
+      {
+        "wordId": "agreement-1",
+        "pos": "n",
+        "definitionEn": "an arrangement accepted by those involved",
+        "glossVi": "thỏa thuận",
+        "examples": [
+          {
+            "en": "Mira signed the agreement after checking the payment schedule.",
+            "vi": "Mira ký thỏa thuận sau khi kiểm tra lịch thanh toán."
+          },
+          {
+            "en": "Our agreement covers captions for eight public demonstrations.",
+            "vi": "Thỏa thuận của chúng tôi bao gồm dịch vụ phụ đề cho tám buổi trình diễn công khai."
+          }
+        ]
+      },
+      {
+        "wordId": "assurance-1",
+        "pos": "n",
+        "definitionEn": "a promise meant to remove doubt",
+        "glossVi": "lời bảo đảm",
+        "examples": [
+          {
+            "en": "Mira asked for written assurance that transcripts would stay private.",
+            "vi": "Mira yêu cầu văn bản bảo đảm rằng các bản chép lời sẽ được giữ kín."
+          },
+          {
+            "en": "Noor gave us an assurance that a backup captioner would be available.",
+            "vi": "Noor bảo đảm với chúng tôi rằng sẽ có nhân viên phụ đề dự phòng."
+          }
+        ]
+      },
+      {
+        "wordId": "cancellation-1",
+        "pos": "n",
+        "definitionEn": "an act of calling off something planned",
+        "glossVi": "việc hủy",
+        "examples": [
+          {
+            "en": "The organizer reported the cancellation before Clearline assigned a captioner.",
+            "vi": "Ban tổ chức thông báo hủy buổi trình diễn trước khi Clearline phân công nhân viên phụ đề."
+          },
+          {
+            "en": "Two cancellations freed up the studio on Wednesday.",
+            "vi": "Hai lượt hủy lịch khiến phòng thu trống vào thứ Tư."
+          }
+        ]
+      },
+      {
+        "wordId": "determine-1",
+        "pos": "v",
+        "definitionEn": "find out or decide after checking",
+        "glossVi": "xác định",
+        "examples": [
+          {
+            "en": "A sound test will determine which microphone Clearline should use.",
+            "vi": "Buổi thử âm thanh sẽ giúp xác định Clearline nên dùng micrô nào."
+          },
+          {
+            "en": "The finance team determined the final cost from the booking records.",
+            "vi": "Bộ phận tài chính xác định chi phí cuối cùng dựa vào hồ sơ đặt lịch."
+          }
+        ]
+      },
+      {
+        "wordId": "engage-1",
+        "pos": "v",
+        "definitionEn": "hire someone to provide a service",
+        "glossVi": "thuê",
+        "examples": [
+          {
+            "en": "Fern Works engaged Clearline to caption its public demonstrations.",
+            "vi": "Fern Works thuê Clearline làm phụ đề cho các buổi trình diễn công khai."
+          },
+          {
+            "en": "The studio may engage a sound engineer for the outdoor session.",
+            "vi": "Phòng thu có thể thuê một kỹ sư âm thanh cho buổi tổ chức ngoài trời."
+          }
+        ]
+      },
+      {
+        "wordId": "establish-1",
+        "pos": "v",
+        "definitionEn": "set up a system or rule",
+        "glossVi": "thiết lập",
+        "examples": [
+          {
+            "en": "The teams established a monthly schedule for equipment checks.",
+            "vi": "Các nhóm lập lịch kiểm tra thiết bị hằng tháng."
+          },
+          {
+            "en": "Mira wants to establish a clear process for requesting captions.",
+            "vi": "Mira muốn thiết lập quy trình rõ ràng để yêu cầu phụ đề."
+          }
+        ]
+      },
+      {
+        "wordId": "obligate-1",
+        "pos": "v",
+        "definitionEn": "make someone responsible for doing something",
+        "glossVi": "buộc phải làm",
+        "examples": [
+          {
+            "en": "The contract obligates Fern Works to provide a working internet connection.",
+            "vi": "Hợp đồng buộc Fern Works phải cung cấp đường truyền Internet hoạt động tốt."
+          },
+          {
+            "en": "The deposit does not obligate us to renew the contract next year.",
+            "vi": "Khoản đặt cọc không buộc chúng tôi phải gia hạn hợp đồng vào năm sau."
+          }
+        ]
+      },
+      {
+        "wordId": "party-1",
+        "pos": "n",
+        "definitionEn": "a person or organization in an agreement",
+        "glossVi": "bên tham gia",
+        "examples": [
+          {
+            "en": "Either party may request a review of the service terms.",
+            "vi": "Mỗi bên đều có thể yêu cầu xem xét lại các điều khoản dịch vụ."
+          },
+          {
+            "en": "Both parties approved the change to the invoicing schedule.",
+            "vi": "Hai bên cùng chấp thuận thay đổi lịch lập hóa đơn."
+          }
+        ]
+      },
+      {
+        "wordId": "provision-1",
+        "pos": "n",
+        "definitionEn": "a clause in a formal agreement",
+        "glossVi": "điều khoản",
+        "examples": [
+          {
+            "en": "One provision requires the supplier to report delays by email.",
+            "vi": "Một điều khoản yêu cầu nhà cung cấp báo chậm trễ qua email."
+          },
+          {
+            "en": "Mira reviewed the provision on storing rehearsal transcripts.",
+            "vi": "Mira xem lại điều khoản về việc lưu bản chép lời của các buổi tập."
+          }
+        ]
+      },
+      {
+        "wordId": "resolve-1",
+        "pos": "v",
+        "definitionEn": "solve a problem or settle a dispute",
+        "glossVi": "giải quyết",
+        "examples": [
+          {
+            "en": "Noor resolved the billing dispute by issuing a corrected invoice.",
+            "vi": "Noor giải quyết tranh chấp thanh toán bằng cách phát hành hóa đơn đã sửa."
+          },
+          {
+            "en": "The technician resolved the sound issue before the doors opened.",
+            "vi": "Kỹ thuật viên xử lý sự cố âm thanh trước khi mở cửa đón khách."
+          }
+        ]
+      },
+      {
+        "wordId": "specific-1",
+        "pos": "adj",
+        "definitionEn": "clearly identified or stated in detail",
+        "glossVi": "cụ thể",
+        "examples": [
+          {
+            "en": "Please give Noor a specific time for the equipment check.",
+            "vi": "Vui lòng cho Noor biết giờ kiểm tra thiết bị cụ thể."
+          },
+          {
+            "en": "The booking form asks for the specific room where the demo will take place.",
+            "vi": "Phiếu đặt lịch yêu cầu ghi rõ phòng sẽ tổ chức buổi trình diễn."
+          }
+        ]
+      }
+    ]
+  },
+  "context": {
+    "status": "draft",
+    "title": "A contract for live captions",
+    "passage": "Fern Works runs weekly product demonstrations in a small studio. This spring, it {{1}} Clearline, a company that provides live captions. Mira from purchasing drafts a written {{2}} for the service. Before either company signs, both {{3}} check who will be responsible for each part of the work.\n\nThe document {{4}} a schedule for sound checks and requires visiting technicians to {{5}} the studio's privacy rules. Mira also asks for written {{6}} that Clearline can send a backup captioner if the assigned person is ill. She requests one {{7}} detail: the latest time her team can request a replacement. Clearline has {{8}} that it needs at least two hours to arrange one.\n\nA separate {{9}} of the contract covers payment for lost bookings. It {{10}} Fern Works to pay half the fee for {{11}} received less than a day before a demonstration. At their final meeting, Mira and Clearline's manager {{12}} a dispute about how to count weekends. They add a Friday example to the document so the rule is easy to apply.",
+    "vi": "Fern Works tổ chức các buổi trình diễn sản phẩm hằng tuần tại một phòng thu nhỏ. Mùa xuân này, họ thuê Clearline, một công ty cung cấp phụ đề trực tiếp. Mira ở bộ phận mua hàng soạn thỏa thuận bằng văn bản cho dịch vụ này. Trước khi ký, hai bên kiểm tra xem ai sẽ chịu trách nhiệm cho từng phần công việc.\n\nVăn bản này ấn định lịch thử âm thanh và yêu cầu kỹ thuật viên đến làm việc tuân thủ quy định về quyền riêng tư của phòng thu. Mira cũng yêu cầu Clearline bảo đảm bằng văn bản rằng công ty có thể cử người làm phụ đề dự phòng nếu người đã được phân công bị ốm. Cô yêu cầu một thông tin cụ thể: hạn chót để nhóm của cô yêu cầu người thay thế. Clearline xác định rằng họ cần ít nhất hai giờ để sắp xếp người.\n\nMột điều khoản riêng trong hợp đồng quy định cách thanh toán khi hủy lịch. Theo điều khoản này, Fern Works phải trả một nửa phí nếu thông báo hủy đến chưa đầy một ngày trước buổi trình diễn. Trong cuộc họp cuối, Mira và quản lý của Clearline giải quyết bất đồng về cách tính ngày cuối tuần. Họ đưa thêm ví dụ về một buổi trình diễn vào thứ Sáu để dễ áp dụng quy định.",
+    "wordBank": [
+      { "wordId": "engage-1", "form": "engages" },
+      { "wordId": "agreement-1", "form": "agreement" },
+      { "wordId": "party-1", "form": "parties" },
+      { "wordId": "establish-1", "form": "establishes" },
+      { "wordId": "abide-by-1", "form": "abide by" },
+      { "wordId": "assurance-1", "form": "assurance" },
+      { "wordId": "specific-1", "form": "specific" },
+      { "wordId": "determine-1", "form": "determined" },
+      { "wordId": "provision-1", "form": "provision" },
+      { "wordId": "obligate-1", "form": "obligates" },
+      { "wordId": "cancellation-1", "form": "cancellations" },
+      { "wordId": "resolve-1", "form": "resolve" }
+    ]
+  },
+  "families": {
+    "status": "draft",
+    "items": [
+      {
+        "wordId": "agreement-1",
+        "forms": [
+          {
+            "pos": "n",
+            "form": "agreement",
+            "sentenceEn": "The agreement lists the hours covered by the service fee.",
+            "sentenceVi": "Thỏa thuận liệt kê số giờ đã bao gồm trong phí dịch vụ."
+          },
+          {
+            "pos": "v",
+            "form": "agree",
+            "sentenceEn": "Both companies agree to review the service after one month.",
+            "sentenceVi": "Hai công ty đồng ý đánh giá lại dịch vụ sau một tháng."
+          },
+          {
+            "pos": "adj",
+            "form": "agreeable",
+            "sentenceEn": "A trial in the smaller studio would be agreeable to both teams.",
+            "sentenceVi": "Một buổi thử ở phòng thu nhỏ hơn sẽ phù hợp với cả hai nhóm."
+          }
+        ]
+      },
+      {
+        "wordId": "assurance-1",
+        "forms": [
+          {
+            "pos": "n",
+            "form": "assurance",
+            "sentenceEn": "The director wants assurance that the livestream will be accessible.",
+            "sentenceVi": "Giám đốc muốn được bảo đảm rằng mọi người đều có thể theo dõi buổi phát trực tiếp."
+          },
+          {
+            "pos": "v",
+            "form": "assure",
+            "sentenceEn": "I can assure you that the backup equipment is ready.",
+            "sentenceVi": "Tôi có thể bảo đảm với bạn rằng thiết bị dự phòng đã sẵn sàng."
+          },
+          {
+            "pos": "adj",
+            "form": "reassuring",
+            "sentenceEn": "It was reassuring to see the captions appear during the test.",
+            "sentenceVi": "Thấy phụ đề hiện lên trong buổi thử khiến mọi người yên tâm."
+          }
+        ]
+      },
+      {
+        "wordId": "cancellation-1",
+        "forms": [
+          {
+            "pos": "n",
+            "form": "cancellation",
+            "sentenceEn": "The cancellation came through while the crew was loading the van.",
+            "sentenceVi": "Thông báo hủy đến khi đội kỹ thuật đang chất đồ lên xe."
+          },
+          {
+            "pos": "v",
+            "form": "cancel",
+            "sentenceEn": "Call Clearline if you need to cancel a booking.",
+            "sentenceVi": "Hãy gọi cho Clearline nếu bạn cần hủy lịch đã đặt."
+          },
+          {
+            "pos": "adj",
+            "form": "canceled",
+            "sentenceEn": "Noor removed the canceled session from the crew's schedule.",
+            "sentenceVi": "Noor xóa buổi đã hủy khỏi lịch làm việc của đội kỹ thuật."
+          }
+        ]
+      },
+      {
+        "wordId": "determine-1",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "determine",
+            "sentenceEn": "The technician will determine the source of the audio delay.",
+            "sentenceVi": "Kỹ thuật viên sẽ xác định nguyên nhân khiến âm thanh bị trễ."
+          },
+          {
+            "pos": "n",
+            "form": "determination",
+            "sentenceEn": "Determination of the service fee takes two business days.",
+            "sentenceVi": "Việc xác định phí dịch vụ mất hai ngày làm việc."
+          },
+          {
+            "pos": "adj",
+            "form": "determined",
+            "sentenceEn": "Mira is determined to make every demonstration accessible.",
+            "sentenceVi": "Mira quyết tâm giúp mọi người có thể theo dõi mọi buổi trình diễn."
+          }
+        ]
+      },
+      {
+        "wordId": "obligate-1",
+        "forms": [
+          {
+            "pos": "v",
+            "form": "obligate",
+            "sentenceEn": "The new terms obligate us to notify the venue of delays.",
+            "sentenceVi": "Điều khoản mới buộc chúng tôi phải báo cho địa điểm tổ chức nếu có chậm trễ."
+          },
+          {
+            "pos": "n",
+            "form": "obligation",
+            "sentenceEn": "Clearline has an obligation to protect customer recordings.",
+            "sentenceVi": "Clearline có nghĩa vụ bảo vệ bản ghi của khách hàng."
+          },
+          {
+            "pos": "adj",
+            "form": "obligatory",
+            "sentenceEn": "A sound check is obligatory before every public demonstration.",
+            "sentenceVi": "Mỗi buổi trình diễn công khai đều bắt buộc phải thử âm thanh trước."
+          }
+        ]
+      },
+      {
+        "wordId": "specific-1",
+        "forms": [
+          {
+            "pos": "adj",
+            "form": "specific",
+            "sentenceEn": "Each technician has a specific role during the setup.",
+            "sentenceVi": "Mỗi kỹ thuật viên có một vai trò cụ thể trong lúc lắp đặt."
+          },
+          {
+            "pos": "v",
+            "form": "specify",
+            "sentenceEn": "Please specify how many speakers will need microphones.",
+            "sentenceVi": "Vui lòng nêu rõ có bao nhiêu diễn giả cần micrô."
+          },
+          {
+            "pos": "n",
+            "form": "specification",
+            "sentenceEn": "The vendor sent a specification for the caption display.",
+            "sentenceVi": "Nhà cung cấp đã gửi bản thông số kỹ thuật của màn hình phụ đề."
+          }
+        ]
+      }
+    ],
+    "part5": [
+      {
+        "prompt": "Under the ___ signed yesterday, Clearline will provide its own laptops.",
+        "options": ["agrees", "agreeable", "agreement", "agree"],
+        "answer": "agreement",
+        "wordId": "agreement-1"
+      },
+      {
+        "prompt": "The studio manager can ___ the production team that the doors will open on time.",
+        "options": ["assured", "assure", "assurance", "reassuring"],
+        "answer": "assure",
+        "wordId": "assurance-1"
+      },
+      {
+        "prompt": "Fern Works has ___ the afternoon rehearsal because the presenter is ill.",
+        "options": ["canceled", "cancellation", "cancels", "cancel"],
+        "answer": "canceled",
+        "wordId": "cancellation-1"
+      },
+      {
+        "prompt": "The tests will help us ___ whether the wireless connection is stable enough.",
+        "options": ["determination", "determined", "determines", "determine"],
+        "answer": "determine",
+        "wordId": "determine-1"
+      },
+      {
+        "prompt": "Under the contract, both firms have an ___ to report any loss of customer data.",
+        "options": ["obligatory", "obligation", "obligates", "obligate"],
+        "answer": "obligation",
+        "wordId": "obligate-1"
+      },
+      {
+        "prompt": "The temporary access badges are issued for a ___ date and must be returned that evening.",
+        "options": ["specify", "specification", "specific", "specifically"],
+        "answer": "specific",
+        "wordId": "specific-1"
+      }
+    ]
+  },
+  "listening": {
+    "status": "draft",
+    "part2": [
+      {
+        "prompt": "Who is authorized to sign the captioning agreement?",
+        "options": ["At ten in the studio.", "Mira from purchasing.", "For the spring sessions."],
+        "answer": "Mira from purchasing."
+      },
+      {
+        "prompt": "Can we determine the total cost today?",
+        "options": ["We still need the equipment quote.", "No, I took the bus.", "Yes, the room is downstairs."],
+        "answer": "We still need the equipment quote."
+      }
+    ],
+    "part3": {
+      "dialogue": [
+        {
+          "speaker": "A",
+          "text": "Hi, Jon. This is Noor at Clearline. I got your equipment list for Friday's demonstration. Will the presenter use the handheld microphone you listed?"
+        },
+        {
+          "speaker": "B",
+          "text": "She asked for a headset this morning. She'll be assembling a display during the demonstration, so she needs both hands free."
+        },
+        {
+          "speaker": "A",
+          "text": "I can send a captioner at two to test the headset with your team. We just need to check that the sound reaches our laptop."
+        },
+        {
+          "speaker": "B",
+          "text": "Two works for me. I'll meet your captioner at the side entrance because the front lobby is being painted."
+        }
+      ],
+      "questions": [
+        {
+          "prompt": "What are the speakers mainly discussing?",
+          "options": [
+            "The repair of a display",
+            "The price of a captioning service",
+            "The location of a public event",
+            "The equipment for a demonstration"
+          ],
+          "answer": "The equipment for a demonstration"
+        },
+        {
+          "prompt": "Why does the presenter want a headset?",
+          "options": [
+            "She needs to use both hands.",
+            "She plans to record a video.",
+            "She wants to move to another room.",
+            "She expects two people to speak."
+          ],
+          "answer": "She needs to use both hands."
+        },
+        {
+          "prompt": "Where will Jon meet the captioner?",
+          "options": ["At the reception desk", "By the studio display", "At the side entrance", "In the parking area"],
+          "answer": "At the side entrance"
+        }
+      ]
+    },
+    "part4": {
+      "talk": "This is Mira with an update for everyone who books product demonstrations. Starting next month, captions will be available for our evening sessions as well as our daytime ones. Please keep using the studio calendar to reserve a room. The new step is to send Clearline a speaker list one business day before each event so its captioner can check names in advance. If your event is called off, contact Clearline first. Removing the booking from our calendar won't send the vendor a notice, and we could still be charged. I'll post Clearline's phone number on the staff portal this afternoon.",
+      "questions": [
+        {
+          "prompt": "What will change next month?",
+          "options": [
+            "A new portal will open.",
+            "Evening sessions will have captions.",
+            "The studio will introduce a rental charge.",
+            "Room bookings will move to a different calendar."
+          ],
+          "answer": "Evening sessions will have captions."
+        },
+        {
+          "prompt": "Why should organizers send a speaker list?",
+          "options": [
+            "To secure a larger room",
+            "To update a customer database",
+            "To let the captioner check names",
+            "To reserve equipment for the event"
+          ],
+          "answer": "To let the captioner check names"
+        },
+        {
+          "prompt": "What should organizers do first if an event is called off?",
+          "options": [
+            "Ask Mira to update the portal.",
+            "Remove it from the calendar.",
+            "Send a revised speaker list.",
+            "Contact Clearline."
+          ],
+          "answer": "Contact Clearline."
+        }
+      ]
+    }
+  },
+  "reading": {
+    "status": "draft",
+    "part6": {
+      "passage": "To: Demonstration team\nFrom: Jon Reyes\nSubject: Captions in Studio B\n\nDuring Tuesday's rehearsal, the captions were easy to read from the front rows. People standing near the entrance, {{1}}, had trouble seeing the bottom of the display. We will raise the screen before Thursday's session.\n\nThe installation will take place on Wednesday morning, so please leave the space behind the stage clear. When the work is complete, I will check the view from the farthest seat to {{2}} whether any further changes are needed.\n\nPlease keep sending presentation slides to Clearline by noon the day before a demonstration. {{3}} This gives the captioner time to review technical terms.",
+      "blanks": [
+        {
+          "prompt": "Choose the word that best completes blank 1.",
+          "options": ["therefore", "similarly", "however", "otherwise"],
+          "answer": "however"
+        },
+        {
+          "prompt": "Choose the word that best completes blank 2.",
+          "options": ["determine", "present", "replace", "arrange"],
+          "answer": "determine",
+          "wordId": "determine-1"
+        },
+        {
+          "prompt": "Choose the sentence that best completes blank 3.",
+          "options": [
+            "The entrance is on the north side of the building.",
+            "Attach a list of any product names that appear in the slides.",
+            "Turn off the display before leaving the studio.",
+            "The updated schedule is available at the reception desk."
+          ],
+          "answer": "Attach a list of any product names that appear in the slides."
+        }
+      ]
+    },
+    "part7": {
+      "title": "An outdoor demonstration",
+      "document": "To: Mira Patel, Fern Works\nFrom: Noor Wells, Clearline\nSubject: Courtyard demonstration on June 18\n\nHi Mira,\n\nWe can provide live captions for the prototype demonstration in the courtyard. The portable display runs on a battery and will be ready for a brief test there at 3:30 P.M., half an hour before the demonstration starts. Please ask the presenter to speak into the headset during the test.\n\nIf rain is likely, you may move the demonstration to Studio B at no extra charge under a provision in our agreement. To use that option, let me know by noon on June 18 so our crew can bring the indoor display instead. Changes made after noon may incur a fee.\n\nI have sent the quote for the portable display to your finance team. Its price covers delivery and setup. If you choose to use Studio B, I will withdraw that quote and confirm the change by email.",
+      "questions": [
+        {
+          "prompt": "Why did Noor write to Mira?",
+          "options": [
+            "To confirm receipt of a signed contract",
+            "To explain captioning arrangements for an event",
+            "To request a tour of the courtyard",
+            "To report a problem with a battery"
+          ],
+          "answer": "To explain captioning arrangements for an event"
+        },
+        {
+          "prompt": "When is the outdoor demonstration scheduled to begin?",
+          "options": ["At noon", "At 3:00 P.M.", "At 3:30 P.M.", "At 4:00 P.M."],
+          "answer": "At 4:00 P.M."
+        },
+        {
+          "prompt": "The word “provision” in the second paragraph is closest in meaning to",
+          "options": ["contract term", "work schedule", "equipment list", "price estimate"],
+          "answer": "contract term",
+          "wordId": "provision-1",
+          "kind": "closest-meaning"
+        },
+        {
+          "prompt": "Why does Noor need to know by noon if the venue changes?",
+          "options": [
+            "To reserve the courtyard for another client",
+            "To notify the guests of a new start time",
+            "To have the crew bring a different display",
+            "To request a new headset from finance"
+          ],
+          "answer": "To have the crew bring a different display"
+        },
+        {
+          "prompt": "What will Noor do if Mira chooses Studio B?",
+          "options": [
+            "Withdraw the quote for the portable display",
+            "Reschedule the demonstration to another day",
+            "Send the presenter to the courtyard for the test",
+            "Ask the finance team to approve a delivery charge"
+          ],
+          "answer": "Withdraw the quote for the portable display"
+        }
+      ]
+    }
+  }
+}

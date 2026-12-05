@@ -1,6 +1,7 @@
 import { dayKey } from "./learning";
 import { isContextQuestion } from "./context";
 import { learningItems } from "./lexicon";
+import { firstLearnSense } from "./learn-flow";
 import type { ReviewItem } from "./skills";
 import type { Question, Snapshot, Word } from "./types";
 
@@ -67,9 +68,7 @@ export function todayLearnPlan(
   const heads = new Map(items.map((item) => [item.id, item.groupWordId ?? item.id]));
   const learnedToday = new Set([...practicedToday].map((id) => heads.get(id) ?? id));
   const newWords = words
-    .filter(
-      (word) => !learnedToday.has(word.id) && learningItems(word).some(({ id }) => !snapshot.progress[id]?.tested),
-    )
+    .filter((word) => !learnedToday.has(word.id) && !snapshot.progress[firstLearnSense(word).id]?.tested)
     .slice(0, snapshot.settings.dailyNew);
   const newIds = new Set(newWords.map(({ id }) => id));
   const usedForRecap = new Set(

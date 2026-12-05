@@ -76,8 +76,89 @@ function senseCheckValid(value: unknown, wordId: unknown) {
     c.requiredItemIds[0] === c.wordId &&
     c.itemIds.includes(wordId as string) &&
     c.itemIds.every((id) => (c.requiredItemIds as string[]).includes(id)) &&
-    ["scheduled", "diagnostic", "repair"].includes(c.role as string)
+    ["scheduled", "diagnostic", "repair"].includes(c.role as string) &&
+    (c.firstReview === undefined || (c.firstReview === true && c.role === "scheduled" && c.itemIds.length === 1))
   );
+}
+
+function learnFlowValid(session: Record<string, unknown>) {
+  if (session.learnFlow === undefined) return true;
+  const { steps, index, missedIds, guess } = record(session.learnFlow);
+  const ids: Set<string> = new Set(
+    (session.questions as unknown[])
+      .map(record)
+      .filter((q) => q.todayRecap !== true)
+      .map((q) => q.wordId as string),
+  );
+  const list = (value: unknown, max: number, predicate: (entry: unknown) => boolean = nonempty) =>
+    Array.isArray(value) && value.length > 0 && value.length <= max && value.every(predicate);
+  const word = (value: unknown) => ids.has(value as string);
+  if (
+    session.mode !== "learn" ||
+    (session.contextPrelude !== undefined && record(session.contextPrelude).read === false && index !== 0) ||
+    !Array.isArray(steps) ||
+    !steps.length ||
+    steps.length > 240 ||
+    !count(index) ||
+    (index as number) > steps.length ||
+    (session.phase !== "complete" && (session.phase === "learn") !== (index as number) < steps.length) ||
+    (session.phase === "learn" && session.index !== 0) ||
+    !Array.isArray(missedIds) ||
+    missedIds.length > ids.size ||
+    !missedIds.every(word) ||
+    new Set(missedIds).size !== missedIds.length
+  )
+    return false;
+  if (guess !== undefined) {
+    const previous = steps[(index as number) - 1];
+    if (!previous || previous.kind !== "guess" || !Array.isArray(previous.choices) || !previous.choices.includes(guess))
+      return false;
+  }
+  return steps.every((raw, position) => {
+    const step = record(raw);
+    if (
+      !count(step.group) ||
+      (step.group as number) >= 10 ||
+      (position === 0 && step.group !== 0) ||
+      (position > 0 && ![steps[position - 1].group, steps[position - 1].group + 1].includes(step.group))
+    )
+      return false;
+    if (step.kind === "match" || step.kind === "drag")
+      return list(step.items, step.kind === "match" ? 5 : 3, (raw) => {
+        const item = record(raw);
+        return (
+          word(item.wordId) &&
+          (step.kind === "match"
+            ? nonempty(item.term) && nonempty(item.meaning)
+            : nonempty(item.prompt) && nonempty(item.answer))
+        );
+      });
+    if (!word(step.wordId)) return false;
+    switch (step.kind) {
+      case "card":
+        return true;
+      case "guess":
+        return (
+          nonempty(step.target) &&
+          nonempty(step.prompt) &&
+          nonempty(step.answer) &&
+          list(step.choices, 4) &&
+          (step.choices as string[]).includes(step.answer as string)
+        );
+      case "listen":
+        return (
+          nonempty(step.answer) && list(step.choices, 3) && (step.choices as string[]).includes(step.answer as string)
+        );
+      case "tiles":
+        return nonempty(step.answer) && list(step.tiles, 100, string);
+      case "arrange":
+        return list(step.answer, 6) && list(step.tiles, 6);
+      case "speak":
+        return nonempty(step.answer);
+      default:
+        return false;
+    }
+  });
 }
 function lexiconWordValid(w: Record<string, unknown>) {
   if (w.lexeme === undefined) return [w.learningItems, w.senseId, w.groupWordId].every((v) => v === undefined);
@@ -166,6 +247,7 @@ export function validateSnapshot(value: unknown): Snapshot {
     (settings.avatarSeed !== undefined &&
       (!nonempty(settings.avatarSeed) || (settings.avatarSeed as string).length > 200)) ||
     (settings.deepRoots !== undefined && typeof settings.deepRoots !== "boolean") ||
+    (settings.shortLearn !== undefined && typeof settings.shortLearn !== "boolean") ||
     // Unknown book IDs stay valid so a backup survives a book being renamed or removed.
     (settings.bookId !== undefined &&
       (typeof settings.bookId !== "string" ||
@@ -226,6 +308,7 @@ export function validateSnapshot(value: unknown): Snapshot {
     } else if (e.contextEvidence !== undefined || e.scoringVersion === 7) fail();
     if (
       !senseCheckValid(e.senseCheck, e.wordId) ||
+      (e.senseCheck !== undefined && record(e.senseCheck).firstReview !== undefined && e.mode !== "review") ||
       (e.senseCheck !== undefined && ((e.scoringVersion !== 5 && e.scoringVersion !== 6) || e.mode === "practice")) ||
       (e.scoringVersion === 5 && e.senseCheck === undefined) ||
       (e.questionId !== undefined && !nonempty(e.questionId)) ||
@@ -326,10 +409,12 @@ export function validateSnapshot(value: unknown): Snapshot {
       (session.index as number) >= session.questions.length
     )
       fail();
+    if (!learnFlowValid(session)) fail();
     for (const raw of session.questions as unknown[]) {
       const q = record(raw);
       if (
         !senseCheckValid(q.senseCheck, q.wordId) ||
+        (q.senseCheck !== undefined && record(q.senseCheck).firstReview !== undefined && session.mode !== "review") ||
         (q.senseCheck !== undefined &&
           (session.mode === "practice" || !["meaning", "word-choice", "cloze", "recall"].includes(q.kind as string)))
       )
@@ -595,7 +680,8 @@ export function validateSnapshot(value: unknown): Snapshot {
     }
     if (
       session.returnTo !== undefined &&
-      (typeof session.returnTo !== "string" || !/^\/knowledge\/[a-z0-9-]+$/.test(session.returnTo))
+      (typeof session.returnTo !== "string" ||
+        !/^(?:\/knowledge\/[a-z0-9-]+|\/books\/[a-z0-9-]+\/lessons\/[1-9]\d*)$/.test(session.returnTo))
     )
       fail();
   }

@@ -126,6 +126,7 @@ export type StudyHint =
 export type StudyHintKind = StudyHint["kind"];
 
 export interface StudySession {
+  learnFlow?: import("./learn-flow").LearnFlow;
   contextPrelude?: ContextText & { read: boolean };
   progressBaseline?: import("./study-progress").StudyBaseline;
   id: string;
@@ -188,6 +189,7 @@ export interface Snapshot {
     theme: "light" | "dark" | "system";
     avatarSeed?: string;
     deepRoots?: boolean;
+    shortLearn?: boolean;
     // Book shown on Today/Lessons/Progress. Absent in older snapshots, which means the default book.
     bookId?: string;
   };

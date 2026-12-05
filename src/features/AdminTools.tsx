@@ -32,6 +32,9 @@ const LessonEditor = dynamic(() => import("./AdminContent").then((module) => mod
 const ExerciseEditor = dynamic(() => import("./AdminContent").then((module) => module.ExerciseEditor), {
   loading: () => <p role="status">Đang mở trình sửa câu bài tập…</p>,
 });
+const LessonPilotEditor = dynamic(() => import("./AdminLessonPilot"), {
+  loading: () => <p role="status">Đang mở bản nháp bài học…</p>,
+});
 
 const areas = [
   {
@@ -42,6 +45,7 @@ const areas = [
       ["words", "Từ vựng"],
       ["lessons", "Bài & chủ đề"],
       ["exercises", "Câu bài tập"],
+      ["lesson-pilot", "Pilot bài học"],
       ["preview", "Xem trước bài tập"],
     ],
   },
@@ -64,6 +68,7 @@ const panels: Record<string, () => ReactNode> = {
   words: () => <WordEditor />,
   lessons: () => <LessonEditor />,
   exercises: () => <ExerciseEditor />,
+  "lesson-pilot": () => <LessonPilotEditor />,
   system: () => <SystemPanel />,
   avatar: () => <AvatarPanel />,
   progress: () => <ProgressPanel />,

@@ -9,6 +9,11 @@ export interface SpeakOptions {
 }
 const SETTINGS_KEY = "vocab-speech-settings";
 const DEFAULT_SETTINGS: SpeechSettings = { voiceId: "", rate: 0.8 };
+export function supportsSpeechRecognition() {
+  if (typeof window === "undefined") return false;
+  const browser = window as Window & { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
+  return typeof (browser.SpeechRecognition ?? browser.webkitSpeechRecognition) === "function";
+}
 let memorySettings = DEFAULT_SETTINGS;
 let memoryOnly = false;
 let previousText = "";
@@ -67,6 +72,22 @@ export function subscribeEnglishVoices(changed: () => void) {
 }
 export function cancelSpeech() {
   if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
+}
+export function speakLessonSequence(lines: readonly { text: string; speaker?: "A" | "B" }[], rate: 0.9 | 1) {
+  const voices = getEnglishVoices();
+  if (!voices.length) return;
+  const primary = chooseEnglishVoice(voices, getSpeechSettings().voiceId);
+  const secondary = voices.find((voice) => speechVoiceId(voice) !== speechVoiceId(primary)) ?? primary;
+  cancelSpeech();
+  for (const line of lines) {
+    const voice = line.speaker === "B" ? secondary : primary;
+    const utterance = new window.SpeechSynthesisUtterance(line.text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang;
+    utterance.rate = rate;
+    if (line.speaker === "B" && secondary === primary) utterance.pitch = 1.15;
+    window.speechSynthesis.speak(utterance);
+  }
 }
 export function speak(text: string, options: SpeakOptions = {}) {
   const voices = getEnglishVoices();

@@ -204,6 +204,11 @@ export function addSessionContext(next: Snapshot, before: Snapshot, words: reado
   const selected = candidates[0];
   if (!selected) return next;
   const { passage, book } = selected;
+  if (session.learnFlow)
+    return {
+      ...next,
+      session: { ...session, contextPrelude: { ...contextText(passage, book), read: false } },
+    };
   const extra = contextQuestions(passage, book).filter((q) =>
     session.mode === "learn"
       ? ids.has(q.wordId) && (q.kind === "passage-question" || q.kind === "email-cloze")

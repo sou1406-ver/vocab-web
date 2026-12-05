@@ -8,6 +8,8 @@ import {
   beginSession,
   beginExerciseSession,
   advanceSession,
+  advanceLearnFlow,
+  beginGroupedLearn,
   answerQuestion,
   applyStudyHint,
   beginSkillReview,
@@ -19,6 +21,7 @@ import { acknowledgeCultivation, crossedCultivation } from "../domain/study-prog
 import type { StudyHintOffer } from "../domain/study-hints";
 import type { SessionMode, Snapshot, StudySession, Word, Question } from "../domain/types";
 import { limitTodayReview, todayLearnPlan, withTodayRecap } from "../domain/today-session";
+import { supportsSpeechRecognition } from "../lib/speech";
 
 export interface AppState {
   breakthrough: number | null;
@@ -34,6 +37,8 @@ export interface AppState {
   change: (reduce: (data: Snapshot) => Snapshot) => Promise<boolean>;
   start: (words: Word[], mode: SessionMode, title: string, returnTo?: string) => Promise<boolean>;
   startTodayLearn: () => Promise<boolean>;
+  startGroupedLearn: (words: Word[], title: string, returnTo: string) => Promise<boolean>;
+  advanceLearnActivity: (missedIds?: string[], guess?: string) => Promise<boolean>;
   /** Review session with one question per word in its planned skill (recognition or recall). */
   startReview: (items: { word: Word; skill: Skill }[], title: string, fromToday?: boolean) => Promise<boolean>;
   startExercises: (
@@ -156,6 +161,30 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
         const next = beginSession(data, catalog, newWords, "learn", title, crypto.randomUUID(), at);
         return withTodayRecap(addSessionContext(next, data, newWords), newWords, recap);
       }),
+    startGroupedLearn: (words, title, returnTo) =>
+      get().change((data) => {
+        const catalog = sessionCatalog(
+          data,
+          words.map(({ id }) => id),
+        );
+        const next = beginGroupedLearn(
+          data,
+          catalog,
+          words,
+          title,
+          crypto.randomUUID(),
+          Date.now(),
+          supportsSpeechRecognition(),
+        );
+        return { ...next, session: { ...next.session!, returnTo } };
+      }),
+    advanceLearnActivity: (missedIds, guess) => {
+      const session = get().data.session;
+      const flow = session?.learnFlow;
+      return session && flow
+        ? get().change((data) => advanceLearnFlow(data, session.id, flow.index, missedIds, guess))
+        : Promise.resolve(false);
+    },
     startReview: (items, title, fromToday) =>
       get().change((data) => {
         const next = addSessionContext(
@@ -168,6 +197,8 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
             items,
             title,
             crypto.randomUUID(),
+            Date.now(),
+            fromToday,
           ),
           data,
           items.map((item) => item.word),

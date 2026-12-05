@@ -19,6 +19,7 @@ export default function Settings() {
   const goal = draft.dailyNew ?? data.settings.dailyNew;
   const theme = draft.theme ?? data.settings.theme;
   const deepRoots = draft.deepRoots ?? data.settings.deepRoots ?? false;
+  const shortLearn = draft.shortLearn ?? data.settings.shortLearn ?? false;
   const [avatarSeed, setAvatarSeed] = useState<string>();
   const selectedAvatar = avatarSeed ?? data.settings.avatarSeed ?? (name.trim() || "Vocab guest");
   const [notice, setNotice] = useState("");
@@ -38,6 +39,7 @@ export default function Settings() {
           dailyNew: goal,
           theme,
           deepRoots,
+          shortLearn,
           ...(avatarSeed === undefined ? {} : { avatarSeed }),
         },
       }))
@@ -139,6 +141,17 @@ export default function Settings() {
               <span>
                 <strong>Học sâu: gốc từ</strong>
                 <small>Hiện bản chất từ, nguồn gốc và kho từ mở rộng. Phần này không tính vào tiến độ học.</small>
+              </span>
+            </label>
+            <label className="deep-roots-toggle">
+              <input
+                type="checkbox"
+                checked={shortLearn}
+                onChange={(event) => setDraft((value) => ({ ...value, shortLearn: event.target.checked }))}
+              />
+              <span>
+                <strong>Lượt học ngắn</strong>
+                <small>Bỏ bước điền từ bằng thẻ và đọc thành tiếng.</small>
               </span>
             </label>
             <label htmlFor="daily-goal">Mục tiêu từ mới mỗi ngày</label>
