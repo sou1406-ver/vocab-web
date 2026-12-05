@@ -18,6 +18,7 @@ import { captureStudyBaseline } from "./study-progress";
 import { queueSenseRepair, schedulesAnswer } from "./sense-check";
 import { replaySkills } from "./skills";
 import { answerContext, isContextQuestion, scoredAnswer } from "./context";
+import { singleWordMatch } from "./word-match";
 
 import {
   eliminatedOptions,
@@ -98,7 +99,6 @@ export const questionAnswerText = (question: Question) =>
   question.kind === "build"
     ? (question.form ?? question.answer.map((part) => part.replace(/^-|-$/g, "")).join(""))
     : question.answer;
-const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 export function applyStudyHint(
   snapshot: Snapshot,
   sessionId: string,
@@ -140,18 +140,20 @@ export function makeQuestions(
   progress: TestedProgress = {},
 ): Question[] {
   return words.map((word, i) => {
-    const match = word.examples.find((example) =>
-      new RegExp(`\\b${escapeRegex(word.text)}\\b`, "i").test(example.text),
-    );
     const kind = mode === "learn" ? i % 3 : (i % 2) + 1;
-    if (kind === 1 && match)
-      return {
-        wordId: word.id,
-        kind: "cloze",
-        prompt: match.text.replace(new RegExp(`\\b${escapeRegex(word.text)}\\b`, "gi"), "________"),
-        answer: word.text,
-        options: [],
-      };
+    if (kind === 1) {
+      for (const { text } of word.examples) {
+        const match = singleWordMatch(text, word.text);
+        if (!match || /_{3,}/.test(text)) continue;
+        return {
+          wordId: word.id,
+          kind: "cloze",
+          prompt: `${text.slice(0, match.start)}________${text.slice(match.end)}`,
+          answer: word.text,
+          options: [],
+        };
+      }
+    }
     if (kind !== 0) return { wordId: word.id, kind: "recall", prompt: word.meaning, answer: word.text, options: [] };
     const meanings = new Set([word.meaning]);
     const choices = [word.meaning];

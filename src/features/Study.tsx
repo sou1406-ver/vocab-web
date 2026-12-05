@@ -13,7 +13,7 @@ import { useWord } from "../app/context";
 import type { Word } from "../domain/types";
 import { LetterSlotsInput } from "../components/LetterSlotsInput";
 import { projectRevealed, remainingSlots, slotSelection } from "../components/letter-slots-edit";
-import { questionAnswerText } from "../domain/learning";
+import { normalizeAnswer, questionAnswerText } from "../domain/learning";
 import {
   eliminatedOptions,
   hintAllowance,
@@ -356,6 +356,23 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
     question.kind === "word-form" ||
     question.kind === "listen-type";
   const answerText = questionAnswerText(question);
+  const cloze = question.kind === "cloze" || question.kind === "cloze-choice";
+  const [promptWord, ...contextLines] = question.kind === "meaning" ? question.prompt.split("\n") : [question.prompt];
+  const meaningContext = contextLines.join("\n").trim();
+  const repeatedClozeBlank = question.kind === "cloze" && (question.prompt.match(/_{3,}/g)?.length ?? 0) > 1;
+  const answeredWithHelp = feedback?.assisted && normalizeAnswer(feedback.input) === normalizeAnswer(answerText);
+  const feedbackSentence =
+    cloze || question.kind === "word-form-choice" || question.kind === "word-form"
+      ? (question.kind === "word-form" ? question.prompt.replace(/\s+\([^()]*\)\s*$/, "") : question.prompt).replace(
+          /_{3,}/g,
+          () => answerText,
+        )
+      : question.kind === "synonym-context"
+        ? question.prompt
+        : meaningContext || word.examples[0]?.text || "";
+  const feedbackTranslation = word.examples.find(
+    ({ text }) => normalizeAnswer(text) === normalizeAnswer(feedbackSentence),
+  )?.translation;
   const typedValue = projectRevealed(input, answerText, revealed);
   const hintLimit = hintAllowance(answerText);
   const hintOffers = cannotHear ? [] : studyHintOffers(session, word, all, voices.length > 0);
@@ -501,7 +518,9 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                               : question.kind === "word-form"
                                 ? "VIẾT DẠNG TỪ PHÙ HỢP"
                                 : question.kind === "cloze" || question.kind === "cloze-choice"
-                                  ? "HOÀN THÀNH CÂU TIẾNG ANH"
+                                  ? repeatedClozeBlank
+                                    ? "ĐIỀN CÙNG MỘT TỪ VÀO CÁC CHỖ TRỐNG"
+                                    : "HOÀN THÀNH CÂU TIẾNG ANH"
                                   : "VIẾT TỪ TIẾNG ANH CÓ NGHĨA"}
               </span>
               <p
@@ -523,7 +542,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                 ) : question.kind === "synonym-choice" ? (
                   question.prompt.replace(/^TRÁI NGHĨA:\s*/, "")
                 ) : (
-                  question.prompt
+                  promptWord
                 )}
               </p>
               {synonymMatch && (
@@ -540,6 +559,11 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                     {word.pos}
                   </span>
                 )}
+              {meaningContext && (
+                <p className="question-context" lang="en">
+                  <ExampleText target={promptWord} text={meaningContext} />
+                </p>
+              )}
             </div>
             <StudyHintCues
               hints={session.hints ?? []}
@@ -653,11 +677,15 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
             {session.phase === "feedback" && feedback ? (
               <div
                 ref={feedbackRef}
-                className={`answer-feedback ${feedback.correct ? "is-correct" : "needs-practice"}`}
+                className={`answer-feedback ${feedback.correct ? "is-correct" : answeredWithHelp ? "is-assisted" : "needs-practice"}`}
                 role="status"
               >
                 <div className="feedback-title">
-                  <StatusMark status={feedback.correct ? "done" : "failed"} size={22} decorative />
+                  <StatusMark
+                    status={feedback.correct ? "done" : answeredWithHelp ? "pending" : "failed"}
+                    size={22}
+                    decorative
+                  />
                   <b>
                     {feedback.correct
                       ? "Chính xác. Bạn nhớ rồi!"
@@ -666,35 +694,20 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
                         : "Chưa đúng, cùng xem lại nhé."}
                   </b>
                 </div>
+                {answeredWithHelp && <p>Đáp án khớp. Vì có dùng hỗ trợ, câu này chưa được tính là tự nhớ.</p>}
                 <p>
                   Đáp án: <strong lang={question.kind === "meaning" ? "vi" : "en"}>{answerText}</strong>
                   <Speak text={question.kind === "meaning" ? word.text : answerText} />
                 </p>
-                {question.kind !== "build" && (
+                {question.kind !== "build" && feedbackSentence && (
                   <p className="feedback-example" lang="en">
                     <ExampleText
-                      target={answerText}
-                      text={
-                        (question.kind === "synonym-context"
-                          ? question.prompt
-                          : question.kind === "cloze-choice" ||
-                              question.kind === "word-form-choice" ||
-                              question.kind === "word-form"
-                            ? (question.kind === "word-form"
-                                ? question.prompt.replace(/\s+\([^()]*\)\s*$/, "")
-                                : question.prompt
-                              ).replace(/_{3,}/, question.answer)
-                            : word.examples[0]?.text) ?? ""
-                      }
+                      target={question.kind === "meaning" ? word.text : answerText}
+                      text={feedbackSentence}
                     />
                   </p>
                 )}
-                {question.kind !== "cloze-choice" &&
-                  question.kind !== "word-form-choice" &&
-                  question.kind !== "word-form" &&
-                  question.kind !== "build" &&
-                  question.kind !== "synonym-context" &&
-                  word.examples[0]?.translation && <p className="muted">{word.examples[0].translation}</p>}
+                {question.kind !== "build" && feedbackTranslation && <p className="muted">{feedbackTranslation}</p>}
                 {rootFeedback && (
                   <p className="study-root-feedback">
                     {rootFeedback.label && (

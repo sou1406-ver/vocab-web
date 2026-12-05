@@ -2,6 +2,20 @@ import { expect, test } from "@playwright/test";
 import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
 import { readSnapshot } from "./speech-mock";
 
+test("starts Marketing from the lesson detail on desktop and mobile", async ({ page }, info) => {
+  await page.goto("/books/toeic-600/lessons/2");
+  const start = page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true });
+  await expect(start).toBeEnabled();
+  if (info.project.name === "mobile") await page.setViewportSize({ width: 390, height: 844 });
+  for (const theme of ["light", "dark"] as const) {
+    await setTheme(page, theme);
+    await page.screenshot({ path: info.outputPath(`marketing-${theme}.png`) });
+  }
+  await start.click();
+  await expect(page).toHaveURL(/\/study$/);
+  expect((await readSnapshot(page)).session).toMatchObject({ mode: "learn", title: "Bài 2 · Marketing" });
+});
+
 test("lessons shows real progress, filters and collapsible topics in both themes", async ({ page }, info) => {
   await page.goto("/settings");
   await page.getByRole("button", { name: "Lưu tuỳ chọn", exact: true }).click();

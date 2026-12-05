@@ -95,10 +95,11 @@ test("saves the exact masked example, restores it and keeps the first semantic c
   expect((await readSnapshot(page)).session!.hints).toEqual([]);
 });
 
-test("pronunciation stays silent until the confirmed cue has saved", async ({ page }) => {
+test("pronunciation stays silent until the confirmed cue has saved", async ({ page }, info) => {
   await mockSpeech(page);
   const initial = await startRecall(page);
   const question = initial.session!.questions[initial.session!.index];
+  await expect(page.getByText("ĐIỀN CÙNG MỘT TỪ VÀO CÁC CHỖ TRỐNG")).toHaveCount(0);
   const before = (await speechLog(page)).length;
   await openMenu(page);
   await hint(page, /^Nghe phát âm/).click();
@@ -122,11 +123,20 @@ test("pronunciation stays silent until the confirmed cue has saved", async ({ pa
   await input.fill(question.answer as string);
   await input.press("Enter");
   await expect(page.getByText("Gặp lại thêm một lần nhé.")).toBeVisible();
+  await expect(page.locator(".answer-feedback.is-assisted")).toContainText("Đáp án khớp.");
   expect((await readSnapshot(page)).events.at(-1)).toMatchObject({
     correct: false,
     assisted: true,
     hintKinds: ["pronunciation"],
   });
+  if (info.project.name === "mobile") await page.setViewportSize({ width: 390, height: 844 });
+  for (const theme of ["light", "dark"] as const) {
+    await setTheme(page, theme);
+    const feedback = page.locator(".answer-feedback.is-assisted");
+    await feedback.scrollIntoViewIfNeeded();
+    expect((await scanAccessibility(page)).violations).toEqual([]);
+    await page.screenshot({ path: info.outputPath(`assisted-answer-${theme}.png`) });
+  }
 });
 
 test("elimination confirms first, keeps two wrong choices disabled across reload and blocks their shortcuts", async ({

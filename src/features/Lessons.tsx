@@ -26,7 +26,7 @@ interface LessonPractice {
 }
 
 export default function Lessons({ bookId, lessonId: id }: { bookId?: string; lessonId?: string }) {
-  const { data, start, startExercises, busy } = useApp();
+  const { data, start, startExercises, busy, ready, error } = useApp();
   const statusBadge = useStatusBadge();
   // Lesson pages name their book in the URL; the list follows the learner's active book.
   const book = bookById(bookId) ?? activeBook(data.settings);
@@ -136,6 +136,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       }
     };
     const untested = words.filter((w) => needsLearning(w, data));
+    const batch = (untested.length ? untested : words).slice(0, 5);
     const passage = passageFor(book, lesson.id);
     const learned = words.length - untested.length;
     const practiceRecognition = async () => {
@@ -159,13 +160,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     };
     const begin = async () => {
       if (active) return router.push("/study");
-      if (
-        await start(
-          (untested.length ? untested : words).slice(0, 5),
-          untested.length ? "learn" : "practice",
-          `Bài ${lesson.id} · ${lesson.title}`,
-        )
-      )
+      if (await start(batch, untested.length ? "learn" : "practice", `Bài ${lesson.id} · ${lesson.title}`))
         router.push("/study");
     };
     const clozeGroups = [
@@ -253,11 +248,12 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
               {lesson.translation} · {words.length} từ vựng trong ngữ cảnh
             </p>
           </div>
-          <button className="button primary" onClick={() => void begin()} disabled={busy}>
-            {active ? "Tiếp tục lượt đang học" : untested.length ? "Học 5 từ tiếp theo" : "Luyện lại bài"}
+          <button className="button primary" onClick={() => void begin()} disabled={!ready || busy}>
+            {active ? "Tiếp tục lượt đang học" : untested.length ? `Học ${batch.length} từ tiếp theo` : "Luyện lại bài"}
             <Icon name="arrow" />
           </button>
         </div>
+        {error && <p role="alert">{error}</p>}
         <div className="lesson-overview panel">
           <div>
             <b>

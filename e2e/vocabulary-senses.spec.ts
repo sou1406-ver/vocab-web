@@ -84,6 +84,11 @@ test("pilot checks remaining meanings once, reloads the repair and retains origi
     const state = await guest(page);
     const question = state.session!.questions[state.session!.index];
     await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
+    if (question.kind === "meaning" && question.prompt.includes("\n")) {
+      const [term, ...context] = question.prompt.split("\n");
+      await expect(page.locator(".question-prompt > p").first()).toHaveText(term);
+      await expect(page.locator(".question-context")).toHaveText(context.join("\n").trim());
+    }
     if ("options" in question && question.options?.length) {
       const value = correct ? question.answer : question.options.find((option) => option !== question.answer)!;
       await page

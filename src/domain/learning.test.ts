@@ -22,6 +22,19 @@ function newQuestion() {
   return advanceSession(started, "one", 0, at);
 }
 describe("Learning policy", () => {
+  it("skips cloze examples that repeat the target and picks a single blank", () => {
+    const word = {
+      ...words[0],
+      text: "convince",
+      examples: [{ text: "They must convince customers and convince staff.", translation: "" }],
+    };
+    expect(makeQuestions([word], words, "review")[0]).toMatchObject({ kind: "recall" });
+    word.examples.push({ text: "Can you convince the supplier?", translation: "" });
+    expect(makeQuestions([word], words, "review")[0]).toMatchObject({
+      kind: "cloze",
+      prompt: "Can you ________ the supplier?",
+    });
+  });
   it("counts only words actually introduced, preserves feedback, and rejects stale actions", () => {
     let state = newQuestion();
     expect(introducedToday(state, at)).toBe(1);

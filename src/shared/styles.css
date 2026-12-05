@@ -2157,6 +2157,14 @@ html.theme-switching *::after {
     font-size: 25px;
     line-height: 1.7;
   }
+  .question-prompt > .question-context {
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 38em;
+    margin-inline: auto;
+    padding: 12px 0 0;
+  }
   .answer-options {
     display: grid;
     gap: 12px;
@@ -2403,6 +2411,13 @@ html.theme-switching *::after {
   }
   .needs-practice .feedback-title {
     color: var(--danger);
+  }
+  .answer-feedback.is-assisted {
+    background: var(--amber-bg);
+    color: var(--amber);
+  }
+  .is-assisted .feedback-title {
+    color: inherit;
   }
   .answer-feedback > p {
     margin-top: 8px;
