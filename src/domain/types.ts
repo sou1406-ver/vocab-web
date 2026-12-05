@@ -51,6 +51,7 @@ export interface WordProgress {
 export type SessionMode = "learn" | "review" | "practice";
 interface QuestionBase {
   senseCheck?: SenseCheck;
+  todayRecap?: true;
   wordId: string;
   prompt: string;
   answer: string;

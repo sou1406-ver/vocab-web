@@ -204,8 +204,10 @@ export function addSessionContext(next: Snapshot, before: Snapshot, words: reado
   const selected = candidates[0];
   if (!selected) return next;
   const { passage, book } = selected;
-  const extra = contextQuestions(passage, book).filter(
-    (q) => q.kind === "passage-question" || (session.mode === "learn" && q.kind === "email-cloze" && ids.has(q.wordId)),
+  const extra = contextQuestions(passage, book).filter((q) =>
+    session.mode === "learn"
+      ? ids.has(q.wordId) && (q.kind === "passage-question" || q.kind === "email-cloze")
+      : q.kind === "passage-question",
   );
   const items = new Map(studyWords(book.catalog.words).map((word) => [word.id, word]));
   const mandatory =

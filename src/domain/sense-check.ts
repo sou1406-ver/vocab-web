@@ -5,17 +5,18 @@ export function senseOutcome(session: StudySession, events: readonly AnswerEvent
   const check = questions[0]?.senseCheck;
   if (!check) return null;
   const answers = events.filter((e) => e.sessionId === session.id && e.senseCheck?.wordId === wordId);
-  return outcome(check, answers);
+  const repairQueued = questions.some((question) => question.senseCheck?.role === "repair");
+  return outcome(check, answers, session.mode === "review" && !repairQueued);
 }
 
-function outcome(check: NonNullable<AnswerEvent["senseCheck"]>, answers: readonly AnswerEvent[]) {
+function outcome(check: NonNullable<AnswerEvent["senseCheck"]>, answers: readonly AnswerEvent[], deferRepair: boolean) {
   const first = answers.filter((e) => e.senseCheck!.role !== "repair");
   if (!check.itemIds.every((id) => first.some((e) => e.wordId === id))) return "pending";
   const wrong = first.filter((e) => !e.correct);
   if (wrong.length > 1) return "unlearned";
   if (wrong.length === 1) {
     const repair = answers.find((e) => e.senseCheck!.role === "repair");
-    if (!repair) return "pending";
+    if (!repair) return deferRepair ? "unlearned" : "pending";
     if (!repair.correct) return "unlearned";
   }
   return check.requiredItemIds.length === check.itemIds.length ? "passed" : "unintroduced";
@@ -31,13 +32,14 @@ export function latestSenseOutcome(events: readonly AnswerEvent[], wordId: strin
   return outcome(
     latest.senseCheck,
     events.filter((e) => e.sessionId === latest.sessionId && e.senseCheck?.wordId === wordId),
+    latest.mode === "review",
   );
 }
 
 // Append a repair rather than inserting it: existing session indexes and event IDs never move.
 export function queueSenseRepair(session: StudySession, events: readonly AnswerEvent[]): StudySession {
   const check = session.questions[session.index].senseCheck;
-  if (!check || check.role === "repair" || session.mode === "practice") return session;
+  if (!check || check.role === "repair" || session.mode !== "learn") return session;
   const answers = events.filter(
     (e) => e.sessionId === session.id && e.senseCheck?.wordId === check.wordId && e.senseCheck.role !== "repair",
   );

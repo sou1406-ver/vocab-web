@@ -210,7 +210,8 @@ test("due words at box four keep mandatory skill questions before extra passage 
   );
   await page.goto("/");
   await page.reload();
-  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.locator(".today-start")).toHaveText("Học từ mới (10)");
+  await page.getByRole("button", { name: "Ôn trước (1)", exact: true }).click();
   const state = await readSnapshot(page),
     questions = state.session!.questions;
   expect(state.session!.mode).toBe("review");

@@ -458,7 +458,7 @@ export function answerQuestion(
     day,
     correct,
     assisted,
-    mode: session.mode,
+    mode: q.todayRecap ? "practice" : session.mode,
     questionId: id,
     questionKind: q.kind,
     contentVersion: session.contentVersion,
@@ -501,17 +501,17 @@ export function answerQuestion(
     policyVersion: 1,
   };
   const nextProgress = { ...p, correct: p.correct + Number(correct), incorrect: p.incorrect + Number(!correct) };
-  if (session.mode === "learn" && !p.tested) {
+  if (event.mode === "learn" && !p.tested) {
     nextProgress.tested = true;
     nextProgress.box = 1;
     nextProgress.dueAt = nextDue(at, 1, snapshot.settings.timezone);
-  } else if (session.mode === "review" && p.tested && p.dueAt <= at && p.reviewedDay !== day) {
+  } else if (event.mode === "review" && p.tested && p.dueAt <= at && p.reviewedDay !== day) {
     nextProgress.box = correct ? Math.min(6, p.box + 1) : 1;
     nextProgress.dueAt = nextDue(at, INTERVALS[nextProgress.box - 1], snapshot.settings.timezone);
     nextProgress.reviewedDay = day;
   }
   const progress =
-    !schedulesAnswer(event) || (session.mode === "practice" && !previous)
+    !schedulesAnswer(event) || (event.mode === "practice" && !previous)
       ? snapshot.progress
       : { ...snapshot.progress, [q.wordId]: nextProgress };
   const events = [...snapshot.events, event];
@@ -537,26 +537,22 @@ export function advanceSession(
   if (session.phase !== "feedback") return snapshot;
   const nextIndex = session.index + (session.questions[session.index].kind === "match" ? 6 : 1);
   if (nextIndex >= session.questions.length) return finishSession(snapshot, true, at);
-  const wordId = session.questions[nextIndex].wordId;
+  const nextQuestion = session.questions[nextIndex];
+  const wordId = nextQuestion.wordId;
+  const newCard = session.mode === "learn" && !isContextQuestion(nextQuestion) && !nextQuestion.todayRecap;
   const next: Snapshot = {
     ...snapshot,
     session: {
       ...session,
       index: nextIndex,
-      phase:
-        (session.mode === "learn" && !isContextQuestion(session.questions[nextIndex])) ||
-        session.questions[nextIndex].senseCheck?.role === "repair"
-          ? "learn"
-          : "question",
+      phase: newCard || nextQuestion.senseCheck?.role === "repair" ? "learn" : "question",
       feedback: null,
       peeked: false,
       revealed: [],
       hints: [],
     },
   };
-  return session.mode === "learn" && !isContextQuestion(session.questions[nextIndex])
-    ? introduce(next, wordId, at, session.questions[nextIndex].senseCheck?.wordId)
-    : next;
+  return newCard ? introduce(next, wordId, at, nextQuestion.senseCheck?.wordId) : next;
 }
 export function finishSession(snapshot: Snapshot, finished: boolean, at = Date.now()): Snapshot {
   const session = snapshot.session;

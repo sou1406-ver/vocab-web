@@ -11,7 +11,7 @@ import { quickWritingQuestions } from "../data/passages";
 import { useApp } from "../state/provider";
 import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
 import { needsLearning } from "../domain/lexicon";
-import { shuffleSeeded } from "../domain/random";
+import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
 import { learningStreak } from "../domain/streak";
 import type { Word } from "../domain/types";
 import { CultivationCard } from "../components/CultivationCard";
@@ -28,7 +28,18 @@ const vietnamHour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycl
 const labels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
 export function Today() {
-  const { data, start, startReview, startExercises, busy, ready, profileKey, clock } = useApp();
+  const {
+    data,
+    start,
+    startTodayLearn,
+    startReview,
+    startExercises,
+    busy,
+    ready,
+    profileKey,
+    clock,
+    error: storeError,
+  } = useApp();
   const router = useRouter();
   const [error, setError] = useState("");
   const startButton = useRef<HTMLButtonElement>(null);
@@ -38,7 +49,7 @@ export function Today() {
     const words = [...catalog.words, ...data.customWords];
     return { words, overview: wordOverview(words, data, clock) };
   }, [catalog, data, clock]);
-  const { due, extra } = overview.reviews;
+  const { due } = overview.reviews;
   const active = data.session && data.session.phase !== "complete" ? data.session : null;
   const introduced = introducedToday(data, clock);
   const remaining = Math.max(0, data.settings.dailyNew - introduced);
@@ -47,8 +58,15 @@ export function Today() {
       catalog.words.some((word) => word.lesson === item.id && needsLearning(word, data)),
     ) ?? catalog.lessons[0];
   const lessonWords = catalog.words.filter((word) => word.lesson === lesson?.id);
-  const nextWords = lessonWords.filter((word) => needsLearning(word, data)).slice(0, 5);
-  const done = !active && due.length === 0 && (remaining === 0 || nextWords.length === 0);
+  const { newWords: nextWords } = useMemo(
+    () => todayLearnPlan(catalog.words, due, data, clock, words),
+    [catalog, due, data, clock, words],
+  );
+  const action = todayAction(nextWords.length, due.length);
+  const hasChoice = !active && Boolean(nextWords.length && due.length);
+  const learnLabel = `Học từ mới (${nextWords.length})`;
+  const reviewLabel = `Ôn trước (${due.length})`;
+  const done = !active && (action === null || (!due.length && remaining === 0));
   useEffect(() => {
     const startOnEnter = (event: KeyboardEvent) => {
       if (
@@ -71,7 +89,10 @@ export function Today() {
     window.addEventListener("keydown", startOnEnter);
     return () => window.removeEventListener("keydown", startOnEnter);
   }, []);
-  const minutes = Math.max(1, Math.ceil(due.length / 3 + remaining * 1.1));
+  const minutes = Math.max(
+    1,
+    Math.ceil(action === "review" ? Math.min(due.length, todayReviewLimit) / 3 : nextWords.length * 1.1),
+  );
   const weak = words
     .filter((word) => (overview.stats.get(word.id)?.incorrect ?? 0) > 0)
     .sort((a, b) => overview.stats.get(b.id)!.incorrect - overview.stats.get(a.id)!.incorrect);
@@ -86,22 +107,19 @@ export function Today() {
       setError(error instanceof Error ? error.message : "Chưa mở được lượt học.");
     }
   };
-  const review = (onlyDue: boolean) =>
+  const review = () =>
     run(() => {
-      const items = shuffleSeeded(
-        [...due.slice(0, 20), ...(onlyDue ? [] : extra.slice(0, 3))],
-        `review:${Date.now()}`,
-      ).flatMap(({ wordId, skill }) => {
+      const items = due.slice(0, todayReviewLimit).flatMap(({ wordId, skill }) => {
         const word = overview.byItemId.get(wordId);
         return word ? [{ word, skill }] : [];
       });
-      return startReview(items, "Ôn từ đến hạn");
+      return startReview(items, "Ôn từ đến hạn", true);
     });
+  const learn = () => void run(startTodayLearn);
   const begin = () => {
     if (active) return router.push("/study");
-    if (due.length) return void review(false);
-    if (lesson && nextWords.length)
-      return void run(() => start(nextWords, "learn", `Bài ${lesson.id} · ${lesson.title}`));
+    if (action === "review") return void review();
+    if (action === "learn") learn();
   };
   const practiceWord = (word: Word) => void run(() => start([word], "practice", `Luyện từ · ${word.text}`));
   const learned = catalog.words.filter((word) => overview.stats.get(word.id)?.learned);
@@ -235,7 +253,7 @@ export function Today() {
           </p>
           <h2 id="hero-title">{headline}</h2>
           <p className="today-workload">
-            <span>{remaining} từ mới</span>
+            <span>{remaining ? `${remaining} từ mới trong mục tiêu` : "Đã đạt mục tiêu từ mới"}</span>
             {due.length > 0 && (
               <>
                 <span aria-hidden="true">·</span>
@@ -260,9 +278,16 @@ export function Today() {
           </div>
           <div className="today-session-actions">
             {done ? (
-              <a className="button primary today-start" href="#today-practice">
-                Luyện thêm một lượt <ArrowRight size={16} aria-hidden="true" />
-              </a>
+              <>
+                <a className="button primary today-start" href="#today-practice">
+                  Luyện thêm một lượt <ArrowRight size={16} aria-hidden="true" />
+                </a>
+                {nextWords.length > 0 && (
+                  <button type="button" className="text-link" disabled={!ready || busy} onClick={learn}>
+                    {learnLabel}
+                  </button>
+                )}
+              </>
             ) : (
               <>
                 <Button
@@ -273,19 +298,20 @@ export function Today() {
                   disabled={!ready || busy}
                   onClick={begin}
                 >
-                  {active ? "Tiếp tục học" : "Bắt đầu"} <ArrowRight data-icon="inline-end" aria-hidden="true" />
+                  {active ? "Tiếp tục học" : action === "review" ? reviewLabel : hasChoice ? learnLabel : "Bắt đầu"}{" "}
+                  <ArrowRight data-icon="inline-end" aria-hidden="true" />
                 </Button>
                 <span className="today-enter-hint">
                   <KbdHint>Enter</KbdHint>
                 </span>
-                {due.length > 0 && (
+                {hasChoice && (
                   <button
                     className="text-link"
                     type="button"
-                    disabled={Boolean(active) || busy}
-                    onClick={() => void review(true)}
+                    disabled={!ready || busy}
+                    onClick={action === "review" ? learn : () => void review()}
                   >
-                    Chỉ ôn
+                    {action === "review" ? learnLabel : reviewLabel}
                   </button>
                 )}
               </>
@@ -300,9 +326,9 @@ export function Today() {
             )}
             Một lượt ngắn · Lưu sau mỗi câu
           </p>
-          {error && (
+          {(error || storeError) && (
             <p role="alert" className="inline-error">
-              {error}
+              {error || storeError}
             </p>
           )}
         </div>

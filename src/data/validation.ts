@@ -335,6 +335,11 @@ export function validateSnapshot(value: unknown): Snapshot {
       )
         fail();
       if (![q.wordId, q.prompt].every(string) || !questionKinds.includes(q.kind as string)) fail();
+      if (
+        q.todayRecap !== undefined &&
+        (q.todayRecap !== true || session.mode !== "learn" || q.kind !== "recall" || q.senseCheck !== undefined)
+      )
+        fail();
       if (isContextKind(q.kind) ? !validContextQuestion(q) : q.context !== undefined) fail();
       if (q.kind === "build") {
         if (

@@ -153,10 +153,16 @@ export function answerContext(
         ? context.targets.map((item) => item.wordId)
         : [question.wordId]
       : [];
+  const batch =
+    session.mode === "learn"
+      ? new Set(
+          session.questions.flatMap((item) => (!isContextQuestion(item) && !item.todayRecap ? [item.wordId] : [])),
+        )
+      : null;
   const evidence: ContextEvidence = {
     passageId: context.passageId,
     version: context.version,
-    targetIds,
+    targetIds: batch ? targetIds.filter((id) => batch.has(id)) : targetIds,
     type: writing
       ? "self-written"
       : question.kind === "email-cloze" || (question.kind === "collocation" && question.options.length === 0)

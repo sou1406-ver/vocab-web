@@ -13,10 +13,12 @@ import {
   beginSkillReview,
   finishSession,
 } from "../domain/learning";
-import type { Skill } from "../domain/skills";
+import { planReviews, replaySkills, type Skill } from "../domain/skills";
+import { mergeReviewGroups, studyWords } from "../domain/lexicon";
 import { acknowledgeCultivation, crossedCultivation } from "../domain/study-progress";
 import type { StudyHintOffer } from "../domain/study-hints";
 import type { SessionMode, Snapshot, StudySession, Word, Question } from "../domain/types";
+import { limitTodayReview, todayLearnPlan, withTodayRecap } from "../domain/today-session";
 
 export interface AppState {
   breakthrough: number | null;
@@ -31,8 +33,9 @@ export interface AppState {
   switchProfile: (profile: string) => Promise<void>;
   change: (reduce: (data: Snapshot) => Snapshot) => Promise<boolean>;
   start: (words: Word[], mode: SessionMode, title: string, returnTo?: string) => Promise<boolean>;
+  startTodayLearn: () => Promise<boolean>;
   /** Review session with one question per word in its planned skill (recognition or recall). */
-  startReview: (items: { word: Word; skill: Skill }[], title: string) => Promise<boolean>;
+  startReview: (items: { word: Word; skill: Skill }[], title: string, fromToday?: boolean) => Promise<boolean>;
   startExercises: (
     questions: Question[] | ((sessionId: string, snapshot: Snapshot) => Question[]),
     title: string,
@@ -124,9 +127,38 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
         );
         return returnTo && next.session ? { ...next, session: { ...next.session, returnTo } } : next;
       }),
-    startReview: (items, title) =>
-      get().change((data) =>
-        addSessionContext(
+    startTodayLearn: () =>
+      get().change((data) => {
+        const at = Date.now();
+        const { catalog } = activeBook(data.settings);
+        const words = [...catalog.words, ...data.customWords];
+        const items = studyWords(words);
+        const timezone = data.settings.timezone;
+        const { due, extra } = planReviews(
+          data.progress,
+          replaySkills(data.events, timezone),
+          items.map(({ id }) => id),
+          at,
+          timezone,
+        );
+        const { newWords, recap } = todayLearnPlan(
+          catalog.words,
+          mergeReviewGroups(due, extra, items).due,
+          data,
+          at,
+          words,
+        );
+        const first = catalog.lessons.find(({ id }) => id === newWords[0]?.lesson);
+        const title =
+          first && newWords.every((word) => word.lesson === first.id)
+            ? `Bài ${first.id} · ${first.title}`
+            : "Học từ mới";
+        const next = beginSession(data, catalog, newWords, "learn", title, crypto.randomUUID(), at);
+        return withTodayRecap(addSessionContext(next, data, newWords), newWords, recap);
+      }),
+    startReview: (items, title, fromToday) =>
+      get().change((data) => {
+        const next = addSessionContext(
           beginSkillReview(
             data,
             sessionCatalog(
@@ -139,8 +171,9 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
           ),
           data,
           items.map((item) => item.word),
-        ),
-      ),
+        );
+        return fromToday ? limitTodayReview(next) : next;
+      }),
     startExercises: (questions, title, returnTo) =>
       get().change((data) => {
         const id = crypto.randomUUID();

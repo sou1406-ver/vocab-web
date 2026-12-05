@@ -141,6 +141,41 @@ describe("context pilot publication and learning contracts", () => {
     expect(addSessionContext(next, before, words)).toBe(next);
     expect(validateSnapshot(JSON.parse(JSON.stringify(next)))).toEqual(next);
   });
+  it("does not add a passage question whose assigned word is outside the learn batch", () => {
+    const { passage, edit } = approved(1);
+    applyContentEdits([edit]);
+    const outside = new Set(
+      contextQuestions(passage, book)
+        .filter((q) => q.kind === "passage-question")
+        .map((q) => q.wordId),
+    );
+    const words = book.catalog.words.filter((word) => word.lesson === 1 && !outside.has(word.id));
+    const before = emptySnapshot();
+    const next = beginSession(before, book.catalog, words, "learn", "Bài 1", "context-scope", at);
+    const result = addSessionContext(next, before, words);
+    expect(result.session!.questions.every((question) => !outside.has(question.wordId))).toBe(true);
+  });
+  it("limits saved passage evidence to the actual learn batch", () => {
+    const { edit } = approved(1);
+    applyContentEdits([edit]);
+    const before = emptySnapshot();
+    const words = book.catalog.words.filter((word) => word.id === "abide-by-1");
+    const next = addSessionContext(
+      beginSession(before, book.catalog, words, "learn", "Bài 1", "limited-context", at),
+      before,
+      words,
+    );
+    const index = next.session!.questions.findIndex((q) => q.kind === "passage-question");
+    expect(index).toBeGreaterThan(0);
+    const session = {
+      ...next.session!,
+      index,
+      phase: "question" as const,
+      contextPrelude: { ...next.session!.contextPrelude!, read: true },
+    };
+    const after = answerQuestion({ ...next, session }, session.id, index, session.questions[index].answer, false, at);
+    expect(after.events[0].contextEvidence?.targetIds).toEqual(["abide-by-1"]);
+  });
   it("runs read → cards → one typed question per existing item → email cloze and survives reload", () => {
     applyContentEdits([approved(1).edit]);
     const before = emptySnapshot(),

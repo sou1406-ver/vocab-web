@@ -202,7 +202,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Thêm một bước tiến" })).toBeVisible();
   await expect(page.getByText("Không có từ cần ôn", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Chỉ ôn", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Ôn trước/ })).toHaveCount(0);
   await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
   await expect(page.getByText("Bắt đầu chuỗi hôm nay", { exact: true })).toBeVisible();
@@ -296,7 +296,13 @@ test("Only review and quick practice start directly using the existing study mod
   await page.goto("/");
   await expect(page.getByText("12 cần ôn", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "Cần ôn hôm nay" })).toHaveCount(0);
-  await page.getByRole("button", { name: "Chỉ ôn", exact: true }).click();
+  await expect(page.locator(".today-start")).toHaveText("Ôn trước (12)");
+  await page.getByRole("button", { name: "Học từ mới (10)", exact: true }).click();
+  await expect(page).toHaveURL(/\/study$/);
+  expect((await readSnapshot(page)).session?.mode).toBe("learn");
+  await seed(page, baseline);
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ôn trước (12)", exact: true }).click();
   await expect(page).toHaveURL(/\/study$/);
   const review = (await readSnapshot(page)).session!;
   expect(review.mode).toBe("review");

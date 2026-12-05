@@ -348,4 +348,9 @@ Nghĩa học gồm taught rồi đến các primary reviewed còn lại, bỏ tr
 - write-sentence chỉ kiểm tra có từ đích/dạng từ trong câu tối thiểu bốn từ; không tự kết luận đúng ngữ nghĩa/ngữ pháp. Hiện hai mẫu rồi nhận tự đánh giá again/okay/confident; lưu nguyên câu (tối đa 1000 ký tự) trong evidence. Event này không được tính vào điểm đúng/sai hoặc tổng câu chấm; tự đánh giá không đổi lịch ôn. Tiến độ hiển thị mười câu đã viết gần nhất để xem lại.
 - Snapshot/backup cũ, dữ liệu mới, ID chống trùng, thiếu/sai metadata và replay hai lần được kiểm tra bằng test. Quyền reviewer Admin không được nới hoặc thêm đường tắt phục vụ kiểm thử.
 
+### Ôn xen trên Hôm nay
+
+- `Question.todayRecap?: true` chỉ áp dụng cho câu gõ trong lượt `learn` mở từ Hôm nay. Khi tải lại, câu ôn xen bỏ qua thẻ giới thiệu. Câu này ghi một event `practice` và dùng chung cách chấm câu gõ. Bộ đếm đúng/sai cập nhật như lượt luyện, lịch ôn giữ nguyên. Snapshot cũ thiếu field tiếp tục đọc được.
+- Passage trong lượt học chỉ thêm câu có `wordId` thuộc danh sách learning item của lượt. Lượt ôn từ Hôm nay có tối đa 15 câu sau khi gắn ngữ cảnh và giữ trọn nhóm nghĩa. Từ đã học sai nghĩa trong lượt ôn gặp lại theo lịch ôn. Sense repair ngay trong lượt chỉ áp dụng cho mục từ mới.
+
 Kiểm chứng pilot: `npm test` pass 364 test, 19 test emulator không chạy vì chưa bật emulator; `npm run typecheck`, lint, Prettier và production build webpack pass. 62 E2E liên quan học/ôn/nhập/đồng bộ tab/ngữ cảnh pass trên Chromium desktop và mobile. Sau khi soát ảnh và sửa bố cục đáp án, 10 E2E ngữ cảnh chạy lại pass, có axe và kiểm tra nội dung lựa chọn nằm trong nút. Ảnh trước ở `outputs/redesign/before-part-5` (checkout `5d4d08d`); ảnh sau ở `outputs/redesign/part-5`, đủ sáng/tối và 1440/390px. Không ghi Firestore thật hoặc tự duyệt hai bản nháp; phần ghi Admin cần phiên reviewer để kiểm chứng thực tế.
