@@ -18,10 +18,12 @@ import {
   type LessonStage,
 } from "../domain/lesson-pilot";
 import { scoreLessonAnswers } from "../../scripts/lib/lesson-content.mjs";
+import { familyForms } from "../../scripts/lib/word-forms.mjs";
 import { shuffleSeeded } from "../domain/random";
+import { singleWordMatch } from "../domain/word-match";
 import { speakLessonSequence } from "../lib/speech";
 import { useEnglishVoices } from "../lib/use-english-voices";
-import { Chip, ExampleText, Speak, SegmentedProgress } from "../shared/ui";
+import { Chip, ExampleText, Icon, ProgressBar, Speak } from "../shared/ui";
 import { useApp } from "../state/provider";
 import Lessons from "./Lessons";
 import "./lesson-pilot.css";
@@ -100,6 +102,7 @@ function Pilot({
   const key = `vocab:lesson-pilot:v1:${profile}:${book.id}:${pilot.lesson}`;
   const [progress, setProgress] = useState(() => readProgress(key));
   const [hideMeaning, setHideMeaning] = useState(false);
+  const [translations, setTranslations] = useState<ReadonlySet<string>>(() => new Set());
   const quickTitle = `Words to Learn · Bài ${pilot.lesson}`;
   const recent =
     data.session?.returnTo === returnTo ? data.history.find((summary) => summary.id === data.session?.id) : undefined;
@@ -122,7 +125,9 @@ function Pilot({
   const next = reviewed[reviewed.indexOf(stage) + 1];
   const catalogLesson = book.catalog.lessons.find(({ id }) => pilot.lesson === id);
   const missing = reviewed.length !== lessonStages.length;
-  const completeCount = reviewed.filter((section) => results[section]).length;
+  const wordCount = bookWords.length;
+  const learnedCount = bookWords.filter((word) => data.progress[firstLearnSense(word).id]?.tested).length;
+  const currentStage = lessonStages.indexOf(done ? (reviewed.at(-1) ?? stage) : stage) + 1;
   const storeResult = (section: LessonStage, result: Result) => {
     const updated = { ...results, [section]: result };
     setProgress(updated);
@@ -164,12 +169,10 @@ function Pilot({
       <header className="pilot-header">
         <span className="muted">Bài {String(pilot.lesson).padStart(2, "0")}</span>
         <h1 lang="en">{catalogLesson?.title}</h1>
-        <SegmentedProgress
-          segments={[
-            { label: "Xong", count: completeCount, tone: "success" },
-            { label: "Mới", count: reviewed.length - completeCount, tone: "accent" },
-          ]}
-        />
+        <ProgressBar value={wordCount ? (learnedCount / wordCount) * 100 : 0} label="Tiến độ từ vựng" />
+        <p className="pilot-progress-copy muted">
+          {learnedCount}/{wordCount} từ đã học · Chặng {currentStage}/{lessonStages.length}
+        </p>
       </header>
       <nav aria-label="Các chặng bài học" className="pilot-navigation">
         {lessonStages.map((section) => (
@@ -182,7 +185,10 @@ function Pilot({
           >
             <span lang="en">{lessonLabels[section]}</span>
             {results[section] && reviewed.includes(section) ? (
-              <Chip tone="success">Xong</Chip>
+              <span className="pilot-stage-complete">
+                <Icon name="check" size={16} />
+                <span className="sr-only">Xong</span>
+              </span>
             ) : !reviewed.includes(section) ? (
               <Chip>Bài hiện tại</Chip>
             ) : null}
@@ -224,24 +230,36 @@ function Pilot({
         </section>
       ) : stage === "words" ? (
         <section className="pilot-panel" aria-label={lessonLabels.words}>
-          <div className="pilot-section-title">
-            <h2 lang="en">{lessonLabels.words}</h2>
-            <button
-              type="button"
-              className="button secondary"
-              aria-pressed={hideMeaning}
-              onClick={() => setHideMeaning(!hideMeaning)}
-            >
-              Che nghĩa
-            </button>
+          <div className="pilot-words-toolbar">
+            <div>
+              <h2 lang="en">{lessonLabels.words}</h2>
+              <p className="muted">
+                {wordCount} từ · {learnedCount}/{wordCount} đã luyện
+              </p>
+            </div>
+            <div className="pilot-actions">
+              <button className="button primary" type="button" disabled={busy} onClick={() => void quickLearn()}>
+                Luyện {wordCount} từ
+              </button>
+              <button
+                type="button"
+                className="button secondary"
+                aria-pressed={hideMeaning}
+                onClick={() => setHideMeaning(!hideMeaning)}
+              >
+                Che nghĩa
+              </button>
+            </div>
           </div>
           <ul className="pilot-word-list">
             {pilot.words.items.map((item) => {
               const word = byId.get(item.wordId);
               if (!word) return null;
+              const showTranslations = translations.has(item.wordId);
+              const targetForms = [...familyForms({ text: word.text, pos: item.pos, family: [] })] as string[];
               return (
                 <li key={item.wordId}>
-                  <div className="pilot-section-title">
+                  <div className="pilot-word-heading">
                     <h3 lang="en">{word.text}</h3>
                     <Chip>{item.pos}</Chip>
                     <span className="muted" lang="en">
@@ -250,23 +268,45 @@ function Pilot({
                     <Speak text={word.text} />
                   </div>
                   {!hideMeaning && (
-                    <p>
-                      <strong lang="en">{item.definitionEn}</strong> <small className="muted">({item.glossVi})</small>
+                    <p className="pilot-word-definition">
+                      <span lang="en">{item.definitionEn}</span> <small className="muted">({item.glossVi})</small>
                     </p>
                   )}
-                  <ol type="a">
-                    {item.examples.map(({ en, vi }) => (
+                  <ol type="a" id={`pilot-examples-${item.wordId}`}>
+                    {item.examples.map(({ en, vi }, index) => (
                       <li key={en}>
-                        <p lang="en">
-                          <ExampleText text={en} target={word.text} />
-                        </p>
-                        <details>
-                          <summary>Bản dịch</summary>
-                          <p>{vi}</p>
-                        </details>
+                        <span className="pilot-example-label muted" aria-hidden="true">
+                          {String.fromCharCode(97 + index)}.
+                        </span>
+                        <div>
+                          <p lang="en">
+                            <ExampleText
+                              text={en}
+                              target={targetForms.find((form) => singleWordMatch(en, form)) ?? word.text}
+                            />
+                          </p>
+                          {showTranslations && <p className="muted">{vi}</p>}
+                        </div>
                       </li>
                     ))}
                   </ol>
+                  <button
+                    className="pilot-translate text-link"
+                    type="button"
+                    aria-label={`Dịch ví dụ của ${word.text}`}
+                    aria-controls={`pilot-examples-${item.wordId}`}
+                    aria-pressed={showTranslations}
+                    onClick={() =>
+                      setTranslations((current) => {
+                        const next = new Set(current);
+                        if (next.has(item.wordId)) next.delete(item.wordId);
+                        else next.add(item.wordId);
+                        return next;
+                      })
+                    }
+                  >
+                    Dịch
+                  </button>
                 </li>
               );
             })}
@@ -336,6 +376,7 @@ function LessonStagePanel({
   const [answers, setAnswers] = useState<string[]>([]);
   const [result, setResult] = useState<Result>();
   const [picked, setPicked] = useState("");
+  const [focusedBlank, setFocusedBlank] = useState<number>();
   const bank = shuffleSeeded(pilot.context.wordBank, id);
   const place = (index: number, value: string) =>
     setAnswers((current) => {
@@ -350,8 +391,21 @@ function LessonStagePanel({
   const choices = (list: LessonQuestion[], offset: number, audioOnly = false) =>
     list.map((question, index) => {
       const position = offset + index;
+      const connectsToBlank = stage === "reading" && offset === 0;
       return (
-        <fieldset className="pilot-question" key={position} disabled={Boolean(result) || busy}>
+        <fieldset
+          className="pilot-question"
+          key={position}
+          disabled={Boolean(result) || busy}
+          onFocusCapture={connectsToBlank ? () => setFocusedBlank(position) : undefined}
+          onBlurCapture={
+            connectsToBlank
+              ? (event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setFocusedBlank(undefined);
+                }
+              : undefined
+          }
+        >
           <legend lang="en">
             {position + 1}. {question.prompt}
           </legend>
@@ -385,55 +439,58 @@ function LessonStagePanel({
       {stage === "context" && (
         <>
           <h3 lang="en">{pilot.context.title}</h3>
-          {!result && (
-            <div className="pilot-bank" aria-label="Word bank">
-              {bank.map(({ form }) => (
-                <button
-                  className="button secondary"
-                  type="button"
-                  key={form}
-                  lang="en"
-                  draggable
-                  onDragStart={(event) => event.dataTransfer.setData("text/plain", form)}
-                  aria-pressed={picked === form}
-                  onClick={() => setPicked(picked === form ? "" : form)}
-                >
-                  {form}
-                </button>
-              ))}
-            </div>
-          )}
-          <p className="pilot-passage" lang="en">
-            {pilot.context.passage.split(/(\{\{\d+\}\})/g).map((text, index) => {
-              const marker = text.match(/^\{\{(\d+)\}\}$/);
-              if (!marker) return text;
-              const position = Number(marker[1]) - 1;
-              return result ? (
-                <mark className="ui-example-target" key={index}>
-                  {questions[position].answer}
-                </mark>
-              ) : (
-                <button
-                  className="button secondary pilot-blank"
-                  type="button"
-                  key={index}
-                  aria-label={`Chỗ trống ${position + 1}${answers[position] ? `, ${answers[position]}` : ""}`}
-                  onDragOver={(event) => event.preventDefault()}
-                  onDrop={(event) => {
-                    event.preventDefault();
-                    const form = event.dataTransfer.getData("text/plain");
-                    if (bank.some((item) => item.form === form)) place(position, form);
-                  }}
-                  onClick={() => {
-                    if (picked || answers[position]) place(position, picked);
-                    setPicked("");
-                  }}
-                >
-                  {answers[position] || marker[1]}
-                </button>
-              );
-            })}
-          </p>
+          <div className="pilot-context-body">
+            {!result && (
+              <div className="pilot-bank" aria-label="Word bank">
+                {bank.map(({ form }) => (
+                  <button
+                    className="button secondary"
+                    type="button"
+                    key={form}
+                    lang="en"
+                    draggable
+                    onDragStart={(event) => event.dataTransfer.setData("text/plain", form)}
+                    aria-pressed={picked === form}
+                    onClick={() => setPicked(picked === form ? "" : form)}
+                  >
+                    {form}
+                  </button>
+                ))}
+              </div>
+            )}
+            <p className="pilot-passage" lang="en">
+              {pilot.context.passage.split(/(\{\{\d+\}\})/g).map((text, index) => {
+                const marker = text.match(/^\{\{(\d+)\}\}$/);
+                if (!marker) return text;
+                const position = Number(marker[1]) - 1;
+                return result ? (
+                  <mark className="ui-example-target" key={index}>
+                    {questions[position].answer}
+                  </mark>
+                ) : (
+                  <button
+                    className="pilot-blank"
+                    type="button"
+                    key={index}
+                    data-filled={Boolean(answers[position]) || undefined}
+                    aria-label={`Chỗ trống ${position + 1}${answers[position] ? `, ${answers[position]}` : ""}`}
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={(event) => {
+                      event.preventDefault();
+                      const form = event.dataTransfer.getData("text/plain");
+                      if (bank.some((item) => item.form === form)) place(position, form);
+                    }}
+                    onClick={() => {
+                      if (picked || answers[position]) place(position, picked);
+                      setPicked("");
+                    }}
+                  >
+                    {answers[position] || <sup aria-hidden="true">{marker[1]}</sup>}
+                  </button>
+                );
+              })}
+            </p>
+          </div>
           {result && (
             <details>
               <summary>Dịch đoạn</summary>
@@ -504,17 +561,32 @@ function LessonStagePanel({
       {stage === "reading" && (
         <>
           <h3 lang="en">Part 6 · Text Completion</h3>
-          <p className="pilot-document" lang="en">
-            {pilot.reading.part6.passage.replace(/\{\{(\d+)\}\}/g, (_, position: string) =>
-              result ? pilot.reading.part6.blanks[Number(position) - 1].answer : `[${position}]`,
-            )}
-          </p>
-          {choices(pilot.reading.part6.blanks, 0)}
+          <div className="pilot-reading">
+            <div className="pilot-reading-document" role="region" aria-label="Tài liệu Part 6" tabIndex={0}>
+              <p className="pilot-document" lang="en">
+                {pilot.reading.part6.passage.split(/(\{\{\d+\}\})/g).map((text, index) => {
+                  const marker = text.match(/^\{\{(\d+)\}\}$/);
+                  if (!marker) return text;
+                  const position = Number(marker[1]) - 1;
+                  return (
+                    <span
+                      className="pilot-reading-blank"
+                      data-current={!result && focusedBlank === position ? true : undefined}
+                      key={index}
+                    >
+                      {result ? pilot.reading.part6.blanks[position].answer : `[${marker[1]}]`}
+                    </span>
+                  );
+                })}
+              </p>
+            </div>
+            <div>{choices(pilot.reading.part6.blanks, 0)}</div>
+          </div>
           <h3 lang="en">Part 7 · Reading Comprehension</h3>
           <div className="pilot-reading">
-            <div className="pilot-document" lang="en">
+            <div className="pilot-reading-document" lang="en" role="region" aria-label="Tài liệu Part 7" tabIndex={0}>
               <h4>{pilot.reading.part7.title}</h4>
-              <p>{pilot.reading.part7.document}</p>
+              <p className="pilot-document">{pilot.reading.part7.document}</p>
             </div>
             <div>{choices(pilot.reading.part7.questions, 3)}</div>
           </div>

@@ -17,6 +17,7 @@ test("bundled draft keeps the existing lesson visible", async ({ page }) => {
 
 test("completes the five reviewed lesson stages with durable scores and targeted evidence", async ({ page }, info) => {
   test.setTimeout(240_000);
+  page.setDefaultTimeout(12_000);
   await page.addInitScript(
     ({ pilot, stages }) => {
       for (const section of stages) pilot[section].status = "reviewed";
@@ -55,6 +56,27 @@ test("completes the five reviewed lesson stages with durable scores and targeted
     await setTheme(page, theme);
     for (const stage of lessonStages) {
       await chooseStage(stage);
+      if (stage === "context") {
+        const blank = page.getByRole("button", { name: "Chỗ trống 1", exact: true });
+        expect(
+          await blank.evaluate(
+            (el) =>
+              el.getBoundingClientRect().height < Number.parseFloat(getComputedStyle(el.parentElement!).lineHeight),
+          ),
+        ).toBe(true);
+        await expect(page.locator(".pilot-bank")).toHaveCSS("position", "sticky");
+        expect(
+          await page.locator(".pilot-passage").evaluate((passage) => {
+            const panel = passage.closest(".pilot-panel")!.getBoundingClientRect();
+            return passage.getBoundingClientRect().right <= panel.right;
+          }),
+        ).toBe(true);
+      }
+      if (stage === "reading") {
+        await page.locator(".pilot-question").first().getByRole("radio").first().focus();
+        await expect(page.locator(".pilot-reading-blank[data-current]")).toHaveText("[1]");
+      }
+      await page.evaluate(() => window.scrollTo(0, 0));
       expect((await scanAccessibility(page)).violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: info.outputPath(`${stage}-${theme}.png`), animations: "disabled" });
@@ -66,9 +88,19 @@ test("completes the five reviewed lesson stages with durable scores and targeted
     }
   }
   await chooseStage("words");
+  await expect(page.getByText("0/12 từ đã học · Chặng 1/5", { exact: true })).toBeVisible();
+  await expect(page.locator(".pilot-word-list mark").filter({ hasText: /^cancellations$/ })).toHaveCount(1);
+  const firstEntry = page.locator(".pilot-word-list > li").first();
+  const translate = firstEntry.getByRole("button", { name: "Dịch ví dụ của abide by" });
+  await expect(firstEntry.locator(".pilot-example-label")).toHaveText(["a.", "b."]);
+  await translate.click();
+  for (const { vi } of pilot.words.items[0].examples) await expect(firstEntry.getByText(vi)).toBeVisible();
+  await translate.click();
+  for (const { vi } of pilot.words.items[0].examples) await expect(firstEntry.getByText(vi)).toHaveCount(0);
   await page.getByRole("button", { name: "Che nghĩa" }).click();
   await expect(page.getByText(pilot.words.items[0].definitionEn, { exact: true })).toHaveCount(0);
-  await page.getByRole("button", { name: "Luyện từ trong bài" }).click();
+  await expect(page.getByRole("button", { name: "Luyện từ trong bài" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Luyện 12 từ", exact: true }).click();
   await expect(page).toHaveURL(/\/study/);
   await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
   const initial = (await readSnapshot(page)).session!;
@@ -150,6 +182,7 @@ test("completes the five reviewed lesson stages with durable scores and targeted
   expect(result.events.every(({ correct, mode }) => correct && mode === "learn")).toBe(true);
   await page.getByRole("link", { name: "Quay lại bài học" }).click();
   await expect(page).toHaveURL(new RegExp(path));
+  await expect(nav.getByRole("button", { name: /Words to Learn.*Xong/ })).toBeVisible();
   for (const stage of lessonStages.slice(1)) {
     await chooseStage(stage);
     const questions = lessonQuestionGroups(pilot, stage);
