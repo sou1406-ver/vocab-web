@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Bookmark, SlidersHorizontal } from "lucide-react";
 import { Drawer } from "vaul";
 import { activeBook, bookOfWord, findWords, normalize, wordsById } from "../data/catalog";
+import { bookLookupKey, findBookEntries, matchesBookForm, type BookLookupEntry } from "../data/book-lookup";
 import { learningItems, needsLearning } from "../domain/lexicon";
 import { setWordSaved } from "../domain/personal";
 import { skillLabels } from "../domain/skills";
@@ -61,6 +62,7 @@ export default function Library() {
   const from = article ? `/knowledge/${article.slug}` : undefined;
   const [draft, setDraft] = useState(query);
   const [filterOpen, setFilterOpen] = useState(false);
+  const [bookEntries, setBookEntries] = useState<BookLookupEntry[]>();
   const input = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -71,6 +73,28 @@ export default function Library() {
     return { words, overview: wordOverview(words, data, clock) };
   }, [book, data, clock]);
   const saved = useMemo(() => new Set(data.savedWords ?? []), [data.savedWords]);
+  const wantsBookEntries = book.id === "toeic-600" && Boolean(query.trim() || wordId);
+  useEffect(() => {
+    if (!wantsBookEntries || bookEntries) return;
+    const request = new AbortController();
+    void fetch("/book-lookup/toeic-600.json", { signal: request.signal })
+      .then((response) =>
+        response.ok ? response.json() : Promise.reject(new Error("Không tải được danh sách từ trong sách.")),
+      )
+      .then((entries: BookLookupEntry[]) => setBookEntries(entries))
+      .catch(() => {
+        /* The learning catalog remains usable if the optional index is unavailable. */
+      });
+    return () => request.abort();
+  }, [wantsBookEntries, bookEntries]);
+  const bookIndex = useMemo(() => new Map((bookEntries ?? []).map((entry) => [entry.text, entry])), [bookEntries]);
+  const supplementary = useMemo(
+    () =>
+      book.id === "toeic-600" && filter === "all" && !topic && !lesson && bookEntries
+        ? findBookEntries(bookEntries, query, new Set(words.map(({ text }) => text)))
+        : [],
+    [book, filter, topic, lesson, bookEntries, query, words],
+  );
   const lessonById = new Map(book.catalog.lessons.map((item) => [item.id, item]));
   const search = (value: string, immediate = false) => {
     setDraft(value);
@@ -130,7 +154,10 @@ export default function Library() {
         .filter((item) => (!topic || item.topicId === topic) && (!lesson || String(item.id) === lesson))
         .map(({ id }) => id),
     );
-    const matches = findWords(query, words).filter((word) => {
+    const matchedIds = new Set(findWords(query, words).map(({ id }) => id));
+    const matches = words.filter((word) => {
+      const entry = book.id === "toeic-600" && word.lesson > 0 ? bookIndex.get(bookLookupKey(word.text)) : undefined;
+      if (!matchedIds.has(word.id) && !(entry && matchesBookForm(entry, query))) return false;
       if ((topic || lesson) && !matchingLessons.has(word.lesson)) return false;
       const info = overview.stats.get(word.id)!;
       switch (filter) {
@@ -159,7 +186,7 @@ export default function Library() {
     if (sort === "errors")
       matches.sort((a, b) => overview.stats.get(b.id)!.incorrect - overview.stats.get(a.id)!.incorrect);
     return matches;
-  }, [book, words, overview, saved, query, filter, sort, topic, lesson]);
+  }, [book, words, overview, saved, query, filter, sort, topic, lesson, bookIndex]);
 
   const pages = useMemo(() => {
     const batches: Word[][] = [];
@@ -204,6 +231,8 @@ export default function Library() {
   const filterCount = [filter !== "all", topic, lesson, sort !== "lesson"].filter(Boolean).length;
   const hasFilters = Boolean(query || filterCount);
   const lookup = words.find((word) => word.id === wordId) ?? (bookOfWord(wordId) ? wordsById.get(wordId) : undefined);
+  const bookEntry =
+    lookup && bookOfWord(lookup.id)?.id === "toeic-600" ? bookIndex.get(bookLookupKey(lookup.text)) : undefined;
   const word = lookup && (learningItems(lookup)[0] ?? lookup);
   const reviewAt = lookup && overview.nextReview(lookup);
   const learn = async (batch: Word[]) => {
@@ -389,7 +418,9 @@ export default function Library() {
         </div>
       </div>
       <div className="library-result-count muted" role="status" ref={listStart} tabIndex={-1}>
-        {hasFilters || pages.length > 1 ? `${found.length} kết quả` : ""}
+        {(!supplementary.length || found.length > 0) && (hasFilters || pages.length > 1)
+          ? `${found.length} kết quả`
+          : ""}
       </div>
       {found.length ? (
         <div className="library-results">
@@ -510,19 +541,45 @@ export default function Library() {
           )}
         </div>
       ) : (
-        <div className="library-empty">
-          <Empty title="Không có từ khớp">
-            <button
-              className="button secondary"
-              onClick={() => {
-                setDraft("");
-                update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
-              }}
-            >
-              Xoá bộ lọc
-            </button>
-          </Empty>
-        </div>
+        !supplementary.length && (
+          <div className="library-empty">
+            <Empty title="Không có từ khớp">
+              <button
+                className="button secondary"
+                onClick={() => {
+                  setDraft("");
+                  update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
+                }}
+              >
+                Xoá bộ lọc
+              </button>
+            </Empty>
+          </div>
+        )
+      )}
+      {!!supplementary.length && (
+        <section className="library-book-lookup" aria-labelledby="library-book-lookup-title">
+          <h2 id="library-book-lookup-title">Từ gặp trong sách</h2>
+          <ul>
+            {supplementary.map((entry) => (
+              <li key={entry.text}>
+                <div>
+                  <p>
+                    <strong lang="en">{entry.text}</strong>
+                    {entry.pos.length > 0 && <span className="muted"> · {entry.pos.join(", ")}</span>}
+                  </p>
+                  {entry.forms.length > 0 && (
+                    <p className="muted">
+                      Dạng từ <span lang="en">{entry.forms.join(", ")}</span>
+                    </p>
+                  )}
+                  {!entry.lessons.length && entry.note && <p className="muted">{entry.note}</p>}
+                </div>
+                <span className="muted">{entry.count.toLocaleString("vi-VN")} lần trong sách</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
       <WordDialog
         word={word ?? null}
@@ -535,6 +592,19 @@ export default function Library() {
           focusFallback: fallbackFocus,
           history: word && (
             <section className="library-word-history" aria-label="Lịch sử học">
+              {bookEntry && (
+                <div className="library-book-stat">
+                  <h3>Trong sách TOEIC</h3>
+                  <p className="muted">
+                    {bookEntry.count.toLocaleString("vi-VN")} lần xuất hiện · {bookEntry.lessons.length} bài
+                  </p>
+                  {bookEntry.forms.length > 0 && (
+                    <p>
+                      Dạng từ <span lang="en">{bookEntry.forms.join(", ")}</span>
+                    </p>
+                  )}
+                </div>
+              )}
               <h3>Lịch sử học</h3>
               {lookup && overview.stats.get(lookup.id)?.learned && needsLearning(lookup, data) && (
                 <p className="muted">Còn nghĩa chưa học</p>

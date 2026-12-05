@@ -177,6 +177,43 @@
     gap: 12px;
   }
 
+  .library-book-lookup {
+    margin-block: 16px 24px;
+  }
+
+  .library-book-lookup h2,
+  .library-book-stat h3 {
+    font-size: 15px;
+    font-weight: var(--ui-heading-weight, 500);
+  }
+
+  .library-book-lookup ul {
+    margin: 8px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .library-book-lookup li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 16px;
+    padding-block: 10px;
+    border-block-end: 1px solid var(--border);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .library-book-lookup .muted,
+  .library-book-stat .muted {
+    font-size: 12px;
+  }
+
+  .library-book-stat {
+    margin-block-end: 12px;
+  }
+
   .library-groups {
     flex: 1;
     min-width: 0;

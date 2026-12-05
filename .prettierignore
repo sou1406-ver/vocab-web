@@ -1,6 +1,7 @@
 # Dữ liệu tự sinh (tools/build_data.py) — giữ dạng gọn
 src/content/
 public/exercises/
+public/book-lookup/toeic-600.json
 .claude/
 /data/
 dist/
