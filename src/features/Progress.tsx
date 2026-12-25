@@ -31,6 +31,12 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
   const exerciseGroups = exerciseProgress(data.events, new Set(all.map((word) => word.id)));
   const replayed = overview.skills;
   const { learned, stable } = progressTotals(catalog.words, data.progress, replayed);
+  const total = catalog.words.length;
+  const wordStages = [
+    { id: "stable", count: stable, label: "nhớ ổn định" },
+    { id: "learning", count: learned - stable, label: "đang ôn" },
+    { id: "new", count: total - learned, label: "chưa học" },
+  ];
   const attemptedGroups = exerciseGroups.filter((group) => group.accuracy !== null);
   const unattemptedGroups = exerciseGroups.filter((group) => group.total === 0);
   const scored = data.events.filter(scoredAnswer);
@@ -61,119 +67,127 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
   return (
     <div className="page progress-page ui-styled-page">
       <header className="page-heading">
-        <div>
-          <h1 tabIndex={-1}>Tiến độ</h1>
-          <p className="progress-total muted">
-            <span>
-              <strong className="ui-display">{learned}</strong> đã học
-            </span>
-            <span aria-hidden="true"> · </span>
-            <span>
-              <strong>{stable}</strong> nhớ ổn định
-            </span>
-            <span aria-hidden="true"> · </span>
-            <span>
-              {scored.length ? (
-                <>
-                  <strong>{Math.round((correct / scored.length) * 100)}%</strong> đúng
-                </>
-              ) : (
-                "Chưa có câu trả lời"
-              )}
-            </span>
-          </p>
-        </div>
+        <h1 tabIndex={-1}>Tiến độ</h1>
       </header>
-      <CultivationCard progressCount={learned} />
-      <div className="progress-review-layout">
-        <ActivityCalendar events={data.events} today={dayKey(clock, data.settings.timezone)} />
+      <div className="progress-hero">
+        <section className="progress-words" aria-labelledby="progress-words-title">
+          <h2 id="progress-words-title">Vốn từ của bạn</h2>
+          <p className="progress-words-count">
+            <strong>{learned}</strong>
+            <span>/{total} từ đã học</span>
+          </p>
+          <div className="progress-words-bar" aria-hidden="true">
+            {wordStages.map(
+              (stage) =>
+                stage.count > 0 && <span key={stage.id} data-stage={stage.id} style={{ flexGrow: stage.count }} />,
+            )}
+          </div>
+          <ul className="progress-words-key" aria-label="Vốn từ theo mức nhớ">
+            {wordStages.map((stage) => (
+              <li key={stage.id}>
+                <i data-stage={stage.id} aria-hidden="true" />
+                <strong>{stage.count}</strong> {stage.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <CultivationCard variant="progress" />
+        <section className="progress-accuracy" aria-labelledby="progress-accuracy-title">
+          <h2 id="progress-accuracy-title">Trả lời đúng</h2>
+          <p className="progress-tile-value">
+            {scored.length ? `${Math.round((correct / scored.length) * 100)}%` : "0%"}
+          </p>
+          <p>{scored.length ? `${correct} trên ${scored.length} câu` : "Chưa có câu trả lời"}</p>
+        </section>
         <ReviewForecast forecast={forecast} />
       </div>
-      <section className="panel skills-panel" aria-labelledby="skills-title">
-        <h2 id="skills-title" className="ui-section-title">
-          Kỹ năng
-        </h2>
-        <div className="progress-skill-rows">
-          {(["recognition", "recall"] as const).map((skill) => {
-            const name = skill === "recognition" ? "Nhận ra" : "Tự nhớ";
-            const { boxes, total, correct } = skills[skill];
-            const distribution = boxes.map((count, index) => `Bậc ${index + 1}: ${count}`);
-            return (
-              <div className="progress-skill-row" key={skill}>
-                <h3>{name}</h3>
-                <div className="progress-skill-bar" role="img" aria-label={`${name} · ${distribution.join(", ")}`}>
-                  {boxes.map(
-                    (count, index) =>
-                      count > 0 && (
-                        <span
-                          key={index}
-                          data-box={index + 1}
-                          title={distribution[index]}
-                          style={{ flexGrow: count }}
-                        />
-                      ),
-                  )}
+      <div className="progress-rhythm">
+        <ActivityCalendar events={data.events} today={dayKey(clock, data.settings.timezone)} />
+        <section className="panel skills-panel" aria-labelledby="skills-title">
+          <h2 id="skills-title" className="ui-section-title">
+            Kỹ năng
+          </h2>
+          <div className="progress-skill-rows">
+            {(["recognition", "recall"] as const).map((skill) => {
+              const name = skill === "recognition" ? "Nhận ra" : "Tự nhớ";
+              const { boxes, total, correct } = skills[skill];
+              const distribution = boxes.map((count, index) => `Bậc ${index + 1}: ${count}`);
+              return (
+                <div className="progress-skill-row" key={skill}>
+                  <h3>{name}</h3>
+                  <div className="progress-skill-bar" role="img" aria-label={`${name} · ${distribution.join(", ")}`}>
+                    {boxes.map(
+                      (count, index) =>
+                        count > 0 && (
+                          <span
+                            key={index}
+                            data-box={index + 1}
+                            title={distribution[index]}
+                            style={{ flexGrow: count }}
+                          />
+                        ),
+                    )}
+                  </div>
+                  <p className="muted">
+                    {total
+                      ? `${Math.round((100 * correct) / total)}% đúng trong 30 ngày`
+                      : "Chưa có câu trả lời trong 30 ngày"}
+                  </p>
                 </div>
-                <p className="muted">
-                  {total
-                    ? `${Math.round((100 * correct) / total)}% đúng trong 30 ngày`
-                    : "Chưa có câu trả lời trong 30 ngày"}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-        <div className="progress-skill-legend" aria-label="Chú giải bậc ôn">
-          <span>Bậc</span>
-          {skills.recognition.boxes.map((_, index) => (
-            <span key={index}>
-              <i aria-hidden="true" data-box={index + 1} />
-              {index + 1}
-            </span>
-          ))}
-        </div>
-        {gaps.length > 0 && (
-          <div className="skill-gaps">
-            <div className="section-heading">
-              <h3>Lệch kỹ năng</h3>
-              <button className="button secondary" disabled={busy} onClick={() => void practiseGaps()}>
-                Luyện thêm {gaps.length} từ
-              </button>
-            </div>
-            <div className="compact-word-list">
-              {gaps.map((gap) => {
-                const word = wordById.get(gap.wordId);
-                if (!word) return null;
-                return (
-                  <button key={gap.wordId} onClick={() => inspect(word)}>
-                    <span>
-                      <b lang="en">{word.text}</b>
-                      <small>{word.meaning}</small>
-                    </span>
-                    <span className="status-badge">
-                      Nhận ra bậc {gap.recognition} · Tự nhớ bậc {gap.recall}
-                    </span>
-                    <Icon name="chevron" size={16} />
-                  </button>
-                );
-              })}
-            </div>
-            <p className="quiet-note">
-              Kỹ năng yếu hơn kém kỹ năng kia từ 2 bậc trở lên. Luyện thêm không đổi lịch ôn.
-            </p>
+              );
+            })}
           </div>
-        )}
-      </section>
-      <VocabularyMap book={book} data={data} clock={clock} />
+          <div className="progress-skill-legend" aria-label="Chú giải bậc ôn">
+            <span>Bậc</span>
+            {skills.recognition.boxes.map((_, index) => (
+              <span key={index}>
+                <i aria-hidden="true" data-box={index + 1} />
+                {index + 1}
+              </span>
+            ))}
+          </div>
+          {gaps.length > 0 && (
+            <div className="skill-gaps">
+              <div className="section-heading">
+                <h3>Lệch kỹ năng</h3>
+                <button className="button secondary" disabled={busy} onClick={() => void practiseGaps()}>
+                  Luyện thêm {gaps.length} từ
+                </button>
+              </div>
+              <div className="compact-word-list">
+                {gaps.map((gap) => {
+                  const word = wordById.get(gap.wordId);
+                  if (!word) return null;
+                  return (
+                    <button key={gap.wordId} onClick={() => inspect(word)}>
+                      <span>
+                        <b lang="en">{word.text}</b>
+                        <small>{word.meaning}</small>
+                      </span>
+                      <span className="status-badge">
+                        Nhận ra bậc {gap.recognition} · Tự nhớ bậc {gap.recall}
+                      </span>
+                      <Icon name="chevron" size={16} />
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="quiet-note">
+                Kỹ năng yếu hơn kém kỹ năng kia từ 2 bậc trở lên. Luyện thêm không đổi lịch ôn.
+              </p>
+            </div>
+          )}
+        </section>
+      </div>
       {weak.length > 0 && (
-        <section className="panel">
+        <section className="progress-weak">
           <div className="section-heading">
             <h2>Những từ cần thêm thời gian</h2>
             <Link className="text-link" href="/library?filter=weak">
               Xem tất cả <Icon name="arrow" size={16} />
             </Link>
           </div>
-          <div className="compact-word-list">
+          <div className="progress-weak-list">
             {weak.map((word) => (
               <button key={word.id} onClick={() => inspect(word)}>
                 <span>
@@ -184,12 +198,12 @@ export default function Progress({ emptyArt }: { emptyArt?: string }) {
                   {statusOf(data.progress[word.id], hasStableSkills(word, data.progress, replayed))} · Sai{" "}
                   {data.progress[word.id].incorrect} lần
                 </Chip>
-                <Icon name="chevron" size={16} />
               </button>
             ))}
           </div>
         </section>
       )}
+      <VocabularyMap book={book} data={data} clock={clock} />
       {!data.events.length ? (
         <section className="panel empty-state" aria-labelledby="progress-empty-title">
           {emptyArt ? (

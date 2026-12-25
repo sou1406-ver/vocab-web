@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Crown } from "@/shared/icons";
+import { useEffect, useState, type CSSProperties } from "react";
 import { avatarSeeds } from "../lib/avatar";
 import { useCloud } from "../state/cloud-provider";
 import { useApp } from "../state/provider";
@@ -89,49 +88,38 @@ export default function Leaderboard() {
       <div className="page-heading">
         <div>
           <h1 tabIndex={-1}>Bảng tu luyện</h1>
-          <p className="page-subtitle">Cùng tích lũy vốn từ, từng bước tiến cảnh giới.</p>
         </div>
       </div>
-      <CultivationCard action={{ href: "/lessons", label: "Học thêm từ" }} />
-      {uid && current.ready && !current.error && podium.length > 0 && (
-        <section className="panel honour-panel" aria-labelledby="honour-title">
-          <div className="section-heading">
-            <div>
-              <h2 id="honour-title">Top {podium.length} đạo hữu</h2>
-            </div>
-          </div>
-          <ol className="cultivator-podium">
-            {podium.map((entry) => (
-              <li
-                className={`honour-spot${entry.id === uid ? " is-self" : ""}`}
-                data-rank={entry.rank <= 3 ? entry.rank : undefined}
-                key={entry.id}
-              >
-                {entry.rank === 1 && <Crown className="podium-crown" size={22} aria-hidden="true" />}
-                <CultivationAvatar words={entry.learnedCount} seed={avatarSeeds[entry.avatar]} decorative />
-                <span className="cultivator-rank" aria-label={`Hạng ${entry.rank}`}>
-                  {entry.rank}
-                </span>
-                <div className="cultivator-name">
-                  <strong title={entry.username}>{entry.username}</strong>
-                  <small>
-                    {cultivationOf(entry.learnedCount).name}
-                    {entry.id === uid ? " · Bạn" : ""}
-                  </small>
-                </div>
-                <span className="cultivator-score">
-                  <strong>{entry.learnedCount}</strong>
-                  <small>từ đã học</small>
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
-      )}
+      <CultivationCard variant="board" action={{ href: "/lessons", label: "Học thêm từ" }} />
+      <section className="panel cultivation-realms" aria-labelledby="realms-title">
+        <div className="section-heading">
+          <h2 id="realms-title">12 cảnh giới tu luyện</h2>
+          <span className="muted">
+            Bạn đang ở cảnh giới {ownRealm + 1}/{cultivationRealms.length}
+          </span>
+        </div>
+        <ol>
+          {cultivationRealms.map((realm, index) => (
+            <li
+              key={realm.name}
+              style={{ "--step": index } as CSSProperties}
+              className={index < ownRealm ? "is-reached" : index === ownRealm ? "is-current" : "is-locked"}
+              aria-current={index === ownRealm ? "step" : undefined}
+            >
+              <CultivationAvatar words={realm.words} seed={ownSeed} decorative />
+              <div className="realm-step">
+                <strong>{realm.name}</strong>
+                <span>{realm.words} từ</span>
+                {index === ownRealm && <em className="realm-here">Bạn ở đây</em>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
       <div className="leaderboard-columns">
-        <section className="panel" aria-labelledby="ranking-title">
+        <section className={uid ? "panel" : "panel is-guest"} aria-labelledby="ranking-title">
           <div className="section-heading">
-            <h2 id="ranking-title">Bảng xếp hạng chi tiết</h2>
+            <h2 id="ranking-title">Bảng xếp hạng</h2>
           </div>
           {!uid ? (
             <div className="leaderboard-login">
@@ -159,35 +147,61 @@ export default function Leaderboard() {
           ) : !current.ready ? (
             <p role="status">Đang tải bảng tu luyện…</p>
           ) : rankings.length ? (
-            <ol className="cultivator-list">
-              {rankings.map((entry) => (
-                <li
-                  className={entry.id === uid ? "cultivator-row is-self" : "cultivator-row"}
-                  data-rank={entry.rank <= 3 ? entry.rank : undefined}
-                  key={entry.id}
-                >
-                  <span className="cultivator-rank" aria-label={`Hạng ${entry.rank}`}>
-                    #{entry.rank}
-                  </span>
-                  <CultivationAvatar words={entry.learnedCount} seed={avatarSeeds[entry.avatar]} decorative />
-                  <div className="cultivator-name">
-                    <strong>{entry.username}</strong>
-                    <small>
-                      {cultivationOf(entry.learnedCount).name}
-                      {entry.id === uid ? " · Bạn" : ""}
-                    </small>
-                    <span className="cultivator-bar" aria-hidden="true">
-                      <i style={{ width: `${Math.max(2, (entry.learnedCount / top) * 100)}%` }} />
+            <>
+              <ol className="cultivator-podium" aria-label={`Top ${podium.length} đạo hữu`}>
+                {podium.map((entry) => (
+                  <li
+                    className={`honour-spot${entry.id === uid ? " is-self" : ""}`}
+                    data-rank={entry.rank}
+                    key={entry.id}
+                  >
+                    <CultivationAvatar words={entry.learnedCount} seed={avatarSeeds[entry.avatar]} decorative />
+                    <div className="cultivator-name">
+                      <strong title={entry.username}>{entry.username}</strong>
+                      <small>
+                        {cultivationOf(entry.learnedCount).name}
+                        {entry.id === uid ? " · Bạn" : ""}
+                      </small>
+                    </div>
+                    <div className="honour-block">
+                      <span className="cultivator-rank" aria-label={`Hạng ${entry.rank}`}>
+                        {entry.rank}
+                      </span>
+                      <span>{entry.learnedCount} từ</span>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <ol className="cultivator-list">
+                {rankings.map((entry) => (
+                  <li
+                    className={entry.id === uid ? "cultivator-row is-self" : "cultivator-row"}
+                    data-rank={entry.rank <= 3 ? entry.rank : undefined}
+                    key={entry.id}
+                  >
+                    <span className="cultivator-rank" aria-label={`Hạng ${entry.rank}`}>
+                      #{entry.rank}
                     </span>
-                    {entry === self && <small className="cultivator-gap">{selfNote}</small>}
-                  </div>
-                  <span className="cultivator-score">
-                    <strong>{entry.learnedCount}</strong>
-                    <small>từ đã học</small>
-                  </span>
-                </li>
-              ))}
-            </ol>
+                    <CultivationAvatar words={entry.learnedCount} seed={avatarSeeds[entry.avatar]} decorative />
+                    <div className="cultivator-name">
+                      <strong>{entry.username}</strong>
+                      <small>
+                        {cultivationOf(entry.learnedCount).name}
+                        {entry.id === uid ? " · Bạn" : ""}
+                      </small>
+                      <span className="cultivator-bar" aria-hidden="true">
+                        <i style={{ width: `${Math.max(2, (entry.learnedCount / top) * 100)}%` }} />
+                      </span>
+                      {entry === self && <small className="cultivator-gap">{selfNote}</small>}
+                    </div>
+                    <span className="cultivator-score">
+                      <strong>{entry.learnedCount}</strong>
+                      <small>từ đã học</small>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </>
           ) : (
             <p className="quiet-note">Chưa có đạo hữu tham gia. Hãy mở đầu hành trình này.</p>
           )}
@@ -196,28 +210,6 @@ export default function Leaderboard() {
           )}
         </section>
       </div>
-      <section className="panel cultivation-realms" aria-labelledby="realms-title">
-        <div className="section-heading">
-          <h2 id="realms-title">12 cảnh giới tu luyện</h2>
-          <span className="muted">
-            Bạn đang ở cảnh giới {ownRealm + 1}/{cultivationRealms.length}
-          </span>
-        </div>
-        <ol>
-          {cultivationRealms.map((realm, index) => (
-            <li
-              key={realm.name}
-              className={index < ownRealm ? "is-reached" : index === ownRealm ? "is-current" : "is-locked"}
-              aria-current={index === ownRealm ? "step" : undefined}
-            >
-              <CultivationAvatar words={realm.words} seed={ownSeed} decorative />
-              <strong>{realm.name}</strong>
-              <span>{realm.words} từ</span>
-              {index === ownRealm && <em className="realm-here">Bạn ở đây</em>}
-            </li>
-          ))}
-        </ol>
-      </section>
     </div>
   );
 }

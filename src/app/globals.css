@@ -13,6 +13,7 @@
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
 @import "../shared/identity.css";
+@import "../shared/progress-board.css";
 
 @source ".";
 @source "../components";

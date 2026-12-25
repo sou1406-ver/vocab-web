@@ -76,7 +76,7 @@ export function ReviewForecast({ forecast }: { forecast: ReturnType<typeof seven
   const { days, total, minutesPerDay } = forecast;
   const maximum = Math.max(1, ...days.map(({ count }) => count));
   return (
-    <section className="panel review-forecast" aria-labelledby="review-forecast-title">
+    <section className="review-forecast" aria-labelledby="review-forecast-title">
       <h2 id="review-forecast-title" className="ui-section-title">
         7 ngày tới
       </h2>
@@ -108,6 +108,7 @@ export function VocabularyMap({ book, data, clock }: { book: Book; data: Snapsho
     () => getLessonOverview(catalog, progress, events, settings.timezone, clock),
     [catalog, progress, events, settings.timezone, clock],
   );
+  const topicLessons = (id: string) => lessons.filter(({ lesson }) => lesson.topicId === id);
   return (
     <section className="panel vocabulary-map" aria-labelledby="vocabulary-map-title">
       <header className="vocabulary-map-header">
@@ -130,21 +131,25 @@ export function VocabularyMap({ book, data, clock }: { book: Book; data: Snapsho
       <div className="vocabulary-map-groups">
         {catalog.topics.map((topic) => (
           <section key={topic.id}>
-            <h3>{topic.title}</h3>
+            <h3>
+              {topic.title}
+              <span>
+                {topicLessons(topic.id).reduce((sum, item) => sum + item.learned, 0)}/
+                {topicLessons(topic.id).reduce((sum, item) => sum + item.dots.length, 0)}
+              </span>
+            </h3>
             <ul>
-              {lessons
-                .filter(({ lesson }) => lesson.topicId === topic.id)
-                .map((item) => (
-                  <li key={item.lesson.id}>
-                    <Link href={`/books/${book.id}/lessons/${item.lesson.id}`}>
-                      <span className="vocabulary-map-number">{String(item.lesson.id).padStart(2, "0")}</span>
-                      <WordDots dots={item.dots} learned={item.learned} due={item.due} />
-                      <span className="vocabulary-map-lesson" lang="en">
-                        {item.lesson.title}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+              {topicLessons(topic.id).map((item) => (
+                <li key={item.lesson.id}>
+                  <Link href={`/books/${book.id}/lessons/${item.lesson.id}`}>
+                    <span className="vocabulary-map-number">{String(item.lesson.id).padStart(2, "0")}</span>
+                    <WordDots dots={item.dots} learned={item.learned} due={item.due} />
+                    <span className="vocabulary-map-lesson" lang="en">
+                      {item.lesson.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
           </section>
         ))}
