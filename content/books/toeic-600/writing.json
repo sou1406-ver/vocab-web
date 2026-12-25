@@ -91,5 +91,155 @@
     "prompt": "Nhờ ai đó nhắc bạn làm một việc.",
     "models": ["Please remind me to call the bank tomorrow.", "This song reminds me of my school days."],
     "status": "draft"
+  },
+  {
+    "wordId": "action-42",
+    "prompt": "Kể một bộ phim có nhiều cảnh rượt đuổi mà bạn thích.",
+    "models": ["My brother only watches action movies.", "The film is short, but it has a lot of action."],
+    "status": "draft"
+  },
+  {
+    "wordId": "approach-42",
+    "prompt": "Kể cách bạn bắt đầu một việc khó, hoặc lần bạn đến gần ai đó để hỏi.",
+    "models": [
+      "I approach every difficult task one step at a time.",
+      "A tourist approached me and asked for directions."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "audience-42",
+    "prompt": "Tả người xem ở một buổi diễn hoặc buổi nói chuyện bạn từng dự.",
+    "models": ["The audience laughed at every joke.", "She felt nervous in front of a large audience."],
+    "status": "draft"
+  },
+  {
+    "wordId": "creative-42",
+    "prompt": "Kể về một người bạn hay có ý tưởng mới lạ.",
+    "models": ["My sister is creative and makes her own clothes.", "We need a creative name for our new shop."],
+    "status": "draft"
+  },
+  {
+    "wordId": "dialogue-42",
+    "prompt": "Nói về lời thoại trong một bộ phim hoặc vở kịch bạn nhớ.",
+    "models": ["The dialogue in that film sounds very natural.", "We read the dialogue aloud in English class."],
+    "status": "draft"
+  },
+  {
+    "wordId": "element-42",
+    "prompt": "Kể một yếu tố làm nên một bộ phim hay.",
+    "models": ["Music is an important element of a good film.", "Trust is a key element of teamwork."],
+    "status": "draft"
+  },
+  {
+    "wordId": "experience-42",
+    "prompt": "Kể một trải nghiệm bạn nhớ mãi.",
+    "models": ["My first flight was an exciting experience.", "Working abroad was a great experience for her."],
+    "status": "draft"
+  },
+  {
+    "wordId": "occur-42",
+    "prompt": "Kể một sự cố và nói nó xảy ra khi nào.",
+    "models": ["The accident occurred at about six in the morning.", "Mistakes often occur when people are tired."],
+    "status": "draft"
+  },
+  {
+    "wordId": "perform-42",
+    "prompt": "Kể về một lần bạn hoặc ai đó biểu diễn trước đông người.",
+    "models": ["Our class performed a short play at the school party.", "The band performs here every Saturday night."],
+    "status": "draft"
+  },
+  {
+    "wordId": "rehearse-42",
+    "prompt": "Kể bạn tập trước một bài nói hoặc tiết mục như thế nào.",
+    "models": ["I rehearsed my speech in front of the mirror.", "The dancers rehearse for two hours every evening."],
+    "status": "draft"
+  },
+  {
+    "wordId": "review-42",
+    "prompt": "Kể về bài đánh giá một bộ phim, quán ăn hoặc cuốn sách bạn đã đọc.",
+    "models": ["I read a good review of that restaurant.", "The film got bad reviews, but I enjoyed it."],
+    "status": "draft"
+  },
+  {
+    "wordId": "sell-out-42",
+    "prompt": "Kể một thứ hết hàng hoặc hết vé rất nhanh.",
+    "models": ["The concert tickets sold out in ten minutes.", "Fresh bread sells out before eight every morning."],
+    "status": "draft"
+  },
+  {
+    "wordId": "adhere-to-27",
+    "prompt": "Kể một quy định mà mọi người ở chỗ làm hoặc trường học phải theo.",
+    "models": ["All drivers must adhere to the speed limit.", "We adhere to a strict schedule at work."],
+    "status": "draft"
+  },
+  {
+    "wordId": "agenda-27",
+    "prompt": "Nói cuộc họp sắp tới sẽ bàn những gì.",
+    "models": ["The first item on the agenda is the new budget.", "Please send me the agenda before the meeting."],
+    "status": "draft"
+  },
+  {
+    "wordId": "bring-up-27",
+    "prompt": "Kể một chuyện bạn muốn nêu ra trong cuộc họp hoặc với gia đình.",
+    "models": ["I want to bring up the parking problem today.", "She brought up a good point about safety."],
+    "status": "draft"
+  },
+  {
+    "wordId": "conclude-27",
+    "prompt": "Kể một cuộc họp hoặc buổi học kết thúc thế nào.",
+    "models": [
+      "The manager concluded the meeting with a short summary.",
+      "We concluded that the old plan was too expensive."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "go-ahead-27",
+    "prompt": "Kể một việc bạn vẫn làm dù có trở ngại.",
+    "models": ["We decided to go ahead with the picnic despite the rain.", "They went ahead with the sale last month."],
+    "status": "draft"
+  },
+  {
+    "wordId": "goal-27",
+    "prompt": "Kể một điều bạn muốn đạt được trong năm nay.",
+    "models": ["My goal is to pass the TOEIC test this year.", "Our team reached its sales goal in May."],
+    "status": "draft"
+  },
+  {
+    "wordId": "lengthy-27",
+    "prompt": "Kể về một cuộc họp, bài viết hoặc thủ tục quá dài.",
+    "models": ["The lengthy meeting made everyone tired.", "I had to fill in a lengthy form at the bank."],
+    "status": "draft"
+  },
+  {
+    "wordId": "matter-27",
+    "prompt": "Kể một việc quan trọng bạn cần bàn với ai đó.",
+    "models": ["I need to discuss an important matter with you.", "Safety is a serious matter in our factory."],
+    "status": "draft"
+  },
+  {
+    "wordId": "periodically-27",
+    "prompt": "Kể một việc bạn thỉnh thoảng làm lại theo định kỳ.",
+    "models": ["I periodically check my computer for viruses.", "The machines are cleaned periodically."],
+    "status": "draft"
+  },
+  {
+    "wordId": "priority-27",
+    "prompt": "Nói điều bạn đặt lên hàng đầu trong tuần này.",
+    "models": ["My top priority this week is finishing the report.", "Customer safety is always our first priority."],
+    "status": "draft"
+  },
+  {
+    "wordId": "progress-27",
+    "prompt": "Kể việc học tiếng Anh của bạn đã tiến bộ ra sao.",
+    "models": ["I am making good progress with my English.", "The boss asked about our progress on the project."],
+    "status": "draft"
+  },
+  {
+    "wordId": "waste-27",
+    "prompt": "Kể một thứ mọi người hay lãng phí.",
+    "models": ["I wasted two hours looking for my keys.", "Please turn off the lights and do not waste electricity."],
+    "status": "draft"
   }
 ]

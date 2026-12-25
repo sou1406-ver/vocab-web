@@ -214,5 +214,437 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "wordId": "action-42",
+    "sentences": [
+      {
+        "en": "Quick action by the staff saved the old theater.",
+        "vi": "Nhờ nhân viên hành động nhanh mà nhà hát cũ được cứu."
+      },
+      {
+        "en": "The manager promised to take action on our complaint.",
+        "vi": "Quản lý hứa sẽ có hành động xử lý lời phàn nàn của chúng tôi."
+      },
+      {
+        "en": "Most of the action in the film takes place on a train.",
+        "vi": "Phần lớn diễn biến trong phim xảy ra trên một chuyến tàu."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "approach-42",
+    "sentences": [
+      {
+        "en": "Please slow down when you approach the bridge.",
+        "vi": "Hãy đi chậm lại khi bạn đến gần cây cầu."
+      },
+      {
+        "en": "The dog barks when strangers approach the house.",
+        "vi": "Con chó sủa khi người lạ đến gần nhà."
+      },
+      {
+        "en": "We should approach this problem in a new way.",
+        "vi": "Chúng ta nên tiếp cận vấn đề này theo cách mới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "audience-42",
+    "sentences": [
+      {
+        "en": "The singer thanked the audience after the last song.",
+        "vi": "Ca sĩ cảm ơn khán giả sau bài hát cuối."
+      },
+      {
+        "en": "Someone in the audience asked a difficult question.",
+        "vi": "Một người trong số khán giả hỏi một câu khó."
+      },
+      {
+        "en": "The show has a young audience of students and teenagers.",
+        "vi": "Chương trình có khán giả trẻ là sinh viên và thanh thiếu niên."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "creative-42",
+    "sentences": [
+      {
+        "en": "The company is looking for a creative designer.",
+        "vi": "Công ty đang tìm một nhà thiết kế sáng tạo."
+      },
+      {
+        "en": "He found a creative way to use old bottles.",
+        "vi": "Anh ấy nghĩ ra cách sáng tạo để dùng lại chai cũ."
+      },
+      {
+        "en": "Children are often more creative than adults.",
+        "vi": "Trẻ em thường sáng tạo hơn người lớn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "dialogue-42",
+    "sentences": [
+      {
+        "en": "Listen to the dialogue and answer the questions.",
+        "vi": "Hãy nghe đoạn đối thoại và trả lời câu hỏi."
+      },
+      {
+        "en": "The writer changed the dialogue in the final scene.",
+        "vi": "Biên kịch đã sửa lời thoại ở cảnh cuối."
+      },
+      {
+        "en": "There is almost no dialogue in this silent film.",
+        "vi": "Bộ phim câm này gần như không có lời thoại."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "element-42",
+    "sentences": [
+      {
+        "en": "Price is only one element of our decision.",
+        "vi": "Giá chỉ là một yếu tố trong quyết định của chúng tôi."
+      },
+      {
+        "en": "Surprise is an important element of this game.",
+        "vi": "Bất ngờ là một yếu tố quan trọng của trò chơi này."
+      },
+      {
+        "en": "Each element of the design has a purpose.",
+        "vi": "Mỗi thành phần của bản thiết kế đều có mục đích."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "experience-42",
+    "sentences": [
+      {
+        "en": "The job requires three years of sales experience.",
+        "vi": "Công việc này đòi hỏi ba năm kinh nghiệm bán hàng."
+      },
+      {
+        "en": "Camping in the snow was a new experience for us.",
+        "vi": "Cắm trại trong tuyết là một trải nghiệm mới với chúng tôi."
+      },
+      {
+        "en": "She has a lot of experience with young children.",
+        "vi": "Chị ấy có nhiều kinh nghiệm với trẻ nhỏ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "occur-42",
+    "sentences": [
+      {
+        "en": "Heavy storms often occur here in October.",
+        "vi": "Bão lớn thường xảy ra ở đây vào tháng Mười."
+      },
+      {
+        "en": "Call this number if any problems occur.",
+        "vi": "Hãy gọi số này nếu có sự cố xảy ra."
+      },
+      {
+        "en": "Changes will occur slowly over the next year.",
+        "vi": "Các thay đổi sẽ diễn ra từ từ trong năm tới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "perform-42",
+    "sentences": [
+      {
+        "en": "Two local dancers will perform at the festival.",
+        "vi": "Hai vũ công địa phương sẽ biểu diễn ở lễ hội."
+      },
+      {
+        "en": "The doctor will perform the operation tomorrow.",
+        "vi": "Bác sĩ sẽ thực hiện ca mổ vào ngày mai."
+      },
+      {
+        "en": "She was too sick to perform last night.",
+        "vi": "Tối qua cô ấy ốm quá nên không biểu diễn được."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "rehearse-42",
+    "sentences": [
+      {
+        "en": "The choir will rehearse in the main hall tonight.",
+        "vi": "Tối nay dàn hợp xướng sẽ diễn tập ở sảnh chính."
+      },
+      {
+        "en": "You should rehearse your presentation at least twice.",
+        "vi": "Bạn nên tập trước bài thuyết trình ít nhất hai lần."
+      },
+      {
+        "en": "We only had one day to rehearse the wedding dance.",
+        "vi": "Chúng tôi chỉ có một ngày để tập điệu nhảy đám cưới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "review-42",
+    "sentences": [
+      {
+        "en": "The book received an excellent review in the magazine.",
+        "vi": "Cuốn sách nhận được bài đánh giá rất tốt trên tạp chí."
+      },
+      {
+        "en": "He wrote an honest review of the hotel.",
+        "vi": "Anh ấy viết một bài đánh giá trung thực về khách sạn."
+      },
+      {
+        "en": "One bad review can hurt a small restaurant.",
+        "vi": "Một bài đánh giá xấu có thể làm hại một quán nhỏ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "sell-out-42",
+    "sentences": [
+      {
+        "en": "Buy your tickets now because they sell out fast.",
+        "vi": "Hãy mua vé ngay vì vé bán hết rất nhanh."
+      },
+      {
+        "en": "These phones will sell out within a week.",
+        "vi": "Mẫu điện thoại này sẽ bán hết trong vòng một tuần."
+      },
+      {
+        "en": "The cakes usually sell out by noon.",
+        "vi": "Bánh thường bán hết trước buổi trưa."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "adhere-to-27",
+    "sentences": [
+      {
+        "en": "Workers must adhere to the safety rules at all times.",
+        "vi": "Công nhân phải luôn tuân thủ quy định an toàn."
+      },
+      {
+        "en": "Both companies agreed to adhere to the contract.",
+        "vi": "Hai công ty đồng ý tuân thủ hợp đồng."
+      },
+      {
+        "en": "It is hard to adhere to a diet during the holidays.",
+        "vi": "Rất khó tuân thủ chế độ ăn trong kỳ nghỉ lễ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "agenda-27",
+    "sentences": [
+      {
+        "en": "Can we add one more topic to the agenda?",
+        "vi": "Chúng ta thêm một chủ đề nữa vào chương trình họp được không?"
+      },
+      {
+        "en": "The agenda for Monday includes a talk on training.",
+        "vi": "Chương trình họp thứ Hai có một bài nói về đào tạo."
+      },
+      {
+        "en": "He printed a copy of the agenda for each guest.",
+        "vi": "Anh ấy in cho mỗi khách một bản chương trình họp."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "bring-up-27",
+    "sentences": [
+      {
+        "en": "Do not bring up money at the first interview.",
+        "vi": "Đừng nhắc chuyện tiền ở buổi phỏng vấn đầu tiên."
+      },
+      {
+        "en": "I will bring up your idea at the next meeting.",
+        "vi": "Tôi sẽ nêu ý tưởng của bạn ở cuộc họp tới."
+      },
+      {
+        "en": "Did anyone bring up the late delivery?",
+        "vi": "Có ai nêu chuyện giao hàng muộn không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "conclude-27",
+    "sentences": [
+      {
+        "en": "The speaker will conclude with a few questions.",
+        "vi": "Diễn giả sẽ kết thúc bằng vài câu hỏi."
+      },
+      {
+        "en": "What can we conclude from these numbers?",
+        "vi": "Ta có thể kết luận gì từ những con số này?"
+      },
+      {
+        "en": "The talks should conclude by the end of the day.",
+        "vi": "Các cuộc đàm phán chắc sẽ kết thúc trước cuối ngày."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "go-ahead-27",
+    "sentences": [
+      {
+        "en": "You can go ahead and start without me.",
+        "vi": "Bạn cứ tiến hành bắt đầu mà không cần chờ tôi."
+      },
+      {
+        "en": "The city will go ahead with the new bus line.",
+        "vi": "Thành phố sẽ tiến hành làm tuyến xe buýt mới."
+      },
+      {
+        "en": "The match will go ahead even if it rains.",
+        "vi": "Trận đấu vẫn sẽ diễn ra kể cả khi trời mưa."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "goal-27",
+    "sentences": [
+      {
+        "en": "Her goal is to open a small bakery.",
+        "vi": "Mục tiêu của cô ấy là mở một tiệm bánh nhỏ."
+      },
+      {
+        "en": "Write down one clear goal for each week.",
+        "vi": "Hãy viết ra một mục tiêu rõ ràng cho mỗi tuần."
+      },
+      {
+        "en": "The main goal of the course is better listening.",
+        "vi": "Mục tiêu chính của khóa học là nghe tốt hơn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "lengthy-27",
+    "sentences": [
+      {
+        "en": "There was a lengthy delay at the airport.",
+        "vi": "Ở sân bay có một đợt trễ chuyến kéo dài."
+      },
+      {
+        "en": "She wrote a lengthy email to explain the problem.",
+        "vi": "Chị ấy viết một email dài dòng để giải thích vấn đề."
+      },
+      {
+        "en": "Getting a visa can be a lengthy process.",
+        "vi": "Xin thị thực có thể là một quá trình kéo dài."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "matter-27",
+    "sentences": [
+      {
+        "en": "The police are looking into the matter.",
+        "vi": "Cảnh sát đang điều tra vấn đề này."
+      },
+      {
+        "en": "This is a private matter between the two families.",
+        "vi": "Đây là vấn đề riêng giữa hai gia đình."
+      },
+      {
+        "en": "Please speak to my lawyer about this matter.",
+        "vi": "Vui lòng nói với luật sư của tôi về vấn đề này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "periodically-27",
+    "sentences": [
+      {
+        "en": "You should change your password periodically.",
+        "vi": "Bạn nên đổi mật khẩu định kỳ."
+      },
+      {
+        "en": "The menu changes periodically during the year.",
+        "vi": "Thực đơn thay đổi định kỳ trong năm."
+      },
+      {
+        "en": "Nurses check the patients periodically at night.",
+        "vi": "Ban đêm y tá kiểm tra bệnh nhân định kỳ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "priority-27",
+    "sentences": [
+      {
+        "en": "Finding a new office is a high priority for us.",
+        "vi": "Tìm văn phòng mới là ưu tiên cao của chúng tôi."
+      },
+      {
+        "en": "Families with small children get priority at the gate.",
+        "vi": "Gia đình có con nhỏ được ưu tiên ở cửa ra máy bay."
+      },
+      {
+        "en": "Sleep should be a priority before an exam.",
+        "vi": "Giấc ngủ nên là điều ưu tiên trước kỳ thi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "progress-27",
+    "sentences": [
+      {
+        "en": "The patient is making slow but steady progress.",
+        "vi": "Bệnh nhân đang tiến triển chậm nhưng đều."
+      },
+      {
+        "en": "We were pleased with the progress of the building work.",
+        "vi": "Chúng tôi hài lòng với tiến triển của công trình."
+      },
+      {
+        "en": "The teacher keeps notes on the progress of every student.",
+        "vi": "Giáo viên ghi chép sự tiến bộ của từng học sinh."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "waste-27",
+    "sentences": [
+      {
+        "en": "Do not waste your money on things you never use.",
+        "vi": "Đừng lãng phí tiền vào những thứ bạn không bao giờ dùng."
+      },
+      {
+        "en": "Old machines waste a lot of energy.",
+        "vi": "Máy cũ lãng phí rất nhiều năng lượng."
+      },
+      {
+        "en": "We cannot waste another day on this mistake.",
+        "vi": "Chúng ta không thể lãng phí thêm một ngày vì lỗi này."
+      }
+    ],
+    "status": "draft"
   }
 ]

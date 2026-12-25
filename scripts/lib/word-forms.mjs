@@ -42,6 +42,15 @@ const irregular = {
   lose: ["lost"],
   win: ["won"],
   mistake: ["mistook", "mistaken"],
+  go: ["goes", "went", "gone"],
+  come: ["came"],
+  deal: ["dealt"],
+  shut: ["shut"],
+  throw: ["threw", "thrown"],
+  bear: ["bore", "borne"],
+  draw: ["drew", "drawn"],
+  offset: ["offset"],
+  withhold: ["withheld"],
 };
 const doubleFinal = new Set([
   "admit",
@@ -61,6 +70,9 @@ const doubleFinal = new Set([
   "compel",
   "begin",
   "equip",
+  "forget",
+  "incur",
+  "offset",
 ]);
 // Non-productive spelling changes cannot be inferred from a common string prefix.
 // These lexical families supplement classification only, never answer linking.
@@ -101,7 +113,7 @@ function inflections(base, pos) {
     : /(?:s|x|z|ch|sh)$/.test(base)
       ? base + "es"
       : base + "s";
-  if ((noun || verb) && base !== "be" && base !== "have" && base !== "do") forms.add(plural);
+  if ((noun || verb) && base !== "be" && base !== "have" && base !== "do" && base !== "go") forms.add(plural);
   if (verb) {
     for (const form of irregular[base] ?? []) forms.add(form);
     if (!irregular[base]) {

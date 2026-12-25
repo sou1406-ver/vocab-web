@@ -38,68 +38,76 @@ async function mockYouTube(page: Page) {
 const log = (page: Page) =>
   page.evaluate(() => (window as unknown as { clipLog: [string, (string | number)?][] }).clipLog);
 
-test("lesson 32 opens with guessing from the film, then memorising, then writing sentences", async ({ page }, info) => {
-  test.setTimeout(180_000);
-  await mockYouTube(page);
-  await mockSpeech(page);
-  await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 900 });
-  await page.goto(path);
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
-  await expect(page).toHaveURL(/\/study/);
-  const flow = (await readSnapshot(page)).session!.learnFlow!;
-  const next = page.getByRole("button", { name: "Tiếp tục", exact: true });
-  let shown = 0;
-  for (const [index, step] of flow.steps.entries()) {
-    await expect.poll(async () => (await readSnapshot(page)).session?.learnFlow?.index).toBe(index);
-    if (step.kind === "guess") {
-      const clip = clips.find(({ wordId }) => wordId === step.wordId);
-      await expect(
-        page.getByRole("heading", { name: clip ? "Xem đoạn phim, đoán nghĩa" : "Đoán nghĩa trong câu" }),
-      ).toBeVisible();
-      if (clip) {
-        await expect(page.getByText(clip.line.en, { exact: true })).toBeVisible();
-        await expect(page.getByText(clip.clue)).toHaveCount(0);
-        const play = page.getByRole("button", { name: "Xem đoạn phim", exact: true });
-        await expect(play).toBeEnabled();
-        if (!shown) {
-          for (const theme of ["light", "dark"] as const) {
-            await setTheme(page, theme);
-            await expect(play).toBeEnabled();
-            expect((await scanAccessibility(page)).violations).toEqual([]);
-            expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-            await page.screenshot({ path: info.outputPath(`clip-${theme}.png`), fullPage: true });
+// "least" is how many of the first five words must have a film moment.
+for (const [lesson, least] of [
+  [32, 3],
+  [42, 2],
+  [27, 1],
+] as const)
+  test(`lesson ${lesson} opens with guessing from the film, then memorising, then writing sentences`, async ({
+    page,
+  }, info) => {
+    test.setTimeout(180_000);
+    await mockYouTube(page);
+    await mockSpeech(page);
+    await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 900 });
+    await page.goto(`/books/toeic-600/lessons/${lesson}`);
+    await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+    await expect(page).toHaveURL(/\/study/);
+    const flow = (await readSnapshot(page)).session!.learnFlow!;
+    const next = page.getByRole("button", { name: "Tiếp tục", exact: true });
+    let shown = 0;
+    for (const [index, step] of flow.steps.entries()) {
+      await expect.poll(async () => (await readSnapshot(page)).session?.learnFlow?.index).toBe(index);
+      if (step.kind === "guess") {
+        const clip = clips.find(({ wordId }) => wordId === step.wordId);
+        await expect(
+          page.getByRole("heading", { name: clip ? "Xem đoạn phim, đoán nghĩa" : "Đoán nghĩa trong câu" }),
+        ).toBeVisible();
+        if (clip) {
+          await expect(page.getByText(clip.line.en, { exact: true })).toBeVisible();
+          await expect(page.getByText(clip.clue)).toHaveCount(0);
+          const play = page.getByRole("button", { name: "Xem đoạn phim", exact: true });
+          await expect(play).toBeEnabled();
+          if (!shown) {
+            for (const theme of ["light", "dark"] as const) {
+              await setTheme(page, theme);
+              await expect(play).toBeEnabled();
+              expect((await scanAccessibility(page)).violations).toEqual([]);
+              expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+              await page.screenshot({ path: info.outputPath(`clip-${theme}.png`), fullPage: true });
+            }
           }
+          await play.click();
+          await expect(page.getByRole("button", { name: "Xem lại đoạn này", exact: true })).toBeVisible();
+          const calls = await log(page);
+          expect(calls).toContainEqual(["load", clip.video]);
+          expect(calls).toContainEqual(["seek", clip.start]);
+          const stopped = calls.findLast(([name]) => name === "pause")![1] as number;
+          expect(stopped).toBeGreaterThanOrEqual(clip.end);
         }
-        await play.click();
-        await expect(page.getByRole("button", { name: "Xem lại đoạn này", exact: true })).toBeVisible();
-        const calls = await log(page);
-        expect(calls).toContainEqual(["load", clip.video]);
-        expect(calls).toContainEqual(["seek", clip.start]);
-        const stopped = calls.findLast(([name]) => name === "pause")![1] as number;
-        expect(stopped).toBeGreaterThanOrEqual(clip.end);
-      }
-      const wrong = step.choices.find((choice) => choice !== step.answer)!;
-      await page
-        .locator(".answer-option")
-        .filter({ hasText: shown ? step.answer : wrong })
-        .first()
-        .click();
-      if (clip) {
-        await expect(page.getByText(clip.clue, { exact: true })).toBeVisible();
-        await expect(page.getByText(clip.line.vi, { exact: true })).toBeVisible();
-        if (!shown) await page.screenshot({ path: info.outputPath("clip-answer.png"), fullPage: true });
-        shown++;
-      }
-      await next.click();
-    } else if (step.kind === "card") await next.click();
-    else if (step.kind === "listen") {
-      await page.locator(".answer-option").filter({ hasText: step.answer }).first().click();
-      await next.click();
-    } else break;
-  }
-  expect(shown).toBeGreaterThanOrEqual(3);
-  await page.getByRole("button", { name: "Kết thúc tại đây", exact: true }).click();
-});
+        const wrong = step.choices.find((choice) => choice !== step.answer)!;
+        await page
+          .locator(".answer-option")
+          .filter({ hasText: shown ? step.answer : wrong })
+          .first()
+          .click();
+        if (clip) {
+          await expect(page.getByText(clip.clue, { exact: true })).toBeVisible();
+          await expect(page.getByText(clip.line.vi, { exact: true })).toBeVisible();
+          if (!shown) await page.screenshot({ path: info.outputPath("clip-answer.png"), fullPage: true });
+          shown++;
+        }
+        await next.click();
+      } else if (step.kind === "card") await next.click();
+      else if (step.kind === "listen") {
+        await page.locator(".answer-option").filter({ hasText: step.answer }).first().click();
+        await next.click();
+      } else break;
+    }
+    expect(shown).toBeGreaterThanOrEqual(least);
+    await page.getByRole("button", { name: "Kết thúc tại đây", exact: true }).click();
+  });
 
 test("the guess still works from the line when YouTube cannot open", async ({ page }) => {
   await page.route("https://www.youtube.com/**", (route) => route.abort());

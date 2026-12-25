@@ -27,6 +27,32 @@ it("accepts the bundled clips and writing prompts and rejects broken ones", () =
   ).toThrow("two samples");
 });
 
+it("starts every lesson that has film moments with their lines", () => {
+  const lessons = new Map(book.catalog.words.map((word) => [word.id, word.lesson]));
+  expect([...new Set(clips.map(({ wordId }) => lessons.get(wordId)))].sort()).toEqual([27, 32, 42]);
+  for (const id of [27, 42]) {
+    const words = book.catalog.words.filter((word) => word.lesson === id);
+    const snapshot = beginGroupedLearn(
+      emptySnapshot(),
+      book.catalog,
+      words,
+      `Bài ${id}`,
+      "clips",
+      1,
+      true,
+      clipLines(words),
+    );
+    validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
+    for (const word of words) {
+      const clip = clipFor(word);
+      if (clip)
+        expect(snapshot.session!.learnFlow!.steps).toContainEqual(
+          expect.objectContaining({ kind: "guess", wordId: word.id, prompt: clip.line.en, target: clip.form }),
+        );
+    }
+  }
+});
+
 it("guesses from the film line when a word has one and from the book sentence otherwise", () => {
   const begin = (lines?: ReturnType<typeof clipLines>) =>
     beginGroupedLearn(emptySnapshot(), book.catalog, lesson, "Bài 32", "clips", 1, true, lines);
@@ -70,10 +96,12 @@ it("accepts the usual forms of a word in the learner's sentence", () => {
   const forms = (id: string) =>
     writingQuestions(
       book,
-      lesson.filter((word) => word.id === id),
+      book.catalog.words.filter((word) => word.id === id),
     )[0].context!.targets[0].forms;
   expect(containsForm("I forgot my keys at home.", forms("forget-32"))).toBe(true);
   expect(containsForm("The city is exciting at night.", forms("excite-32"))).toBe(true);
   expect(containsForm("We bought fresh ingredients today.", forms("ingredient-32"))).toBe(true);
   expect(containsForm("I lost my keys at home.", forms("forget-32"))).toBe(false);
+  expect(containsForm("They went ahead with the sale.", forms("go-ahead-27"))).toBe(true);
+  expect(containsForm("She came up with a plan.", forms("come-up-with-11"))).toBe(true);
 });

@@ -103,5 +103,125 @@
     },
     "clue": "Nhìn công viên, Anna nhớ tới quê. Remind me of là gợi nhớ đến; remind someone to là nhắc ai làm gì.",
     "status": "draft"
+  },
+  {
+    "wordId": "action-42",
+    "video": "vJPvOYb1K10",
+    "start": 168.4,
+    "end": 178.95,
+    "form": "action",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 52",
+    "scene": "Anna lên truyền hình khoe mình sắp đóng ba bộ phim.",
+    "line": {
+      "en": "Well, the first is a science fiction movie. The second is a romantic comedy. And the third is an action movie.",
+      "vi": "À, phim đầu tiên là phim khoa học viễn tưởng. Phim thứ hai là hài lãng mạn. Còn phim thứ ba là phim hành động."
+    },
+    "clue": "Anna kể tên ba thể loại phim. Action movie là phim có nhiều cảnh rượt đuổi, đánh nhau.",
+    "status": "draft"
+  },
+  {
+    "wordId": "audience-42",
+    "video": "jCSHkjcmZvs",
+    "start": 93.0,
+    "end": 99.65,
+    "form": "audience",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 41",
+    "scene": "Sếp cho Anna xem biểu đồ về chương trình thiếu nhi của Anna.",
+    "line": {
+      "en": "If you look at this chart, you will see something good. Your audience is big.",
+      "vi": "Nhìn vào biểu đồ này, bạn sẽ thấy một tin vui. Khán giả của bạn rất đông."
+    },
+    "clue": "Biểu đồ cho biết có nhiều người xem chương trình của Anna. Audience là những người xem hoặc nghe.",
+    "status": "draft"
+  },
+  {
+    "wordId": "experience-42",
+    "video": "-e3XRPYy-ig",
+    "start": 123.35,
+    "end": 130.65,
+    "form": "experience",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 19",
+    "scene": "Anna nói chuyện trong rạp khi màn hình đang chiếu giới thiệu phim mới.",
+    "line": {
+      "en": "Anna, the previews are part of the movie experience. So, would you mind not talking?",
+      "vi": "Anna này, đoạn giới thiệu phim cũng là một phần của trải nghiệm đi xem phim. Nên bạn đừng nói chuyện được không?"
+    },
+    "clue": "Pete muốn tận hưởng trọn buổi xem phim, kể cả đoạn giới thiệu. The movie experience là những gì ta trải qua khi đi xem phim.",
+    "status": "draft"
+  },
+  {
+    "wordId": "perform-42",
+    "video": "V_b9YReldOk",
+    "start": 135.5,
+    "end": 142.5,
+    "form": "performing",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 23",
+    "scene": "Anna phỏng vấn ca sĩ Emma G. về lịch làm việc sắp tới.",
+    "line": {
+      "en": "Sure. Well, in early June, I’ll be performing at several venues across Austin, Texas.",
+      "vi": "Được chứ. Đầu tháng Sáu, tôi sẽ biểu diễn ở vài địa điểm khắp thành phố Austin, bang Texas."
+    },
+    "clue": "Emma G. là ca sĩ và đang kể mình sẽ đi hát ở đâu. Perform là biểu diễn trước mọi người.",
+    "status": "draft"
+  },
+  {
+    "wordId": "sell-out-42",
+    "video": "yjFq34vMMJQ",
+    "start": 13.1,
+    "end": 25.9,
+    "form": "sold out",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 24",
+    "scene": "Anna rủ một bạn trẻ đi hội nghị siêu anh hùng tối nay, nhưng bạn ấy còn phân vân.",
+    "line": {
+      "en": "Well, you’d better decide soon. Last year, it sold out.",
+      "vi": "Vậy bạn nên quyết định sớm đi. Năm ngoái vé bán hết sạch đấy."
+    },
+    "clue": "Anna giục quyết định sớm vì năm ngoái không còn vé. It sold out là đã bán hết vé.",
+    "status": "draft"
+  },
+  {
+    "wordId": "goal-27",
+    "video": "GvjBCQ3KOws",
+    "start": 270.2,
+    "end": 275.7,
+    "form": "goal",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 51",
+    "scene": "Anna đến nhầm cuộc chạy dành cho trẻ em. Người tổ chức nhờ Anna giúp một việc.",
+    "line": {
+      "en": "Well, you could help us with our goal, which is to raise money for sick children. Would you like to help us?",
+      "vi": "Bạn có thể giúp chúng tôi đạt mục tiêu là gây quỹ cho trẻ em bị bệnh. Bạn có muốn giúp không?"
+    },
+    "clue": "Gây quỹ cho trẻ em bị bệnh là điều ban tổ chức muốn đạt được. Đó là goal của họ.",
+    "status": "draft"
+  },
+  {
+    "wordId": "go-ahead-27",
+    "video": "V_b9YReldOk",
+    "start": 220.6,
+    "end": 225.9,
+    "form": "go ahead",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 23",
+    "scene": "Emma G. đang hát thì Anna hát chen vào. Anna xin lỗi rồi nhường lời.",
+    "line": {
+      "en": "No problem. I’m glad you like the song. You go ahead.",
+      "vi": "Không sao. Tôi vui vì bạn thích bài hát. Bạn cứ tiếp tục đi."
+    },
+    "clue": "Anna không chen vào nữa và mời Emma hát tiếp. Go ahead là cứ làm đi, cứ tiến hành.",
+    "status": "draft"
+  },
+  {
+    "wordId": "waste-27",
+    "video": "a7X5ftOnp74",
+    "start": 126.85,
+    "end": 133.4,
+    "form": "wasted",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 3",
+    "scene": "Anna kể với sếp vì sao mình và Pete đi làm muộn.",
+    "line": {
+      "en": "After Pete had wasted time waiting for coffee, we were late.",
+      "vi": "Vì Pete phí thời gian chờ mua cà phê nên chúng tôi đến muộn."
+    },
+    "clue": "Pete đứng chờ cà phê lâu tới mức cả hai bị muộn. Waste time là phí thời gian.",
+    "status": "draft"
   }
 ]

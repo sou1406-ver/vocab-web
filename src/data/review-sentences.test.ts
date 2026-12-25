@@ -27,6 +27,12 @@ const learned = () => {
   return snapshot;
 };
 
+it("covers every word of the lessons that have film moments", () => {
+  const covered = new Set(list.map(({ wordId }) => wordId));
+  for (const id of [27, 32, 42])
+    for (const word of catalog.words.filter((item) => item.lesson === id)) expect(covered.has(word.id)).toBe(true);
+});
+
 it("rejects sentences the learner has already met", () => {
   expect(() => validateReviewSentences(list, catalog.words, [])).not.toThrow();
   expect(() => validateReviewSentences(list, catalog.words, [list[0].sentences[1].en])).toThrow("already used");
