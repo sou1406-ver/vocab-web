@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Droplet, Leaf, Plus, X } from "lucide-react";
+import { ArrowUpRight, Droplet, Leaf, Plus, X } from "@/shared/icons";
 import { CultivationAvatar } from "../../components/CultivationAvatar";
 import { bookById } from "../../data/catalog";
 import { cultivationOf, cultivationRealms } from "../../domain/cultivation";

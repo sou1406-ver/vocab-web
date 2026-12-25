@@ -211,7 +211,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await expect(ring).toHaveCSS("width", width === 390 ? "120px" : "148px");
   await expect(page.getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCSS("min-height", "48px");
   await expect(page.locator(".today-streak-value")).toHaveCSS("font-size", "44px");
-  await expect(page.locator(".today-side .cultivation-avatar")).toHaveCSS("width", "72px");
+  await expect(page.locator(".today-side .cultivation-avatar")).toHaveCSS("width", width === 390 ? "72px" : "104px");
   const goalPosition = (await ring.boundingBox())!;
   const copyPosition = (await page.getByRole("heading", { name: "Thêm một bước tiến" }).boundingBox())!;
   if (width === 390) expect(goalPosition.y + goalPosition.height).toBeLessThan(copyPosition.y);

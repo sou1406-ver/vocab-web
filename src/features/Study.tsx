@@ -390,12 +390,10 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
           <Illustration src={reviewDoneArt} size={88} alt="Minh họa hoàn thành lượt ôn" />
         ) : (
           <div className="result-symbol">
-            <Icon name="leaf" size={35} />
+            <Icon name="circle-check" size={40} />
           </div>
         )}
-        <h1 tabIndex={-1}>
-          Một lượt học, thêm vững vàng<span className="heading-dot">.</span>
-        </h1>
+        <h1 tabIndex={-1}>Một lượt học, thêm vững vàng</h1>
         {groups.length > 0 && !session.learnFlow && (
           <ul className="sense-results" aria-label="Kết quả theo từ">
             {groups.map((group) => (
@@ -614,14 +612,14 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
         label="Tiến độ lượt học"
       />
       <div className="study-heading">
-        <p className="eyebrow">
+        <p className="study-mode">
           {session.learnFlow
             ? "Chốt lượt học"
             : session.mode === "learn"
-              ? "HỌC MỘT TỪ, HIỂU MỘT CHÚT"
+              ? "Học từ mới"
               : session.mode === "review"
-                ? "GẶP LẠI ĐỂ NHỚ LÂU"
-                : "THÊM MỘT LẦN LUYỆN"}
+                ? "Ôn tập"
+                : "Luyện thêm"}
           {reviewSkill && (
             <span
               className="skill-tag"

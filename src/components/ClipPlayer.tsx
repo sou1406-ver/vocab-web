@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw } from "@/shared/icons";
 import type { Clip } from "../data/clips";
 import "./clip-player.css";
 

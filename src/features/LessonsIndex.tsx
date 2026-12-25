@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Ellipsis } from "lucide-react";
+import { Ellipsis } from "@/shared/icons";
 import { useMemo, useState } from "react";
 import { activeBook, books } from "../data/catalog";
 import { makeMatchQuestions } from "../data/match";
@@ -79,7 +79,7 @@ function LessonTopic({
           >
             <span className="lessons-topic-identity">
               <IconTile tone={currentTopic ? "accent" : "neutral"}>
-                {art ? <Illustration src={art} size={32} alt="" /> : <Icon name="book" size={18} />}
+                {art ? <Illustration src={art} size={72} alt="" /> : <Icon name="book" size={18} />}
               </IconTile>
               <span>
                 <span className="lessons-topic-name">{topic.title}</span>
@@ -225,7 +225,7 @@ export default function LessonsIndex({ art, doneArt }: { art: Record<string, str
           {nextTopic && (
             <Illustration
               src={art[nextTopic.id] ?? undefined}
-              size={88}
+              size={128}
               alt={`Minh họa chủ đề ${nextTopic.title}`}
               eager
             />

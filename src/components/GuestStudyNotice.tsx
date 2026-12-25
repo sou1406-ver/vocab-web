@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import { Cloud, Laptop, LogIn, ShieldCheck } from "lucide-react";
+import { Cloud, Laptop, LogIn, ShieldCheck } from "@/shared/icons";
 import { useApp } from "../state/provider";
 import { useCloud } from "../state/cloud-provider";
 import { acknowledgeGuestNotice, hasAcknowledgedGuestNotice } from "../lib/guest-notice";

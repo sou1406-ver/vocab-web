@@ -137,15 +137,15 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   await expect(current).toHaveCSS("outline-width", "2px");
   for (const theme of ["light", "dark"] as const) {
     await setTheme(page, theme);
-    await expect(topicArt).toHaveCSS("background-color", theme === "light" ? "rgb(232, 238, 240)" : "rgb(34, 52, 90)");
+    await expect(topicArt).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(select).toHaveCSS("appearance", "none");
     await expect(current.locator('.lessons-dot[data-state="due"]')).toHaveCSS(
       "background-color",
-      theme === "light" ? "rgb(154, 107, 15)" : "rgb(224, 176, 74)",
+      theme === "light" ? "rgb(139, 140, 20)" : "rgb(233, 240, 86)",
     );
     await expect(current.locator('.lessons-dot[data-state="learned"]').first()).toHaveCSS(
       "background-color",
-      theme === "light" ? "rgb(11, 110, 133)" : "rgb(76, 201, 224)",
+      theme === "light" ? "rgb(23, 87, 127)" : "rgb(168, 217, 247)",
     );
     expect((await scanAccessibility(page)).violations).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

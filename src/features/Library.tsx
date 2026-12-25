@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { Bookmark, SlidersHorizontal } from "lucide-react";
+import { Bookmark, SlidersHorizontal } from "@/shared/icons";
 import { Drawer } from "vaul";
 import { activeBook, bookOfWord, findWords, normalize, wordsById } from "../data/catalog";
 import { bookLookupKey, findBookEntries, matchesBookForm, type BookLookupEntry } from "../data/book-lookup";

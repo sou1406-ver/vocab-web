@@ -94,10 +94,8 @@ for (const theme of ["light", "dark"] as const) {
       const link = sidebar.getByRole("link", { name: "Bài học", exact: true });
       await expect(sidebar).toHaveCSS("background-color", rgb("#351e28"));
       await expect(link).toHaveCSS("color", rgb("#dccbd2"));
-      await expect(current).toHaveCSS("background-color", rgb("#51303e"));
-      await expect(current).toHaveCSS("color", rgb("#fff6f1"));
-      await expect(current).toHaveCSS("border-left-width", "2px");
-      await expect(current).toHaveCSS("border-left-color", rgb("#e9f056"));
+      await expect(current).toHaveCSS("background-color", rgb("#e9f056"));
+      await expect(current).toHaveCSS("color", rgb("#351e28"));
       await link.focus();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Shift+Tab");

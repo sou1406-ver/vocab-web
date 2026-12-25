@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CircleCheck, Flame, Headphones, ListChecks, Pencil, Shuffle } from "lucide-react";
+import { ArrowRight, CircleCheck, Flame, Headphones, ListChecks, Pencil, Shuffle } from "@/shared/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { activeBook } from "../data/catalog";
 import { makeListeningQuestions } from "../data/listening";

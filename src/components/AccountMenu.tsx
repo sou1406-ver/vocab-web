@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { LogOut, Settings, LogIn, ShieldCheck } from "lucide-react";
+import { LogOut, Settings, LogIn, ShieldCheck } from "@/shared/icons";
 import { useApp } from "../state/provider";
 import { useCloud } from "../state/cloud-provider";
 import { bookOfWord } from "../data/catalog";

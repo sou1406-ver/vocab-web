@@ -129,7 +129,7 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await page.goto("/progress");
   await expect(page.locator(".progress-total")).toHaveText("15 đã học · 0 nhớ ổn định · 100% đúng");
   await expect(page.locator(".cultivation-card-progress")).toContainText("15/600 đã học");
-  await expect(page.locator(".cultivation-card-progress .cultivation-avatar")).toHaveCSS("width", "40px");
+  await expect(page.locator(".cultivation-card-progress .cultivation-avatar")).toHaveCSS("width", "52px");
   await expect(page.getByRole("heading", { name: "Những từ cần thêm thời gian" })).toHaveCount(0);
   const forecast = page.getByRole("region", { name: "7 ngày tới" });
   await expect(forecast.getByRole("listitem")).toHaveCount(7);

@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/shared/icons";
 import { useEffect, useState } from "react";
 import { Chip, ExampleText, Speak } from "../shared/ui";
 import type { Word } from "../domain/types";

@@ -5,7 +5,7 @@
 
   .today-dashboard .today-heading h1 {
     font-size: 32px;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .today-heading p {
@@ -55,7 +55,7 @@
 
   .today-session h2 {
     font-size: 34px;
-    font-weight: 500;
+    font-weight: 700;
     letter-spacing: -0.02em;
     line-height: 1.24;
     overflow-wrap: anywhere;
@@ -71,7 +71,7 @@
 
   .today-review-count {
     color: var(--due-text);
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .today-meter {
@@ -89,7 +89,7 @@
   .today-session .today-start {
     min-height: 48px;
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 700;
     transition: transform var(--motion-fast) var(--ease-responsive);
   }
 
@@ -153,7 +153,7 @@
 
   .today-question-ring b {
     font-size: 44px;
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1;
   }
 
@@ -180,15 +180,13 @@
 
   .today-side .cultivation-card-today {
     display: grid;
-    grid-template-columns: 72px minmax(0, 1fr) auto;
+    grid-template-columns: 104px minmax(0, 1fr) auto;
     column-gap: 14px;
   }
 
   .today-side .cultivation-card-today > .cultivation-avatar {
-    width: 72px;
-    height: 72px;
-    outline: 1px solid var(--accent);
-    outline-offset: 2px;
+    width: 104px;
+    height: 104px;
   }
 
   .today-side .cultivation-card-copy {
@@ -198,7 +196,7 @@
   .today-side .cultivation-card-today h2 {
     margin: 2px 0 4px;
     font-size: 22px;
-    font-weight: 500;
+    font-weight: 700;
   }
 
   .today-side .cultivation-card-today p,
@@ -261,7 +259,7 @@
   .today-streak-value {
     color: var(--due-text);
     font-size: 44px;
-    font-weight: 500;
+    font-weight: 700;
     line-height: 1.1;
   }
 
@@ -424,7 +422,7 @@
     align-content: center;
     margin: -32px -32px -32px 0;
     padding: 20px;
-    color: var(--sidebar-active-fg);
+    color: var(--on-sidebar);
     background: var(--sidebar-bg);
   }
   /* Mỗi khu một màu: xanh lạnh cho lượt học, ngọc bích cho cảnh giới, cam cho chuỗi ngày. */

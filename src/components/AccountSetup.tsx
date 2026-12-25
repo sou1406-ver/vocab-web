@@ -17,7 +17,6 @@ export function AccountSetup({ theme }: { theme: string }) {
         <Logo theme={theme} />
       </div>
       <section className="guest-notice-card" aria-labelledby="choose-username-title">
-        <p className="eyebrow">HOÀN TẤT TÀI KHOẢN</p>
         <h1 id="choose-username-title">Chọn username</h1>
         <p>Đặt tên riêng của bạn để bắt đầu học và xuất hiện trên bảng tu luyện.</p>
         <form

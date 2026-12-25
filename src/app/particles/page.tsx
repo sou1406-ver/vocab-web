@@ -12,7 +12,6 @@ export default function Page() {
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">HỌC SÂU · GIỚI TỪ</p>
           <h1 tabIndex={-1}>Giới từ</h1>
           <p className="page-subtitle">
             {particles.length} giới từ — mỗi từ một hình ảnh cốt lõi, mọi nghĩa đều quy về đó.

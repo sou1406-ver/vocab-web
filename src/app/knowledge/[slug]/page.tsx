@@ -32,7 +32,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <Link className="back-link" href="/knowledge">
           ← Tất cả bài kiến thức
         </Link>
-        <p className="eyebrow">ĐỌC TRONG NGỮ CẢNH · TIẾNG ANH</p>
         <h1 tabIndex={-1} className="mt-4">
           {article.title}
         </h1>

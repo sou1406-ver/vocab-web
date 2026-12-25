@@ -15,9 +15,9 @@ const arc = (from: number, to: number, radius: number) => {
 const polygon = (sides: number, radius: number, offset = 0) =>
   Array.from({ length: sides }, (_, index) => at(offset + (360 / sides) * index, radius).join(" ")).join(" ");
 const star = (points: number, outer: number, inner: number) =>
-  Array.from({ length: points * 2 }, (_, index) => at((180 / points) * index, index % 2 ? inner : outer).join(" ")).join(
-    " ",
-  );
+  Array.from({ length: points * 2 }, (_, index) =>
+    at((180 / points) * index, index % 2 ? inner : outer).join(" "),
+  ).join(" ");
 
 function Around({ angles, radius, children }: { angles: readonly number[]; radius: number; children: ReactNode }) {
   return angles.map((angle) => (
@@ -26,8 +26,11 @@ function Around({ angles, radius, children }: { angles: readonly number[]; radiu
     </g>
   ));
 }
-const every = (count: number, offset = 0) => Array.from({ length: count }, (_, index) => offset + (360 / count) * index);
-const Band = ({ width = 8 }: { width?: number }) => <circle className="rf-line" r={62 + width / 2} strokeWidth={width} />;
+const every = (count: number, offset = 0) =>
+  Array.from({ length: count }, (_, index) => offset + (360 / count) * index);
+const Band = ({ width = 8 }: { width?: number }) => (
+  <circle className="rf-line" r={62 + width / 2} strokeWidth={width} />
+);
 
 const frames: readonly ReactNode[] = [
   // Phàm Nhân: a plain ring.

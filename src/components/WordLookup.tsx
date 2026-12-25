@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
-import { Search, X } from "lucide-react";
+import { Search, X } from "@/shared/icons";
 import { activeBook, findWords } from "../data/catalog";
 import { useApp } from "../state/provider";
 import type { Word } from "../domain/types";

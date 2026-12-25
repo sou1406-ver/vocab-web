@@ -1,4 +1,4 @@
-@layer theme, reset, base, components, responsive, utilities;
+@layer theme, reset, base, components, responsive, identity, utilities;
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 @import "@fontsource-variable/noto-serif/index.css";
@@ -12,6 +12,7 @@
 @import "../shared/v2-layout.css";
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
+@import "../shared/identity.css";
 
 @source ".";
 @source "../components";

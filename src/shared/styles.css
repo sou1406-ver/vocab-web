@@ -51,11 +51,7 @@ html.theme-switching *::after {
     --motion-enter: 160ms;
     --motion-exit: 120ms;
     --ease-responsive: cubic-bezier(0.16, 1, 0.3, 1);
-    font-family:
-      "Segoe UI",
-      -apple-system,
-      BlinkMacSystemFont,
-      sans-serif;
+    font-family: "Be Vietnam Pro", system-ui, sans-serif;
     color: var(--ink);
     background: var(--bg);
     font-size: 16px;
@@ -73,10 +69,9 @@ html.theme-switching *::after {
     line-height: 1.25;
   }
   h1 {
-    font-family: var(--font-reading);
-    font-size: clamp(30px, 3vw, 42px);
-    letter-spacing: -0.6px;
-    font-weight: 500;
+    font-size: clamp(28px, 3vw, 36px);
+    letter-spacing: -0.025em;
+    font-weight: 700;
     text-wrap: balance;
   }
   h2 {
@@ -126,13 +121,6 @@ html.theme-switching *::after {
   .muted {
     color: var(--muted);
     font-size: 16px;
-  }
-  .eyebrow {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    color: var(--muted);
-    line-height: 1.6;
   }
   .small-label {
     font-size: 14px;
@@ -247,9 +235,6 @@ html.theme-switching *::after {
     gap: 18px;
     margin-bottom: 23px;
   }
-  .section-heading .eyebrow {
-    margin-bottom: 5px;
-  }
   .section-heading h2 {
     font-size: 18px;
   }
@@ -346,20 +331,18 @@ html.theme-switching *::after {
     gap: 13px;
     min-height: 44px;
     padding: 8px 14px 8px 12px;
-    border-inline-start: 2px solid transparent;
     font-size: 15px;
     font-weight: 500;
     border-radius: 9px;
     color: var(--sidebar-fg);
   }
   .nav-item:hover {
-    background: var(--sidebar-active-bg);
+    background: var(--sidebar-hover);
   }
   .nav-item.active {
     background: var(--sidebar-active-bg);
     color: var(--sidebar-active-fg);
-    border-inline-start-color: var(--sidebar-accent);
-    font-weight: 650;
+    font-weight: 700;
   }
   .workspace {
     min-width: 0;
@@ -412,13 +395,6 @@ html.theme-switching *::after {
     justify-content: space-between;
     gap: 20px;
     margin-bottom: 30px;
-  }
-  .page-heading .eyebrow {
-    margin-bottom: 9px;
-    letter-spacing: 0.3px;
-  }
-  .heading-dot {
-    color: var(--green);
   }
   .page-subtitle {
     color: var(--muted);
@@ -1728,7 +1704,12 @@ html.theme-switching *::after {
     flex-shrink: 0;
     width: 64px;
     height: 64px;
-    padding: 19%;
+  }
+  .cultivation-avatar:not(.is-compact) > .user-avatar {
+    position: absolute;
+    inset: 19%;
+    width: auto;
+    height: auto;
   }
   .cultivation-avatar > .user-avatar {
     background: var(--surface);
@@ -2104,8 +2085,10 @@ html.theme-switching *::after {
     text-align: center;
     margin: 40px 0 28px;
   }
-  .study-heading .eyebrow {
-    margin-bottom: 12px;
+  .study-mode {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 14px;
   }
   .study-heading h1 {
     font-size: 32px;
@@ -2919,9 +2902,6 @@ html.theme-switching *::after {
       flex-wrap: wrap;
       gap: 18px;
     }
-    .page-heading .eyebrow {
-      font-size: 14px;
-    }
     .page-heading h1 {
       font-size: 31px;
       letter-spacing: -1px;
@@ -2967,9 +2947,6 @@ html.theme-switching *::after {
     }
     .section-heading h2 {
       font-size: 17px;
-    }
-    .section-heading .eyebrow {
-      font-size: 14px;
     }
     .lesson-preview {
       gap: 12px;
@@ -3173,7 +3150,7 @@ html.theme-switching *::after {
     .study-heading h1 {
       font-size: 28px;
     }
-    .study-heading .eyebrow {
+    .study-mode {
       font-size: 14px;
     }
     .study-card {
@@ -3409,7 +3386,6 @@ html.theme-switching *::after {
     font-size: 22px;
     font-weight: 600;
     line-height: 1;
-    text-transform: uppercase;
   }
   .letter-gap {
     width: 15px;
@@ -3901,7 +3877,7 @@ html.theme-switching *::after {
     border-color: var(--ink);
     color: var(--bg);
   }
-  .streak-card :is(.eyebrow, .muted) {
+  .streak-card .muted {
     color: inherit;
   }
   .streak-card .streak-icon {

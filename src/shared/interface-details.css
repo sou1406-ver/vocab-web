@@ -1,11 +1,11 @@
 @layer base {
   :root {
     --ui-display-size: 48px;
-    --ui-title-size: 26px;
-    --ui-section-size: 15px;
+    --ui-title-size: 30px;
+    --ui-section-size: 17px;
     --ui-body-size: 14px;
     --ui-meta-size: 12px;
-    --ui-heading-weight: 500;
+    --ui-heading-weight: 700;
     --surface-emphasis: var(--accent-soft);
   }
 }

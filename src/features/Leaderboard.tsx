@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Crown } from "lucide-react";
+import { Crown } from "@/shared/icons";
 import { avatarSeeds } from "../lib/avatar";
 import { useCloud } from "../state/cloud-provider";
 import { useApp } from "../state/provider";
@@ -88,10 +88,7 @@ export default function Leaderboard() {
     <div className="page leaderboard-page">
       <div className="page-heading">
         <div>
-          <p className="eyebrow">MỖI TỪ MỘT BƯỚC TIẾN</p>
-          <h1 tabIndex={-1}>
-            Bảng tu luyện<span className="heading-dot">.</span>
-          </h1>
+          <h1 tabIndex={-1}>Bảng tu luyện</h1>
           <p className="page-subtitle">Cùng tích lũy vốn từ, từng bước tiến cảnh giới.</p>
         </div>
       </div>
@@ -100,7 +97,6 @@ export default function Leaderboard() {
         <section className="panel honour-panel" aria-labelledby="honour-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">VINH DANH</p>
               <h2 id="honour-title">Top {podium.length} đạo hữu</h2>
             </div>
           </div>

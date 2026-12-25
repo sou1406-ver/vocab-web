@@ -17,11 +17,11 @@ import { Toaster } from "sonner";
 const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
   { to: "/lessons", label: "Bài học", icon: "book", group: "Học tập" },
-  { to: "/library", label: "Thư viện", icon: "search" },
-  { to: "/knowledge", label: "Kiến thức", icon: "leaf" },
+  { to: "/library", label: "Thư viện", icon: "shelf" },
+  { to: "/knowledge", label: "Kiến thức", icon: "knowledge" },
   { to: "/roots", label: "Gốc từ", icon: "leaf", group: "Học sâu", deep: true },
   { to: "/progress", label: "Tiến độ", icon: "chart", group: "Theo dõi" },
-  { to: "/leaderboard", label: "Bảng tu luyện", icon: "target" },
+  { to: "/leaderboard", label: "Bảng tu luyện", icon: "peak" },
 ];
 
 function keepFocusInView({ currentTarget, target }: FocusEvent<HTMLElement>) {
@@ -158,9 +158,6 @@ export function Shell({ children }: { children: ReactNode }) {
               <Logo theme={resolvedTheme} />
             </Link>
             <span className="topbar-location">
-              <span className="mini-leaf">
-                <Icon name="leaf" size={16} />
-              </span>{" "}
               Không gian học tập{" "}
               <span className="topbar-date" suppressHydrationWarning>
                 / {date}

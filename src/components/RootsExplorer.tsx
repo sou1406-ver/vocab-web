@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X } from "@/shared/icons";
 import { filterRootsCards, type RootsCard, type RootsKind } from "../data/roots-search";
 
 const sections: { kind: RootsKind; title: string }[] = [

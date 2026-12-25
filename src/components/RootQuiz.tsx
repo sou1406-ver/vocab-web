@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, X } from "lucide-react";
+import { Check, X } from "@/shared/icons";
 import { Button } from "@/components/ui/button";
 import type { RootQuizQuestion } from "../domain/root-quiz";
 

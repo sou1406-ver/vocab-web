@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, X, Volume2 } from "lucide-react";
+import { Check, X, Volume2 } from "@/shared/icons";
 import { useApp } from "../state/provider";
 import { useWord } from "../app/context";
 import { useEnglishVoices } from "../lib/use-english-voices";

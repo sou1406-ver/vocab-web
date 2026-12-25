@@ -7,7 +7,7 @@ import type { Word, WordProgress } from "../domain/types";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { useApp } from "../state/provider";
-import { brandIcons } from "./brand-icons";
+import { GlyphIcon, glyphs } from "./icons";
 import { setWordSaved } from "../domain/personal";
 import { speak } from "../lib/speech";
 import { useEnglishVoices } from "../lib/use-english-voices";
@@ -16,61 +16,19 @@ import { WordDictionary } from "../components/WordDictionary";
 
 const iconAliases = {
   book: "lessons",
-  search: "library",
   chart: "progress",
   arrow: "arrow-right",
   repeat: "review",
   sound: "audio",
-  leaf: "knowledge",
   chevron: "chevron-right",
 } as const;
-const supplementalIcons = {
-  download: <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" />,
-  upload: <path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5" />,
-  target: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="5" />
-      <circle cx="12" cy="12" r="1" />
-    </>
-  ),
-  help: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 4m0 3h.01" />
-    </>
-  ),
-};
-export type IconName = keyof typeof brandIcons | keyof typeof iconAliases | keyof typeof supplementalIcons;
+export type IconName = keyof typeof glyphs | keyof typeof iconAliases;
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
-  const canonical = iconAliases[name as keyof typeof iconAliases] ?? name;
-  const shape = brandIcons[canonical as keyof typeof brandIcons];
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={size <= 16 ? 1.5 : 1.75}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {shape ? (
-        <>
-          {shape.p.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-          {shape.d.map(([cx, cy, r], i) => (
-            <circle key={i} cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />
-          ))}
-        </>
-      ) : (
-        supplementalIcons[name as keyof typeof supplementalIcons]
-      )}
-    </svg>
+    <GlyphIcon
+      name={name in iconAliases ? iconAliases[name as keyof typeof iconAliases] : (name as keyof typeof glyphs)}
+      size={size}
+    />
   );
 }
 export function Logo({ theme = "light", compact = false }: { theme?: string; compact?: boolean }) {
@@ -219,7 +177,7 @@ export function Empty({
   return (
     <div className="empty-state">
       <IconTile tone="accent">
-        <Icon name="leaf" size={18} />
+        <Icon name="book" size={18} />
       </IconTile>
       <Heading className="empty-title">{title}</Heading>
       {children}

@@ -64,7 +64,7 @@ test("cultivation frames advance by learned words while keeping the selected Dic
   await expect(portrait.locator("img")).toHaveAttribute("src", original!);
   await expect(page.locator(".cultivation-card")).toContainText("10/600");
   await page.goto("/leaderboard");
-  await expect(page.getByRole("heading", { name: "Bảng tu luyện.", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bảng tu luyện", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Hồ sơ tu luyện", exact: true })).toHaveCount(0);
   await expect(page.getByText("Tối đa 50 người", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Cài đặt username & hiển thị", exact: true })).toHaveCount(0);

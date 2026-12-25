@@ -86,9 +86,7 @@ export default function Settings() {
     <div className="page settings-page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>
-            Góc nhỏ của bạn<span className="heading-dot">.</span>
-          </h1>
+          <h1 tabIndex={-1}>Góc nhỏ của bạn</h1>
           <p className="page-subtitle">Điều chỉnh mục tiêu và giữ một bản sao hành trình học.</p>
         </div>
       </div>
@@ -102,7 +100,6 @@ export default function Settings() {
               </IconTile>
               Nhịp học & giao diện
             </h2>
-            <Icon name="settings" />
           </div>
           <form className="settings-form" onSubmit={(e) => void save(e)}>
             <label htmlFor="profile-name">Mình gọi bạn là gì?</label>
@@ -194,7 +191,6 @@ export default function Settings() {
               </IconTile>
               Giữ lại hành trình
             </h2>
-            <Icon name="download" />
           </div>
           <p className="muted">Bản sao gồm tiến độ, lịch ôn, lượt dang dở và dữ liệu đã nhập từ web cũ.</p>
           <button className="button secondary full-width" onClick={download}>
@@ -231,7 +227,6 @@ export default function Settings() {
       </div>
       {preview && (
         <section className="panel import-preview" aria-label="Xem trước dữ liệu nhập">
-          <p className="eyebrow">XEM TRƯỚC · CHƯA NHẬP DỮ LIỆU</p>
           <h2>{preview.title}</h2>
           <div className="import-counts">
             <span>

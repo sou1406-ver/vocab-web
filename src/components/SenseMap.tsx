@@ -1,4 +1,4 @@
-import { Lightbulb } from "lucide-react";
+import { Lightbulb } from "@/shared/icons";
 import type { Particle } from "../domain/roots";
 
 /** A word explained by one core image, then each everyday use traced back to it. */

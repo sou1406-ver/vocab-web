@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Lightbulb } from "lucide-react";
+import { Lightbulb } from "@/shared/icons";
 import { roots, rootById } from "../../../data/roots";
 import { RootWordCard } from "../../../components/RootWordCard";
 import { RootQuiz } from "../../../components/RootQuiz";
@@ -26,7 +26,6 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
       </Link>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">GỐC TỪ · HỌC SÂU</p>
           <h1 lang="en" tabIndex={-1}>
             {root.forms.join(" / ")}
           </h1>

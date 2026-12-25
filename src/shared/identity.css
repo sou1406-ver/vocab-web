@@ -1,0 +1,435 @@
+/* Page identity: every section gets its own colour block, study screens stay quiet.
+   This layer sits above components and responsive because page CSS loads after globals.
+   Blocks use the palette fills (accent-soft, streak, calm, highlight, blush) with plum text. */
+@layer identity {
+  .page-heading {
+    align-items: end;
+  }
+  .panel {
+    border-color: transparent;
+    border-radius: 18px;
+  }
+
+  .mobile-nav a.active {
+    background: var(--highlight);
+    color: var(--on-highlight);
+  }
+
+  /* Lessons: each topic is a colour cover beside its lesson list. */
+  .lessons-index-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 12px 40px;
+  }
+  .lessons-stats {
+    flex: 0 1 460px;
+    grid-template-columns: repeat(3, auto);
+    margin-top: 0;
+  }
+  .lessons-stats dd.ui-display {
+    font-size: var(--ui-title-size);
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+  .lessons-resume {
+    gap: 12px 28px;
+    border-radius: 20px;
+    padding: 24px 32px;
+  }
+  .lessons-resume > .illustration {
+    width: 128px;
+    height: 128px;
+    background: transparent;
+  }
+  .lessons-resume-copy {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .lessons-index .lessons-resume h2 {
+    font-size: 34px;
+  }
+  .lessons-quick-filters button {
+    border-radius: 99px;
+    padding-inline: 16px;
+  }
+  .lessons-quick-filters button[aria-pressed="true"] {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .lessons-topics {
+    gap: 20px;
+  }
+  .lessons-topic-legend {
+    margin-bottom: -6px;
+  }
+  .lessons-topic {
+    --cover: var(--accent-soft);
+    --cover-ink: var(--fg);
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--surface);
+  }
+  .lessons-topic:nth-of-type(5n + 2) {
+    --cover: var(--streak-soft);
+  }
+  .lessons-topic:nth-of-type(5n + 3) {
+    --cover: var(--calm);
+  }
+  .lessons-topic:nth-of-type(5n + 4) {
+    --cover: var(--highlight-soft);
+  }
+  .lessons-topic:nth-of-type(5n + 5) {
+    --cover: var(--blush);
+  }
+  .lessons-topic-heading {
+    align-items: start;
+    padding: 16px 12px 16px 20px;
+    background: var(--cover);
+    color: var(--cover-ink);
+  }
+  .lessons-topic :is(.lessons-topic-english, .lessons-topic-count) {
+    color: var(--cover-ink);
+  }
+  .lessons-topic-toggle {
+    padding: 0;
+  }
+  .lessons-topic-identity {
+    gap: 14px;
+  }
+  .lessons-topic-identity .ui-icon-tile {
+    width: 56px;
+    height: 56px;
+    background: transparent;
+  }
+  .lessons-topic-identity .illustration {
+    width: 56px;
+    height: 56px;
+    background: transparent;
+  }
+  .lessons-topic .ui-segmented-track {
+    background: color-mix(in srgb, var(--cover-ink) 18%, transparent);
+  }
+  .lessons-topic .ui-segmented-track > [data-tone="neutral"] {
+    background: transparent;
+  }
+  .lessons-topic > .lessons-entries {
+    padding: 8px 12px;
+  }
+  .lessons-topic .lessons-entry,
+  .today-journey .lessons-entry {
+    border-inline-start: 0;
+    border-radius: 10px;
+  }
+  li:last-child > .lessons-entry {
+    border-bottom-color: transparent;
+  }
+  .lessons-entry:hover {
+    background: var(--surface-2);
+  }
+  .lessons-entry[aria-current="step"] {
+    border-bottom-color: transparent;
+    background: var(--accent-soft);
+  }
+  .lessons-entry-title strong {
+    border-bottom: 0;
+  }
+
+  /* Library: one search field first, the list on a sheet. */
+  .library-heading {
+    margin-bottom: 14px;
+  }
+  .library-query {
+    padding-inline: 16px;
+    border-radius: 14px;
+    background: var(--surface);
+  }
+  .library-query input {
+    min-height: 52px;
+  }
+  .library-query:focus-within {
+    outline: 2px solid var(--accent);
+  }
+  .library-query input:focus-visible {
+    box-shadow: none;
+  }
+  .library-tools {
+    border-bottom: 0;
+    padding-block: 8px;
+  }
+  .library-tools > .library-filters button {
+    padding-inline: 14px;
+    border: 0;
+    border-radius: 99px;
+  }
+  .library-tools > .library-filters button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .library-groups section {
+    padding: 14px 18px 6px;
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  .library-groups h2 {
+    color: var(--fg);
+    font-size: 16px;
+  }
+  .library-row:last-child {
+    border-bottom: 0;
+  }
+  .library-row:hover {
+    background: var(--surface-2);
+  }
+  .library-row-open strong {
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  /* Progress */
+  .progress-page .cultivation-card-progress {
+    --muted: var(--on-calm);
+    padding: 18px 22px;
+    background: var(--calm);
+    color: var(--on-calm);
+  }
+  .progress-page .cultivation-card-progress > .cultivation-avatar {
+    width: 52px;
+    height: 52px;
+  }
+  .progress-page .cultivation-card-progress h2 {
+    font-size: 20px;
+  }
+  .progress-review-layout > .panel {
+    padding: 22px;
+  }
+  .activity-calendar-grid li,
+  .activity-calendar-legend i {
+    border-radius: 5px;
+  }
+  .review-forecast-track > span {
+    border-radius: 6px 6px 0 0;
+    background: var(--streak);
+  }
+  .review-forecast-days li,
+  .review-forecast-days .muted {
+    align-content: start;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .review-forecast-days strong {
+    color: var(--fg);
+  }
+
+  /* Leaderboard: the realm card is the plum stage for the frame. */
+  .leaderboard-page > .cultivation-card {
+    --muted: var(--sidebar-fg);
+    --surface-2: var(--sidebar-hover);
+    --green: var(--sidebar-accent);
+    padding: 28px 32px;
+    background: var(--sidebar-bg);
+    color: var(--on-sidebar);
+  }
+  .leaderboard-page > .cultivation-card > .cultivation-avatar {
+    width: 176px;
+    height: 176px;
+  }
+  .leaderboard-page > .cultivation-card h2 {
+    font-size: 34px;
+  }
+  .leaderboard-page > .cultivation-card .progress-track {
+    height: 10px;
+  }
+  .cultivation-realms ol {
+    gap: 10px;
+  }
+  .cultivation-realms li {
+    padding: 14px 6px 16px;
+    border: 0;
+    background: var(--bg);
+  }
+  .cultivation-realms li.is-reached {
+    background: var(--calm);
+    color: var(--on-calm);
+  }
+  .cultivation-realms li.is-reached > span:last-child {
+    color: var(--on-calm);
+  }
+  .cultivation-realms li.is-current {
+    background: var(--highlight);
+    color: var(--on-highlight);
+    box-shadow: none;
+  }
+  .cultivation-realms li.is-current > span:not(.cultivation-avatar) {
+    color: var(--on-highlight);
+  }
+  .cultivation-realms li .cultivation-avatar {
+    width: 104px;
+    height: 104px;
+  }
+  .cultivation-realms li.is-locked .cultivation-avatar {
+    opacity: 1;
+  }
+  .cultivation-realms li.is-locked .user-avatar img {
+    opacity: 0.45;
+  }
+  .realm-here {
+    background: var(--sidebar-bg);
+    color: var(--on-sidebar);
+  }
+  .cultivator-row .cultivation-avatar {
+    width: 60px;
+    height: 60px;
+  }
+  .honour-spot .cultivation-avatar {
+    width: 104px;
+    height: 104px;
+  }
+  .honour-spot[data-rank="1"] .cultivation-avatar {
+    width: 132px;
+    height: 132px;
+  }
+
+  /* Knowledge */
+  .knowledge-cover {
+    --muted: var(--on-streak);
+    background: var(--streak);
+    color: var(--on-streak);
+  }
+  .knowledge-cover p,
+  .knowledge-cover [data-slot="card-description"] {
+    color: inherit;
+  }
+
+  /* Study: quiet page, large targets. */
+  .study-page .progress-track {
+    height: 8px;
+  }
+  .study-card {
+    border-color: transparent;
+    border-radius: 24px;
+  }
+  .question-prompt > p {
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .question-prompt.sentence-prompt > p {
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .question-prompt > .question-context {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .answer-option {
+    border-width: 2px;
+    border-radius: 14px;
+    font-weight: 500;
+  }
+  .answer-option > span {
+    border-radius: 9px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .answer-option.correct-option > span {
+    background: var(--success);
+    color: var(--surface);
+  }
+  .answer-option.wrong-option > span {
+    background: var(--danger);
+    color: var(--surface);
+  }
+  .answer-feedback {
+    border-radius: 16px;
+  }
+}
+@layer identity {
+  @media (min-width: 900px) {
+    .lessons-topic:has(> .lessons-entries:not([hidden])) {
+      grid-template-columns: 270px minmax(0, 1fr);
+    }
+    .lessons-topic:has(> .lessons-entries:not([hidden])) .lessons-topic-heading {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 22px 20px;
+    }
+    .lessons-topic:has(> .lessons-entries:not([hidden])) .lessons-topic-toggle {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      padding-inline-end: 44px;
+    }
+    .lessons-topic:has(> .lessons-entries:not([hidden])) .lessons-topic-toggle > svg {
+      position: absolute;
+      top: 32px;
+      left: 234px;
+    }
+    .lessons-topic:has(> .lessons-entries:not([hidden])) .lessons-topic-identity {
+      flex-direction: column;
+      align-items: start;
+      gap: 10px;
+    }
+    .lessons-topic:has(> .lessons-entries:not([hidden])) .lessons-topic-identity :is(.ui-icon-tile, .illustration) {
+      width: 88px;
+      height: 88px;
+    }
+    .lessons-topic:has(> .lessons-entries:not([hidden])) .lessons-topic-meter {
+      text-align: left;
+    }
+  }
+  @media (max-width: 720px) {
+    .lessons-stats {
+      flex-basis: 100%;
+    }
+    .lessons-resume {
+      gap: 12px 16px;
+      padding: 18px;
+    }
+    .lessons-resume:has(.illustration):not(.lessons-complete) {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+    .lessons-resume > .illustration {
+      width: 72px;
+      height: 72px;
+    }
+    .lessons-index .lessons-resume h2 {
+      font-size: 26px;
+    }
+    .lessons-topic-heading {
+      padding: 12px 8px 12px 14px;
+    }
+    .library-groups section {
+      padding-inline: 12px;
+    }
+  }
+  @media (max-width: 600px) {
+    .leaderboard-page > .cultivation-card {
+      padding: 22px 18px;
+    }
+    .leaderboard-page > .cultivation-card > .cultivation-avatar {
+      width: 128px;
+      height: 128px;
+      margin-inline: auto;
+    }
+    .cultivation-realms li .cultivation-avatar {
+      width: 92px;
+      height: 92px;
+    }
+    .cultivator-row .cultivation-avatar {
+      width: 48px;
+      height: 48px;
+    }
+    .honour-spot .cultivation-avatar {
+      width: 72px;
+      height: 72px;
+    }
+    .honour-spot[data-rank="1"] .cultivation-avatar {
+      width: 88px;
+      height: 88px;
+    }
+  }
+}

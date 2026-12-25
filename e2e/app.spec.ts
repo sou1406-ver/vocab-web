@@ -27,7 +27,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
-  await expect(page.getByRole("heading", { name: "Một lượt học, thêm vững vàng." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Một lượt học, thêm vững vàng" })).toBeVisible();
   await expect(page.locator(".result-score b")).toHaveText("1/2");
   await page.getByRole("button", { name: "Luyện lại từ vừa sai", exact: true }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
@@ -152,7 +152,7 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await expect(page.getByText("Đã nhập dữ liệu.", { exact: false })).toBeVisible();
   await page.goto("/");
   await expect(page.getByText("43 cần ôn", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await page.getByRole("button", { name: /^Ôn trước/ }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 20");
   // Legacy words with no skill history review recall first.
   await expect(page.locator(".skill-tag")).toHaveText("Tự nhớ");

@@ -43,7 +43,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 Rút từ taste-skill (Leonxlnx/taste-skill) và các lần quét impeccable, chỉnh cho app học (không phải trang marketing).
 
-- Navy + ngọc lam, sidebar navy cả 2 theme, accent chỉ cho hành động/tiến độ. Dùng `/lessons` làm chuẩn giao diện toàn app với tiêu đề Be Vietnam Pro, hàng bài có số màu muted và WordDots. Giữ bố cục dashboard, Ctrl+K và passages. Màu khung cảnh giới giữ tông đất, độ bão hoà thấp (ngọc, bạc, vàng, lửa).
+- Bảng màu nằm ở `public/theme-tokens.css`: mận (chữ, sidebar cả 2 theme), cam san hô (nút chính), xanh nhạt (khối hôm nay, bài đang học), vàng chanh (từ đang học, mục đang mở), xanh ngọc (cảnh giới), cam mơ (chuỗi ngày). Mỗi trang có khối màu riêng trong `src/shared/identity.css`; màn học để nền yên. Icon chỉ lấy từ `src/shared/icons.tsx`, không thêm thư viện icon. Dùng `/lessons` làm chuẩn giao diện toàn app với tiêu đề Be Vietnam Pro, hàng bài có số màu muted và WordDots. Giữ bố cục dashboard, Ctrl+K và passages. Mỗi cảnh giới có một khung vẽ riêng trong `RealmOrnament.tsx`; chỉ cảnh giới cao nhất có vương miện.
 - Không gradient, không bóng đổ mờ khi đứng yên, không quầng sáng (glow), không kính mờ (backdrop blur). Cần nhấn thì dùng nền đặc, viền đặc hoặc vòng spread không mờ. Bóng chỉ dùng khi hover hoặc với lớp nổi (dialog, menu).
 - Chữ: tiêu đề tối đa 2 dòng ở mọi cỡ màn hình. Đoạn văn dài giới hạn khoảng 38em (45–75 ký tự/dòng; `ch` của phông này rộng nên 70ch vẫn quá dài). Không dùng chữ đơn cách ngoài code.
 - Tương phản: đạt WCAG AA (axe trong E2E). Không giảm `opacity` cho chữ để làm nhạt; dùng `var(--muted)`.

@@ -17,13 +17,18 @@
   --on-highlight: #351e28;
   --streak: #ffa766;
   --on-streak: #351e28;
+  --streak-soft: #ffd2ae;
+  --highlight-soft: #eff3a0;
+  --blush: #ffd3dc;
   --calm: #aeb8a0;
   --on-calm: #351e28;
 
   --sidebar-bg: #351e28;
   --sidebar-fg: #dccbd2;
-  --sidebar-active-bg: #51303e;
-  --sidebar-active-fg: #fff6f1;
+  --sidebar-active-bg: #e9f056;
+  --sidebar-active-fg: #351e28;
+  --sidebar-hover: #51303e;
+  --on-sidebar: #fff6f1;
   --sidebar-accent: #e9f056;
 
   --success: #5a7343;
@@ -109,6 +114,9 @@
   --highlight: #e9f056;
   --on-highlight: #351e28;
   --streak: #ffa766;
+  --streak-soft: #52341f;
+  --highlight-soft: #3f411c;
+  --blush: #4a2733;
   --calm: #343e2c;
   --on-calm: #f9f0ec;
   --realm-jade: #a9bf8a;
