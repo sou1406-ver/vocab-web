@@ -77,6 +77,39 @@
     font-size: 52px;
     letter-spacing: -0.04em;
   }
+  .today-daily {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 24px;
+    border-radius: 22px;
+    background: var(--highlight-soft);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .today-daily > span:first-child {
+    display: grid;
+    gap: 2px;
+  }
+  .today-daily strong {
+    font-size: 18px;
+  }
+  .today-daily:hover strong {
+    text-decoration: underline;
+  }
+  .today-daily-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .today-daily-count svg {
+    width: 18px;
+    height: 18px;
+  }
   .today-dashboard .today-practice h2 {
     font-size: 18px;
   }

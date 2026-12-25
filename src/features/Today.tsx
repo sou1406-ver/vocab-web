@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Headphones, ListChecks, Pencil, Shuffle } from "@/shared/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -9,6 +10,7 @@ import { makeMatchQuestions } from "../data/match";
 import { quickWritingQuestions } from "../data/passages";
 import { useApp } from "../state/provider";
 import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
+import { DAILY_SIZE, dailyCount, hasDaily } from "../domain/daily";
 import { firstLearnSense } from "../domain/learn-flow";
 import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
 import { learningStreak } from "../domain/streak";
@@ -178,6 +180,11 @@ export function Today() {
     return { studied, answeredToday, answeredInSession };
   }, [active?.id, today, data.events]);
   const streak = learningStreak(data.events, clock);
+  const dailyTotal = DAILY_SIZE * 2;
+  const dailyDone = (["part-5", "dictation"] as const).reduce(
+    (sum, kind) => sum + Math.min(DAILY_SIZE, dailyCount(data.events, today, kind)),
+    0,
+  );
   const week = useMemo(() => weekComparison(twelveWeekActivity(data.events, today)), [data.events, today]);
   const hour = Number(vietnamHour.format(clock));
   const greeting = hour < 12 ? "Chào buổi sáng" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
@@ -318,6 +325,19 @@ export function Today() {
           </ol>
         </section>
       </aside>
+
+      {hasDaily(book.id) ? (
+        <Link className="today-daily" href="/daily">
+          <span>
+            <strong>Thử thách hôm nay</strong>
+            <span>Part 5 và nghe chép</span>
+          </span>
+          <span className="today-daily-count">
+            {dailyDone === dailyTotal ? "Xong" : `${dailyDone}/${dailyTotal} câu`}
+            <ArrowRight aria-hidden="true" />
+          </span>
+        </Link>
+      ) : null}
 
       <section id="today-practice" className="today-practice" aria-labelledby="today-practice-title">
         <h2 id="today-practice-title">Luyện nhanh</h2>
