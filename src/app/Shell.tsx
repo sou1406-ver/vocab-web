@@ -237,7 +237,9 @@ export function Shell({ children }: { children: ReactNode }) {
           </main>
           <footer className="app-footer">
             <span>Học để hiểu. Ôn để nhớ.</span>
-            <Link href="/progress">Tiến độ học của bạn →</Link>
+            <Link className="button secondary" href="/progress">
+              Tiến độ học của bạn →
+            </Link>
           </footer>
         </div>
         {!studying && (

@@ -567,14 +567,10 @@ html.theme-switching *::after {
     padding: 22px 42px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     gap: 15px;
     font-size: 14px;
     color: var(--muted);
-  }
-  .app-footer a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
   }
   .mobile-nav {
     display: none;
