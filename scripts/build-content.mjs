@@ -4,6 +4,7 @@ import { buildClozeContent } from "./build-cloze-content.mjs";
 import { buildToeic600 } from "./books/toeic-600.mjs";
 import { validateRootsContent } from "./lib/roots-content.mjs";
 import { learningFingerprintPayload } from "./lib/lexicon-content.mjs";
+import { dictionaryFiles, linkBook, readDictionary, validateDictionary } from "./lib/dictionary-content.mjs";
 
 // Each book is declared in content/books/<id>/book.json and converted by the builder it names.
 // Output: src/content/books/<id>/*.json, public/exercises/<id>/ and src/content/books/registry.ts.
@@ -78,6 +79,25 @@ for (const { book, payload, warnings, part5, lexiconSource, lexiconReport } of b
     `${book.id}: ${payload.words.length} words, ${payload.lessons.length} lessons, ${warnings.length} warnings, catalog ${version}.`,
   );
 }
+
+// The dictionary is served from public/ and loaded per lesson or letter, so it never grows the app bundle
+// and never takes part in the catalog fingerprint.
+let dictionary = await readDictionary(read);
+const dictionaryBooks = [];
+for (const { book, dictionary: source } of books) {
+  if (!source) continue;
+  const linked = linkBook(dictionary, source.words, source.book);
+  dictionary = linked.entries;
+  dictionaryBooks.push({ id: book.id, links: linked.links });
+  console.log(`${book.id} dictionary links`, JSON.stringify(linked.report));
+}
+validateDictionary(dictionary);
+const dictionaryOutput = new URL("public/dictionary/", root);
+await rm(dictionaryOutput, { recursive: true, force: true });
+for (const { id } of dictionaryBooks) await mkdir(new URL(`${id}/`, dictionaryOutput), { recursive: true });
+for (const [file, value] of dictionaryFiles(dictionary, dictionaryBooks))
+  await writeFile(new URL(file, dictionaryOutput), JSON.stringify(value) + "\n");
+console.log(`Dictionary: ${dictionary.length} words.`);
 
 const name = (id) => id.replace(/-(\w)/g, (_, c) => c.toUpperCase()).replace(/^\d/, "_$&");
 await writeFile(

@@ -7,11 +7,13 @@ import { Bookmark, SlidersHorizontal } from "lucide-react";
 import { Drawer } from "vaul";
 import { activeBook, bookOfWord, findWords, normalize, wordsById } from "../data/catalog";
 import { bookLookupKey, findBookEntries, matchesBookForm, type BookLookupEntry } from "../data/book-lookup";
+import { loadDictionaryIndex, searchDictionary, type DictionaryIndex } from "../data/dictionary";
 import { learningItems, needsLearning } from "../domain/lexicon";
 import { setWordSaved } from "../domain/personal";
 import { skillLabels } from "../domain/skills";
 import type { Word } from "../domain/types";
 import { Chip, Empty, Icon, KbdHint, Speak, WordDialog } from "../shared/ui";
+import { DictionaryResults } from "../components/WordDictionary";
 import { useApp } from "../state/provider";
 import { findArticle } from "./knowledge/articles";
 import { wordOverview } from "./word-overview";
@@ -63,6 +65,7 @@ export default function Library() {
   const [draft, setDraft] = useState(query);
   const [filterOpen, setFilterOpen] = useState(false);
   const [bookEntries, setBookEntries] = useState<BookLookupEntry[]>();
+  const [dictionary, setDictionary] = useState<DictionaryIndex>();
   const input = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -94,6 +97,26 @@ export default function Library() {
         ? findBookEntries(bookEntries, query, new Set(words.map(({ text }) => text)))
         : [],
     [book, filter, topic, lesson, bookEntries, query, words],
+  );
+  const wantsDictionary = Boolean(query.trim()) && filter === "all" && !topic && !lesson;
+  useEffect(() => {
+    if (!wantsDictionary || dictionary) return;
+    let current = true;
+    void loadDictionaryIndex()
+      .then((index) => current && setDictionary(index))
+      .catch(() => {
+        /* Searching the lessons keeps working without the optional dictionary. */
+      });
+    return () => {
+      current = false;
+    };
+  }, [wantsDictionary, dictionary]);
+  const dictionaryResults = useMemo(
+    () =>
+      wantsDictionary && dictionary
+        ? searchDictionary(dictionary, query, new Set(words.map(({ text }) => normalize(text))))
+        : [],
+    [wantsDictionary, dictionary, query, words],
   );
   const lessonById = new Map(book.catalog.lessons.map((item) => [item.id, item]));
   const search = (value: string, immediate = false) => {
@@ -581,6 +604,7 @@ export default function Library() {
           </ul>
         </section>
       )}
+      {!!dictionaryResults.length && <DictionaryResults items={dictionaryResults} />}
       <WordDialog
         word={word ?? null}
         close={closeWord}

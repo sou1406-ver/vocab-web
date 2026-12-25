@@ -12,6 +12,7 @@ import { setWordSaved } from "../domain/personal";
 import { speak } from "../lib/speech";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { WordAnalysis } from "../components/WordAnalysis";
+import { WordDictionary } from "../components/WordDictionary";
 
 const iconAliases = {
   book: "lessons",
@@ -290,6 +291,18 @@ export function WordContent({
         <p className="muted" lang="en">
           {word.definition}
         </p>
+        {!!word.also?.length && (
+          <ul className="word-also" aria-label="Từ này còn dùng như">
+            {word.also.map((item) => (
+              <li key={`${item.pos}:${item.meaning}`}>
+                <span className="pos" data-pos={item.pos}>
+                  {item.pos}
+                </span>
+                <span>{item.meaning}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         {word.examples.slice(0, 2).map((example, i) => (
           <blockquote key={i}>
             <p lang="en">
@@ -343,6 +356,7 @@ export function WordContent({
             </ul>
           </section>
         )}
+        <WordDictionary word={word} showOthers={!study} />
         <WordAnalysis word={word} />
         {library && (
           <Link className="text-link" href="/roots">

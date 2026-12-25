@@ -207,7 +207,13 @@ export function isWord(value: unknown): value is Word {
           (x.parts === undefined || (Array.isArray(x.parts) && x.parts.every(string)))
         );
       }) &&
-      [w.synonyms, w.antonyms, w.parts].every((a) => Array.isArray(a) && a.every(string))
+      [w.synonyms, w.antonyms, w.parts].every((a) => Array.isArray(a) && a.every(string)) &&
+      (w.also === undefined ||
+        (Array.isArray(w.also) &&
+          w.also.every((a) => {
+            const x = record(a);
+            return string(x.pos) && string(x.meaning) && (x.definition === undefined || string(x.definition));
+          })))
     );
   } catch {
     return false;

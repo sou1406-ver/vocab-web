@@ -363,3 +363,19 @@ Nghĩa học gồm taught rồi đến các primary reviewed còn lại, bỏ tr
 - `node scripts/generate-lesson-draft.mjs 2 --prompt` xuất prompt kèm ID từ cho công cụ AI offline. Dùng `--from <file>` để kiểm tra JSON nhận được hoặc `--with <program>` để truyền prompt qua stdin cho công cụ cục bộ. Script xuất JSON draft ra stdout để so diff trước khi cập nhật nguồn.
 
 Kiểm chứng pilot: `npm test` pass 364 test, 19 test emulator không chạy vì chưa bật emulator; `npm run typecheck`, lint, Prettier và production build webpack pass. 62 E2E liên quan học/ôn/nhập/đồng bộ tab/ngữ cảnh pass trên Chromium desktop và mobile. Sau khi soát ảnh và sửa bố cục đáp án, 10 E2E ngữ cảnh chạy lại pass, có axe và kiểm tra nội dung lựa chọn nằm trong nút. Ảnh trước ở `outputs/redesign/before-part-5` (checkout `5d4d08d`); ảnh sau ở `outputs/redesign/part-5`, đủ sáng/tối và 1440/390px. Không ghi Firestore thật hoặc tự duyệt hai bản nháp; phần ghi Admin cần phiên reviewer để kiểm chứng thực tế.
+
+## 8. Từ điển dùng chung và làm sạch nghĩa (2026-12-26)
+
+Ba lớp dữ liệu, mỗi lớp một việc:
+
+- `content/dictionary/a.json` đến `z.json`: 4.105 từ, 4.906 nghĩa nhập từ vocab-learn bằng `scripts/import-dictionary.mjs`. Nguồn và giấy phép ở `ATTRIBUTION.md`. Mọi nghĩa nhập vào có `origin: "dictionary"`, `status: "draft"`.
+- `content/books/toeic-600/dictionary.json`: mỗi từ trong sách nối tới một mục từ (`entryId`) và các nghĩa trùng với nghĩa đang dạy (`senseIds`). `edit` tùy chọn sửa `pos`, `meaning`, `definition`, thêm `also` (cách dùng khác cùng từ) và `firstExample` (câu ví dụ đứng đầu). Không sửa được ID, bài hay chính tả.
+- `public/dictionary/`: file sinh ra, tải khi cần. Một file mỗi chữ cái, một file mỗi bài (`toeic-600/<bài>.json`), `index.json` để tìm.
+
+Quy tắc:
+
+- Nghĩa `draft` chỉ để đọc, luôn kèm ghi chú chưa duyệt; không vào LearningItem, câu hỏi, lịch ôn hay pool nhiễu.
+- Từ điển không nằm trong catalog và fingerprint. Chỉ `edit` làm đổi catalog.
+- `senseIds` rỗng nghĩa là từ điển thiếu nghĩa đang dạy: builder thêm nghĩa của sách vào mục từ với `origin: "book"`. 121 từ sách không có trong từ điển được tạo mục từ mới theo cách này, nên cả 600 từ đều có ít nhất một nghĩa nối tới.
+- `Word.also` là field optional. Bản lưu và bản sửa Admin không có field này vẫn hợp lệ.
+- Snapshot, ID từ, event, box và lịch ôn giữ nguyên, không có migration. Lượt đang dở của catalog cũ dùng màn "Nội dung bài học đã cập nhật" sẵn có.

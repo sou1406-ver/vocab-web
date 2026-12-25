@@ -1,0 +1,4075 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "wordId": "abide-by-1",
+      "entryId": "en:abide by",
+      "senseIds": []
+    },
+    {
+      "wordId": "agreement-1",
+      "entryId": "en:agreement",
+      "senseIds": ["en:agreement#n1", "en:agreement#n2"]
+    },
+    {
+      "wordId": "assurance-1",
+      "entryId": "en:assurance",
+      "senseIds": ["en:assurance#n1"]
+    },
+    {
+      "wordId": "cancellation-1",
+      "entryId": "en:cancellation",
+      "senseIds": ["en:cancellation#n1"]
+    },
+    {
+      "wordId": "determine-1",
+      "entryId": "en:determine",
+      "senseIds": ["en:determine#v1"]
+    },
+    {
+      "wordId": "engage-1",
+      "entryId": "en:engage",
+      "senseIds": ["en:engage#v1", "en:engage#v2"]
+    },
+    {
+      "wordId": "establish-1",
+      "entryId": "en:establish",
+      "senseIds": ["en:establish#v1"]
+    },
+    {
+      "wordId": "obligate-1",
+      "entryId": "en:obligate",
+      "senseIds": ["en:obligate#v1"]
+    },
+    {
+      "wordId": "party-1",
+      "entryId": "en:party",
+      "senseIds": []
+    },
+    {
+      "wordId": "provision-1",
+      "entryId": "en:provision",
+      "senseIds": []
+    },
+    {
+      "wordId": "resolve-1",
+      "entryId": "en:resolve",
+      "senseIds": ["en:resolve#v1"],
+      "edit": {
+        "meaning": "giải quyết",
+        "definition": "to deal with successfully; to declare",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự quyết tâm",
+            "definition": "conviction"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "specific-1",
+      "entryId": "en:specific",
+      "senseIds": ["en:specific#adj1"]
+    },
+    {
+      "wordId": "attract-2",
+      "entryId": "en:attract",
+      "senseIds": ["en:attract#v1"]
+    },
+    {
+      "wordId": "compare-2",
+      "entryId": "en:compare",
+      "senseIds": ["en:compare#v1"]
+    },
+    {
+      "wordId": "competition-2",
+      "entryId": "en:competition",
+      "senseIds": ["en:competition#n2", "en:competition#n1"],
+      "edit": {
+        "definition": "a contest or struggle"
+      }
+    },
+    {
+      "wordId": "consume-2",
+      "entryId": "en:consume",
+      "senseIds": ["en:consume#v1"]
+    },
+    {
+      "wordId": "convince-2",
+      "entryId": "en:convince",
+      "senseIds": ["en:convince#v1"]
+    },
+    {
+      "wordId": "currently-2",
+      "entryId": "en:currently",
+      "senseIds": ["en:currently#adv1"]
+    },
+    {
+      "wordId": "fad-2",
+      "entryId": "en:fad",
+      "senseIds": []
+    },
+    {
+      "wordId": "inspiration-2",
+      "entryId": "en:inspiration",
+      "senseIds": ["en:inspiration#n1"]
+    },
+    {
+      "wordId": "market-2",
+      "entryId": "en:market",
+      "senseIds": ["en:market#n2"],
+      "edit": {
+        "meaning": "thị trường",
+        "definition": "the people who might buy a product or the business of buying and selling it",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tiếp thị, quảng bá",
+            "definition": "to promote and offer a product for sale"
+          }
+        ],
+        "firstExample": 1
+      }
+    },
+    {
+      "wordId": "persuasion-2",
+      "entryId": "en:persuasion",
+      "senseIds": []
+    },
+    {
+      "wordId": "productive-2",
+      "entryId": "en:productive",
+      "senseIds": ["en:productive#adj1"]
+    },
+    {
+      "wordId": "satisfaction-2",
+      "entryId": "en:satisfaction",
+      "senseIds": ["en:satisfaction#n1"]
+    },
+    {
+      "wordId": "characteristic-3",
+      "entryId": "en:characteristic",
+      "senseIds": [],
+      "edit": {
+        "meaning": "đặc trưng",
+        "definition": "revealing of individual traits",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "đặc điểm",
+            "definition": "an individual trait"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "consequence-3",
+      "entryId": "en:consequence",
+      "senseIds": ["en:consequence#n1"]
+    },
+    {
+      "wordId": "consider-3",
+      "entryId": "en:consider",
+      "senseIds": ["en:consider#v1"]
+    },
+    {
+      "wordId": "cover-3",
+      "entryId": "en:cover",
+      "senseIds": []
+    },
+    {
+      "wordId": "expiration-3",
+      "entryId": "en:expiration",
+      "senseIds": ["en:expiration#n1"]
+    },
+    {
+      "wordId": "frequently-3",
+      "entryId": "en:frequently",
+      "senseIds": ["en:frequently#adv1"]
+    },
+    {
+      "wordId": "imply-3",
+      "entryId": "en:imply",
+      "senseIds": ["en:imply#v1"]
+    },
+    {
+      "wordId": "promise-3",
+      "entryId": "en:promise",
+      "senseIds": ["en:promise#n1"],
+      "edit": {
+        "meaning": "lời hứa",
+        "definition": "a pledge, a commitment",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "hứa hẹn",
+            "definition": "to pledge to do, bring about, or provide"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "protect-3",
+      "entryId": "en:protect",
+      "senseIds": ["en:protect#v1"]
+    },
+    {
+      "wordId": "reputation-3",
+      "entryId": "en:reputation",
+      "senseIds": ["en:reputation#n1"]
+    },
+    {
+      "wordId": "require-3",
+      "entryId": "en:require",
+      "senseIds": ["en:require#v1"]
+    },
+    {
+      "wordId": "variety-3",
+      "entryId": "en:variety",
+      "senseIds": ["en:variety#n1"]
+    },
+    {
+      "wordId": "address-4",
+      "entryId": "en:address",
+      "senseIds": ["en:address#v1", "en:address#n1"]
+    },
+    {
+      "wordId": "avoid-4",
+      "entryId": "en:avoid",
+      "senseIds": ["en:avoid#v1"]
+    },
+    {
+      "wordId": "demonstrate-4",
+      "entryId": "en:demonstrate",
+      "senseIds": ["en:demonstrate#v2", "en:demonstrate#v1"]
+    },
+    {
+      "wordId": "develop-4",
+      "entryId": "en:develop",
+      "senseIds": ["en:develop#v1"]
+    },
+    {
+      "wordId": "evaluate-4",
+      "entryId": "en:evaluate",
+      "senseIds": ["en:evaluate#v1"]
+    },
+    {
+      "wordId": "gather-4",
+      "entryId": "en:gather",
+      "senseIds": ["en:gather#v1"]
+    },
+    {
+      "wordId": "offer-4",
+      "entryId": "en:offer",
+      "senseIds": ["en:offer#n1"],
+      "edit": {
+        "meaning": "lời đề nghị",
+        "definition": "a proposal",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "đề nghị, cung cấp",
+            "definition": "to propose; to present in order to meet a need or satisfy a requirement"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "primarily-4",
+      "entryId": "en:primarily",
+      "senseIds": []
+    },
+    {
+      "wordId": "risk-4",
+      "entryId": "en:risk",
+      "senseIds": ["en:risk#n1"],
+      "edit": {
+        "meaning": "rủi ro",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "liều"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "strategy-4",
+      "entryId": "en:strategy",
+      "senseIds": ["en:strategy#n1"]
+    },
+    {
+      "wordId": "strong-4",
+      "entryId": "en:strong",
+      "senseIds": ["en:strong#adj1"]
+    },
+    {
+      "wordId": "substitution-4",
+      "entryId": "en:substitution",
+      "senseIds": []
+    },
+    {
+      "wordId": "accommodate-5",
+      "entryId": "en:accommodate",
+      "senseIds": ["en:accommodate#v2", "en:accommodate#v1"]
+    },
+    {
+      "wordId": "arrangement-5",
+      "entryId": "en:arrangement",
+      "senseIds": ["en:arrangement#n1"]
+    },
+    {
+      "wordId": "association-5",
+      "entryId": "en:association",
+      "senseIds": ["en:association#n1"]
+    },
+    {
+      "wordId": "attend-5",
+      "entryId": "en:attend",
+      "senseIds": ["en:attend#v1"]
+    },
+    {
+      "wordId": "get-in-touch-5",
+      "entryId": "en:get in touch",
+      "senseIds": []
+    },
+    {
+      "wordId": "hold-5",
+      "entryId": "en:hold",
+      "senseIds": ["en:hold#v2", "en:hold#v1"]
+    },
+    {
+      "wordId": "location-5",
+      "entryId": "en:location",
+      "senseIds": ["en:location#n1"]
+    },
+    {
+      "wordId": "overcrowded-5",
+      "entryId": "en:overcrowded",
+      "senseIds": []
+    },
+    {
+      "wordId": "register-5",
+      "entryId": "en:register",
+      "senseIds": [],
+      "edit": {
+        "meaning": "sổ đăng ký",
+        "definition": "a record",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "đăng ký, ghi danh",
+            "definition": "to record"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "select-5",
+      "entryId": "en:select",
+      "senseIds": ["en:select#v1"],
+      "edit": {
+        "meaning": "lựa chọn",
+        "definition": "to choose from a group",
+        "also": [
+          {
+            "pos": "adj",
+            "meaning": "chọn lọc",
+            "definition": "specially chosen"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "session-5",
+      "entryId": "en:session",
+      "senseIds": ["en:session#n1"]
+    },
+    {
+      "wordId": "take-part-in-5",
+      "entryId": "en:take part in",
+      "senseIds": []
+    },
+    {
+      "wordId": "access-6",
+      "entryId": "en:access",
+      "senseIds": ["en:access#n1"]
+    },
+    {
+      "wordId": "allocate-6",
+      "entryId": "en:allocate",
+      "senseIds": ["en:allocate#v1"]
+    },
+    {
+      "wordId": "compatible-6",
+      "entryId": "en:compatible",
+      "senseIds": ["en:compatible#adj1"]
+    },
+    {
+      "wordId": "delete-6",
+      "entryId": "en:delete",
+      "senseIds": ["en:delete#v1"]
+    },
+    {
+      "wordId": "display-6",
+      "entryId": "en:display",
+      "senseIds": ["en:display#n2"],
+      "edit": {
+        "meaning": "màn hình hiển thị",
+        "definition": "what is visible on a monitor",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "hiển thị, trưng bày",
+            "definition": "to show"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "duplicate-6",
+      "entryId": "en:duplicate",
+      "senseIds": [],
+      "edit": {
+        "meaning": "sao chép",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "bản sao"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "failure-6",
+      "entryId": "en:failure",
+      "senseIds": ["en:failure#n1"]
+    },
+    {
+      "wordId": "figure-out-6",
+      "entryId": "en:figure out",
+      "senseIds": []
+    },
+    {
+      "wordId": "ignore-6",
+      "entryId": "en:ignore",
+      "senseIds": ["en:ignore#v1"]
+    },
+    {
+      "wordId": "search-6",
+      "entryId": "en:search",
+      "senseIds": ["en:search#n1"],
+      "edit": {
+        "meaning": "cuộc tìm kiếm",
+        "definition": "investigation",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tìm kiếm",
+            "definition": "to look for"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "shut-down-6",
+      "entryId": "en:shut down",
+      "senseIds": []
+    },
+    {
+      "wordId": "warning-6",
+      "entryId": "en:warning",
+      "senseIds": []
+    },
+    {
+      "wordId": "affordable-7",
+      "entryId": "en:affordable",
+      "senseIds": ["en:affordable#adj1"]
+    },
+    {
+      "wordId": "as-needed-7",
+      "entryId": "en:as needed",
+      "senseIds": []
+    },
+    {
+      "wordId": "be-in-charge-of-7",
+      "entryId": "en:be in charge of",
+      "senseIds": []
+    },
+    {
+      "wordId": "capacity-7",
+      "entryId": "en:capacity",
+      "senseIds": ["en:capacity#n1"]
+    },
+    {
+      "wordId": "durable-7",
+      "entryId": "en:durable",
+      "senseIds": ["en:durable#adj1"]
+    },
+    {
+      "wordId": "initiative-7",
+      "entryId": "en:initiative",
+      "senseIds": ["en:initiative#n1", "en:initiative#n2"]
+    },
+    {
+      "wordId": "physically-7",
+      "entryId": "en:physically",
+      "senseIds": []
+    },
+    {
+      "wordId": "provider-7",
+      "entryId": "en:provider",
+      "senseIds": ["en:provider#n1"]
+    },
+    {
+      "wordId": "recur-7",
+      "entryId": "en:recur",
+      "senseIds": ["en:recur#v1"]
+    },
+    {
+      "wordId": "reduction-7",
+      "entryId": "en:reduction",
+      "senseIds": ["en:reduction#n1"]
+    },
+    {
+      "wordId": "stay-on-top-of-7",
+      "entryId": "en:stay on top of",
+      "senseIds": [],
+      "edit": {
+        "pos": "v"
+      }
+    },
+    {
+      "wordId": "stock-7",
+      "entryId": "en:stock",
+      "senseIds": [],
+      "edit": {
+        "meaning": "trữ hàng, chất hàng lên kệ",
+        "definition": "to keep on hand",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "hàng tồn kho",
+            "definition": "a supply"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "appreciation-8",
+      "entryId": "en:appreciation",
+      "senseIds": ["en:appreciation#n1"]
+    },
+    {
+      "wordId": "be-made-of-8",
+      "entryId": "en:be made of",
+      "senseIds": []
+    },
+    {
+      "wordId": "bring-in-8",
+      "entryId": "en:bring in",
+      "senseIds": []
+    },
+    {
+      "wordId": "casually-8",
+      "entryId": "en:casually",
+      "senseIds": []
+    },
+    {
+      "wordId": "code-8",
+      "entryId": "en:code",
+      "senseIds": []
+    },
+    {
+      "wordId": "expose-8",
+      "entryId": "en:expose",
+      "senseIds": ["en:expose#v1"]
+    },
+    {
+      "wordId": "glimpse-8",
+      "entryId": "en:glimpse",
+      "senseIds": []
+    },
+    {
+      "wordId": "out-of-8",
+      "entryId": "en:out of",
+      "senseIds": []
+    },
+    {
+      "wordId": "outdated-8",
+      "entryId": "en:outdated",
+      "senseIds": ["en:outdated#adj1"]
+    },
+    {
+      "wordId": "practice-8",
+      "entryId": "en:practice",
+      "senseIds": [],
+      "edit": {
+        "meaning": "phương pháp, thói quen",
+        "definition": "method of doing something",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "luyện tập",
+            "definition": "to repeat in order to learn"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "reinforce-8",
+      "entryId": "en:reinforce",
+      "senseIds": ["en:reinforce#v1"]
+    },
+    {
+      "wordId": "verbally-8",
+      "entryId": "en:verbally",
+      "senseIds": []
+    },
+    {
+      "wordId": "disk-9",
+      "entryId": "en:disk",
+      "senseIds": ["en:disk#n1"]
+    },
+    {
+      "wordId": "facilitate-9",
+      "entryId": "en:facilitate",
+      "senseIds": ["en:facilitate#v1"]
+    },
+    {
+      "wordId": "network-9",
+      "entryId": "en:network",
+      "senseIds": [],
+      "edit": {
+        "meaning": "kết nối, giao lưu",
+        "definition": "to connect; to broadcast",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "mạng lưới",
+            "definition": "an interconnected group or system over a radio or TV; to engage in informal communication"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "popularity-9",
+      "entryId": "en:popularity",
+      "senseIds": ["en:popularity#n1"]
+    },
+    {
+      "wordId": "process-9",
+      "entryId": "en:process",
+      "senseIds": [],
+      "edit": {
+        "meaning": "xử lý",
+        "definition": "to put through a series of actions or prescribed procedure",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "quá trình",
+            "definition": "a series of operations or actions to bring about a result"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "replace-9",
+      "entryId": "en:replace",
+      "senseIds": ["en:replace#v1"]
+    },
+    {
+      "wordId": "revolution-9",
+      "entryId": "en:revolution",
+      "senseIds": ["en:revolution#n1"]
+    },
+    {
+      "wordId": "sharp-9",
+      "entryId": "en:sharp",
+      "senseIds": []
+    },
+    {
+      "wordId": "skill-9",
+      "entryId": "en:skill",
+      "senseIds": ["en:skill#n1"]
+    },
+    {
+      "wordId": "software-9",
+      "entryId": "en:software",
+      "senseIds": ["en:software#n1"]
+    },
+    {
+      "wordId": "store-9",
+      "entryId": "en:store",
+      "senseIds": ["en:store#v1"],
+      "edit": {
+        "meaning": "lưu trữ",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "cửa hàng"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "technically-9",
+      "entryId": "en:technically",
+      "senseIds": []
+    },
+    {
+      "wordId": "assemble-10",
+      "entryId": "en:assemble",
+      "senseIds": ["en:assemble#v2", "en:assemble#v1"]
+    },
+    {
+      "wordId": "beforehand-10",
+      "entryId": "en:beforehand",
+      "senseIds": ["en:beforehand#adv1"]
+    },
+    {
+      "wordId": "complication-10",
+      "entryId": "en:complication",
+      "senseIds": ["en:complication#n1", "en:complication#n2"]
+    },
+    {
+      "wordId": "courier-10",
+      "entryId": "en:courier",
+      "senseIds": ["en:courier#n1"]
+    },
+    {
+      "wordId": "express-10",
+      "entryId": "en:express",
+      "senseIds": [],
+      "edit": {
+        "meaning": "chuyển phát nhanh"
+      }
+    },
+    {
+      "wordId": "fold-10",
+      "entryId": "en:fold",
+      "senseIds": ["en:fold#v1"]
+    },
+    {
+      "wordId": "layout-10",
+      "entryId": "en:layout",
+      "senseIds": ["en:layout#n1"]
+    },
+    {
+      "wordId": "mention-10",
+      "entryId": "en:mention",
+      "senseIds": [],
+      "edit": {
+        "meaning": "sự đề cập",
+        "definition": "something said or written",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "đề cập, nhắc đến",
+            "definition": "to refer to"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "petition-10",
+      "entryId": "en:petition",
+      "senseIds": ["en:petition#n1"],
+      "edit": {
+        "meaning": "đơn kiến nghị",
+        "definition": "a formal, written request",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "kiến nghị",
+            "definition": "to make a formal request"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "proof-10",
+      "entryId": "en:proof",
+      "senseIds": [],
+      "edit": {
+        "meaning": "đọc soát lỗi",
+        "definition": "to look for errors",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "bằng chứng; bản in thử",
+            "definition": "evidence"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "register-10",
+      "entryId": "en:register",
+      "senseIds": ["en:register#v1"],
+      "edit": {
+        "meaning": "đăng ký; gửi bảo đảm",
+        "definition": "to record, to track",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sổ đăng ký",
+            "definition": "a record"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "revise-10",
+      "entryId": "en:revise",
+      "senseIds": ["en:revise#v2"]
+    },
+    {
+      "wordId": "abundant-11",
+      "entryId": "en:abundant",
+      "senseIds": []
+    },
+    {
+      "wordId": "accomplishment-11",
+      "entryId": "en:accomplishment",
+      "senseIds": ["en:accomplishment#n1"]
+    },
+    {
+      "wordId": "bring-together-11",
+      "entryId": "en:bring together",
+      "senseIds": []
+    },
+    {
+      "wordId": "candidate-11",
+      "entryId": "en:candidate",
+      "senseIds": ["en:candidate#n1"]
+    },
+    {
+      "wordId": "come-up-with-11",
+      "entryId": "en:come up with",
+      "senseIds": []
+    },
+    {
+      "wordId": "commensurate-11",
+      "entryId": "en:commensurate",
+      "senseIds": []
+    },
+    {
+      "wordId": "match-11",
+      "entryId": "en:match",
+      "senseIds": [],
+      "edit": {
+        "meaning": "sự phù hợp",
+        "definition": "a fit, a similarity",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "khớp, ghép cho phù hợp",
+            "definition": "to put together, to fit"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "profile-11",
+      "entryId": "en:profile",
+      "senseIds": ["en:profile#n1"]
+    },
+    {
+      "wordId": "qualifications-11",
+      "entryId": "en:qualifications",
+      "senseIds": []
+    },
+    {
+      "wordId": "recruit-11",
+      "entryId": "en:recruit",
+      "senseIds": ["en:recruit#v1"],
+      "edit": {
+        "meaning": "tuyển dụng",
+        "definition": "to attract people to join an organization or a cause",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "người mới tuyển",
+            "definition": "a person who is recruited"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "submit-11",
+      "entryId": "en:submit",
+      "senseIds": ["en:submit#v1"]
+    },
+    {
+      "wordId": "time-consuming-11",
+      "entryId": "en:time-consuming",
+      "senseIds": []
+    },
+    {
+      "wordId": "ability-12",
+      "entryId": "en:ability",
+      "senseIds": ["en:ability#n1"]
+    },
+    {
+      "wordId": "apply-12",
+      "entryId": "en:apply",
+      "senseIds": ["en:apply#v2", "en:apply#v1"]
+    },
+    {
+      "wordId": "background-12",
+      "entryId": "en:background",
+      "senseIds": ["en:background#n1"]
+    },
+    {
+      "wordId": "be-ready-for-12",
+      "entryId": "en:be ready for",
+      "senseIds": []
+    },
+    {
+      "wordId": "call-in-12",
+      "entryId": "en:call in",
+      "senseIds": []
+    },
+    {
+      "wordId": "confidence-12",
+      "entryId": "en:confidence",
+      "senseIds": ["en:confidence#n1"]
+    },
+    {
+      "wordId": "constantly-12",
+      "entryId": "en:constantly",
+      "senseIds": ["en:constantly#adv1"],
+      "edit": {
+        "pos": "adv"
+      }
+    },
+    {
+      "wordId": "expert-12",
+      "entryId": "en:expert",
+      "senseIds": ["en:expert#n1"],
+      "edit": {
+        "meaning": "chuyên gia",
+        "also": [
+          {
+            "pos": "adj",
+            "meaning": "thành thạo"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "follow-up-12",
+      "entryId": "en:follow up",
+      "senseIds": [],
+      "edit": {
+        "meaning": "theo dõi, xử lý tiếp",
+        "definition": "to take additional steps, to continue",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "bước tiếp theo",
+            "definition": "the continuation of a previous action"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "hesitant-12",
+      "entryId": "en:hesitant",
+      "senseIds": ["en:hesitant#adj1"]
+    },
+    {
+      "wordId": "present-12",
+      "entryId": "en:present",
+      "senseIds": ["en:present#v1"],
+      "edit": {
+        "meaning": "trình bày, giới thiệu",
+        "also": [
+          {
+            "pos": "adj",
+            "meaning": "có mặt"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "weakly-12",
+      "entryId": "en:weakly",
+      "senseIds": []
+    },
+    {
+      "wordId": "conduct-13",
+      "entryId": "en:conduct",
+      "senseIds": [],
+      "edit": {
+        "meaning": "hạnh kiểm, cách cư xử",
+        "definition": "one's behavior",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tiến hành, thực hiện",
+            "definition": "to hold, to take place, to behave"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "generate-13",
+      "entryId": "en:generate",
+      "senseIds": ["en:generate#v1"]
+    },
+    {
+      "wordId": "hire-13",
+      "entryId": "en:hire",
+      "senseIds": [],
+      "edit": {
+        "meaning": "nhân viên mới được tuyển",
+        "definition": "an employee",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tuyển dụng",
+            "definition": "to employ, to offer a job or position"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "keep-up-with-13",
+      "entryId": "en:keep up with",
+      "senseIds": []
+    },
+    {
+      "wordId": "look-up-to-13",
+      "entryId": "en:look up to",
+      "senseIds": []
+    },
+    {
+      "wordId": "mentor-13",
+      "entryId": "en:mentor",
+      "senseIds": ["en:mentor#n1"]
+    },
+    {
+      "wordId": "on-track-13",
+      "entryId": "en:on track",
+      "senseIds": []
+    },
+    {
+      "wordId": "reject-13",
+      "entryId": "en:reject",
+      "senseIds": [],
+      "edit": {
+        "meaning": "thứ bị loại",
+        "definition": "something that has been turned down",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "từ chối, bác bỏ",
+            "definition": "to turn down; to say no, to not accept"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "set-up-13",
+      "entryId": "en:set up",
+      "senseIds": [],
+      "edit": {
+        "meaning": "được sắp đặt",
+        "definition": "established, arranged",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "thiết lập, sắp xếp",
+            "definition": "to establish, to arrange"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "success-13",
+      "entryId": "en:success",
+      "senseIds": ["en:success#n1"]
+    },
+    {
+      "wordId": "training-13",
+      "entryId": "en:training",
+      "senseIds": []
+    },
+    {
+      "wordId": "update-13",
+      "entryId": "en:update",
+      "senseIds": ["en:update#v1"],
+      "edit": {
+        "meaning": "cập nhật",
+        "definition": "to make current",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "bản cập nhật",
+            "definition": "the latest information"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "basis-14",
+      "entryId": "en:basis",
+      "senseIds": ["en:basis#n1"]
+    },
+    {
+      "wordId": "be-aware-of-14",
+      "entryId": "en:be aware of",
+      "senseIds": []
+    },
+    {
+      "wordId": "benefit-14",
+      "entryId": "en:benefit",
+      "senseIds": ["en:benefit#n1"],
+      "edit": {
+        "meaning": "phúc lợi; lợi ích",
+        "definition": "an advantage provided to an employee in addition to salary",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "có lợi",
+            "definition": "to take advantage of"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "compensate-14",
+      "entryId": "en:compensate",
+      "senseIds": ["en:compensate#v1"]
+    },
+    {
+      "wordId": "delicately-14",
+      "entryId": "en:delicately",
+      "senseIds": []
+    },
+    {
+      "wordId": "eligible-14",
+      "entryId": "en:eligible",
+      "senseIds": ["en:eligible#adj1"]
+    },
+    {
+      "wordId": "flexibly-14",
+      "entryId": "en:flexibly",
+      "senseIds": []
+    },
+    {
+      "wordId": "negotiate-14",
+      "entryId": "en:negotiate",
+      "senseIds": ["en:negotiate#v1"]
+    },
+    {
+      "wordId": "raise-14",
+      "entryId": "en:raise",
+      "senseIds": [],
+      "edit": {
+        "meaning": "sự tăng lương",
+        "definition": "an increase in salary",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "nâng lên",
+            "definition": "to move up"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "retire-14",
+      "entryId": "en:retire",
+      "senseIds": ["en:retire#v1"]
+    },
+    {
+      "wordId": "vested-14",
+      "entryId": "en:vested",
+      "senseIds": []
+    },
+    {
+      "wordId": "wage-14",
+      "entryId": "en:wage",
+      "senseIds": ["en:wage#n1"]
+    },
+    {
+      "wordId": "achievement-15",
+      "entryId": "en:achievement",
+      "senseIds": ["en:achievement#n1"]
+    },
+    {
+      "wordId": "contribute-15",
+      "entryId": "en:contribute",
+      "senseIds": ["en:contribute#v1"]
+    },
+    {
+      "wordId": "dedication-15",
+      "entryId": "en:dedication",
+      "senseIds": ["en:dedication#n1"]
+    },
+    {
+      "wordId": "look-forward-to-15",
+      "entryId": "en:look forward to",
+      "senseIds": []
+    },
+    {
+      "wordId": "look-to-15",
+      "entryId": "en:look to",
+      "senseIds": []
+    },
+    {
+      "wordId": "loyal-15",
+      "entryId": "en:loyal",
+      "senseIds": ["en:loyal#adj1"]
+    },
+    {
+      "wordId": "merit-15",
+      "entryId": "en:merit",
+      "senseIds": ["en:merit#n1"],
+      "edit": {
+        "meaning": "công lao, giá trị",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "xứng đáng"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "obviously-15",
+      "entryId": "en:obviously",
+      "senseIds": ["en:obviously#adv1"]
+    },
+    {
+      "wordId": "productive-15",
+      "entryId": "en:productive",
+      "senseIds": ["en:productive#adj1"]
+    },
+    {
+      "wordId": "promote-15",
+      "entryId": "en:promote",
+      "senseIds": ["en:promote#v1", "en:promote#v2"]
+    },
+    {
+      "wordId": "recognition-15",
+      "entryId": "en:recognition",
+      "senseIds": ["en:recognition#n1"]
+    },
+    {
+      "wordId": "value-15",
+      "entryId": "en:value",
+      "senseIds": [],
+      "edit": {
+        "meaning": "coi trọng",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "giá trị"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "bargain-16",
+      "entryId": "en:bargain",
+      "senseIds": [],
+      "edit": {
+        "meaning": "mặc cả",
+        "definition": "to negotiate",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "món hời",
+            "definition": "an advantageous purchase"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "bear-16",
+      "entryId": "en:bear",
+      "senseIds": ["en:bear#v1"]
+    },
+    {
+      "wordId": "behavior-16",
+      "entryId": "en:behavior",
+      "senseIds": ["en:behavior#n1"]
+    },
+    {
+      "wordId": "checkout-16",
+      "entryId": "en:checkout",
+      "senseIds": ["en:checkout#n1"]
+    },
+    {
+      "wordId": "comfort-16",
+      "entryId": "en:comfort",
+      "senseIds": ["en:comfort#v1"],
+      "edit": {
+        "meaning": "an ủi",
+        "definition": "to calm somebody",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự thoải mái",
+            "definition": "a condition or feeling of pleasurable ease, well-being, and contentment"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "expand-16",
+      "entryId": "en:expand",
+      "senseIds": ["en:expand#v1"]
+    },
+    {
+      "wordId": "explore-16",
+      "entryId": "en:explore",
+      "senseIds": ["en:explore#v1"]
+    },
+    {
+      "wordId": "item-16",
+      "entryId": "en:item",
+      "senseIds": ["en:item#n1"]
+    },
+    {
+      "wordId": "mandatory-16",
+      "entryId": "en:mandatory",
+      "senseIds": ["en:mandatory#adj1"]
+    },
+    {
+      "wordId": "merchandise-16",
+      "entryId": "en:merchandise",
+      "senseIds": ["en:merchandise#n1"]
+    },
+    {
+      "wordId": "strictly-16",
+      "entryId": "en:strictly",
+      "senseIds": ["en:strictly#adv1"]
+    },
+    {
+      "wordId": "trend-16",
+      "entryId": "en:trend",
+      "senseIds": ["en:trend#n1"]
+    },
+    {
+      "wordId": "diversify-17",
+      "entryId": "en:diversify",
+      "senseIds": []
+    },
+    {
+      "wordId": "enterprise-17",
+      "entryId": "en:enterprise",
+      "senseIds": ["en:enterprise#n1"]
+    },
+    {
+      "wordId": "essentially-17",
+      "entryId": "en:essentially",
+      "senseIds": []
+    },
+    {
+      "wordId": "everyday-17",
+      "entryId": "en:everyday",
+      "senseIds": ["en:everyday#adj1"]
+    },
+    {
+      "wordId": "function-17",
+      "entryId": "en:function",
+      "senseIds": [],
+      "edit": {
+        "meaning": "hoạt động, vận hành",
+        "definition": "to perform tasks",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "chức năng",
+            "definition": "a purpose"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "maintain-17",
+      "entryId": "en:maintain",
+      "senseIds": ["en:maintain#v1"]
+    },
+    {
+      "wordId": "obtain-17",
+      "entryId": "en:obtain",
+      "senseIds": ["en:obtain#v1"]
+    },
+    {
+      "wordId": "prerequisite-17",
+      "entryId": "en:prerequisite",
+      "senseIds": []
+    },
+    {
+      "wordId": "quality-17",
+      "entryId": "en:quality",
+      "senseIds": ["en:quality#n1"]
+    },
+    {
+      "wordId": "smooth-17",
+      "entryId": "en:smooth",
+      "senseIds": ["en:smooth#adj1"]
+    },
+    {
+      "wordId": "source-17",
+      "entryId": "en:source",
+      "senseIds": ["en:source#n1"],
+      "edit": {
+        "meaning": "nguồn",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tìm nguồn cung"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "stationery-17",
+      "entryId": "en:stationery",
+      "senseIds": ["en:stationery#n1"]
+    },
+    {
+      "wordId": "accurately-18",
+      "entryId": "en:accurately",
+      "senseIds": ["en:accurately#adv1"]
+    },
+    {
+      "wordId": "carrier-18",
+      "entryId": "en:carrier",
+      "senseIds": ["en:carrier#n1", "en:carrier#n2"]
+    },
+    {
+      "wordId": "catalog-18",
+      "entryId": "en:catalog",
+      "senseIds": ["en:catalog#n1"],
+      "edit": {
+        "meaning": "danh mục, catalog",
+        "definition": "a list or itemized display",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "lập danh mục",
+            "definition": "to make an itemized list of"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "fulfill-18",
+      "entryId": "en:fulfill",
+      "senseIds": ["en:fulfill#v1"]
+    },
+    {
+      "wordId": "integral-18",
+      "entryId": "en:integral",
+      "senseIds": ["en:integral#adj1"]
+    },
+    {
+      "wordId": "inventory-18",
+      "entryId": "en:inventory",
+      "senseIds": ["en:inventory#n1", "en:inventory#n2"]
+    },
+    {
+      "wordId": "minimize-18",
+      "entryId": "en:minimize",
+      "senseIds": ["en:minimize#v1"]
+    },
+    {
+      "wordId": "on-hand-18",
+      "entryId": "en:on hand",
+      "senseIds": []
+    },
+    {
+      "wordId": "remember-18",
+      "entryId": "en:remember",
+      "senseIds": ["en:remember#v1"]
+    },
+    {
+      "wordId": "ship-18",
+      "entryId": "en:ship",
+      "senseIds": ["en:ship#v1"]
+    },
+    {
+      "wordId": "sufficiently-18",
+      "entryId": "en:sufficiently",
+      "senseIds": []
+    },
+    {
+      "wordId": "supply-18",
+      "entryId": "en:supply",
+      "senseIds": ["en:supply#n1"],
+      "edit": {
+        "meaning": "nguồn cung",
+        "definition": "stock",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "cung cấp",
+            "definition": "to make available for use; to provide"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "charge-19",
+      "entryId": "en:charge",
+      "senseIds": ["en:charge#n1", "en:charge#v1"]
+    },
+    {
+      "wordId": "compile-19",
+      "entryId": "en:compile",
+      "senseIds": ["en:compile#v1"]
+    },
+    {
+      "wordId": "customer-19",
+      "entryId": "en:customer",
+      "senseIds": ["en:customer#n1"]
+    },
+    {
+      "wordId": "discount-19",
+      "entryId": "en:discount",
+      "senseIds": ["en:discount#n1"]
+    },
+    {
+      "wordId": "efficient-19",
+      "entryId": "en:efficient",
+      "senseIds": ["en:efficient#adj1"]
+    },
+    {
+      "wordId": "estimate-19",
+      "entryId": "en:estimate",
+      "senseIds": ["en:estimate#v1", "en:estimate#n1"]
+    },
+    {
+      "wordId": "impose-19",
+      "entryId": "en:impose",
+      "senseIds": ["en:impose#v1"]
+    },
+    {
+      "wordId": "mistake-19",
+      "entryId": "en:mistake",
+      "senseIds": ["en:mistake#n1"]
+    },
+    {
+      "wordId": "order-19",
+      "entryId": "en:order",
+      "senseIds": ["en:order#n2", "en:order#v1", "en:order#n1"]
+    },
+    {
+      "wordId": "promptly-19",
+      "entryId": "en:promptly",
+      "senseIds": []
+    },
+    {
+      "wordId": "rectify-19",
+      "entryId": "en:rectify",
+      "senseIds": []
+    },
+    {
+      "wordId": "terms-19",
+      "entryId": "en:terms",
+      "senseIds": []
+    },
+    {
+      "wordId": "adjustment-20",
+      "entryId": "en:adjustment",
+      "senseIds": ["en:adjustment#n1"]
+    },
+    {
+      "wordId": "automatically-20",
+      "entryId": "en:automatically",
+      "senseIds": ["en:automatically#adv1"]
+    },
+    {
+      "wordId": "crucial-20",
+      "entryId": "en:crucial",
+      "senseIds": ["en:crucial#adj1"]
+    },
+    {
+      "wordId": "discrepancy-20",
+      "entryId": "en:discrepancy",
+      "senseIds": ["en:discrepancy#n1"]
+    },
+    {
+      "wordId": "disturb-20",
+      "entryId": "en:disturb",
+      "senseIds": ["en:disturb#v1"]
+    },
+    {
+      "wordId": "liability-20",
+      "entryId": "en:liability",
+      "senseIds": ["en:liability#n1", "en:liability#n2"]
+    },
+    {
+      "wordId": "reflection-20",
+      "entryId": "en:reflection",
+      "senseIds": ["en:reflection#n1", "en:reflection#n2"]
+    },
+    {
+      "wordId": "run-20",
+      "entryId": "en:run",
+      "senseIds": ["en:run#v3", "en:run#v2"]
+    },
+    {
+      "wordId": "scan-20",
+      "entryId": "en:scan",
+      "senseIds": ["en:scan#v1"]
+    },
+    {
+      "wordId": "subtract-20",
+      "entryId": "en:subtract",
+      "senseIds": ["en:subtract#v1"]
+    },
+    {
+      "wordId": "tedious-20",
+      "entryId": "en:tedious",
+      "senseIds": []
+    },
+    {
+      "wordId": "verify-20",
+      "entryId": "en:verify",
+      "senseIds": ["en:verify#v1"]
+    },
+    {
+      "wordId": "accept-21",
+      "entryId": "en:accept",
+      "senseIds": ["en:accept#v1"]
+    },
+    {
+      "wordId": "balance-21",
+      "entryId": "en:balance",
+      "senseIds": ["en:balance#n2", "en:balance#n1"]
+    },
+    {
+      "wordId": "borrow-21",
+      "entryId": "en:borrow",
+      "senseIds": ["en:borrow#v1"]
+    },
+    {
+      "wordId": "cautiously-21",
+      "entryId": "en:cautiously",
+      "senseIds": []
+    },
+    {
+      "wordId": "deduct-21",
+      "entryId": "en:deduct",
+      "senseIds": ["en:deduct#v1"]
+    },
+    {
+      "wordId": "dividend-21",
+      "entryId": "en:dividend",
+      "senseIds": ["en:dividend#n1"]
+    },
+    {
+      "wordId": "down-payment-21",
+      "entryId": "en:down payment",
+      "senseIds": []
+    },
+    {
+      "wordId": "mortgage-21",
+      "entryId": "en:mortgage",
+      "senseIds": ["en:mortgage#n1"],
+      "edit": {
+        "meaning": "khoản vay thế chấp",
+        "definition": "the amount due on a property",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "thế chấp",
+            "definition": "to borrow money with your house as collateral"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "restricted-21",
+      "entryId": "en:restricted",
+      "senseIds": []
+    },
+    {
+      "wordId": "signature-21",
+      "entryId": "en:signature",
+      "senseIds": ["en:signature#n1"]
+    },
+    {
+      "wordId": "take-out-21",
+      "entryId": "en:take out",
+      "senseIds": []
+    },
+    {
+      "wordId": "transaction-21",
+      "entryId": "en:transaction",
+      "senseIds": ["en:transaction#n1"]
+    },
+    {
+      "wordId": "accounting-22",
+      "entryId": "en:accounting",
+      "senseIds": []
+    },
+    {
+      "wordId": "accumulate-22",
+      "entryId": "en:accumulate",
+      "senseIds": ["en:accumulate#v1"]
+    },
+    {
+      "wordId": "asset-22",
+      "entryId": "en:asset",
+      "senseIds": ["en:asset#n1"]
+    },
+    {
+      "wordId": "audit-22",
+      "entryId": "en:audit",
+      "senseIds": ["en:audit#n1"],
+      "edit": {
+        "meaning": "cuộc kiểm toán",
+        "definition": "a formal examination of financial records",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "kiểm toán",
+            "definition": "to examine the financial records of a company"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "budget-22",
+      "entryId": "en:budget",
+      "senseIds": ["en:budget#n1"],
+      "edit": {
+        "meaning": "ngân sách",
+        "definition": "a list of probable expenses and income for a given period",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "lập ngân sách",
+            "definition": "to plan for expenses"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "build-up-22",
+      "entryId": "en:build up",
+      "senseIds": []
+    },
+    {
+      "wordId": "client-22",
+      "entryId": "en:client",
+      "senseIds": ["en:client#n1"]
+    },
+    {
+      "wordId": "debt-22",
+      "entryId": "en:debt",
+      "senseIds": ["en:debt#n1"]
+    },
+    {
+      "wordId": "outstanding-22",
+      "entryId": "en:outstanding",
+      "senseIds": ["en:outstanding#adj2", "en:outstanding#adj1"]
+    },
+    {
+      "wordId": "profitably-22",
+      "entryId": "en:profitably",
+      "senseIds": []
+    },
+    {
+      "wordId": "reconcile-22",
+      "entryId": "en:reconcile",
+      "senseIds": []
+    },
+    {
+      "wordId": "turnover-22",
+      "entryId": "en:turnover",
+      "senseIds": ["en:turnover#n1", "en:turnover#n2"]
+    },
+    {
+      "wordId": "aggressively-23",
+      "entryId": "en:aggressively",
+      "senseIds": []
+    },
+    {
+      "wordId": "attitude-23",
+      "entryId": "en:attitude",
+      "senseIds": ["en:attitude#n1"]
+    },
+    {
+      "wordId": "commit-23",
+      "entryId": "en:commit",
+      "senseIds": ["en:commit#v2"]
+    },
+    {
+      "wordId": "conservative-23",
+      "entryId": "en:conservative",
+      "senseIds": []
+    },
+    {
+      "wordId": "fund-23",
+      "entryId": "en:fund",
+      "senseIds": ["en:fund#n1"],
+      "edit": {
+        "meaning": "quỹ",
+        "definition": "an amount of money for something specific",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tài trợ",
+            "definition": "to provide money for"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "invest-23",
+      "entryId": "en:invest",
+      "senseIds": ["en:invest#v1"]
+    },
+    {
+      "wordId": "long-term-23",
+      "entryId": "en:long-term",
+      "senseIds": []
+    },
+    {
+      "wordId": "portfolio-23",
+      "entryId": "en:portfolio",
+      "senseIds": ["en:portfolio#n2", "en:portfolio#n1"]
+    },
+    {
+      "wordId": "pull-out-23",
+      "entryId": "en:pull out",
+      "senseIds": [],
+      "edit": {
+        "meaning": "rút lui, rút ra",
+        "definition": "to withdraw, to stop participating",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự rút lui, việc thu hồi",
+            "definition": "a withdrawal, removal"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "resource-23",
+      "entryId": "en:resource",
+      "senseIds": ["en:resource#n1"]
+    },
+    {
+      "wordId": "return-23",
+      "entryId": "en:return",
+      "senseIds": ["en:return#v1", "en:return#v2"]
+    },
+    {
+      "wordId": "wisely-23",
+      "entryId": "en:wisely",
+      "senseIds": ["en:wisely#adv1"],
+      "edit": {
+        "pos": "adv"
+      }
+    },
+    {
+      "wordId": "calculation-24",
+      "entryId": "en:calculation",
+      "senseIds": ["en:calculation#n1"]
+    },
+    {
+      "wordId": "deadline-24",
+      "entryId": "en:deadline",
+      "senseIds": ["en:deadline#n1"]
+    },
+    {
+      "wordId": "file-24",
+      "entryId": "en:file",
+      "senseIds": ["en:file#n1"]
+    },
+    {
+      "wordId": "fill-out-24",
+      "entryId": "en:fill out",
+      "senseIds": []
+    },
+    {
+      "wordId": "give-up-24",
+      "entryId": "en:give up",
+      "senseIds": []
+    },
+    {
+      "wordId": "joint-24",
+      "entryId": "en:joint",
+      "senseIds": ["en:joint#adj1"]
+    },
+    {
+      "wordId": "owe-24",
+      "entryId": "en:owe",
+      "senseIds": ["en:owe#v1"]
+    },
+    {
+      "wordId": "penalty-24",
+      "entryId": "en:penalty",
+      "senseIds": ["en:penalty#n1"]
+    },
+    {
+      "wordId": "preparation-24",
+      "entryId": "en:preparation",
+      "senseIds": ["en:preparation#n1"]
+    },
+    {
+      "wordId": "refund-24",
+      "entryId": "en:refund",
+      "senseIds": ["en:refund#n1"],
+      "edit": {
+        "meaning": "tiền hoàn lại",
+        "definition": "the amount paid back",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "hoàn tiền",
+            "definition": "to give back"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "spouse-24",
+      "entryId": "en:spouse",
+      "senseIds": ["en:spouse#n1"]
+    },
+    {
+      "wordId": "withhold-24",
+      "entryId": "en:withhold",
+      "senseIds": []
+    },
+    {
+      "wordId": "desire-25",
+      "entryId": "en:desire",
+      "senseIds": [],
+      "edit": {
+        "meaning": "mong muốn, khao khát"
+      }
+    },
+    {
+      "wordId": "detail-25",
+      "entryId": "en:detail",
+      "senseIds": [],
+      "edit": {
+        "meaning": "trình bày chi tiết",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "chi tiết"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "forecast-25",
+      "entryId": "en:forecast",
+      "senseIds": ["en:forecast#n1"],
+      "edit": {
+        "definition": "a prediction of a future event"
+      }
+    },
+    {
+      "wordId": "level-25",
+      "entryId": "en:level",
+      "senseIds": ["en:level#n1"]
+    },
+    {
+      "wordId": "overall-25",
+      "entryId": "en:overall",
+      "senseIds": ["en:overall#adj1"]
+    },
+    {
+      "wordId": "perspective-25",
+      "entryId": "en:perspective",
+      "senseIds": ["en:perspective#n1"]
+    },
+    {
+      "wordId": "project-25",
+      "entryId": "en:project",
+      "senseIds": [],
+      "edit": {
+        "meaning": "dự đoán",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "dự án"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "realistic-25",
+      "entryId": "en:realistic",
+      "senseIds": ["en:realistic#adj1"]
+    },
+    {
+      "wordId": "target-25",
+      "entryId": "en:target",
+      "senseIds": [],
+      "edit": {
+        "meaning": "nhắm đến, đặt mục tiêu",
+        "definition": "to establish as a goal",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "mục tiêu",
+            "definition": "a goal"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "translation-25",
+      "entryId": "en:translation",
+      "senseIds": ["en:translation#n1"]
+    },
+    {
+      "wordId": "typically-25",
+      "entryId": "en:typically",
+      "senseIds": ["en:typically#adv1"]
+    },
+    {
+      "wordId": "yield-25",
+      "entryId": "en:yield",
+      "senseIds": [],
+      "edit": {
+        "meaning": "lợi nhuận",
+        "definition": "an amount produced",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "mang lại",
+            "definition": "to produce a profit"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "adjacent-26",
+      "entryId": "en:adjacent",
+      "senseIds": ["en:adjacent#adj1"]
+    },
+    {
+      "wordId": "collaboration-26",
+      "entryId": "en:collaboration",
+      "senseIds": ["en:collaboration#n1"]
+    },
+    {
+      "wordId": "concentrate-26",
+      "entryId": "en:concentrate",
+      "senseIds": ["en:concentrate#v1"]
+    },
+    {
+      "wordId": "conducive-26",
+      "entryId": "en:conducive",
+      "senseIds": []
+    },
+    {
+      "wordId": "disruption-26",
+      "entryId": "en:disruption",
+      "senseIds": ["en:disruption#n1"]
+    },
+    {
+      "wordId": "hamper-26",
+      "entryId": "en:hamper",
+      "senseIds": []
+    },
+    {
+      "wordId": "inconsiderately-26",
+      "entryId": "en:inconsiderately",
+      "senseIds": []
+    },
+    {
+      "wordId": "lobby-26",
+      "entryId": "en:lobby",
+      "senseIds": ["en:lobby#n1"],
+      "edit": {
+        "meaning": "sảnh",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "vận động hành lang"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "move-up-26",
+      "entryId": "en:move up",
+      "senseIds": []
+    },
+    {
+      "wordId": "open-to-26",
+      "entryId": "en:open to",
+      "senseIds": []
+    },
+    {
+      "wordId": "opt-26",
+      "entryId": "en:opt",
+      "senseIds": ["en:opt#v1"]
+    },
+    {
+      "wordId": "scrutiny-26",
+      "entryId": "en:scrutiny",
+      "senseIds": []
+    },
+    {
+      "wordId": "adhere-to-27",
+      "entryId": "en:adhere to",
+      "senseIds": []
+    },
+    {
+      "wordId": "agenda-27",
+      "entryId": "en:agenda",
+      "senseIds": ["en:agenda#n1"]
+    },
+    {
+      "wordId": "bring-up-27",
+      "entryId": "en:bring up",
+      "senseIds": []
+    },
+    {
+      "wordId": "conclude-27",
+      "entryId": "en:conclude",
+      "senseIds": ["en:conclude#v1"]
+    },
+    {
+      "wordId": "go-ahead-27",
+      "entryId": "en:go ahead",
+      "senseIds": [],
+      "edit": {
+        "meaning": "tiến hành",
+        "definition": "to proceed with",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự cho phép",
+            "definition": "permission to do something"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "goal-27",
+      "entryId": "en:goal",
+      "senseIds": ["en:goal#n1"]
+    },
+    {
+      "wordId": "lengthy-27",
+      "entryId": "en:lengthy",
+      "senseIds": ["en:lengthy#adj1"]
+    },
+    {
+      "wordId": "matter-27",
+      "entryId": "en:matter",
+      "senseIds": ["en:matter#n1"],
+      "edit": {
+        "meaning": "vấn đề",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "có ý nghĩa"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "periodically-27",
+      "entryId": "en:periodically",
+      "senseIds": ["en:periodically#adv1"]
+    },
+    {
+      "wordId": "priority-27",
+      "entryId": "en:priority",
+      "senseIds": ["en:priority#n1"]
+    },
+    {
+      "wordId": "progress-27",
+      "entryId": "en:progress",
+      "senseIds": ["en:progress#n1"],
+      "edit": {
+        "meaning": "sự tiến bộ, tiến triển",
+        "definition": "a movement forward",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tiến triển",
+            "definition": "to move forward on something, especially work or a project"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "waste-27",
+      "entryId": "en:waste",
+      "senseIds": ["en:waste#v1"],
+      "edit": {
+        "meaning": "lãng phí",
+        "definition": "not to use wisely",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "rác thải",
+            "definition": "not worthwhile"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "brand-28",
+      "entryId": "en:brand",
+      "senseIds": ["en:brand#n1"]
+    },
+    {
+      "wordId": "conform-28",
+      "entryId": "en:conform",
+      "senseIds": ["en:conform#v1"]
+    },
+    {
+      "wordId": "defect-28",
+      "entryId": "en:defect",
+      "senseIds": ["en:defect#n1"]
+    },
+    {
+      "wordId": "enhance-28",
+      "entryId": "en:enhance",
+      "senseIds": ["en:enhance#v1"]
+    },
+    {
+      "wordId": "garment-28",
+      "entryId": "en:garment",
+      "senseIds": ["en:garment#n1"]
+    },
+    {
+      "wordId": "inspect-28",
+      "entryId": "en:inspect",
+      "senseIds": ["en:inspect#v1"]
+    },
+    {
+      "wordId": "perceptive-28",
+      "entryId": "en:perceptive",
+      "senseIds": []
+    },
+    {
+      "wordId": "repel-28",
+      "entryId": "en:repel",
+      "senseIds": []
+    },
+    {
+      "wordId": "take-back-28",
+      "entryId": "en:take back",
+      "senseIds": []
+    },
+    {
+      "wordId": "throw-out-28",
+      "entryId": "en:throw out",
+      "senseIds": []
+    },
+    {
+      "wordId": "uniformly-28",
+      "entryId": "en:uniformly",
+      "senseIds": []
+    },
+    {
+      "wordId": "wrinkle-28",
+      "entryId": "en:wrinkle",
+      "senseIds": ["en:wrinkle#n1"],
+      "edit": {
+        "meaning": "nếp nhăn",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "làm nhăn"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "anxious-29",
+      "entryId": "en:anxious",
+      "senseIds": ["en:anxious#adj1"]
+    },
+    {
+      "wordId": "ascertain-29",
+      "entryId": "en:ascertain",
+      "senseIds": [],
+      "edit": {
+        "definition": "to find out for certain"
+      }
+    },
+    {
+      "wordId": "assume-29",
+      "entryId": "en:assume",
+      "senseIds": ["en:assume#v1"]
+    },
+    {
+      "wordId": "decade-29",
+      "entryId": "en:decade",
+      "senseIds": ["en:decade#n1"]
+    },
+    {
+      "wordId": "examine-29",
+      "entryId": "en:examine",
+      "senseIds": ["en:examine#v1"]
+    },
+    {
+      "wordId": "experiment-29",
+      "entryId": "en:experiment",
+      "senseIds": [],
+      "edit": {
+        "meaning": "thử nghiệm",
+        "definition": "to try out a new procedure or idea",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "thí nghiệm",
+            "definition": "a test or trial"
+          }
+        ],
+        "firstExample": 1
+      }
+    },
+    {
+      "wordId": "logical-29",
+      "entryId": "en:logical",
+      "senseIds": ["en:logical#adj1"]
+    },
+    {
+      "wordId": "research-29",
+      "entryId": "en:research",
+      "senseIds": ["en:research#n1"]
+    },
+    {
+      "wordId": "responsibility-29",
+      "entryId": "en:responsibility",
+      "senseIds": ["en:responsibility#n1"]
+    },
+    {
+      "wordId": "solve-29",
+      "entryId": "en:solve",
+      "senseIds": ["en:solve#v1"]
+    },
+    {
+      "wordId": "supervisor-29",
+      "entryId": "en:supervisor",
+      "senseIds": ["en:supervisor#n1"]
+    },
+    {
+      "wordId": "systematically-29",
+      "entryId": "en:systematically",
+      "senseIds": []
+    },
+    {
+      "wordId": "apprehensive-30",
+      "entryId": "en:apprehensive",
+      "senseIds": ["en:apprehensive#adj1"]
+    },
+    {
+      "wordId": "circumstance-30",
+      "entryId": "en:circumstance",
+      "senseIds": ["en:circumstance#n1"]
+    },
+    {
+      "wordId": "condition-30",
+      "entryId": "en:condition",
+      "senseIds": ["en:condition#n2", "en:condition#n1"]
+    },
+    {
+      "wordId": "due-to-30",
+      "entryId": "en:due to",
+      "senseIds": []
+    },
+    {
+      "wordId": "fluctuate-30",
+      "entryId": "en:fluctuate",
+      "senseIds": ["en:fluctuate#v1"]
+    },
+    {
+      "wordId": "get-out-of-30",
+      "entryId": "en:get out of",
+      "senseIds": []
+    },
+    {
+      "wordId": "indicator-30",
+      "entryId": "en:indicator",
+      "senseIds": ["en:indicator#n1"]
+    },
+    {
+      "wordId": "lease-30",
+      "entryId": "en:lease",
+      "senseIds": ["en:lease#n1"],
+      "edit": {
+        "meaning": "hợp đồng thuê",
+        "definition": "a contract to pay to use property for an amount of time",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "cho thuê",
+            "definition": "to make a contract to use property"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "lock-into-30",
+      "entryId": "en:lock into",
+      "senseIds": []
+    },
+    {
+      "wordId": "occupy-30",
+      "entryId": "en:occupy",
+      "senseIds": ["en:occupy#v1"]
+    },
+    {
+      "wordId": "option-30",
+      "entryId": "en:option",
+      "senseIds": ["en:option#n1"]
+    },
+    {
+      "wordId": "subject-to-30",
+      "entryId": "en:subject to",
+      "senseIds": []
+    },
+    {
+      "wordId": "appeal-31",
+      "entryId": "en:appeal",
+      "senseIds": [],
+      "edit": {
+        "meaning": "sức hấp dẫn",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "thu hút; kêu gọi"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "arrive-31",
+      "entryId": "en:arrive",
+      "senseIds": ["en:arrive#v1"]
+    },
+    {
+      "wordId": "compromise-31",
+      "entryId": "en:compromise",
+      "senseIds": ["en:compromise#n1"],
+      "edit": {
+        "meaning": "sự thoả hiệp",
+        "definition": "a settlement of differences",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "thoả hiệp",
+            "definition": "to settle differences"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "daringly-31",
+      "entryId": "en:daringly",
+      "senseIds": [],
+      "edit": {
+        "pos": "adv",
+        "meaning": "một cách táo bạo"
+      }
+    },
+    {
+      "wordId": "familiar-31",
+      "entryId": "en:familiar",
+      "senseIds": ["en:familiar#adj1"]
+    },
+    {
+      "wordId": "guide-31",
+      "entryId": "en:guide",
+      "senseIds": ["en:guide#n1"],
+      "edit": {
+        "meaning": "người hướng dẫn; sách hướng dẫn",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "dẫn dắt"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "majority-31",
+      "entryId": "en:majority",
+      "senseIds": ["en:majority#n1"]
+    },
+    {
+      "wordId": "mix-31",
+      "entryId": "en:mix",
+      "senseIds": ["en:mix#v1"],
+      "edit": {
+        "meaning": "trộn, pha trộn",
+        "definition": "to combine or blend into one mass",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự pha trộn",
+            "definition": "a combination"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "rely-31",
+      "entryId": "en:rely",
+      "senseIds": ["en:rely#v1"]
+    },
+    {
+      "wordId": "secure-31",
+      "entryId": "en:secure",
+      "senseIds": [],
+      "edit": {
+        "meaning": "giành được; đảm bảo",
+        "also": [
+          {
+            "pos": "adj",
+            "meaning": "an toàn"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "subjective-31",
+      "entryId": "en:subjective",
+      "senseIds": []
+    },
+    {
+      "wordId": "suggestion-31",
+      "entryId": "en:suggestion",
+      "senseIds": ["en:suggestion#n1"]
+    },
+    {
+      "wordId": "basic-32",
+      "entryId": "en:basic",
+      "senseIds": ["en:basic#adj1"]
+    },
+    {
+      "wordId": "complete-32",
+      "entryId": "en:complete",
+      "senseIds": ["en:complete#v1"],
+      "edit": {
+        "meaning": "hoàn thành",
+        "also": [
+          {
+            "pos": "adj",
+            "meaning": "đầy đủ"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "excite-32",
+      "entryId": "en:excite",
+      "senseIds": ["en:excite#v1"]
+    },
+    {
+      "wordId": "flavor-32",
+      "entryId": "en:flavor",
+      "senseIds": ["en:flavor#n1"],
+      "edit": {
+        "meaning": "hương vị",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "tạo hương vị"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "forget-32",
+      "entryId": "en:forget",
+      "senseIds": ["en:forget#v1"]
+    },
+    {
+      "wordId": "ingredient-32",
+      "entryId": "en:ingredient",
+      "senseIds": ["en:ingredient#n1"]
+    },
+    {
+      "wordId": "judge-32",
+      "entryId": "en:judge",
+      "senseIds": ["en:judge#v1"],
+      "edit": {
+        "meaning": "đánh giá",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "giám khảo, thẩm phán"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "mix-up-32",
+      "entryId": "en:mix-up",
+      "senseIds": []
+    },
+    {
+      "wordId": "patron-32",
+      "entryId": "en:patron",
+      "senseIds": ["en:patron#n1", "en:patron#n2"]
+    },
+    {
+      "wordId": "predict-32",
+      "entryId": "en:predict",
+      "senseIds": ["en:predict#v1"]
+    },
+    {
+      "wordId": "randomly-32",
+      "entryId": "en:randomly",
+      "senseIds": []
+    },
+    {
+      "wordId": "remind-32",
+      "entryId": "en:remind",
+      "senseIds": ["en:remind#v1"]
+    },
+    {
+      "wordId": "burden-33",
+      "entryId": "en:burden",
+      "senseIds": ["en:burden#n1"],
+      "edit": {
+        "meaning": "gánh nặng",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "đè nặng"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "commonly-33",
+      "entryId": "en:commonly",
+      "senseIds": ["en:commonly#adv1"]
+    },
+    {
+      "wordId": "delivery-33",
+      "entryId": "en:delivery",
+      "senseIds": ["en:delivery#n1"]
+    },
+    {
+      "wordId": "elegance-33",
+      "entryId": "en:elegance",
+      "senseIds": []
+    },
+    {
+      "wordId": "fall-to-33",
+      "entryId": "en:fall to",
+      "senseIds": []
+    },
+    {
+      "wordId": "impress-33",
+      "entryId": "en:impress",
+      "senseIds": ["en:impress#v1"]
+    },
+    {
+      "wordId": "individual-33",
+      "entryId": "en:individual",
+      "senseIds": ["en:individual#adj1"],
+      "edit": {
+        "meaning": "riêng lẻ, từng cái; cá nhân"
+      }
+    },
+    {
+      "wordId": "list-33",
+      "entryId": "en:list",
+      "senseIds": ["en:list#n1"],
+      "edit": {
+        "meaning": "danh sách",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "liệt kê"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "multiple-33",
+      "entryId": "en:multiple",
+      "senseIds": ["en:multiple#adj1"]
+    },
+    {
+      "wordId": "narrow-33",
+      "entryId": "en:narrow",
+      "senseIds": [],
+      "edit": {
+        "meaning": "thu hẹp",
+        "also": [
+          {
+            "pos": "adj",
+            "meaning": "hẹp"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "pick-up-33",
+      "entryId": "en:pick up",
+      "senseIds": []
+    },
+    {
+      "wordId": "settle-33",
+      "entryId": "en:settle",
+      "senseIds": []
+    },
+    {
+      "wordId": "accustom-to-34",
+      "entryId": "en:accustom to",
+      "senseIds": []
+    },
+    {
+      "wordId": "apprentice-34",
+      "entryId": "en:apprentice",
+      "senseIds": ["en:apprentice#n1"],
+      "edit": {
+        "meaning": "người học việc",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "học việc"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "culinary-34",
+      "entryId": "en:culinary",
+      "senseIds": ["en:culinary#adj1"]
+    },
+    {
+      "wordId": "demand-34",
+      "entryId": "en:demand",
+      "senseIds": ["en:demand#v1"],
+      "edit": {
+        "meaning": "yêu cầu, đòi hỏi",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "nhu cầu"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "draw-34",
+      "entryId": "en:draw",
+      "senseIds": ["en:draw#v3"]
+    },
+    {
+      "wordId": "incorporate-34",
+      "entryId": "en:incorporate",
+      "senseIds": ["en:incorporate#v1"]
+    },
+    {
+      "wordId": "influx-34",
+      "entryId": "en:influx",
+      "senseIds": []
+    },
+    {
+      "wordId": "method-34",
+      "entryId": "en:method",
+      "senseIds": ["en:method#n1"]
+    },
+    {
+      "wordId": "outlet-34",
+      "entryId": "en:outlet",
+      "senseIds": ["en:outlet#n2"]
+    },
+    {
+      "wordId": "profession-34",
+      "entryId": "en:profession",
+      "senseIds": ["en:profession#n1"]
+    },
+    {
+      "wordId": "relinquish-34",
+      "entryId": "en:relinquish",
+      "senseIds": []
+    },
+    {
+      "wordId": "theme-34",
+      "entryId": "en:theme",
+      "senseIds": ["en:theme#n1"]
+    },
+    {
+      "wordId": "assist-35",
+      "entryId": "en:assist",
+      "senseIds": ["en:assist#v1"]
+    },
+    {
+      "wordId": "coordinate-35",
+      "entryId": "en:coordinate",
+      "senseIds": ["en:coordinate#v1"]
+    },
+    {
+      "wordId": "dimension-35",
+      "entryId": "en:dimension",
+      "senseIds": ["en:dimension#n1"]
+    },
+    {
+      "wordId": "exact-35",
+      "entryId": "en:exact",
+      "senseIds": ["en:exact#adj1"]
+    },
+    {
+      "wordId": "general-35",
+      "entryId": "en:general",
+      "senseIds": ["en:general#adj1"]
+    },
+    {
+      "wordId": "ideally-35",
+      "entryId": "en:ideally",
+      "senseIds": ["en:ideally#adv1"],
+      "edit": {
+        "pos": "adv"
+      }
+    },
+    {
+      "wordId": "lead-time-35",
+      "entryId": "en:lead time",
+      "senseIds": []
+    },
+    {
+      "wordId": "plan-35",
+      "entryId": "en:plan",
+      "senseIds": ["en:plan#v1"],
+      "edit": {
+        "meaning": "lập kế hoạch",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "kế hoạch"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "proximity-35",
+      "entryId": "en:proximity",
+      "senseIds": []
+    },
+    {
+      "wordId": "regulate-35",
+      "entryId": "en:regulate",
+      "senseIds": ["en:regulate#v1"]
+    },
+    {
+      "wordId": "site-35",
+      "entryId": "en:site",
+      "senseIds": ["en:site#n1"]
+    },
+    {
+      "wordId": "stage-35",
+      "entryId": "en:stage",
+      "senseIds": [],
+      "edit": {
+        "meaning": "tổ chức, dàn dựng",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sân khấu; giai đoạn"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "agent-36",
+      "entryId": "en:agent",
+      "senseIds": ["en:agent#n1"]
+    },
+    {
+      "wordId": "announcement-36",
+      "entryId": "en:announcement",
+      "senseIds": ["en:announcement#n1"]
+    },
+    {
+      "wordId": "beverage-36",
+      "entryId": "en:beverage",
+      "senseIds": ["en:beverage#n1"]
+    },
+    {
+      "wordId": "blanket-36",
+      "entryId": "en:blanket",
+      "senseIds": ["en:blanket#n1"],
+      "edit": {
+        "meaning": "chăn",
+        "definition": "a covering for keeping warm, especially during sleep; any full coverage",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "phủ kín",
+            "definition": "to cover uniformly"
+          },
+          {
+            "pos": "adj",
+            "meaning": "chung, toàn bộ"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "board-36",
+      "entryId": "en:board",
+      "senseIds": ["en:board#v1"]
+    },
+    {
+      "wordId": "claim-36",
+      "entryId": "en:claim",
+      "senseIds": [],
+      "edit": {
+        "meaning": "nhận lại; đòi; khẳng định"
+      }
+    },
+    {
+      "wordId": "delay-36",
+      "entryId": "en:delay",
+      "senseIds": ["en:delay#v1"],
+      "edit": {
+        "meaning": "trì hoãn, làm chậm",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự trì hoãn"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "depart-36",
+      "entryId": "en:depart",
+      "senseIds": ["en:depart#v1"],
+      "edit": {
+        "definition": "to go away or leave; to vary from a regular course of action"
+      }
+    },
+    {
+      "wordId": "embarkation-36",
+      "entryId": "en:embarkation",
+      "senseIds": []
+    },
+    {
+      "wordId": "itinerary-36",
+      "entryId": "en:itinerary",
+      "senseIds": ["en:itinerary#n1"]
+    },
+    {
+      "wordId": "prohibit-36",
+      "entryId": "en:prohibit",
+      "senseIds": ["en:prohibit#v1"]
+    },
+    {
+      "wordId": "valid-36",
+      "entryId": "en:valid",
+      "senseIds": ["en:valid#adj1"]
+    },
+    {
+      "wordId": "deal-with-37",
+      "entryId": "en:deal with",
+      "senseIds": [],
+      "edit": {
+        "definition": "to attend to; to manage; to see to"
+      }
+    },
+    {
+      "wordId": "destination-37",
+      "entryId": "en:destination",
+      "senseIds": ["en:destination#n1"]
+    },
+    {
+      "wordId": "distinguish-37",
+      "entryId": "en:distinguish",
+      "senseIds": ["en:distinguish#v1"]
+    },
+    {
+      "wordId": "economize-37",
+      "entryId": "en:economize",
+      "senseIds": ["en:economize#v1"]
+    },
+    {
+      "wordId": "equivalent-37",
+      "entryId": "en:equivalent",
+      "senseIds": []
+    },
+    {
+      "wordId": "excursion-37",
+      "entryId": "en:excursion",
+      "senseIds": ["en:excursion#n1"]
+    },
+    {
+      "wordId": "expense-37",
+      "entryId": "en:expense",
+      "senseIds": ["en:expense#n1"]
+    },
+    {
+      "wordId": "extend-37",
+      "entryId": "en:extend",
+      "senseIds": ["en:extend#v1"]
+    },
+    {
+      "wordId": "prospective-37",
+      "entryId": "en:prospective",
+      "senseIds": ["en:prospective#adj1"]
+    },
+    {
+      "wordId": "situation-37",
+      "entryId": "en:situation",
+      "senseIds": ["en:situation#n1"]
+    },
+    {
+      "wordId": "substantially-37",
+      "entryId": "en:substantially",
+      "senseIds": ["en:substantially#adv1"],
+      "edit": {
+        "pos": "adv"
+      }
+    },
+    {
+      "wordId": "system-37",
+      "entryId": "en:system",
+      "senseIds": ["en:system#n1"]
+    },
+    {
+      "wordId": "comprehensive-38",
+      "entryId": "en:comprehensive",
+      "senseIds": ["en:comprehensive#adj1"]
+    },
+    {
+      "wordId": "deluxe-38",
+      "entryId": "en:deluxe",
+      "senseIds": ["en:deluxe#adj1"]
+    },
+    {
+      "wordId": "directory-38",
+      "entryId": "en:directory",
+      "senseIds": ["en:directory#n1"]
+    },
+    {
+      "wordId": "duration-38",
+      "entryId": "en:duration",
+      "senseIds": ["en:duration#n1"]
+    },
+    {
+      "wordId": "entitle-38",
+      "entryId": "en:entitle",
+      "senseIds": ["en:entitle#v1"]
+    },
+    {
+      "wordId": "fare-38",
+      "entryId": "en:fare",
+      "senseIds": ["en:fare#n1"]
+    },
+    {
+      "wordId": "offset-38",
+      "entryId": "en:offset",
+      "senseIds": []
+    },
+    {
+      "wordId": "operate-38",
+      "entryId": "en:operate",
+      "senseIds": ["en:operate#v1"]
+    },
+    {
+      "wordId": "punctually-38",
+      "entryId": "en:punctually",
+      "senseIds": []
+    },
+    {
+      "wordId": "relatively-38",
+      "entryId": "en:relatively",
+      "senseIds": ["en:relatively#adv1"]
+    },
+    {
+      "wordId": "remainder-38",
+      "entryId": "en:remainder",
+      "senseIds": ["en:remainder#n1"]
+    },
+    {
+      "wordId": "remote-38",
+      "entryId": "en:remote",
+      "senseIds": ["en:remote#adj1"]
+    },
+    {
+      "wordId": "advanced-39",
+      "entryId": "en:advanced",
+      "senseIds": []
+    },
+    {
+      "wordId": "chain-39",
+      "entryId": "en:chain",
+      "senseIds": ["en:chain#n2"]
+    },
+    {
+      "wordId": "check-in-39",
+      "entryId": "en:check in",
+      "senseIds": []
+    },
+    {
+      "wordId": "confirm-39",
+      "entryId": "en:confirm",
+      "senseIds": ["en:confirm#v1"]
+    },
+    {
+      "wordId": "expect-39",
+      "entryId": "en:expect",
+      "senseIds": ["en:expect#v1"]
+    },
+    {
+      "wordId": "housekeeper-39",
+      "entryId": "en:housekeeper",
+      "senseIds": ["en:housekeeper#n1"]
+    },
+    {
+      "wordId": "notify-39",
+      "entryId": "en:notify",
+      "senseIds": ["en:notify#v1"]
+    },
+    {
+      "wordId": "preclude-39",
+      "entryId": "en:preclude",
+      "senseIds": []
+    },
+    {
+      "wordId": "quote-39",
+      "entryId": "en:quote",
+      "senseIds": [],
+      "edit": {
+        "meaning": "báo giá; trích dẫn",
+        "definition": "to give exact information on",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "báo giá; lời trích dẫn",
+            "definition": "a quotation"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "rate-39",
+      "entryId": "en:rate",
+      "senseIds": ["en:rate#n2", "en:rate#n1"]
+    },
+    {
+      "wordId": "reservation-39",
+      "entryId": "en:reservation",
+      "senseIds": ["en:reservation#n1"]
+    },
+    {
+      "wordId": "service-39",
+      "entryId": "en:service",
+      "senseIds": ["en:service#n2", "en:service#n1"],
+      "edit": {
+        "meaning": "dịch vụ",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "bảo dưỡng"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "busy-40",
+      "entryId": "en:busy",
+      "senseIds": ["en:busy#adj1"]
+    },
+    {
+      "wordId": "coincide-40",
+      "entryId": "en:coincide",
+      "senseIds": []
+    },
+    {
+      "wordId": "confusion-40",
+      "entryId": "en:confusion",
+      "senseIds": ["en:confusion#n1"]
+    },
+    {
+      "wordId": "contact-40",
+      "entryId": "en:contact",
+      "senseIds": ["en:contact#v1"],
+      "edit": {
+        "meaning": "liên lạc",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "người liên hệ"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "disappoint-40",
+      "entryId": "en:disappoint",
+      "senseIds": ["en:disappoint#v1"]
+    },
+    {
+      "wordId": "intend-40",
+      "entryId": "en:intend",
+      "senseIds": ["en:intend#v1"]
+    },
+    {
+      "wordId": "license-40",
+      "entryId": "en:license",
+      "senseIds": ["en:license#n1"]
+    },
+    {
+      "wordId": "nervously-40",
+      "entryId": "en:nervously",
+      "senseIds": []
+    },
+    {
+      "wordId": "optional-40",
+      "entryId": "en:optional",
+      "senseIds": ["en:optional#adj1"]
+    },
+    {
+      "wordId": "tempt-40",
+      "entryId": "en:tempt",
+      "senseIds": ["en:tempt#v1"]
+    },
+    {
+      "wordId": "thrill-40",
+      "entryId": "en:thrill",
+      "senseIds": ["en:thrill#n1"],
+      "edit": {
+        "meaning": "sự hồi hộp, phấn khích",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "làm phấn khích"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "tier-40",
+      "entryId": "en:tier",
+      "senseIds": []
+    },
+    {
+      "wordId": "attainment-41",
+      "entryId": "en:attainment",
+      "senseIds": []
+    },
+    {
+      "wordId": "combine-41",
+      "entryId": "en:combine",
+      "senseIds": ["en:combine#v1"]
+    },
+    {
+      "wordId": "continue-41",
+      "entryId": "en:continue",
+      "senseIds": ["en:continue#v1"]
+    },
+    {
+      "wordId": "description-41",
+      "entryId": "en:description",
+      "senseIds": ["en:description#n1"]
+    },
+    {
+      "wordId": "disperse-41",
+      "entryId": "en:disperse",
+      "senseIds": []
+    },
+    {
+      "wordId": "entertainment-41",
+      "entryId": "en:entertainment",
+      "senseIds": ["en:entertainment#n1"]
+    },
+    {
+      "wordId": "influence-41",
+      "entryId": "en:influence",
+      "senseIds": ["en:influence#v1"],
+      "edit": {
+        "meaning": "gây ảnh hưởng",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự ảnh hưởng"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "range-41",
+      "entryId": "en:range",
+      "senseIds": ["en:range#n1"],
+      "edit": {
+        "meaning": "phạm vi, dải",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "dao động"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "release-41",
+      "entryId": "en:release",
+      "senseIds": ["en:release#v1"],
+      "edit": {
+        "meaning": "phát hành; giải phóng"
+      }
+    },
+    {
+      "wordId": "representation-41",
+      "entryId": "en:representation",
+      "senseIds": ["en:representation#n1"]
+    },
+    {
+      "wordId": "separately-41",
+      "entryId": "en:separately",
+      "senseIds": ["en:separately#adv1"]
+    },
+    {
+      "wordId": "successive-41",
+      "entryId": "en:successive",
+      "senseIds": []
+    },
+    {
+      "wordId": "action-42",
+      "entryId": "en:action",
+      "senseIds": ["en:action#n1"]
+    },
+    {
+      "wordId": "approach-42",
+      "entryId": "en:approach",
+      "senseIds": ["en:approach#v1"],
+      "edit": {
+        "meaning": "tiếp cận, đến gần",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "cách tiếp cận"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "audience-42",
+      "entryId": "en:audience",
+      "senseIds": ["en:audience#n1"]
+    },
+    {
+      "wordId": "creative-42",
+      "entryId": "en:creative",
+      "senseIds": ["en:creative#adj1"]
+    },
+    {
+      "wordId": "dialogue-42",
+      "entryId": "en:dialogue",
+      "senseIds": []
+    },
+    {
+      "wordId": "element-42",
+      "entryId": "en:element",
+      "senseIds": ["en:element#n1"]
+    },
+    {
+      "wordId": "experience-42",
+      "entryId": "en:experience",
+      "senseIds": ["en:experience#n1", "en:experience#n2"],
+      "edit": {
+        "meaning": "kinh nghiệm",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "trải qua"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "occur-42",
+      "entryId": "en:occur",
+      "senseIds": ["en:occur#v1"]
+    },
+    {
+      "wordId": "perform-42",
+      "entryId": "en:perform",
+      "senseIds": ["en:perform#v1"]
+    },
+    {
+      "wordId": "rehearse-42",
+      "entryId": "en:rehearse",
+      "senseIds": ["en:rehearse#v1"]
+    },
+    {
+      "wordId": "review-42",
+      "entryId": "en:review",
+      "senseIds": ["en:review#n1"],
+      "edit": {
+        "meaning": "bài phê bình, đánh giá",
+        "definition": "a critical estimate of a work or performance",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "viết bài phê bình; xem xét lại",
+            "definition": "writing a criticism of a performance"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "sell-out-42",
+      "entryId": "en:sell out",
+      "senseIds": []
+    },
+    {
+      "wordId": "available-43",
+      "entryId": "en:available",
+      "senseIds": ["en:available#adj1"]
+    },
+    {
+      "wordId": "broaden-43",
+      "entryId": "en:broaden",
+      "senseIds": ["en:broaden#v1"]
+    },
+    {
+      "wordId": "category-43",
+      "entryId": "en:category",
+      "senseIds": ["en:category#n1"]
+    },
+    {
+      "wordId": "disparate-43",
+      "entryId": "en:disparate",
+      "senseIds": []
+    },
+    {
+      "wordId": "divide-43",
+      "entryId": "en:divide",
+      "senseIds": ["en:divide#v1"]
+    },
+    {
+      "wordId": "favor-43",
+      "entryId": "en:favor",
+      "senseIds": [],
+      "edit": {
+        "meaning": "ưu ái, ủng hộ",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự ủng hộ"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "instinct-43",
+      "entryId": "en:instinct",
+      "senseIds": []
+    },
+    {
+      "wordId": "prefer-43",
+      "entryId": "en:prefer",
+      "senseIds": ["en:prefer#v1"]
+    },
+    {
+      "wordId": "reason-43",
+      "entryId": "en:reason",
+      "senseIds": ["en:reason#n1"]
+    },
+    {
+      "wordId": "relaxation-43",
+      "entryId": "en:relaxation",
+      "senseIds": ["en:relaxation#n1"]
+    },
+    {
+      "wordId": "taste-43",
+      "entryId": "en:taste",
+      "senseIds": [],
+      "edit": {
+        "meaning": "khẩu vị, gu",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "nếm"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "urge-43",
+      "entryId": "en:urge",
+      "senseIds": ["en:urge#v1"],
+      "edit": {
+        "meaning": "thúc giục",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự thôi thúc"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "acquire-44",
+      "entryId": "en:acquire",
+      "senseIds": ["en:acquire#v1"]
+    },
+    {
+      "wordId": "admire-44",
+      "entryId": "en:admire",
+      "senseIds": ["en:admire#v1"]
+    },
+    {
+      "wordId": "collection-44",
+      "entryId": "en:collection",
+      "senseIds": ["en:collection#n1"]
+    },
+    {
+      "wordId": "criticism-44",
+      "entryId": "en:criticism",
+      "senseIds": ["en:criticism#n1", "en:criticism#n2"]
+    },
+    {
+      "wordId": "express-44",
+      "entryId": "en:express",
+      "senseIds": ["en:express#v1"]
+    },
+    {
+      "wordId": "fashion-44",
+      "entryId": "en:fashion",
+      "senseIds": ["en:fashion#n1"]
+    },
+    {
+      "wordId": "leisure-44",
+      "entryId": "en:leisure",
+      "senseIds": ["en:leisure#n1"]
+    },
+    {
+      "wordId": "respond-44",
+      "entryId": "en:respond",
+      "senseIds": ["en:respond#v1"]
+    },
+    {
+      "wordId": "schedule-44",
+      "entryId": "en:schedule",
+      "senseIds": ["en:schedule#v1"],
+      "edit": {
+        "meaning": "lên lịch",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "lịch trình"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "significant-44",
+      "entryId": "en:significant",
+      "senseIds": ["en:significant#adj1"]
+    },
+    {
+      "wordId": "specialize-44",
+      "entryId": "en:specialize",
+      "senseIds": ["en:specialize#v1"]
+    },
+    {
+      "wordId": "spectrum-44",
+      "entryId": "en:spectrum",
+      "senseIds": []
+    },
+    {
+      "wordId": "assignment-45",
+      "entryId": "en:assignment",
+      "senseIds": ["en:assignment#n1"]
+    },
+    {
+      "wordId": "choose-45",
+      "entryId": "en:choose",
+      "senseIds": ["en:choose#v1"]
+    },
+    {
+      "wordId": "constantly-45",
+      "entryId": "en:constantly",
+      "senseIds": ["en:constantly#adv1"]
+    },
+    {
+      "wordId": "constitute-45",
+      "entryId": "en:constitute",
+      "senseIds": ["en:constitute#v1"]
+    },
+    {
+      "wordId": "decision-45",
+      "entryId": "en:decision",
+      "senseIds": ["en:decision#n1"]
+    },
+    {
+      "wordId": "disseminate-45",
+      "entryId": "en:disseminate",
+      "senseIds": []
+    },
+    {
+      "wordId": "impact-45",
+      "entryId": "en:impact",
+      "senseIds": ["en:impact#n1"],
+      "edit": {
+        "meaning": "tác động",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "ảnh hưởng"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "in-depth-45",
+      "entryId": "en:in-depth",
+      "senseIds": []
+    },
+    {
+      "wordId": "investigate-45",
+      "entryId": "en:investigate",
+      "senseIds": ["en:investigate#v1"]
+    },
+    {
+      "wordId": "link-45",
+      "entryId": "en:link",
+      "senseIds": ["en:link#n2", "en:link#n1"],
+      "edit": {
+        "meaning": "liên kết",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "kết nối"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "subscribe-45",
+      "entryId": "en:subscribe",
+      "senseIds": ["en:subscribe#v1"]
+    },
+    {
+      "wordId": "thorough-45",
+      "entryId": "en:thorough",
+      "senseIds": ["en:thorough#adj1"]
+    },
+    {
+      "wordId": "annually-46",
+      "entryId": "en:annually",
+      "senseIds": ["en:annually#adv1"]
+    },
+    {
+      "wordId": "appointment-46",
+      "entryId": "en:appointment",
+      "senseIds": ["en:appointment#n1"]
+    },
+    {
+      "wordId": "assess-46",
+      "entryId": "en:assess",
+      "senseIds": ["en:assess#v1"]
+    },
+    {
+      "wordId": "diagnose-46",
+      "entryId": "en:diagnose",
+      "senseIds": ["en:diagnose#v1"]
+    },
+    {
+      "wordId": "effective-46",
+      "entryId": "en:effective",
+      "senseIds": ["en:effective#adj1"]
+    },
+    {
+      "wordId": "instrument-46",
+      "entryId": "en:instrument",
+      "senseIds": []
+    },
+    {
+      "wordId": "manage-46",
+      "entryId": "en:manage",
+      "senseIds": ["en:manage#v1", "en:manage#v2"]
+    },
+    {
+      "wordId": "prevent-46",
+      "entryId": "en:prevent",
+      "senseIds": ["en:prevent#v1"]
+    },
+    {
+      "wordId": "recommendation-46",
+      "entryId": "en:recommendation",
+      "senseIds": ["en:recommendation#n1"]
+    },
+    {
+      "wordId": "record-46",
+      "entryId": "en:record",
+      "senseIds": ["en:record#n1"],
+      "edit": {
+        "meaning": "hồ sơ",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "ghi lại"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "refer-46",
+      "entryId": "en:refer",
+      "senseIds": []
+    },
+    {
+      "wordId": "serious-46",
+      "entryId": "en:serious",
+      "senseIds": ["en:serious#adj2", "en:serious#adj1"]
+    },
+    {
+      "wordId": "aware-47",
+      "entryId": "en:aware",
+      "senseIds": ["en:aware#adj1"]
+    },
+    {
+      "wordId": "catch-up-47",
+      "entryId": "en:catch up",
+      "senseIds": []
+    },
+    {
+      "wordId": "distraction-47",
+      "entryId": "en:distraction",
+      "senseIds": ["en:distraction#n1"]
+    },
+    {
+      "wordId": "encouragement-47",
+      "entryId": "en:encouragement",
+      "senseIds": []
+    },
+    {
+      "wordId": "evident-47",
+      "entryId": "en:evident",
+      "senseIds": ["en:evident#adj1"]
+    },
+    {
+      "wordId": "habit-47",
+      "entryId": "en:habit",
+      "senseIds": ["en:habit#n1"]
+    },
+    {
+      "wordId": "illuminate-47",
+      "entryId": "en:illuminate",
+      "senseIds": []
+    },
+    {
+      "wordId": "irritate-47",
+      "entryId": "en:irritate",
+      "senseIds": ["en:irritate#v1"]
+    },
+    {
+      "wordId": "overview-47",
+      "entryId": "en:overview",
+      "senseIds": ["en:overview#n1"]
+    },
+    {
+      "wordId": "position-47",
+      "entryId": "en:position",
+      "senseIds": ["en:position#n1"]
+    },
+    {
+      "wordId": "regularly-47",
+      "entryId": "en:regularly",
+      "senseIds": ["en:regularly#adv1"]
+    },
+    {
+      "wordId": "restore-47",
+      "entryId": "en:restore",
+      "senseIds": ["en:restore#v1"]
+    },
+    {
+      "wordId": "allow-48",
+      "entryId": "en:allow",
+      "senseIds": ["en:allow#v1"]
+    },
+    {
+      "wordId": "alternative-48",
+      "entryId": "en:alternative",
+      "senseIds": [],
+      "edit": {
+        "meaning": "thay thế, khác",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "lựa chọn thay thế"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "aspect-48",
+      "entryId": "en:aspect",
+      "senseIds": ["en:aspect#n1"]
+    },
+    {
+      "wordId": "concern-48",
+      "entryId": "en:concern",
+      "senseIds": ["en:concern#n1"],
+      "edit": {
+        "meaning": "mối quan tâm, lo lắng",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "liên quan"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "emphasize-48",
+      "entryId": "en:emphasize",
+      "senseIds": ["en:emphasize#v1"]
+    },
+    {
+      "wordId": "incur-48",
+      "entryId": "en:incur",
+      "senseIds": ["en:incur#v1"]
+    },
+    {
+      "wordId": "personnel-48",
+      "entryId": "en:personnel",
+      "senseIds": ["en:personnel#n1"]
+    },
+    {
+      "wordId": "policy-48",
+      "entryId": "en:policy",
+      "senseIds": ["en:policy#n1"]
+    },
+    {
+      "wordId": "portion-48",
+      "entryId": "en:portion",
+      "senseIds": ["en:portion#n1"]
+    },
+    {
+      "wordId": "regardless-48",
+      "entryId": "en:regardless",
+      "senseIds": ["en:regardless#adv1"]
+    },
+    {
+      "wordId": "salary-48",
+      "entryId": "en:salary",
+      "senseIds": ["en:salary#n1"],
+      "edit": {
+        "definition": "a fixed compensation paid regularly for work done; one's pay"
+      }
+    },
+    {
+      "wordId": "suit-48",
+      "entryId": "en:suit",
+      "senseIds": ["en:suit#v1"]
+    },
+    {
+      "wordId": "admit-49",
+      "entryId": "en:admit",
+      "senseIds": []
+    },
+    {
+      "wordId": "authorize-49",
+      "entryId": "en:authorize",
+      "senseIds": ["en:authorize#v1"]
+    },
+    {
+      "wordId": "designate-49",
+      "entryId": "en:designate",
+      "senseIds": ["en:designate#v1"]
+    },
+    {
+      "wordId": "escort-49",
+      "entryId": "en:escort",
+      "senseIds": [],
+      "edit": {
+        "meaning": "người hộ tống",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "hộ tống"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "identify-49",
+      "entryId": "en:identify",
+      "senseIds": ["en:identify#v1"]
+    },
+    {
+      "wordId": "mission-49",
+      "entryId": "en:mission",
+      "senseIds": ["en:mission#n1"]
+    },
+    {
+      "wordId": "permit-49",
+      "entryId": "en:permit",
+      "senseIds": ["en:permit#v1"],
+      "edit": {
+        "meaning": "cho phép",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "giấy phép"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "pertinent-49",
+      "entryId": "en:pertinent",
+      "senseIds": []
+    },
+    {
+      "wordId": "procedure-49",
+      "entryId": "en:procedure",
+      "senseIds": ["en:procedure#n1"]
+    },
+    {
+      "wordId": "result-49",
+      "entryId": "en:result",
+      "senseIds": ["en:result#n1"],
+      "edit": {
+        "meaning": "kết quả",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "dẫn đến"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "statement-49",
+      "entryId": "en:statement",
+      "senseIds": []
+    },
+    {
+      "wordId": "usually-49",
+      "entryId": "en:usually",
+      "senseIds": ["en:usually#adv1"]
+    },
+    {
+      "wordId": "consult-50",
+      "entryId": "en:consult",
+      "senseIds": ["en:consult#v1"]
+    },
+    {
+      "wordId": "control-50",
+      "entryId": "en:control",
+      "senseIds": ["en:control#v1"],
+      "edit": {
+        "meaning": "kiểm soát",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "sự kiểm soát"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "convenient-50",
+      "entryId": "en:convenient",
+      "senseIds": ["en:convenient#adj1"]
+    },
+    {
+      "wordId": "detect-50",
+      "entryId": "en:detect",
+      "senseIds": ["en:detect#v1"]
+    },
+    {
+      "wordId": "factor-50",
+      "entryId": "en:factor",
+      "senseIds": ["en:factor#n1"]
+    },
+    {
+      "wordId": "interaction-50",
+      "entryId": "en:interaction",
+      "senseIds": ["en:interaction#n1"]
+    },
+    {
+      "wordId": "limit-50",
+      "entryId": "en:limit",
+      "senseIds": ["en:limit#n1"],
+      "edit": {
+        "meaning": "giới hạn",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "hạn chế"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "monitor-50",
+      "entryId": "en:monitor",
+      "senseIds": ["en:monitor#v1"]
+    },
+    {
+      "wordId": "potential-50",
+      "entryId": "en:potential",
+      "senseIds": ["en:potential#adj1"],
+      "edit": {
+        "meaning": "tiềm năng, tiềm tàng"
+      }
+    },
+    {
+      "wordId": "sample-50",
+      "entryId": "en:sample",
+      "senseIds": ["en:sample#n1"],
+      "edit": {
+        "meaning": "mẫu thử",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "dùng thử"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "sense-50",
+      "entryId": "en:sense",
+      "senseIds": ["en:sense#n2"],
+      "edit": {
+        "meaning": "cảm giác",
+        "also": [
+          {
+            "pos": "v",
+            "meaning": "cảm nhận"
+          }
+        ]
+      }
+    },
+    {
+      "wordId": "volunteer-50",
+      "entryId": "en:volunteer",
+      "senseIds": ["en:volunteer#v1"],
+      "edit": {
+        "meaning": "tình nguyện",
+        "also": [
+          {
+            "pos": "n",
+            "meaning": "tình nguyện viên"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -14,6 +14,8 @@ export interface Word {
   synonyms: string[];
   antonyms: string[];
   parts: string[];
+  /** Other uses the book teaches under the same headword, shown next to the meaning and never asked. */
+  also?: { pos: string; meaning: string; definition?: string }[];
   lexeme?: Lexeme;
   learningItems?: { id: string; senseId: string }[];
   senseId?: string;

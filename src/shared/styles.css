@@ -1107,6 +1107,48 @@ html.theme-switching *::after {
     margin: 8px 0;
     line-height: 1.6;
   }
+  .word-also {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0;
+  }
+  .word-also li {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 6px 0;
+  }
+  .word-dictionary h3 {
+    font-size: 16px;
+    margin: 16px 0 8px;
+  }
+  .word-dictionary ul {
+    padding-left: 20px;
+    margin: 0;
+  }
+  .word-dictionary li {
+    margin: 8px 0;
+    line-height: 1.6;
+  }
+  .dictionary-note {
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .dictionary-result {
+    border-top: 1px solid var(--line);
+  }
+  .dictionary-result blockquote {
+    margin: 12px 0;
+  }
+  .dictionary-result summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    min-height: 44px;
+    padding: 8px 0;
+    cursor: pointer;
+  }
   .word-other-senses {
     margin-top: 24px;
     border-top: 1px solid var(--line);
