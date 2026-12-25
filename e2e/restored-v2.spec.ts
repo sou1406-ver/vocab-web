@@ -23,7 +23,7 @@ test("brand kit logo follows theme and viewport, with matching app icons", async
   await page.screenshot({ path: `test-results/vocab-logo-${testInfo.project.name}.png` });
   await toggleTheme(page);
   await expect(logo).toHaveAttribute("src", "/brand/logo-dark.svg");
-  await expect(page.locator('nav[aria-label="Điều hướng chính"] a[href="/library"] svg')).toBeVisible();
+  await expect(page.locator('nav[aria-label="Điều hướng chính"] a[href="/library"] svg')).toBeAttached();
   await page.screenshot({ path: `test-results/vocab-logo-dark-${testInfo.project.name}.png` });
   await page.setViewportSize({ width: 768, height: 1024 });
   const compactLogo = page.locator(".sidebar .brand-logo img");

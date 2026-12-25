@@ -28,6 +28,7 @@ test("dictionary opens from a book word and from search without touching progres
   await expect(dialog.getByText("hire staff", { exact: true })).toBeVisible();
   for (const theme of ["light", "dark"] as const) {
     await page.goto("/library?word=hire-13");
+    await expect(page.getByRole("dialog")).toBeVisible();
     await page.keyboard.press("Escape");
     await setTheme(page, theme);
     await page.goto("/library?q=market&word=market-2");
