@@ -126,7 +126,7 @@ export function AccountPanel() {
       ) : (
         <>
           <p>Đăng nhập để giữ tiến độ và tiếp tục học trên thiết bị khác. Bạn vẫn có thể học không cần tài khoản.</p>
-          <button className="button primary" disabled={disabled} onClick={() => void cloud.login()}>
+          <button className="button secondary" disabled={disabled} onClick={() => void cloud.login()}>
             Đăng nhập bằng Google
           </button>
         </>

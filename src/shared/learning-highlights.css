@@ -216,12 +216,12 @@
     gap: var(--calendar-gap);
     margin-bottom: 5px;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .activity-calendar-weekdays {
     color: var(--muted);
-    font-size: 11px;
+    font-size: 12px;
     line-height: var(--calendar-cell);
   }
 

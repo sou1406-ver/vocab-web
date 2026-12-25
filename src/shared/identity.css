@@ -121,3 +121,96 @@
     border-radius: 16px;
   }
 }
+
+/* Reference shelf (roots, affixes, prepositions) and the daily challenges. */
+@layer identity {
+  .text-link,
+  .filter-chip,
+  .icon-button {
+    min-height: 44px;
+  }
+  .icon-button {
+    min-width: 44px;
+  }
+  .filter-chip {
+    border-radius: 12px;
+  }
+  .ui-chip {
+    font-size: 12px;
+  }
+  .roots-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+  }
+  .roots-grid .root-card,
+  .affix-grid .affix-card {
+    border: 0;
+    border-radius: 20px;
+  }
+  .roots-extra[aria-labelledby="roots-root"] .root-card,
+  .affix-group[aria-labelledby="affix-prefix"] .affix-card {
+    background: var(--accent-soft);
+  }
+  .roots-extra[aria-labelledby="roots-prefix"] .root-card,
+  .affix-group[aria-labelledby="affix-suffix"] .affix-card {
+    background: var(--highlight-soft);
+  }
+  .roots-extra[aria-labelledby="roots-particle"] .root-card {
+    background: var(--calm);
+  }
+  .roots-extra[aria-labelledby="roots-core"] .root-card {
+    background: var(--blush);
+  }
+  .roots-grid .root-card :is(p, .muted),
+  .affix-grid .affix-card :is(span, .muted) {
+    color: var(--ink);
+  }
+  .roots-grid .root-card:hover h3,
+  .affix-grid .affix-card:hover b {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .affix-card b {
+    font-family: inherit;
+    font-weight: 700;
+  }
+  .daily-page {
+    margin-inline: auto;
+  }
+  .daily-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .daily-cards .daily-card {
+    grid-template-rows: auto auto 1fr auto;
+    min-height: 320px;
+    padding: 32px;
+    border: 0;
+    border-radius: 28px;
+    background: var(--highlight-soft);
+  }
+  .daily-cards .daily-card + .daily-card {
+    background: var(--accent-soft);
+  }
+  .daily-cards .daily-card h2 {
+    font-size: 32px;
+  }
+  .daily-cards .daily-card p {
+    max-width: 30em;
+  }
+  .daily-cards .daily-card > svg {
+    width: 56px;
+    height: 56px;
+  }
+  .daily-cards .daily-actions {
+    align-self: end;
+  }
+  @media (max-width: 720px) {
+    .daily-cards .daily-card {
+      min-height: 0;
+      padding: 24px;
+    }
+    .daily-cards .daily-card h2 {
+      font-size: 26px;
+    }
+  }
+}

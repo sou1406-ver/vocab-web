@@ -14,6 +14,7 @@ import { skillLabels } from "../domain/skills";
 import type { Word } from "../domain/types";
 import { Chip, Empty, Icon, KbdHint, Speak, WordDialog } from "../shared/ui";
 import { DictionaryResults } from "../components/WordDictionary";
+import { DictionaryBrowse } from "./DictionaryBrowse";
 import { useApp } from "../state/provider";
 import { findArticle } from "./knowledge/articles";
 import { wordOverview } from "./word-overview";
@@ -55,6 +56,7 @@ export default function Library() {
   const params = useSearchParams();
   const book = activeBook(data.settings);
   const query = params.get("q") ?? "";
+  const browsing = params.get("view") === "dictionary";
   const filter = filters.find(([value]) => value === params.get("filter"))?.[0] ?? "all";
   const sort = sorts.find(([value]) => value === params.get("sort"))?.[0] ?? "lesson";
   const topic = params.get("topic") ?? "";
@@ -77,7 +79,7 @@ export default function Library() {
     return { words, overview: wordOverview(words, data, clock) };
   }, [book, data, clock]);
   const saved = useMemo(() => new Set(data.savedWords ?? []), [data.savedWords]);
-  const wantsBookEntries = book.id === "toeic-600" && Boolean(query.trim() || wordId);
+  const wantsBookEntries = book.id === "toeic-600" && Boolean((!browsing && query.trim()) || wordId);
   useEffect(() => {
     if (!wantsBookEntries || bookEntries) return;
     const request = new AbortController();
@@ -99,7 +101,7 @@ export default function Library() {
         : [],
     [book, filter, topic, lesson, bookEntries, query, words],
   );
-  const wantsDictionary = Boolean(query.trim()) && filter === "all" && !topic && !lesson;
+  const wantsDictionary = !browsing && Boolean(query.trim()) && filter === "all" && !topic && !lesson;
   useEffect(() => {
     if (!wantsDictionary || dictionary) return;
     let current = true;
@@ -292,7 +294,7 @@ export default function Library() {
     else changeLibraryUrl({ word: "" }, true);
   };
   const switchWord = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    if (browsing || (event.key !== "ArrowDown" && event.key !== "ArrowUp")) return;
     const index = found.findIndex(({ id }) => id === wordId);
     if (index === -1) return;
     const next = found[index + (event.key === "ArrowDown" ? 1 : -1)];
@@ -368,10 +370,12 @@ export default function Library() {
         <div>
           <h1 tabIndex={-1}>Thư viện</h1>
           <p className="muted">
-            {words.length} từ · {covered} đã học · {savedCount} đã lưu
+            {browsing
+              ? "Tra từ ở đây không tính vào tiến độ học."
+              : `${words.length} từ · ${covered} đã học · ${savedCount} đã lưu`}
           </p>
         </div>
-        {filter === "saved" && found.length > 0 && (
+        {!browsing && filter === "saved" && found.length > 0 && (
           <button className="button secondary" disabled={busy} onClick={() => void learn(found)}>
             {data.session && data.session.phase !== "complete" ? "Tiếp tục lượt đang học" : "Học từ đã lưu"}
           </button>
@@ -382,7 +386,24 @@ export default function Library() {
           ← Quay lại bài đang đọc
         </Link>
       )}
-      <div className="library-tools">
+      <div className="library-views" role="group" aria-label="Kiểu xem thư viện">
+        {(
+          [
+            ["", "Từ trong sách"],
+            ["dictionary", "Từ điển A–Z"],
+          ] as const
+        ).map(([view, label]) => (
+          <button
+            key={view}
+            type="button"
+            aria-pressed={browsing === Boolean(view)}
+            onClick={() => update({ view, letter: "" })}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className={browsing ? "library-tools dictionary-search" : "library-tools"}>
         <div className="library-query">
           <Icon name="search" size={20} />
           <input
@@ -411,204 +432,222 @@ export default function Library() {
             <KbdHint>/</KbdHint>
           )}
         </div>
-        <button
-          type="button"
-          className="button secondary library-scope-trigger"
-          aria-expanded={showScope}
-          onClick={() => setScopeOpen(!showScope)}
-        >
-          <SlidersHorizontal size={16} aria-hidden="true" /> Lọc theo bài
-        </button>
-        {statusFilters}
-        {showScope && scopeFilters}
-        <div className="library-mobile-filters">
-          <Drawer.Root open={filterOpen} onOpenChange={setFilterOpen} autoFocus>
-            <Drawer.Trigger asChild>
-              <button className="button secondary library-filter-trigger" type="button">
-                <SlidersHorizontal size={16} aria-hidden="true" /> Lọc ({filterCount})
-              </button>
-            </Drawer.Trigger>
-            <Drawer.Portal>
-              <Drawer.Overlay className="dialog-overlay drawer-overlay" />
-              <Drawer.Content className="word-drawer library-filter-sheet">
-                <div className="drawer-handle" aria-hidden="true" />
-                <Drawer.Title>Bộ lọc thư viện</Drawer.Title>
-                <Drawer.Description className="sr-only">
-                  Chọn trạng thái, chủ đề, bài và thứ tự hiển thị.
-                </Drawer.Description>
-                <div className="drawer-body">
-                  {statusFilters}
-                  {scopeFilters}
-                </div>
-                <Drawer.Close asChild>
-                  <button className="button primary" type="button">
-                    Xem kết quả
+        {!browsing && (
+          <>
+            <button
+              type="button"
+              className="button secondary library-scope-trigger"
+              aria-expanded={showScope}
+              onClick={() => setScopeOpen(!showScope)}
+            >
+              <SlidersHorizontal size={16} aria-hidden="true" /> Lọc theo bài
+            </button>
+            {statusFilters}
+            {showScope && scopeFilters}
+            <div className="library-mobile-filters">
+              <Drawer.Root open={filterOpen} onOpenChange={setFilterOpen} autoFocus>
+                <Drawer.Trigger asChild>
+                  <button className="button secondary library-filter-trigger" type="button">
+                    <SlidersHorizontal size={16} aria-hidden="true" /> Lọc ({filterCount})
                   </button>
-                </Drawer.Close>
-              </Drawer.Content>
-            </Drawer.Portal>
-          </Drawer.Root>
-        </div>
+                </Drawer.Trigger>
+                <Drawer.Portal>
+                  <Drawer.Overlay className="dialog-overlay drawer-overlay" />
+                  <Drawer.Content className="word-drawer library-filter-sheet">
+                    <div className="drawer-handle" aria-hidden="true" />
+                    <Drawer.Title>Bộ lọc thư viện</Drawer.Title>
+                    <Drawer.Description className="sr-only">
+                      Chọn trạng thái, chủ đề, bài và thứ tự hiển thị.
+                    </Drawer.Description>
+                    <div className="drawer-body">
+                      {statusFilters}
+                      {scopeFilters}
+                    </div>
+                    <Drawer.Close asChild>
+                      <button className="button primary" type="button">
+                        Xem kết quả
+                      </button>
+                    </Drawer.Close>
+                  </Drawer.Content>
+                </Drawer.Portal>
+              </Drawer.Root>
+            </div>
+          </>
+        )}
       </div>
-      <div className="library-result-count muted" role="status" ref={listStart} tabIndex={-1}>
-        {(!supplementary.length || found.length > 0) && (hasFilters || pages.length > 1)
-          ? `${found.length} kết quả`
-          : ""}
-      </div>
-      {found.length ? (
-        <div className="library-results">
-          <div className="library-groups">
-            {groups.map((group, index) => (
-              <section
-                key={`${group.key}:${index}`}
-                aria-labelledby={`library-group-${index}`}
-                data-letter={sort === "az" ? group.key : undefined}
-              >
-                <h2 id={`library-group-${index}`}>
-                  {sort === "az"
-                    ? group.key
-                    : group.words[0].lesson
-                      ? `Bài ${group.key.padStart(2, "0")} · ${lessonById.get(Number(group.key))?.title ?? ""}`
-                      : "Từ của tôi"}
-                </h2>
-                <ul>
-                  {group.words.map((item) => {
-                    const info = overview.stats.get(item.id)!;
-                    return (
-                      <li className="library-row" key={item.id}>
-                        <button
-                          className="library-row-open"
-                          type="button"
-                          aria-haspopup="dialog"
-                          data-word-id={item.id}
-                          onClick={(event) => openWord(item.id, event.currentTarget)}
-                        >
-                          <strong lang="en">{item.text}</strong>
-                          <span className="library-meaning">{item.meaning}</span>
-                          <span
-                            className="library-dot"
-                            data-state={info.due ? "due" : info.learned ? "learned" : "new"}
-                            aria-label={info.due ? "Đến hạn" : info.learned ? "Đã học" : "Chưa kiểm tra"}
-                            role="img"
-                          />
-                          <span className="library-state" data-due={Boolean(info.due) || undefined}>
-                            {info.due ? (
-                              <span aria-hidden="true">
-                                <Chip tone="due">đến hạn</Chip>
+      {browsing ? (
+        <DictionaryBrowse
+          words={words}
+          query={query}
+          letter={params.get("letter") ?? ""}
+          page={Math.max(0, Number.parseInt(params.get("page") ?? "1", 10) - 1 || 0)}
+          entry={wordId ? "" : (params.get("entry") ?? "")}
+          change={changeLibraryUrl}
+          openWord={(id) => changeLibraryUrl({ word: id }, false, true)}
+        />
+      ) : (
+        <>
+          <div className="library-result-count muted" role="status" ref={listStart} tabIndex={-1}>
+            {(!supplementary.length || found.length > 0) && (hasFilters || pages.length > 1)
+              ? `${found.length} kết quả`
+              : ""}
+          </div>
+          {found.length ? (
+            <div className="library-results">
+              <div className="library-groups">
+                {groups.map((group, index) => (
+                  <section
+                    key={`${group.key}:${index}`}
+                    aria-labelledby={`library-group-${index}`}
+                    data-letter={sort === "az" ? group.key : undefined}
+                  >
+                    <h2 id={`library-group-${index}`}>
+                      {sort === "az"
+                        ? group.key
+                        : group.words[0].lesson
+                          ? `Bài ${group.key.padStart(2, "0")} · ${lessonById.get(Number(group.key))?.title ?? ""}`
+                          : "Từ của tôi"}
+                    </h2>
+                    <ul>
+                      {group.words.map((item) => {
+                        const info = overview.stats.get(item.id)!;
+                        return (
+                          <li className="library-row" key={item.id}>
+                            <button
+                              className="library-row-open"
+                              type="button"
+                              aria-haspopup="dialog"
+                              data-word-id={item.id}
+                              onClick={(event) => openWord(item.id, event.currentTarget)}
+                            >
+                              <strong lang="en">{item.text}</strong>
+                              <span className="library-meaning">{item.meaning}</span>
+                              <span
+                                className="library-dot"
+                                data-state={info.due ? "due" : info.learned ? "learned" : "new"}
+                                aria-label={info.due ? "Đến hạn" : info.learned ? "Đã học" : "Chưa kiểm tra"}
+                                role="img"
+                              />
+                              <span className="library-state" data-due={Boolean(info.due) || undefined}>
+                                {info.due ? (
+                                  <span aria-hidden="true">
+                                    <Chip tone="due">đến hạn</Chip>
+                                  </span>
+                                ) : info.incorrect > 0 ? (
+                                  <Chip tone="danger">sai {info.incorrect} lần</Chip>
+                                ) : (
+                                  ""
+                                )}
                               </span>
-                            ) : info.incorrect > 0 ? (
-                              <Chip tone="danger">sai {info.incorrect} lần</Chip>
-                            ) : (
-                              ""
-                            )}
-                          </span>
-                        </button>
-                        <Speak text={item.text} />
-                        <button
-                          className="icon-button library-save"
-                          type="button"
-                          aria-label={`${saved.has(item.id) ? "Bỏ lưu" : "Lưu"} ${item.text}`}
-                          title={saved.has(item.id) ? "Bỏ lưu" : "Lưu"}
-                          aria-pressed={saved.has(item.id)}
-                          disabled={busy}
-                          onClick={() =>
-                            void change((snapshot) =>
-                              setWordSaved(snapshot, item.id, !(snapshot.savedWords ?? []).includes(item.id)),
-                            )
+                            </button>
+                            <Speak text={item.text} />
+                            <button
+                              className="icon-button library-save"
+                              type="button"
+                              aria-label={`${saved.has(item.id) ? "Bỏ lưu" : "Lưu"} ${item.text}`}
+                              title={saved.has(item.id) ? "Bỏ lưu" : "Lưu"}
+                              aria-pressed={saved.has(item.id)}
+                              disabled={busy}
+                              onClick={() =>
+                                void change((snapshot) =>
+                                  setWordSaved(snapshot, item.id, !(snapshot.savedWords ?? []).includes(item.id)),
+                                )
+                              }
+                            >
+                              <Bookmark size={18} aria-hidden="true" />
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </section>
+                ))}
+                {pages.length > 1 && (
+                  <nav className="library-pagination" aria-label="Trang từ vựng">
+                    <button className="button secondary" disabled={page === 0} onClick={() => goPage(page - 1)}>
+                      Trang trước
+                    </button>
+                    <span className="muted">
+                      {page + 1}/{pages.length}
+                    </span>
+                    <button
+                      className="button secondary"
+                      disabled={page === pages.length - 1}
+                      onClick={() => goPage(page + 1)}
+                    >
+                      Trang sau
+                    </button>
+                  </nav>
+                )}
+              </div>
+              {sort === "az" && (
+                <nav className="library-alphabet" aria-label="Nhảy đến chữ cái">
+                  {alphabet.map((character) => {
+                    const index = pages.findIndex((batch) => batch.some((item) => letter(item) === character));
+                    return (
+                      <button
+                        key={character}
+                        type="button"
+                        disabled={index === -1}
+                        onClick={() => {
+                          if (index === page) scrollToLetter(character);
+                          else {
+                            letterJump.current = character;
+                            goPage(index);
                           }
-                        >
-                          <Bookmark size={18} aria-hidden="true" />
-                        </button>
-                      </li>
+                        }}
+                      >
+                        {character}
+                      </button>
                     );
                   })}
-                </ul>
-              </section>
-            ))}
-            {pages.length > 1 && (
-              <nav className="library-pagination" aria-label="Trang từ vựng">
-                <button className="button secondary" disabled={page === 0} onClick={() => goPage(page - 1)}>
-                  Trang trước
-                </button>
-                <span className="muted">
-                  {page + 1}/{pages.length}
-                </span>
-                <button
-                  className="button secondary"
-                  disabled={page === pages.length - 1}
-                  onClick={() => goPage(page + 1)}
-                >
-                  Trang sau
-                </button>
-              </nav>
-            )}
-          </div>
-          {sort === "az" && (
-            <nav className="library-alphabet" aria-label="Nhảy đến chữ cái">
-              {alphabet.map((character) => {
-                const index = pages.findIndex((batch) => batch.some((item) => letter(item) === character));
-                return (
+                </nav>
+              )}
+            </div>
+          ) : (
+            !supplementary.length && (
+              <div className="library-empty">
+                <Empty title="Không có từ khớp">
                   <button
-                    key={character}
-                    type="button"
-                    disabled={index === -1}
+                    className="button secondary"
                     onClick={() => {
-                      if (index === page) scrollToLetter(character);
-                      else {
-                        letterJump.current = character;
-                        goPage(index);
-                      }
+                      setDraft("");
+                      update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
                     }}
                   >
-                    {character}
+                    Xoá bộ lọc
                   </button>
-                );
-              })}
-            </nav>
+                </Empty>
+              </div>
+            )
           )}
-        </div>
-      ) : (
-        !supplementary.length && (
-          <div className="library-empty">
-            <Empty title="Không có từ khớp">
-              <button
-                className="button secondary"
-                onClick={() => {
-                  setDraft("");
-                  update({ q: "", filter: "", topic: "", lesson: "", sort: "" });
-                }}
-              >
-                Xoá bộ lọc
-              </button>
-            </Empty>
-          </div>
-        )
+          {!!supplementary.length && (
+            <section className="library-book-lookup" aria-labelledby="library-book-lookup-title">
+              <h2 id="library-book-lookup-title">Từ gặp trong sách</h2>
+              <ul>
+                {supplementary.map((entry) => (
+                  <li key={entry.text}>
+                    <div>
+                      <p>
+                        <strong lang="en">{entry.text}</strong>
+                        {entry.pos.length > 0 && <span className="muted"> · {entry.pos.join(", ")}</span>}
+                      </p>
+                      {entry.forms.length > 0 && (
+                        <p className="muted">
+                          Dạng từ <span lang="en">{entry.forms.join(", ")}</span>
+                        </p>
+                      )}
+                      {!entry.lessons.length && entry.note && <p className="muted">{entry.note}</p>}
+                    </div>
+                    <span className="muted">{entry.count.toLocaleString("vi-VN")} lần trong sách</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {!!dictionaryResults.length && <DictionaryResults items={dictionaryResults} />}
+        </>
       )}
-      {!!supplementary.length && (
-        <section className="library-book-lookup" aria-labelledby="library-book-lookup-title">
-          <h2 id="library-book-lookup-title">Từ gặp trong sách</h2>
-          <ul>
-            {supplementary.map((entry) => (
-              <li key={entry.text}>
-                <div>
-                  <p>
-                    <strong lang="en">{entry.text}</strong>
-                    {entry.pos.length > 0 && <span className="muted"> · {entry.pos.join(", ")}</span>}
-                  </p>
-                  {entry.forms.length > 0 && (
-                    <p className="muted">
-                      Dạng từ <span lang="en">{entry.forms.join(", ")}</span>
-                    </p>
-                  )}
-                  {!entry.lessons.length && entry.note && <p className="muted">{entry.note}</p>}
-                </div>
-                <span className="muted">{entry.count.toLocaleString("vi-VN")} lần trong sách</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-      {!!dictionaryResults.length && <DictionaryResults items={dictionaryResults} />}
       <WordDialog
         word={word ?? null}
         close={closeWord}

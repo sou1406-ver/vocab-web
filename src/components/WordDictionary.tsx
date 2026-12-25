@@ -14,7 +14,7 @@ import type { Word } from "../domain/types";
 
 const pairKey = ({ text }: { text: string }) => text.toLowerCase();
 
-function Sense({ sense }: { sense: DictionarySense }) {
+export function Sense({ sense }: { sense: DictionarySense }) {
   return (
     <section className="lookup-sense">
       <div className="sense-label">

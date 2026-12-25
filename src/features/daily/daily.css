@@ -1,4 +1,4 @@
-.daily-page {
+.daily-page:not(:has(.daily-cards)) {
   max-width: 760px;
 }
 

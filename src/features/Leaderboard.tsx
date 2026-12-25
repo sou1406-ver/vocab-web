@@ -125,7 +125,7 @@ export default function Leaderboard() {
             <div className="leaderboard-login">
               <p className="quiet-note">Đăng nhập để xem bảng tu luyện của cộng đồng.</p>
               <button
-                className="button primary"
+                className="button secondary"
                 disabled={cloud.loading || cloud.working}
                 onClick={() => void cloud.login()}
               >

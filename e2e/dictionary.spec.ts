@@ -45,3 +45,30 @@ test("dictionary opens from a book word and from search without touching progres
   }
   expect((await readSnapshot(page)).events).toEqual([]);
 });
+
+test("library switches to the A–Z dictionary and back", async ({ page }) => {
+  await page.goto("/library");
+  const views = page.getByRole("group", { name: "Kiểu xem thư viện" });
+  await views.getByRole("button", { name: "Từ điển A–Z" }).click();
+  const browse = page.getByRole("region", { name: "Từ điển A–Z" });
+  await expect(browse.locator(".dictionary-grid button")).toHaveCount(24);
+  await browse.getByRole("button", { name: "H", exact: true }).click();
+  await expect(browse.locator(".dictionary-grid strong").first()).toHaveText(/^h/i);
+  await page.getByRole("searchbox", { name: "Tìm từ hoặc nghĩa" }).fill("hire");
+  await browse.getByRole("button", { name: /^hire / }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.locator(".lookup-sense")).toHaveCount(2);
+  expect((await scanAccessibility(page)).violations).toEqual([]);
+  await dialog.getByRole("button", { name: "Mở từ trong Bài 13" }).click();
+  await expect(page.getByRole("dialog").getByRole("button", { name: "Luyện từ này" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".dictionary-entry")).toBeVisible();
+  await expect(page.locator('[role="dialog"]')).toHaveCount(1); // the word card has finished closing
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect((await scanAccessibility(page)).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await views.getByRole("button", { name: "Từ trong sách" }).click();
+  await expect(page.locator(".library-row").first()).toBeVisible();
+  expect((await readSnapshot(page))?.events ?? []).toEqual([]);
+});
