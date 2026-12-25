@@ -4,36 +4,36 @@ import { readSnapshot } from "./speech-mock";
 
 const palettes = {
   light: {
-    bg: "#f3f6f7",
+    bg: "#f9f6f5",
     surface: "#ffffff",
-    "surface-2": "#e8eef0",
-    border: "#d8e1e4",
-    fg: "#14213d",
-    muted: "#4e5a73",
-    accent: "#0b6e85",
-    "accent-soft": "#ddeff4",
+    "surface-2": "#f0e9ea",
+    border: "#e2d7da",
+    fg: "#351e28",
+    muted: "#6a5460",
+    accent: "#17577f",
+    "accent-soft": "#d7efff",
     "on-accent": "#ffffff",
-    success: "#2e7d4f",
-    "success-soft": "#e3f2e8",
-    danger: "#c0392b",
-    "danger-soft": "#fbe5e2",
-    due: "#9a6b0f",
+    success: "#5a7343",
+    "success-soft": "#e6ecdc",
+    danger: "#b0143f",
+    "danger-soft": "#fce4ea",
+    due: "#8b8c14",
   },
   dark: {
-    bg: "#111a2e",
-    surface: "#1a2742",
-    "surface-2": "#22345a",
-    border: "#2a3a5c",
-    fg: "#f3efe6",
-    muted: "#a9b3c8",
-    accent: "#4cc9e0",
-    "accent-soft": "#16354a",
-    "on-accent": "#14213d",
-    success: "#8fd9a8",
-    "success-soft": "#1f3b2c",
-    danger: "#f48a8a",
-    "danger-soft": "#45232a",
-    due: "#e0b04a",
+    bg: "#1c1016",
+    surface: "#2a1922",
+    "surface-2": "#3b2531",
+    border: "#503743",
+    fg: "#f9f0ec",
+    muted: "#c5b0b9",
+    accent: "#a8d9f7",
+    "accent-soft": "#1d3a4d",
+    "on-accent": "#1c1016",
+    success: "#bccf9f",
+    "success-soft": "#303b27",
+    danger: "#ff93ab",
+    "danger-soft": "#4d1c2d",
+    due: "#e9f056",
   },
 } as const;
 
@@ -66,8 +66,8 @@ function contrast(text: string, background: string) {
 
 for (const theme of ["light", "dark"] as const) {
   const expected = palettes[theme];
-  const buttonBackground = theme === "light" ? "#14213d" : expected.accent;
-  const buttonText = theme === "light" ? expected.bg : expected["on-accent"];
+  const buttonBackground = theme === "light" ? "#ff5c34" : "#ff6d48";
+  const buttonText = theme === "light" ? "#2b1620" : "#1c1016";
 
   test(`${theme} palette keeps text contrast and the existing responsive layout`, async ({ page }, info) => {
     const width = info.project.name === "mobile" ? 390 : 1366;
@@ -92,21 +92,21 @@ for (const theme of ["light", "dark"] as const) {
       const sidebar = page.locator(".sidebar");
       const current = sidebar.locator("a[aria-current=page]");
       const link = sidebar.getByRole("link", { name: "Bài học", exact: true });
-      await expect(sidebar).toHaveCSS("background-color", rgb("#14213d"));
-      await expect(link).toHaveCSS("color", rgb("#c9d0de"));
-      await expect(current).toHaveCSS("background-color", rgb("#22345a"));
-      await expect(current).toHaveCSS("color", rgb("#f3efe6"));
+      await expect(sidebar).toHaveCSS("background-color", rgb("#351e28"));
+      await expect(link).toHaveCSS("color", rgb("#dccbd2"));
+      await expect(current).toHaveCSS("background-color", rgb("#51303e"));
+      await expect(current).toHaveCSS("color", rgb("#fff6f1"));
       await expect(current).toHaveCSS("border-left-width", "2px");
-      await expect(current).toHaveCSS("border-left-color", rgb("#4cc9e0"));
+      await expect(current).toHaveCSS("border-left-color", rgb("#e9f056"));
       await link.focus();
       await page.keyboard.press("Tab");
       await page.keyboard.press("Shift+Tab");
-      await expect(link).toHaveCSS("outline-color", rgb("#4cc9e0"));
+      await expect(link).toHaveCSS("outline-color", rgb("#e9f056"));
       await link.evaluate((element) => (element as HTMLElement).blur());
     }
     const primary = page.getByRole("button", { name: "Bắt đầu", exact: true });
-    await expect(primary).toHaveCSS("background-color", rgb(expected.accent));
-    await expect(primary).toHaveCSS("color", rgb(expected["on-accent"]));
+    await expect(primary).toHaveCSS("background-color", rgb(buttonBackground));
+    await expect(primary).toHaveCSS("color", rgb(buttonText));
 
     const tokens = await page.evaluate(
       (names) => {

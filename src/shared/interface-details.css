@@ -181,8 +181,10 @@
   }
 
   .ui-example-target {
-    background: transparent;
-    color: var(--accent);
+    padding-inline: 3px;
+    border-radius: 3px;
+    background: var(--highlight);
+    color: var(--on-highlight);
     font-weight: 600;
   }
 

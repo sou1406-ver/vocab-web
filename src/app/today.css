@@ -25,7 +25,7 @@
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template: "copy goal" / minmax(0, 1fr) minmax(164px, 22%);
+    grid-template: "copy goal" / minmax(0, 1fr) minmax(196px, 28%);
     align-items: center;
     gap: clamp(14px, 3vw, 36px);
     min-height: 260px;
@@ -36,30 +36,7 @@
   }
 
   .today-hero-rings {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .today-hero-rings::before,
-  .today-hero-rings::after {
-    position: absolute;
-    right: -118px;
-    bottom: -218px;
-    width: 440px;
-    aspect-ratio: 1;
-    border: 28px solid var(--accent);
-    border-radius: 50%;
-    opacity: 0.05;
-    content: "";
-  }
-
-  .today-hero-rings::after {
-    right: -84px;
-    bottom: -184px;
-    width: 372px;
-    opacity: 0.07;
+    display: none;
   }
 
   .today-session-copy {
@@ -110,9 +87,6 @@
   }
 
   .today-session .today-start {
-    --primary: var(--accent);
-    --on-primary: var(--on-accent);
-    --primary-hover: var(--green-hover);
     min-height: 48px;
     font-size: 15px;
     font-weight: 500;
@@ -441,6 +415,41 @@
   }
 }
 
+@layer components {
+  .today-question-goal {
+    --muted: var(--sidebar-fg);
+    --accent: var(--sidebar-accent);
+    --green: var(--sidebar-accent);
+    align-self: stretch;
+    align-content: center;
+    margin: -32px -32px -32px 0;
+    padding: 20px;
+    color: var(--sidebar-active-fg);
+    background: var(--sidebar-bg);
+  }
+  /* Mỗi khu một màu: xanh lạnh cho lượt học, ngọc bích cho cảnh giới, cam cho chuỗi ngày. */
+  .today-side > .cultivation-card-today {
+    --muted: var(--on-calm);
+    color: var(--on-calm);
+    background: var(--calm);
+    border-color: transparent;
+  }
+  :root:not([data-theme="dark"]) .today-side > .today-streak {
+    --muted: var(--on-streak);
+    --due: var(--on-streak);
+    --due-text: var(--on-streak);
+    --due-soft: var(--surface);
+    color: var(--on-streak);
+    background: var(--streak);
+    border-color: transparent;
+  }
+  :root[data-theme="dark"] .today-side > .today-streak {
+    --due: var(--streak);
+    --due-text: var(--streak);
+    --due-soft: color-mix(in srgb, var(--streak) 18%, var(--surface));
+  }
+}
+
 @layer responsive {
   @media (max-width: 780px) {
     .today-side {
@@ -467,6 +476,9 @@
       grid-template: "goal" "copy" / minmax(0, 1fr);
       gap: 8px;
       padding: 20px;
+    }
+    .today-question-goal {
+      margin: -20px -20px 12px;
     }
     .today-question-ring {
       width: 120px;
