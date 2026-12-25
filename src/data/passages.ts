@@ -1,6 +1,8 @@
 import pilot1 from "../../content/books/toeic-600/passages/1.json";
 import pilot19 from "../../content/books/toeic-600/passages/19.json";
+import writingPrompts from "../../content/books/toeic-600/writing.json";
 import { validatePassage } from "../../scripts/lib/passage-content.mjs";
+import { familyForms } from "../../scripts/lib/word-forms.mjs";
 import { appliedEdits, fingerprint } from "./content-edits";
 import { bookOfWord, type Book } from "./catalog";
 import { learningItems, studyWords } from "../domain/lexicon";
@@ -21,6 +23,11 @@ interface AuthoredQuestion {
   answer: string;
   options: string[];
   pattern?: string;
+}
+interface WritingPrompt {
+  wordId: string;
+  prompt: string;
+  models: string[];
 }
 export interface Passage {
   id: string;
@@ -104,6 +111,59 @@ export function contextQuestions(passage: Passage, book: Book): ContextQuestion[
   ];
 }
 
+const writingByWord = new Map((writingPrompts as WritingPrompt[]).map((item) => [item.wordId, item]));
+
+// The learner's own sentence is checked only for using the word (or a form of it), then compared with two samples.
+function writingQuestion(book: Book, word: Word, lessonWords: readonly Word[]): ContextQuestion | undefined {
+  const id = word.groupWordId ?? word.id;
+  const authored = writingByWord.get(id);
+  const forms = [...new Set([word.text.toLowerCase(), ...familyForms(word)])].slice(0, 12);
+  const direct = [
+    ...(authored?.models ?? []),
+    ...word.examples.map(({ text }) => text).filter((text) => text.trim() && text.length <= 500),
+  ];
+  const matches =
+    direct.length >= 2
+      ? []
+      : book.catalog.words.flatMap(({ examples }) =>
+          examples.map(({ text }) => text).filter((text) => text.length <= 500 && containsForm(text, forms)),
+        );
+  const models = [...new Set([...direct, ...matches])].slice(0, 2);
+  const question: ContextQuestion = {
+    kind: "write-sentence",
+    wordId: word.id,
+    prompt: authored ? `${authored.prompt} Dùng “${word.text}”.` : `Viết một câu có “${word.text}”.`,
+    answer: word.text,
+    options: [],
+    context: {
+      passageId: `quick-sentence:${word.id}`,
+      version: book.catalog.version,
+      title: `Đặt câu · ${word.text}`,
+      body: models.join(" "),
+      targets: [
+        { wordId: word.id, forms },
+        ...lessonWords
+          .filter((item) => item.id !== id)
+          .slice(0, 3)
+          .map((item) => ({ wordId: item.id, forms: [item.text] })),
+      ],
+      models,
+    },
+  };
+  return validContextQuestion(question) ? question : undefined;
+}
+
+/** One sentence for each word, whether or not it has been tested yet. */
+export const writingQuestions = (book: Book, words: readonly Word[]) =>
+  words.flatMap(
+    (word) =>
+      writingQuestion(
+        book,
+        word,
+        book.catalog.words.filter(({ lesson }) => lesson === word.lesson),
+      ) ?? [],
+  );
+
 // Quick writing can use authored book examples while a passage is still in draft.
 export function quickWritingQuestions(book: Book, progress: Snapshot["progress"], limit: number): ContextQuestion[] {
   const lessons = new Map<number, Word[]>();
@@ -131,38 +191,8 @@ export function quickWritingQuestions(book: Book, progress: Snapshot["progress"]
     const covered = new Set(authored.map(({ wordId }) => wordId));
     for (const word of learned) {
       if (covered.has(word.id)) continue;
-      const forms = [...new Set([word.text, ...word.family.map((form) => form.text)])].slice(0, 12);
-      const direct = word.examples.map(({ text }) => text).filter((text) => text.trim() && text.length <= 500);
-      const matches =
-        direct.length >= 2
-          ? []
-          : book.catalog.words.flatMap(({ examples }) =>
-              examples.map(({ text }) => text).filter((text) => text.length <= 500 && containsForm(text, forms)),
-            );
-      const models = [...new Set([...direct, ...matches])].slice(0, 2);
-      const targets = [
-        { wordId: word.id, forms },
-        ...words
-          .filter((item) => item.id !== (word.groupWordId ?? word.id))
-          .slice(0, 3)
-          .map((item) => ({ wordId: item.id, forms: [item.text] })),
-      ];
-      const question: ContextQuestion = {
-        kind: "write-sentence",
-        wordId: word.id,
-        prompt: `Viết một câu có “${word.text}”.`,
-        answer: word.text,
-        options: [],
-        context: {
-          passageId: `quick-sentence:${word.id}`,
-          version: book.catalog.version,
-          title: `Đặt câu · ${word.text}`,
-          body: models.join(" "),
-          targets,
-          models,
-        },
-      };
-      if (validContextQuestion(question)) questions.push(question);
+      const question = writingQuestion(book, word, words);
+      if (question) questions.push(question);
       if (questions.length >= limit) break;
     }
     if (questions.length >= limit) break;

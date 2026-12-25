@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { validateRootsContent } from "./lib/roots-content.mjs";
 import { validateLexicon } from "./lib/lexicon-content.mjs";
 import { validatePassage } from "./lib/passage-content.mjs";
+import { validateClips, validateWriting } from "./lib/clip-content.mjs";
+import { familyForms } from "./lib/word-forms.mjs";
 import { validateLessonContent } from "./lib/lesson-content.mjs";
 const root = new URL("../", import.meta.url);
 const json = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
@@ -24,6 +26,8 @@ for (const id of bookIds) {
     console.log("Canonical lexicon", JSON.stringify(lexiconReport));
     for (const lesson of [1, 19])
       validatePassage(await json(`content/books/${id}/passages/${lesson}.json`), catalog.words);
+    validateClips(await json(`content/books/${id}/clips.json`), catalog.words);
+    validateWriting(await json(`content/books/${id}/writing.json`), catalog.words, familyForms);
     for (const lesson of [1, 2])
       validateLessonContent(await json(`content/books/${id}/lessons/${lesson}.json`), catalog.words);
   }

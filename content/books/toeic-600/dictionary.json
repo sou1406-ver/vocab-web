@@ -2637,7 +2637,8 @@
     {
       "wordId": "remind-32",
       "entryId": "en:remind",
-      "senseIds": ["en:remind#v1"]
+      "senseIds": ["en:remind#v1"],
+      "edit": { "meaning": "nhắc nhở; gợi nhớ" }
     },
     {
       "wordId": "burden-33",

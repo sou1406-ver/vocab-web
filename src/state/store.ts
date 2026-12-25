@@ -2,6 +2,7 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { readSnapshot, changeSnapshot } from "../data/repository";
 import { validateSnapshot } from "../data/validation";
 import { addSessionContext } from "../data/passages";
+import { clipLines } from "../data/clips";
 import { activeBook, bookOfWord } from "../data/catalog";
 import {
   emptySnapshot,
@@ -175,6 +176,7 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
           crypto.randomUUID(),
           Date.now(),
           supportsSpeechRecognition(),
+          clipLines(words),
         );
         return { ...next, session: { ...next.session!, returnTo } };
       }),

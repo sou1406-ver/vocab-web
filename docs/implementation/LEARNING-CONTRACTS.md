@@ -379,3 +379,11 @@ Quy tắc:
 - `senseIds` rỗng nghĩa là từ điển thiếu nghĩa đang dạy: builder thêm nghĩa của sách vào mục từ với `origin: "book"`. 121 từ sách không có trong từ điển được tạo mục từ mới theo cách này, nên cả 600 từ đều có ít nhất một nghĩa nối tới.
 - `Word.also` là field optional. Bản lưu và bản sửa Admin không có field này vẫn hợp lệ.
 - Snapshot, ID từ, event, box và lịch ôn giữ nguyên, không có migration. Lượt đang dở của catalog cũ dùng màn "Nội dung bài học đã cập nhật" sẵn có.
+
+## 9. Đoạn phim đoán nghĩa và đặt câu (2026-12-26)
+
+- `content/books/toeic-600/clips.json`: mỗi mục là một đoạn của video YouTube cho một từ (`wordId`, `video`, `start`, `end` tính bằng giây, `form` đúng như trong lời thoại, `line.en/vi`, `scene`, `clue`, `source`). Chỉ lưu mã video và mốc giây, không tải hay lưu phim. Validator: `scripts/lib/clip-content.mjs`. Hiện có 7 từ của bài 32, nguồn VOA Learning English.
+- Bài có ít nhất một đoạn phim mở bằng lượt nhóm sẵn có (`startGroupedLearn`): đoán nghĩa, thẻ từ, nghe, nối, ghép, điền, xếp câu, rồi câu chốt. Bài chưa có phim giữ luồng cũ.
+- Bước `guess` giữ nguyên cấu trúc. Từ có phim dùng lời thoại làm `prompt` và `form` làm `target`; từ không có phim dùng câu trong sách. Giao diện chỉ hiện phim khi lời thoại trong bước đã lưu trùng `line.en`, nên lượt đang dở không lệch khi sửa clip. Không có migration.
+- YouTube lỗi hoặc bị chặn thì lời thoại vẫn hiện dạng chữ và vẫn trả lời được. Đoán đúng hay sai không ghi event, không đổi box.
+- `content/books/toeic-600/writing.json`: tình huống và hai câu mẫu cho bài tập "Đặt câu". Từ không có mục riêng dùng câu gợi ý chung và ví dụ trong sách. Bài dùng câu hỏi `write-sentence` và bằng chứng `self-written` sẵn có, chỉ kiểm tra có dùng từ hoặc dạng từ (`familyForms`), không chấm ngữ pháp, không đổi box hay lịch ôn.

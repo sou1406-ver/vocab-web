@@ -1,4 +1,5 @@
 "use client";
+import { wordsById } from "../data/catalog";
 import { useApp } from "../state/provider";
 
 export function WrittenSentences() {
@@ -17,8 +18,13 @@ export function WrittenSentences() {
         <details key={event.id}>
           <summary lang="en">{event.contextEvidence!.input}</summary>
           <p className="muted">
-            {event.day} · {labels[event.contextEvidence!.assessment!]} · Bài{" "}
-            {event.contextEvidence!.passageId.split(":").at(-1)}
+            {event.day} · {labels[event.contextEvidence!.assessment!]}
+            {wordsById.has(event.wordId) && (
+              <>
+                {" "}
+                · <span lang="en">{wordsById.get(event.wordId)!.text}</span>
+              </>
+            )}
           </p>
         </details>
       ))}

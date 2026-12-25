@@ -3,7 +3,9 @@ import type { LearnFlowStep } from "../domain/learn-flow";
 import { shuffleSeeded } from "../domain/random";
 import { singleWordMatch } from "../domain/word-match";
 import { cancelSpeech, speak } from "../lib/speech";
+import type { Clip } from "../data/clips";
 import { Icon } from "../shared/ui";
+import { ClipPlayer } from "./ClipPlayer";
 import "./learn-flow-activity.css";
 
 type ActivityStep = Exclude<LearnFlowStep, { kind: "card" }>;
@@ -15,6 +17,7 @@ type ActivityProps = {
   onGuess: (choice: string) => void;
   canSpeakEnglish: boolean;
   example?: string;
+  clip?: Clip;
   examplesById?: Readonly<Record<string, string>>;
 };
 type FeedbackAnswer = { text: string; example?: string; lang?: string; target?: string };
@@ -26,11 +29,11 @@ function shuffleForActivity<T>(items: T[], seed: string) {
 }
 
 export function LearnFlowActivity(props: ActivityProps) {
-  const { step, busy, onDone, onGuess, canSpeakEnglish, example, examplesById } = props;
+  const { step, busy, onDone, onGuess, canSpeakEnglish, example, examplesById, clip } = props;
   switch (step.kind) {
     case "guess":
     case "listen":
-      return <Choices {...{ step, busy, onDone, onGuess, canSpeakEnglish, example }} />;
+      return <Choices {...{ step, busy, onDone, onGuess, canSpeakEnglish, example, clip }} />;
     case "tiles":
     case "arrange":
       return <Tiles {...{ step, busy, onDone, canSpeakEnglish, example }} />;
@@ -166,9 +169,10 @@ function Choices({
   busy,
   canSpeakEnglish,
   example,
+  clip,
   onDone,
   onGuess,
-}: Pick<ActivityProps, "busy" | "canSpeakEnglish" | "example" | "onDone" | "onGuess"> & {
+}: Pick<ActivityProps, "busy" | "canSpeakEnglish" | "example" | "clip" | "onDone" | "onGuess"> & {
   step: Step<"guess" | "listen">;
 }) {
   const [chosen, setChosen] = useState<string>();
@@ -203,6 +207,7 @@ function Choices({
 
   return (
     <div className="learn-activity">
+      {clip && <ClipPlayer clip={clip} />}
       {guess ? (
         <p className="learn-prompt" lang="en">
           <Highlight text={step.prompt} target={step.target} />
@@ -231,6 +236,15 @@ function Choices({
           );
         })}
       </div>
+      {chosen !== undefined && clip && (
+        <div className="clip-explain">
+          <p>{clip.line.vi}</p>
+          <p>{clip.clue}</p>
+          <p className="clip-source" lang="en">
+            {clip.source}
+          </p>
+        </div>
+      )}
       {chosen !== undefined && (
         <Feedback
           busy={busy}

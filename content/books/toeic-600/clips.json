@@ -1,0 +1,107 @@
+[
+  {
+    "wordId": "complete-32",
+    "video": "qDqwN0mXm1o",
+    "start": 263.2,
+    "end": 271.7,
+    "form": "completed",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 49",
+    "scene": "Sếp giao cho Anna đi tìm hiểu về nghề gián điệp ở một bảo tàng.",
+    "line": {
+      "en": "The International Spy Museum is awesome! Agent Peacock, I completed the mission!",
+      "vi": "Bảo tàng Gián điệp Quốc tế tuyệt quá! Đặc vụ Công, tôi hoàn thành nhiệm vụ rồi!"
+    },
+    "clue": "Anna gọi báo tin vui cho sếp vì việc được giao đã xong. Complete the mission là làm xong nhiệm vụ.",
+    "status": "draft"
+  },
+  {
+    "wordId": "excite-32",
+    "video": "AGYPb0eeIs8",
+    "start": 126.85,
+    "end": 132.6,
+    "form": "exciting",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 37",
+    "scene": "Anna giải thích vì sao mình thích sống ở thành phố.",
+    "line": {
+      "en": "The city is exciting! It has more culture than the country.",
+      "vi": "Thành phố thú vị lắm! Ở đây có nhiều hoạt động văn hóa hơn ở quê."
+    },
+    "clue": "Anna khen thành phố rồi nêu lý do. Exciting là làm người ta hào hứng, cùng gốc với excite.",
+    "status": "draft"
+  },
+  {
+    "wordId": "flavor-32",
+    "video": "0OVUgXkoF98",
+    "start": 128.4,
+    "end": 134.5,
+    "form": "flavor",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 28",
+    "scene": "Anna đang phải đếm chim, nhưng lại nhìn thấy một chiếc xe bán kem.",
+    "line": {
+      "en": "Aw, but that truck has my favorite flavor ... banana!",
+      "vi": "Ôi, nhưng xe đó có đúng vị mình thích nhất... vị chuối!"
+    },
+    "clue": "Xe bán kem, rồi đến banana. Thứ Anna thích là vị kem, nên flavor là hương vị.",
+    "status": "draft"
+  },
+  {
+    "wordId": "forget-32",
+    "video": "1z7pSR1nW54",
+    "start": 29.9,
+    "end": 38.35,
+    "form": "forget",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 46",
+    "scene": "Marsha hẹn gặp ở nhà hàng tối nay, còn Anna hỏi lại tối nay có chuyện gì.",
+    "line": {
+      "en": "Today is my birthday. We are celebrating at 7pm tonight. Did you forget?",
+      "vi": "Hôm nay là sinh nhật mình. Tối nay 7 giờ tụi mình ăn mừng. Cậu quên rồi à?"
+    },
+    "clue": "Anna không nhớ sinh nhật của bạn, nên Marsha hỏi Did you forget? Forget là quên.",
+    "status": "draft"
+  },
+  {
+    "wordId": "ingredient-32",
+    "video": "6rFolPv2ntQ",
+    "start": 49.9,
+    "end": 57.1,
+    "form": "ingredients",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 35",
+    "scene": "Marsha nấu bữa tối đãi bạn, còn Anna đi mua đồ.",
+    "line": {
+      "en": "Okay, good. I hear the list. Now, Anna, please buy all the ingredients on the list.",
+      "vi": "Được rồi, mình nghe thấy tờ danh sách rồi. Anna này, cậu mua đủ các nguyên liệu trong danh sách nhé."
+    },
+    "clue": "Danh sách đi chợ để nấu bữa tối thì ghi các nguyên liệu. Ingredients là những thứ dùng để nấu món ăn.",
+    "status": "draft"
+  },
+  {
+    "wordId": "judge-32",
+    "video": "GX_YQGnTD0o",
+    "start": 100.65,
+    "end": 106.9,
+    "form": "judge",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 26",
+    "scene": "Penelope chê người đồng nghiệp mới khó chịu. Anna chưa gặp người đó.",
+    "line": {
+      "en": "Maybe she gets nervous at new jobs. Or maybe she's shy. Let's not judge, Penelope.",
+      "vi": "Có thể cô ấy hay lo khi vào chỗ làm mới. Hoặc cô ấy nhút nhát. Mình đừng vội đánh giá, Penelope."
+    },
+    "clue": "Anna tìm lý do để thông cảm, rồi khuyên đừng vội kết luận về người khác. Judge là đánh giá, phán xét.",
+    "status": "draft"
+  },
+  {
+    "wordId": "remind-32",
+    "video": "cyRaZA9ZD08",
+    "start": 22.9,
+    "end": 34.5,
+    "form": "reminds",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 12",
+    "scene": "Anna ngồi trong công viên ở Washington và thấy nhớ nhà.",
+    "line": {
+      "en": "In fact, this park reminds me of my home very far away.",
+      "vi": "Thật ra, công viên này làm mình nhớ đến quê nhà ở rất xa."
+    },
+    "clue": "Nhìn công viên, Anna nhớ tới quê. Remind me of là gợi nhớ đến; remind someone to là nhắc ai làm gì.",
+    "status": "draft"
+  }
+]

@@ -40,6 +40,8 @@ import { selectStudyRootFeedback } from "../domain/study-root-feedback";
 import { StudyBreakthrough, StudyCultivation } from "../components/StudyCultivation";
 import { ContextExercise, ContextPrelude } from "../components/ContextExercise";
 import { isContextQuestion, scoredAnswer } from "../domain/context";
+import { clipFor } from "../data/clips";
+import { writingQuestions } from "../data/passages";
 import { LearnFlowActivity } from "../components/LearnFlowActivity";
 import { lessonPilotFor } from "../data/lesson-pilot";
 import { withLessonWord } from "../domain/lesson-pilot";
@@ -217,6 +219,9 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
   const versionAvailable = Boolean(bookByVersion(session.contentVersion));
   if (activity && flow && versionAvailable && (!session.contextPrelude || session.contextPrelude.read)) {
     const word = "wordId" in activity ? all.find(({ id }) => id === activity.wordId) : undefined;
+    // A saved step keeps its own sentence, so the film is shown only while both still say the same line.
+    const guessClip = activity.kind === "guess" ? clipFor(word) : undefined;
+    const clip = activity.kind === "guess" && guessClip?.line.en === activity.prompt ? guessClip : undefined;
     const stage = ["guess", "card", "listen"].includes(activity.kind)
       ? 0
       : ["match", "tiles", "drag"].includes(activity.kind)
@@ -261,7 +266,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
               )
               .reduce<React.ReactNode[]>((parts, item, index) => (index ? [...parts, " · ", item] : [item]), [])}
           </p>
-          <h1>{headings[activity.kind]}</h1>
+          <h1>{clip ? "Xem đoạn phim, đoán nghĩa" : headings[activity.kind]}</h1>
         </div>
         <section className="study-card study-step" aria-label="Nội dung lượt học">
           {activity.kind === "card" && word ? (
@@ -280,6 +285,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
               onGuess={(guess) => void advanceLearnActivity([], guess)}
               canSpeakEnglish={voices.length > 0}
               example={word?.examples[0]?.text}
+              clip={clip}
               examplesById={
                 "items" in activity
                   ? Object.fromEntries(
@@ -316,6 +322,10 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
       word: all.find((w) => w.id === id),
     }));
     const isMatch = session.questions[0].kind === "match";
+    const answered = new Set(events.map(({ wordId }) => wordId));
+    const learnedWords = session.mode === "learn" ? all.filter(({ id }) => answered.has(id)).slice(0, 5) : [];
+    const learnedBook = bookOfWord(learnedWords[0]?.id);
+    const writing = learnedBook ? writingQuestions(learnedBook, learnedWords) : [];
     const wrongWords = [
       ...new Set(
         events
@@ -460,6 +470,17 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
           {(wrongWords.length > 0 || isMatch) && (
             <button className="button primary" onClick={() => void retry()} disabled={busy}>
               {isMatch ? "Nối bảng mới" : "Luyện lại từ vừa sai"} <Icon name="repeat" size={18} />
+            </button>
+          )}
+          {writing.length > 0 && (
+            <button
+              className="button secondary"
+              disabled={busy}
+              onClick={async () => {
+                if (await startExercises(writing, "Đặt câu với từ vừa học", session.returnTo)) openStudy();
+              }}
+            >
+              Đặt câu với từ vừa học
             </button>
           )}
           <Link className={`button ${wrongWords.length || isMatch ? "secondary" : "primary"}`} href="/">

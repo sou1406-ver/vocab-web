@@ -14,7 +14,8 @@ import { makeSynonymQuestions } from "../data/synonyms";
 import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
-import { contextQuestions, passageFor } from "../data/passages";
+import { clipFor } from "../data/clips";
+import { contextQuestions, passageFor, writingQuestions } from "../data/passages";
 import { shuffleSeeded } from "../domain/random";
 
 interface LessonPractice {
@@ -27,7 +28,7 @@ interface LessonPractice {
 }
 
 export default function Lessons({ bookId, lessonId: id }: { bookId?: string; lessonId?: string }) {
-  const { data, start, startExercises, busy, ready, error } = useApp();
+  const { data, start, startGroupedLearn, startExercises, busy, ready, error } = useApp();
   const statusBadge = useStatusBadge();
   // Lesson pages name their book in the URL; the list follows the learner's active book.
   const book = bookById(bookId) ?? activeBook(data.settings);
@@ -162,7 +163,19 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     const begin = async () => {
       if (active) return router.push("/study");
       const title = `Bài ${lesson.id} · ${lesson.title}`;
-      if (await start(batch, untested.length ? "learn" : "practice", title)) router.push("/study");
+      // Lessons with film moments open with guessing from the film, then the memorising steps.
+      const started =
+        untested.length && words.some((word) => clipFor(word))
+          ? await startGroupedLearn(batch, title, `/books/${book.id}/lessons/${lesson.id}`)
+          : await start(batch, untested.length ? "learn" : "practice", title);
+      if (started) router.push("/study");
+    };
+    const practiceWriting = async () => {
+      const title = `Đặt câu · ${lesson.title}`;
+      const offset = (data.history.filter((item) => item.title === title).length * 5) % words.length;
+      const next = [...words.slice(offset), ...words.slice(0, offset)].slice(0, 5);
+      if (await startExercises(writingQuestions(book, next), title, `/books/${book.id}/lessons/${lesson.id}`))
+        router.push("/study");
     };
     const clozeGroups = [
       { kind: "cloze-choice", title: "Điền chỗ trống", button: "Luyện điền chỗ trống" },
@@ -170,6 +183,12 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       { kind: "word-form", title: "Dạng từ — gõ", button: "Luyện dạng từ — gõ" },
     ] as const;
     const practices: LessonPractice[] = [
+      {
+        title: "Đặt câu",
+        detail: "Tự viết 5 câu, so với câu mẫu",
+        button: "Luyện đặt câu",
+        action: () => void practiceWriting(),
+      },
       ...clozeGroups.map((group) => {
         const count = exercise?.kinds[group.kind === "word-form" ? "word-form-choice" : group.kind] ?? 0;
         return {

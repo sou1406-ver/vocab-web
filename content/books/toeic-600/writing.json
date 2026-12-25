@@ -1,0 +1,95 @@
+[
+  {
+    "wordId": "estimate-19",
+    "prompt": "Ước tính chi phí hoặc thời gian cho một việc bạn sắp làm.",
+    "models": ["I estimate that the trip will take three hours.", "They estimated the cost at two million dong."],
+    "status": "draft"
+  },
+  {
+    "wordId": "rectify-19",
+    "prompt": "Kể một lỗi trong hóa đơn hoặc đơn hàng đã được sửa.",
+    "models": ["The store rectified the mistake on my bill.", "We are working to rectify the problem with your order."],
+    "status": "draft"
+  },
+  {
+    "wordId": "basic-32",
+    "prompt": "Kể một kỹ năng nấu ăn đơn giản mà ai cũng nên biết.",
+    "models": [
+      "Everyone should learn some basic cooking skills.",
+      "I only know the basic steps, but the soup tastes good."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "complete-32",
+    "prompt": "Kể một việc bạn vừa làm xong trong tuần này.",
+    "models": ["I completed my report before lunch.", "She needs two more days to complete the project."],
+    "status": "draft"
+  },
+  {
+    "wordId": "excite-32",
+    "prompt": "Kể một điều làm bạn hào hứng.",
+    "models": ["The idea of a trip to Hue excites me.", "The new menu excited all of our customers."],
+    "status": "draft"
+  },
+  {
+    "wordId": "flavor-32",
+    "prompt": "Kể vị kem hoặc vị trà bạn thích.",
+    "models": ["My favorite ice cream flavor is coconut.", "This tea has a light flavor of lemon."],
+    "status": "draft"
+  },
+  {
+    "wordId": "forget-32",
+    "prompt": "Kể một thứ bạn từng quên mang theo.",
+    "models": ["I forgot my umbrella at the office.", "Please don't forget to lock the door."],
+    "status": "draft"
+  },
+  {
+    "wordId": "ingredient-32",
+    "prompt": "Kể những thứ cần có để nấu món bạn thích.",
+    "models": [
+      "Fish sauce is an important ingredient in this dish.",
+      "We bought all the ingredients for pho this morning."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "judge-32",
+    "prompt": "Khuyên một người bạn đừng vội kết luận về người khác.",
+    "models": ["Don't judge people by their clothes.", "It is too early to judge the new manager."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mix-up-32",
+    "prompt": "Kể một lần có sự nhầm lẫn, ví dụ quán giao nhầm món.",
+    "models": [
+      "There was a mix-up, and I got someone else's coffee.",
+      "The hotel apologized for the mix-up with our rooms."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "patron-32",
+    "prompt": "Nói về khách quen của một quán bạn biết.",
+    "models": ["Regular patrons get a free drink on Mondays.", "The café has many patrons who come every morning."],
+    "status": "draft"
+  },
+  {
+    "wordId": "predict-32",
+    "prompt": "Đoán một điều sẽ xảy ra vào tuần sau.",
+    "models": ["I predict that it will rain this weekend.", "Nobody can predict how long the meeting will take."],
+    "status": "draft"
+  },
+  {
+    "wordId": "randomly-32",
+    "prompt": "Kể một lần bạn chọn đại một thứ gì đó.",
+    "models": ["I randomly picked a dish from the menu.", "The winners were chosen randomly by a computer."],
+    "status": "draft"
+  },
+  {
+    "wordId": "remind-32",
+    "prompt": "Nhờ ai đó nhắc bạn làm một việc.",
+    "models": ["Please remind me to call the bank tomorrow.", "This song reminds me of my school days."],
+    "status": "draft"
+  }
+]

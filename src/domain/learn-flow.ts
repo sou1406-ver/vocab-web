@@ -21,6 +21,9 @@ export interface LearnFlow {
   guess?: string;
 }
 
+/** Lines that replace the book sentence in the guess step, keyed by catalog word ID. */
+export type GuessLines = Readonly<Record<string, { text: string; target: string }>>;
+
 export function firstLearnSense(word: Word): Word {
   const items = learningItems(word);
   return (
@@ -43,6 +46,7 @@ export function makeLearnFlow(
   seed: string,
   short = false,
   speaking = true,
+  lines: GuessLines = {},
 ): LearnFlow {
   const steps: LearnFlowStep[] = [];
   for (let offset = 0; offset < words.length; offset += 5) {
@@ -50,16 +54,17 @@ export function makeLearnFlow(
     const batch = words.slice(offset, offset + 5);
     for (const word of batch) {
       const example = exampleFor(word);
+      const line = lines[word.groupWordId ?? word.id] ?? (example && { text: example.text, target: word.text });
       const choices = [
         ...new Set([word.meaning, ...all.filter((item) => item.lesson === word.lesson).map((item) => item.meaning)]),
       ].slice(0, 4);
-      if (example && choices.length === 4)
+      if (line && choices.length === 4)
         steps.push({
           kind: "guess",
           group,
           wordId: word.id,
-          target: word.text,
-          prompt: example.text,
+          target: line.target,
+          prompt: line.text,
           choices: shuffleSeeded(choices, `${seed}:${word.id}:guess`),
           answer: word.meaning,
         });

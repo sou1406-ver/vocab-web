@@ -19,7 +19,7 @@ import { queueSenseRepair, schedulesAnswer } from "./sense-check";
 import { planReviews, replaySkills } from "./skills";
 import { answerContext, isContextQuestion, scoredAnswer } from "./context";
 import { singleWordMatch } from "./word-match";
-import { firstLearnSense, makeLearnFlow } from "./learn-flow";
+import { firstLearnSense, makeLearnFlow, type GuessLines } from "./learn-flow";
 
 import {
   eliminatedOptions,
@@ -227,6 +227,7 @@ export function beginGroupedLearn(
   id: string,
   at = Date.now(),
   speaking = true,
+  lines: GuessLines = {},
 ): Snapshot {
   if (snapshot.session && snapshot.session.phase !== "complete")
     throw new Error("Bạn còn một lượt đang học. Hãy tiếp tục hoặc kết thúc lượt đó trước.");
@@ -270,6 +271,7 @@ export function beginGroupedLearn(
         id,
         snapshot.settings.shortLearn,
         speaking,
+        lines,
       ),
     },
   };
