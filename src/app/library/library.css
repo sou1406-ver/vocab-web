@@ -265,12 +265,7 @@
     font-weight: 600;
     overflow-wrap: anywhere;
   }
-  .library-pronunciation {
-    display: contents;
-  }
 
-  .library-ipa,
-  .library-pos,
   .library-state {
     color: var(--muted);
     font-size: 12px;
@@ -496,13 +491,6 @@
     }
     .library-dot {
       grid-area: dot;
-    }
-    .library-pronunciation {
-      grid-area: meta;
-      display: flex;
-      gap: 8px;
-      align-items: baseline;
-      flex-wrap: wrap;
     }
     .library-meaning {
       grid-area: meaning;

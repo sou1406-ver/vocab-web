@@ -99,7 +99,7 @@ test("pronunciation stays silent until the confirmed cue has saved", async ({ pa
   await mockSpeech(page);
   const initial = await startRecall(page);
   const question = initial.session!.questions[initial.session!.index];
-  await expect(page.getByText("ĐIỀN CÙNG MỘT TỪ VÀO CÁC CHỖ TRỐNG")).toHaveCount(0);
+  await expect(page.getByText("Điền cùng một từ vào các chỗ trống")).toHaveCount(0);
   const before = (await speechLog(page)).length;
   await openMenu(page);
   await hint(page, /^Nghe phát âm/).click();

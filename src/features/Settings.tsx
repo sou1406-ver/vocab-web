@@ -86,8 +86,7 @@ export default function Settings() {
     <div className="page settings-page">
       <div className="page-heading">
         <div>
-          <h1 tabIndex={-1}>Góc nhỏ của bạn</h1>
-          <p className="page-subtitle">Điều chỉnh mục tiêu và giữ một bản sao hành trình học.</p>
+          <h1 tabIndex={-1}>Cài đặt</h1>
         </div>
       </div>
       <div className="settings-columns">

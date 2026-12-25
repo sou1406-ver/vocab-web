@@ -53,8 +53,8 @@ test("word relations label antonyms explicitly, save direction and retain the qu
   expect(syn).toBeGreaterThanOrEqual(0);
   for (let index = 0; index <= Math.max(ant, syn); index++) {
     const q = questions[index];
-    await expect(page.locator(".question-prompt .small-label")).toHaveText(
-      q.direction === "antonym" ? "TRÁI NGHĨA" : "ĐỒNG NGHĨA",
+    await expect(page.locator("main h1")).toHaveText(
+      q.direction === "antonym" ? "Chọn từ trái nghĩa" : "Chọn từ đồng nghĩa",
     );
     await expect(page.locator(".question-prompt p")).toHaveText(catalog.words.find((w) => w.id === q.wordId)!.text);
     expect(q.prompt).toBe(catalog.words.find((w) => w.id === q.wordId)!.text);
@@ -82,7 +82,7 @@ test("word relations label antonyms explicitly, save direction and retain the qu
   });
   await waitForSaved(page);
   await page.reload();
-  await expect(page.locator(".question-prompt .small-label")).toHaveText("TRÁI NGHĨA");
+  await expect(page.locator("main h1")).toHaveText("Chọn từ trái nghĩa");
   await option(page, questions[ant].answer).click();
   await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
   expect((await readSnapshot(page)).events.at(-1)).toMatchObject({ direction: "antonym", correct: true });

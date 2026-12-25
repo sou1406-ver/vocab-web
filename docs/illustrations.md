@@ -1,27 +1,5 @@
-# Ảnh minh họa
+# Hình minh họa
 
-Đặt ảnh WebP vào `public/illustrations/` theo tên dưới đây. Mỗi ảnh tối đa 40 KB (40.000 byte). Ảnh chủ đề dùng khung vuông 88 px ở thẻ Học tiếp và 32 px ở tiêu đề chủ đề. Giữ chủ thể rõ khi thu nhỏ. Giao diện tự hiện ảnh hợp lệ sau lần build tiếp theo.
+Hình 10 chủ đề và các trạng thái trống, ôn xong, học xong được vẽ bằng SVG trong `src/components/SceneArt.tsx`, tên cảnh trùng id chủ đề trong catalog. Màu lấy từ các lớp `.art-*` trong `src/shared/scene-art.css`: mận, cam san hô, vàng chanh, xanh nhạt, xanh ngọc. Mỗi cảnh nằm trong khung 200 x 200, hình khối phẳng, không gradient, đọc được ở 84 px.
 
-## Chủ đề TOEIC 600
-
-| File trong `public/illustrations/topics/` | Chủ đề                |
-| ----------------------------------------- | --------------------- |
-| `business.webp`                           | Kinh doanh tổng quát  |
-| `office.webp`                             | Văn phòng             |
-| `personnel.webp`                          | Nhân sự               |
-| `purchasing.webp`                         | Mua sắm & Cung ứng    |
-| `finance.webp`                            | Tài chính & Ngân sách |
-| `management.webp`                         | Quản lý               |
-| `restaurants.webp`                        | Nhà hàng & Sự kiện    |
-| `travel.webp`                             | Du lịch               |
-| `entertainment.webp`                      | Giải trí              |
-| `health.webp`                             | Sức khoẻ              |
-
-## Trạng thái
-
-| File trong `public/illustrations/states/` | Vị trí                                           |
-| ----------------------------------------- | ------------------------------------------------ |
-| `empty.webp`                              | Tiến độ khi chưa có lượt học                     |
-| `done.webp`                               | Bài học khi đã hoàn thành cả bộ                  |
-| `review-done.webp`                        | Kết quả lượt ôn                                  |
-| `offline.webp`                            | Trang ngoại tuyến sau khi trình duyệt đã lưu ảnh |
+Service worker cần file tĩnh nên cảnh mất mạng có thêm bản `public/illustrations/states/offline.webp`, xuất từ cảnh `offline` cùng file.

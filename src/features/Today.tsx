@@ -24,17 +24,7 @@ const vietnamHour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycl
 const labels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
 export function Today() {
-  const {
-    data,
-    start,
-    startTodayLearn,
-    startReview,
-    startExercises,
-    busy,
-    ready,
-    clock,
-    error: storeError,
-  } = useApp();
+  const { data, start, startTodayLearn, startReview, startExercises, busy, ready, clock, error: storeError } = useApp();
   const router = useRouter();
   const [error, setError] = useState("");
   const startButton = useRef<HTMLButtonElement>(null);

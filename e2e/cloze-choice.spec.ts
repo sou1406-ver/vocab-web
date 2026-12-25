@@ -80,7 +80,7 @@ test("authored word form loads per lesson, retries failures and resumes without 
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
   await page.goto("/progress");
-  await expect(page.locator(".progress-total")).toContainText("0 đã học");
+  await expect(page.locator(".progress-words-count")).toHaveText("0/600 từ đã học");
 });
 
 test("non-family Part 5 stays cloze-choice with the matching event label", async ({ page }) => {

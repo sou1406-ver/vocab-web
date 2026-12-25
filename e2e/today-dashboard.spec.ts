@@ -15,9 +15,7 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
   await page.goto("/");
   await expect(page.locator(".today-workload")).toContainText("15 từ mới");
   await expect(page.locator(".today-side > section")).toHaveCount(2);
-  await expect(page.locator(".today-dashboard > .daily-word")).toBeVisible();
-  await expect(page.getByRole("region", { name: "Tiếp tục hành trình" }).getByRole("listitem")).toHaveCount(3);
-  await expect(page.locator(".ui-progress-legend")).toContainText("Mới 15");
+  await expect(page.locator(".today-dashboard :is(.daily-word, .today-journey)")).toHaveCount(0);
   await expect(page.locator(".today-streak-value")).toContainText("0");
   await expect(page.locator(".goal-panel, .today-page .stats-grid, .hero-art")).toHaveCount(0);
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
@@ -42,6 +40,7 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
     await page.screenshot({ path: testInfo.outputPath(`today-${theme}.png`), fullPage: true });
   }
   await page.goto("/progress");
+  await page.getByText("Xem chi tiết", { exact: false }).click();
   await expect(page.locator(".exercise-result-card")).toHaveCount(1);
   await expect(page.getByText(/^Chưa làm:/)).toBeVisible();
   await expect(page.getByRole("region", { name: "Nhịp học 12 tuần" })).toBeVisible();

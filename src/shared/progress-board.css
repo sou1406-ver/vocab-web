@@ -71,28 +71,6 @@
     margin-right: 6px;
     border-radius: 3px;
   }
-  .progress-hero > .cultivation-card-progress {
-    --muted: var(--on-calm);
-    display: grid;
-    grid-column: span 5;
-    grid-template-columns: 148px minmax(0, 1fr);
-    align-content: center;
-    gap: 14px 22px;
-    background: var(--calm);
-    color: var(--on-calm);
-  }
-  .cultivation-card-progress > .cultivation-avatar {
-    grid-row: span 2;
-    width: 148px;
-    height: 148px;
-  }
-  .cultivation-card-progress > .cultivation-card-copy {
-    align-self: end;
-  }
-  .cultivation-card-progress > .button {
-    justify-self: start;
-    align-self: start;
-  }
   .progress-accuracy {
     display: flex;
     flex-direction: column;
@@ -298,37 +276,6 @@
   }
 
   /* Cultivation board: a plum stage for today's frame, then a staircase of all twelve. */
-  .leaderboard-page > .cultivation-card-board {
-    --muted: var(--sidebar-fg);
-    --surface-2: #6b4a58;
-    --green: var(--sidebar-accent);
-    display: grid;
-    grid-template-columns: 240px minmax(0, 1fr) auto;
-    gap: 40px;
-    margin-bottom: 16px;
-    border: 0;
-    border-radius: 24px;
-    padding: 36px 44px;
-    background: var(--sidebar-bg);
-    color: var(--on-sidebar);
-  }
-  .cultivation-card-board > .cultivation-avatar {
-    width: 240px;
-    height: 240px;
-  }
-  .cultivation-card-board h2 {
-    margin: 0 0 4px;
-    font-size: clamp(36px, 4.4vw, 56px);
-    letter-spacing: -0.03em;
-    line-height: 1.15;
-  }
-  .cultivation-card-board .progress-track {
-    height: 14px;
-    margin: 18px 0 8px;
-  }
-  .cultivation-card-board .button {
-    margin-top: 18px;
-  }
   .cultivation-next {
     display: grid;
     justify-items: center;
@@ -536,15 +483,6 @@
       min-height: 62px;
       border-radius: 10px;
     }
-    .leaderboard-page > .cultivation-card-board {
-      grid-template-columns: 180px minmax(0, 1fr);
-      gap: 28px;
-      padding: 28px;
-    }
-    .cultivation-card-board > .cultivation-avatar {
-      width: 180px;
-      height: 180px;
-    }
     .cultivation-next {
       grid-column: 1 / -1;
       grid-template-columns: 72px auto;
@@ -557,8 +495,7 @@
       width: 72px;
       height: 72px;
     }
-    .progress-words,
-    .progress-hero > .cultivation-card-progress {
+    .progress-words {
       grid-column: 1 / -1;
     }
     .progress-rhythm {
@@ -571,19 +508,10 @@
     }
     .progress-hero > section,
     .progress-hero > .review-forecast,
-    .progress-hero > .cultivation-card-progress,
     .progress-weak,
     .progress-rhythm > .panel {
       grid-column: 1 / -1;
       padding: 20px 18px;
-    }
-    .progress-hero > .cultivation-card-progress {
-      grid-template-columns: 108px minmax(0, 1fr);
-      gap: 12px 16px;
-    }
-    .cultivation-card-progress > .cultivation-avatar {
-      width: 108px;
-      height: 108px;
     }
     .is-guest .leaderboard-login {
       flex-basis: 100%;
@@ -593,19 +521,6 @@
     }
     .review-forecast-days .muted {
       font-size: 11px;
-    }
-    .leaderboard-page > .cultivation-card-board {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-      padding: 24px 20px;
-    }
-    .cultivation-card-board > .cultivation-avatar {
-      width: 200px;
-      height: 200px;
-      margin-inline: auto;
-    }
-    .cultivation-card-board .button {
-      width: 100%;
     }
     .leaderboard-page .cultivation-realms.panel,
     .leaderboard-columns > .panel {
@@ -652,6 +567,150 @@
     .cultivator-row .cultivation-avatar {
       width: 52px;
       height: 52px;
+    }
+  }
+}
+@layer identity {
+  .progress-hero > .cultivation-card-progress {
+    --muted: var(--on-calm);
+    display: grid;
+    grid-column: span 5;
+    grid-template-columns: 148px minmax(0, 1fr);
+    align-content: center;
+    gap: 14px 22px;
+    background: var(--calm);
+    color: var(--on-calm);
+  }
+}
+@layer identity {
+  .cultivation-card-progress > .cultivation-avatar {
+    grid-row: span 2;
+    width: 148px;
+    height: 148px;
+  }
+}
+@layer identity {
+  .cultivation-card-progress > .cultivation-card-copy {
+    align-self: end;
+  }
+}
+@layer identity {
+  .cultivation-card-progress > .button {
+    justify-self: start;
+    align-self: start;
+  }
+}
+@layer identity {
+  .leaderboard-page > .cultivation-card-board {
+    --muted: var(--sidebar-fg);
+    --surface-2: #6b4a58;
+    --green: var(--sidebar-accent);
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr) auto;
+    gap: 40px;
+    margin-bottom: 16px;
+    border: 0;
+    border-radius: 24px;
+    padding: 36px 44px;
+    background: var(--sidebar-bg);
+    color: var(--on-sidebar);
+  }
+}
+@layer identity {
+  .cultivation-card-board > .cultivation-avatar {
+    width: 240px;
+    height: 240px;
+  }
+}
+@layer identity {
+  .cultivation-card-board h2 {
+    margin: 0 0 4px;
+    font-size: clamp(36px, 4.4vw, 56px);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+}
+@layer identity {
+  .cultivation-card-board .progress-track {
+    height: 14px;
+    margin: 18px 0 8px;
+  }
+}
+@layer identity {
+  .cultivation-card-board .button {
+    margin-top: 18px;
+  }
+}
+@layer identity {
+  @media (max-width: 1100px) {
+    .leaderboard-page > .cultivation-card-board {
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 28px;
+      padding: 28px;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 1100px) {
+    .cultivation-card-board > .cultivation-avatar {
+      width: 180px;
+      height: 180px;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 1100px) {
+    .progress-hero > .cultivation-card-progress {
+      grid-column: 1 / -1;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .progress-hero > .cultivation-card-progress {
+      grid-column: 1 / -1;
+      padding: 20px 18px;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .progress-hero > .cultivation-card-progress {
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 12px 16px;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .cultivation-card-progress > .cultivation-avatar {
+      width: 108px;
+      height: 108px;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .leaderboard-page > .cultivation-card-board {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      padding: 24px 20px;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .cultivation-card-board > .cultivation-avatar {
+      width: 200px;
+      height: 200px;
+      margin-inline: auto;
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .cultivation-card-board .button {
+      width: 100%;
     }
   }
 }

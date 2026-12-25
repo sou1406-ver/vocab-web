@@ -139,6 +139,7 @@ test("all context formats work with listening fallback and saved self assessment
   }
   expect(seen.size).toBe(7); // Six formats and the one screenshot marker.
   await page.goto("/progress");
+  await page.getByText("Xem chi tiết", { exact: false }).click();
   await expect(page.getByRole("heading", { name: "Câu bạn đã viết", exact: true })).toBeVisible();
   await page.reload();
   const result = await readSnapshot(page);

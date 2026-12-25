@@ -126,12 +126,6 @@
     background: var(--due);
   }
 
-  .today-page .daily-word {
-    background: var(--accent-soft);
-    border-color: transparent;
-    margin-bottom: 22px;
-  }
-
   .daily-word h2 {
     font: inherit;
     font-size: 14px;
@@ -170,34 +164,8 @@
     margin-bottom: 22px;
   }
 
-  .progress-total {
-    margin-top: 6px;
-    font-size: 14px;
-  }
-
-  .progress-total > span {
-    white-space: nowrap;
-  }
-
-  .progress-total strong {
-    color: var(--ink);
-    font-variant-numeric: tabular-nums;
-  }
-
   .exercise-unattempted {
     margin-top: 8px;
-  }
-
-  .progress-review-layout {
-    display: grid;
-    gap: 16px;
-    margin-bottom: 20px;
-  }
-
-  .progress-review-layout > .panel {
-    min-width: 0;
-    margin-bottom: 0;
-    padding: 18px;
   }
 
   .activity-calendar-chart {
@@ -334,41 +302,6 @@
     inline-size: 100%;
     border-radius: 3px 3px 0 0;
     background: var(--due);
-  }
-
-  .progress-page .cultivation-card-progress {
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    margin-bottom: 20px;
-    padding: 12px 16px;
-  }
-
-  .progress-page .cultivation-card-progress > .cultivation-avatar {
-    width: 40px;
-    height: 40px;
-  }
-
-  .cultivation-card-progress .cultivation-card-copy {
-    display: flex;
-    flex: 1;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 2px 12px;
-    min-width: min(144px, 100%);
-  }
-
-  .progress-page .cultivation-card-progress :is(h2, p) {
-    margin: 0;
-  }
-
-  .progress-page .cultivation-card-progress h2 {
-    font-size: 16px;
-  }
-
-  .cultivation-card-progress .button {
-    padding: 8px 12px;
-    min-height: 44px;
-    font-size: 13px;
   }
 
   .progress-page .skills-panel {
@@ -573,12 +506,6 @@
 }
 
 @layer responsive {
-  @media (min-width: 980px) {
-    .progress-review-layout {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    }
-  }
-
   @media (max-width: 720px) {
     .progress-skill-row {
       grid-template-columns: minmax(60px, 1fr) minmax(0, 2fr);
@@ -615,5 +542,46 @@
     .lessons-entry-status {
       grid-area: status;
     }
+  }
+}
+@layer components {
+  .progress-page .cultivation-card-progress {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+  }
+}
+@layer components {
+  .progress-page .cultivation-card-progress > .cultivation-avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
+@layer components {
+  .cultivation-card-progress .cultivation-card-copy {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    min-width: min(144px, 100%);
+  }
+}
+@layer components {
+  .progress-page .cultivation-card-progress :is(h2, p) {
+    margin: 0;
+  }
+}
+@layer components {
+  .progress-page .cultivation-card-progress h2 {
+    font-size: 16px;
+  }
+}
+@layer components {
+  .cultivation-card-progress .button {
+    padding: 8px 12px;
+    min-height: 44px;
+    font-size: 13px;
   }
 }

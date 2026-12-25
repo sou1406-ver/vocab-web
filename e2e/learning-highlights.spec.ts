@@ -50,7 +50,7 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   const seed = await readSnapshot(page);
   await page.goto("/lessons");
   const dots = page.locator(".lessons-entries .lessons-dot");
-  await expect(dots).toHaveCount(600);
+  await expect(dots).toHaveCount(60);
   const ids = await dots.evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-word-id")!));
   const originalDue = ids[12];
   const nextDue = ids[13];
@@ -102,6 +102,7 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await page.goto("/");
   await expect(page.locator(".today-practice-grid button")).toHaveCount(4);
   await expect(page.locator(".today-page .eyebrow")).toHaveCount(0);
+  await page.goto("/knowledge");
   const card = page.getByRole("region", { name: "Từ của hôm nay" });
   await expect(card.locator(".daily-word-term")).toBeVisible();
   const word = await card.locator(".daily-word-term").innerText();
@@ -127,9 +128,10 @@ test("daily word follows Vietnam midnight and Progress displays the vocabulary m
   await expect(card.locator(".daily-word-term")).not.toHaveText(word);
 
   await page.goto("/progress");
-  await expect(page.locator(".progress-total")).toHaveText("15 đã học · 0 nhớ ổn định · 100% đúng");
-  await expect(page.locator(".cultivation-card-progress")).toContainText("15/600 đã học");
-  await expect(page.locator(".cultivation-card-progress .cultivation-avatar")).toHaveCSS("width", "52px");
+  await expect(page.locator(".progress-words-count")).toHaveText("15/600 từ đã học");
+  await expect(page.getByRole("list", { name: "Vốn từ theo mức nhớ" })).toContainText("0 nhớ ổn định");
+  await expect(page.locator(".progress-accuracy")).toContainText("100%");
+  await page.getByText("Xem chi tiết", { exact: false }).click();
   await expect(page.getByRole("heading", { name: "Những từ cần thêm thời gian" })).toHaveCount(0);
   const forecast = page.getByRole("region", { name: "7 ngày tới" });
   await expect(forecast.getByRole("listitem")).toHaveCount(7);

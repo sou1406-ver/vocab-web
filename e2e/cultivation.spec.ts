@@ -62,7 +62,7 @@ test("cultivation frames advance by learned words while keeping the selected Dic
   await expect(page.getByRole("heading", { name: "Luyện Khí", exact: true })).toBeVisible();
   await expect(portrait).toHaveClass(/cultivation-avatar--1\b/);
   await expect(portrait.locator("img")).toHaveAttribute("src", original!);
-  await expect(page.locator(".cultivation-card")).toContainText("10/600");
+  await expect(page.locator(".progress-words")).toContainText("10/600 từ đã học");
   await page.goto("/leaderboard");
   await expect(page.getByRole("heading", { name: "Bảng tu luyện", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Hồ sơ tu luyện", exact: true })).toHaveCount(0);

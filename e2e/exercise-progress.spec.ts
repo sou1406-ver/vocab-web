@@ -21,6 +21,7 @@ test("grouped progress shows measured results and keeps untried groups empty", a
   await page.getByRole("button", { name: "Kết thúc tại đây", exact: true }).click();
   await waitForResult(page);
   await page.goto("/progress");
+  await page.getByText("Xem chi tiết", { exact: false }).click();
   await expect(groups.getByRole("article")).toHaveCount(1);
   await expect(groups.locator(".exercise-unattempted")).toHaveText(/^Chưa làm: .+Nghe, Nối từ$/);
   const recognition = page.getByRole("article", { name: "Nhận biết", exact: true });
@@ -28,6 +29,7 @@ test("grouped progress shows measured results and keeps untried groups empty", a
   await expect(recognition).toContainText("1/2 câu tự trả lời đúng");
   await waitForSaved(page);
   await page.reload();
+  await page.getByText("Xem chi tiết", { exact: false }).click();
   await expect(recognition.locator(".exercise-result-value")).toHaveText("50%");
   if (testInfo.project.name === "desktop") {
     const sidebar = page.locator(".sidebar");

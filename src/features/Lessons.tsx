@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { activeBook, bookById } from "../data/catalog";
 import { useApp } from "../state/provider";
+import { SceneArt } from "../components/SceneArt";
 import { Icon, ProgressBar, Empty } from "../shared/ui";
 import { makeRecognitionQuestions } from "../domain/learning";
 import { useWord } from "../app/context";
@@ -258,54 +259,42 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
         <Link className="back-link" href="/lessons">
           ← Tất cả bài học
         </Link>
-        <div className="page-heading">
+        <header className="lesson-hero">
           <div>
-            <p className="lesson-detail-topic muted">
+            <p className="lesson-detail-topic">
               Bài {String(lesson.id).padStart(2, "0")} · {catalog.topics.find((t) => t.id === lesson.topicId)?.title}
             </p>
-            <h1 tabIndex={-1}>{lesson.title}</h1>
-            <p className="page-subtitle">
-              {lesson.translation} · {words.length} từ vựng trong ngữ cảnh
-            </p>
+            <h1 tabIndex={-1} lang="en">
+              {lesson.title}
+            </h1>
+            <p className="page-subtitle">{lesson.translation}</p>
+            <button className="button primary" onClick={() => void begin()} disabled={!ready || busy}>
+              {active
+                ? "Tiếp tục lượt đang học"
+                : untested.length
+                  ? `Học ${batch.length} từ tiếp theo`
+                  : "Luyện lại bài"}
+              <Icon name="arrow" />
+            </button>
+            <div className="lesson-hero-progress">
+              <ProgressBar value={(learned / words.length) * 100} label="Tiến độ bài" />
+              <span>
+                {learned}/{words.length} từ đã học
+              </span>
+            </div>
           </div>
-          <button className="button primary" onClick={() => void begin()} disabled={!ready || busy}>
-            {active ? "Tiếp tục lượt đang học" : untested.length ? `Học ${batch.length} từ tiếp theo` : "Luyện lại bài"}
-            <Icon name="arrow" />
-          </button>
-        </div>
+          <SceneArt scene={lesson.topicId} />
+        </header>
         {error && <p role="alert">{error}</p>}
-        <div className="lesson-overview panel">
-          <div>
-            <b>
-              {learned}
-              <span>/{words.length}</span>
-            </b>
-            <p>từ đã học và kiểm tra</p>
-          </div>
-          <div className="lesson-overview-progress">
-            <ProgressBar value={(learned / words.length) * 100} label="Tiến độ bài" />
-          </div>
-          <div>
-            <b>{words.filter((w) => (data.progress[w.id]?.box ?? 0) >= 5).length}</b>
-            <p>từ nhớ ổn định</p>
-          </div>
-        </div>
         <div className="lesson-detail-columns">
           <section className="lesson-words" aria-labelledby="lesson-words-title">
-            <div className="section-heading">
-              <h2 id="lesson-words-title">Từ vựng trong bài</h2>
-              <span className="muted">Bấm vào từ để xem nghĩa và ví dụ</span>
-            </div>
+            <h2 id="lesson-words-title">{words.length} từ trong bài</h2>
             <div className="word-list">
-              {words.map((word, index) => (
+              {words.map((word) => (
                 <button className="word-row" key={word.id} onClick={() => inspect(word)}>
-                  <span className="word-index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="word-row-main">
                     <b lang="en">{word.text}</b>
                     <span>{word.meaning}</span>
-                  </span>
-                  <span className="pos" data-pos={word.pos}>
-                    {word.pos}
                   </span>
                   {statusBadge(word.id)}
                   <Icon name="chevron" size={16} />
@@ -377,9 +366,6 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
             )}
           </section>
         </div>
-        <p className="quiet-note">
-          Kiểm tra trong lượt học giúp lên lịch ôn. Bài kiểm tra qua bài sẽ được bổ sung ở giai đoạn sau.
-        </p>
       </div>
     );
   }

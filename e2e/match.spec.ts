@@ -34,8 +34,8 @@ async function snapshot(page: Page) {
 }
 async function start(page: Page) {
   await page.goto("/lessons");
-  await page.getByRole("button", { name: `Thao tác chủ đề: ${topic.title}`, exact: true }).click();
-  await page.getByRole("menuitem", { name: "Nối từ", exact: true }).click();
+  await page.locator(".topic-tile").filter({ hasText: topic.title }).click();
+  await page.getByRole("button", { name: "Nối từ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Nối từ với nghĩa", exact: true })).toBeVisible();
   return snapshot(page);
 }
@@ -144,21 +144,15 @@ test("each pair saves its own score across wrong attempts, reload and two tabs w
 
 test("topic filtering, keyboard controls and dark Match remain accessible", async ({ page }, testInfo) => {
   await page.goto("/lessons");
-  const topics = page.locator(".lessons-topics");
   await expect(page.locator(".lessons-entry").first()).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Luyện theo chủ đề", exact: true })).toHaveCount(0);
-  await expect(topics.locator(".lessons-topic-heading").getByRole("button", { name: /^Thao tác chủ đề:/ })).toHaveCount(
-    catalog.topics.length,
-  );
+  await expect(page.locator(".topic-tile")).toHaveCount(catalog.topics.length);
   await page.screenshot({ path: testInfo.outputPath("lessons-first.png") });
-  await expect(topics.getByRole("menuitem", { name: "Nối từ", exact: true })).toHaveCount(0);
-  await page.getByRole("combobox", { name: "Chủ đề", exact: true }).selectOption(topic.id);
-  await expect(topics.getByRole("button", { name: /^Thao tác chủ đề:/ })).toHaveCount(1);
+  await page.locator(".topic-tile").filter({ hasText: topic.title }).click();
+  await expect(page.getByRole("heading", { name: topic.title, exact: true })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath("filtered-lessons-and-practice.png"), fullPage: true });
   await toggleTheme(page);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await topics.getByRole("button", { name: `Thao tác chủ đề: ${topic.title}`, exact: true }).click();
-  await page.getByRole("menuitem", { name: "Nối từ", exact: true }).click();
+  await page.getByRole("button", { name: "Nối từ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Nối từ với nghĩa", exact: true })).toBeVisible();
   const data = await snapshot(page);
   const q = data.session!.questions[0] as MatchQuestion;

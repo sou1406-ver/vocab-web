@@ -16,17 +16,27 @@ test("starts Marketing from the lesson detail on desktop and mobile", async ({ p
   expect((await readSnapshot(page)).session).toMatchObject({ mode: "learn", title: "Bài 2 · Marketing" });
 });
 
-test("lessons shows real progress, filters and collapsible topics in both themes", async ({ page }, info) => {
+test("lessons shows the next lesson, ten topics and the lessons of the chosen topic in both themes", async ({
+  page,
+}, info) => {
   await page.goto("/settings");
   await page.getByRole("button", { name: "Lưu tuỳ chọn", exact: true }).click();
   const seed = await readSnapshot(page);
   await page.goto("/lessons");
   const rows = page.locator(".lessons-entry");
-  await expect(rows).toHaveCount(50);
-  const ids = await rows
-    .locator(".lessons-dot")
-    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-word-id")!));
-  expect(ids).toHaveLength(600);
+  const tiles = page.locator(".topic-tile");
+  await expect(tiles).toHaveCount(10);
+  const ids: string[] = [];
+  for (const name of [/^Kinh doanh/, /^Văn phòng/]) {
+    await page.getByRole("button", { name }).click();
+    await expect(rows).toHaveCount(5);
+    ids.push(
+      ...(await rows
+        .locator(".lessons-dot")
+        .evaluateAll((nodes) => nodes.map((node) => node.getAttribute("data-word-id")!))),
+    );
+  }
+  expect(new Set(ids).size).toBe(120);
   const at = Date.now();
   for (const id of [...ids.slice(0, 15), ...ids.slice(60, 120)]) {
     seed.progress[id] = {
@@ -60,15 +70,11 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   );
   await page.reload();
   await waitForSaved(page);
-  await expect(page.locator(".lessons-stats dd")).toHaveText(["75", "6", "1"]);
   const resume = page.getByRole("link", { name: "Học tiếp", exact: true });
   await expect(resume).toHaveCount(1);
   await expect(resume).toHaveAttribute("href", "/books/toeic-600/lessons/2");
-  const topicArt = page.locator(".lessons-resume .illustration");
-  await expect(topicArt).toHaveAttribute("src", "/illustrations/topics/business.webp");
-  await expect.poll(() => topicArt.evaluate((node: HTMLImageElement) => node.naturalWidth)).toBe(512);
-  await expect(page.locator(".lessons-resume-meta")).toHaveText("3/12 từ · 1 từ đến hạn · khoảng 6 phút");
-  await expect(page.locator(".lessons-next-words")).toHaveText(/^Tiếp theo: [^,]+, [^,]+, [^,]+$/);
+  await expect(page.locator(".lessons-resume .scene-art")).toBeVisible();
+  await expect(page.locator(".lessons-resume-copy")).toContainText("3/12 từ · khoảng 6 phút");
   const current = page.locator('.lessons-entry[aria-current="step"]');
   await expect(current).toHaveCount(1);
   await expect(current).toContainText("1 từ đến hạn");
@@ -79,44 +85,16 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   await expect(rows.first().locator(".lessons-entry-status svg")).toHaveCount(1);
   await expect(rows.nth(2).locator(".lessons-entry-status")).toHaveText("12 từ");
 
-  const office = page.getByRole("button", { name: /Văn phòng Office Issues 60\/60 từ/ });
-  await expect(page.locator(".lessons-topic-review")).toHaveCount(1);
-  await expect(page.getByRole("link", { name: "Ôn lại Kinh doanh tổng quát", exact: true })).toHaveAttribute(
-    "href",
-    "/books/toeic-600/lessons/2",
-  );
-  const officeActions = page.getByRole("button", { name: "Thao tác chủ đề: Văn phòng" });
-  await officeActions.press("Enter");
-  const menu = page.getByRole("menu");
-  await expect(menu.getByRole("menuitem", { name: "Ôn lại", exact: true })).toHaveAttribute(
-    "href",
-    "/books/toeic-600/lessons/6",
-  );
-  await expect(menu.getByRole("menuitem", { name: "Nối từ", exact: true })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(officeActions).toBeFocused();
-  await expect(page.locator(".lessons-topic-toggle[aria-expanded=true]")).toHaveCount(2);
-  await expect(page.getByRole("button", { name: /Nhân sự Personnel/ })).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("button", { name: /Du lịch Travel/ })).toHaveAttribute("aria-expanded", "false");
-  await expect(office).toHaveAttribute("aria-expanded", "false");
+  const office = page.getByRole("button", { name: /^Văn phòng 60\/60 từ/ });
+  const business = page.getByRole("button", { name: /^Kinh doanh tổng quát 15\/60 từ/ });
+  await expect(business).toHaveAttribute("aria-pressed", "true");
   await office.press("Enter");
-  await expect(office).toHaveAttribute("aria-expanded", "true");
-  await office.press("Enter");
-  await expect(office).toHaveAttribute("aria-expanded", "false");
-
-  const filters = page.getByRole("group", { name: "Trạng thái bài học" });
-  await filters.getByRole("button", { name: "Đang học", exact: true }).click();
-  await expect(rows).toHaveCount(1);
-  await filters.getByRole("button", { name: "Chưa học", exact: true }).click();
-  await expect(rows).toHaveCount(43);
-  await filters.getByRole("button", { name: "Đã xong", exact: true }).click();
-  await expect(rows).toHaveCount(6);
-  const select = page.getByRole("combobox", { name: "Chủ đề", exact: true });
-  await select.selectOption({ label: "Văn phòng" });
-  await filters.getByRole("button", { name: "Đang học", exact: true }).click();
-  await expect(page.getByText("Không có bài phù hợp với bộ lọc.")).toBeVisible();
-  await select.selectOption("all");
-  await filters.getByRole("button", { name: "Tất cả", exact: true }).click();
+  await expect(office).toHaveAttribute("aria-pressed", "true");
+  await expect(business).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByRole("region", { name: "Văn phòng" }).getByRole("listitem")).toHaveCount(5);
+  await expect(page.getByRole("button", { name: "Nối từ", exact: true })).toBeEnabled();
+  await business.click();
+  await expect(rows).toHaveCount(5);
   expect((await readSnapshot(page)).progress).toEqual(seed.progress);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 
@@ -137,8 +115,6 @@ test("lessons shows real progress, filters and collapsible topics in both themes
   await expect(current).toHaveCSS("outline-width", "2px");
   for (const theme of ["light", "dark"] as const) {
     await setTheme(page, theme);
-    await expect(topicArt).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(select).toHaveCSS("appearance", "none");
     await expect(current.locator('.lessons-dot[data-state="due"]')).toHaveCSS(
       "background-color",
       theme === "light" ? "rgb(139, 140, 20)" : "rgb(233, 240, 86)",

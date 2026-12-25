@@ -81,7 +81,11 @@ test("Library searches, filters, pages, and keeps the word panel in browser hist
   if (!mobile) {
     await search.focus();
     await page.keyboard.press("Tab");
-    await expect(page.getByLabel("Chủ đề", { exact: true })).toBeFocused();
+    const scope = page.getByRole("button", { name: "Lọc theo bài" });
+    await expect(scope).toBeFocused();
+    await expect(page.getByLabel("Chủ đề", { exact: true })).toHaveCount(0);
+    await page.keyboard.press("Enter");
+    await expect(page.getByLabel("Chủ đề", { exact: true })).toBeVisible();
   }
   for (const theme of themes) {
     await setTheme(page, theme);
@@ -205,20 +209,22 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await expect(page.getByRole("button", { name: /^Ôn trước/ })).toHaveCount(0);
   await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
-  await expect(page.getByText("Bắt đầu chuỗi hôm nay", { exact: true })).toBeVisible();
   await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
   const ring = page.getByRole("progressbar", { name: "Số câu đã làm hôm nay" });
-  await expect(ring).toHaveCSS("width", width === 390 ? "120px" : "148px");
-  await expect(page.getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCSS("min-height", "48px");
-  await expect(page.locator(".today-streak-value")).toHaveCSS("font-size", "44px");
-  await expect(page.locator(".today-side .cultivation-avatar")).toHaveCSS("width", width === 390 ? "72px" : "104px");
-  const goalPosition = (await ring.boundingBox())!;
+  await expect(ring).toHaveAttribute("aria-valuenow", "0");
+  expect(
+    (await page.getByRole("button", { name: "Bắt đầu", exact: true }).boundingBox())!.height,
+  ).toBeGreaterThanOrEqual(48);
+  await expect(page.locator(".today-streak-value")).toHaveCSS("font-size", "52px");
+  await expect(page.locator(".today-side .cultivation-avatar")).toHaveCSS("width", width === 390 ? "96px" : "120px");
+  const art = (await page.locator(".today-session .scene-art").boundingBox())!;
   const copyPosition = (await page.getByRole("heading", { name: "Thêm một bước tiến" }).boundingBox())!;
-  if (width === 390) expect(goalPosition.y + goalPosition.height).toBeLessThan(copyPosition.y);
-  else expect(goalPosition.x).toBeGreaterThan(copyPosition.x + copyPosition.width);
+  if (width === 390) expect(art.y + art.height).toBeLessThanOrEqual(copyPosition.y);
+  else expect(art.x).toBeGreaterThanOrEqual(copyPosition.x + copyPosition.width);
   await shoot("new");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/knowledge");
   const translation = page.locator(".daily-word-example summary");
   await translation.focus();
   await page.keyboard.press("Enter");
@@ -227,6 +233,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await page.keyboard.press("Enter");
   await expect(translation.locator("..")).not.toHaveAttribute("open", "");
   await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
 
   await page.getByRole("button", { name: /^Nối từ/ }).click();
   await expect(page).toHaveURL(/\/study$/);
@@ -277,7 +284,6 @@ test("Today shows new, in-progress and completed states in both themes", async (
     String(completed.settings.dailyNew),
   );
   await expect(page.locator(".today-week-dot[data-studied]")).toHaveCount(1);
-  await expect(page.getByText("↑ 25% tuần này", { exact: true })).toBeVisible();
   await shoot("done");
 });
 
@@ -306,7 +312,8 @@ test("Only review and quick practice start directly using the existing study mod
   await expect(page).toHaveURL(/\/study$/);
   const review = (await readSnapshot(page)).session!;
   expect(review.mode).toBe("review");
-  expect(review.questions.every((question) => ids.includes(question.wordId))).toBe(true);
+  // A word with several meanings is reviewed by meaning: "toeic-600:charge-19:fee" belongs to charge-19.
+  expect(review.questions.every(({ wordId }) => ids.includes(wordId.split(":")[1] ?? wordId))).toBe(true);
 
   for (const [label, kind] of [
     [/^Nghe 5 phút/, "listen-choice"],

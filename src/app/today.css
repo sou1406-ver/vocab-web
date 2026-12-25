@@ -17,7 +17,7 @@
     text-transform: capitalize;
   }
 
-  .today-dashboard > :is(.today-side, .today-practice, .daily-word, .today-journey) {
+  .today-dashboard > :is(.today-side, .today-practice, .today-journey) {
     margin-block: 20px 0;
   }
 
@@ -35,22 +35,9 @@
     background: var(--accent-soft);
   }
 
-  .today-hero-rings {
-    display: none;
-  }
-
   .today-session-copy {
     grid-area: copy;
     min-width: 0;
-  }
-
-  .today-session-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 7px;
-    color: var(--muted);
-    font-size: var(--ui-meta-size);
   }
 
   .today-session h2 {
@@ -74,10 +61,6 @@
     font-weight: 700;
   }
 
-  .today-meter {
-    max-width: 340px;
-  }
-
   .today-session-actions {
     display: flex;
     flex-wrap: wrap;
@@ -93,8 +76,7 @@
     transition: transform var(--motion-fast) var(--ease-responsive);
   }
 
-  .today-session-actions .text-link,
-  .today-question-goal .text-link {
+  .today-session-actions .text-link {
     min-height: 44px;
     font-size: var(--ui-meta-size);
   }
@@ -104,71 +86,13 @@
     text-decoration: none;
   }
 
-  .today-footnote {
-    margin-top: 5px;
-    font-size: var(--ui-meta-size);
-  }
-
-  .today-question-goal {
-    grid-area: goal;
-    display: grid;
-    justify-items: center;
-    gap: 2px;
-  }
-
-  .today-question-ring {
-    position: relative;
-    display: grid;
-    width: 148px;
-    aspect-ratio: 1;
-    place-items: center;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .today-question-ring svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    fill: none;
-    stroke-width: 10;
-    stroke: var(--accent);
-    pointer-events: none;
-  }
-
-  .today-question-ring circle:first-child {
-    opacity: 0.18;
-  }
-
-  .today-question-ring > span {
-    position: relative;
-    display: grid;
-    gap: 4px;
-    text-align: center;
-    font-size: var(--ui-meta-size);
-  }
-
-  .today-question-ring > span > .muted {
-    font-size: var(--ui-meta-size);
-  }
-
-  .today-question-ring b {
-    font-size: 44px;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .today-question-ring small {
-    color: var(--muted);
-    font-size: 16px;
-  }
-
   .today-side {
     display: grid;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     gap: 20px;
   }
 
-  .today-dashboard :is(.today-side > .panel, .daily-word, .today-journey) {
+  .today-dashboard :is(.today-side > .panel, .today-journey) {
     min-width: 0;
     border-radius: 16px;
     padding: clamp(14px, 2vw, 21px);
@@ -178,42 +102,12 @@
     margin: 0;
   }
 
-  .today-side .cultivation-card-today {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr) auto;
-    column-gap: 14px;
-  }
-
-  .today-side .cultivation-card-today > .cultivation-avatar {
-    width: 104px;
-    height: 104px;
-  }
-
   .today-side .cultivation-card-copy {
     min-width: 0;
   }
 
-  .today-side .cultivation-card-today h2 {
-    margin: 2px 0 4px;
-    font-size: 22px;
-    font-weight: 700;
-  }
-
-  .today-side .cultivation-card-today p,
-  .today-week-note {
-    font-size: var(--ui-meta-size);
-  }
-
   .today-realm-label {
     color: var(--muted);
-  }
-
-  .today-side .cultivation-card-today .button {
-    min-height: 44px;
-    width: auto;
-    padding-inline: 12px;
-    font-size: 13px;
-    white-space: nowrap;
   }
 
   .today-side .cultivation-meter .progress-track {
@@ -247,7 +141,7 @@
     margin-inline-start: auto;
   }
 
-  .today-dashboard :is(.today-practice, .today-streak, .daily-word, .today-journey) h2 {
+  .today-dashboard :is(.today-practice, .today-streak, .today-journey) h2 {
     font-size: var(--ui-section-size);
     font-weight: var(--ui-heading-weight);
   }
@@ -339,99 +233,10 @@
   .today-practice-action:disabled .today-practice-label {
     color: var(--muted);
   }
-
-  .today-dashboard > .daily-word {
-    display: grid;
-    grid-template-columns: minmax(150px, 1fr) minmax(0, 2fr) auto;
-    align-items: center;
-    gap: 8px 16px;
-    background: var(--surface);
-    border-color: var(--border);
-  }
-
-  .today-dashboard .daily-word h2 {
-    color: var(--muted);
-    font-size: var(--ui-meta-size);
-  }
-
-  .today-dashboard .daily-word-term {
-    font-size: var(--ui-title-size);
-    font-weight: var(--ui-heading-weight);
-    letter-spacing: -0.02em;
-  }
-
-  .today-dashboard .daily-word-line .sound-button {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    color: var(--fg);
-  }
-
-  .today-dashboard .daily-word-example {
-    margin: 0;
-    padding-inline-start: 12px;
-    border-inline-start: 1px solid var(--border);
-  }
-
-  .daily-word-example summary {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--fg);
-    cursor: pointer;
-  }
-
-  .daily-word-example summary svg {
-    transition: transform var(--motion-fast) var(--ease-responsive);
-  }
-
-  .daily-word-example details[open] summary svg {
-    transform: rotate(180deg);
-  }
-
-  .daily-word-actions {
-    grid-column: 3;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .daily-word-actions .button {
-    min-height: 44px;
-    font-size: 13px;
-    padding: 8px 13px;
-  }
-
-  .today-journey .section-heading {
-    flex-wrap: wrap;
-    gap: 4px 12px;
-  }
-
-  .today-journey .section-heading a {
-    min-height: 44px;
-    font-size: 13px;
-  }
 }
 
 @layer components {
-  .today-question-goal {
-    --muted: var(--sidebar-fg);
-    --accent: var(--sidebar-accent);
-    --green: var(--sidebar-accent);
-    align-self: stretch;
-    align-content: center;
-    margin: -32px -32px -32px 0;
-    padding: 20px;
-    color: var(--on-sidebar);
-    background: var(--sidebar-bg);
-  }
   /* Mỗi khu một màu: xanh lạnh cho lượt học, ngọc bích cho cảnh giới, cam cho chuỗi ngày. */
-  .today-side > .cultivation-card-today {
-    --muted: var(--on-calm);
-    color: var(--on-calm);
-    background: var(--calm);
-    border-color: transparent;
-  }
   :root:not([data-theme="dark"]) .today-side > .today-streak {
     --muted: var(--on-streak);
     --due: var(--on-streak);
@@ -456,17 +261,6 @@
     .today-practice-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .today-dashboard > .daily-word {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .daily-word-actions {
-      grid-column: 1;
-    }
-    .today-dashboard .daily-word-example {
-      padding: 8px 0 0;
-      border-inline-start: 0;
-      border-top: 1px solid var(--border);
-    }
   }
 
   @media (max-width: 540px) {
@@ -475,42 +269,81 @@
       gap: 8px;
       padding: 20px;
     }
-    .today-question-goal {
-      margin: -20px -20px 12px;
-    }
-    .today-question-ring {
-      width: 120px;
-    }
-    .today-question-ring b {
-      font-size: 36px;
-    }
-    .today-question-ring small {
-      font-size: 13px;
-    }
-    .today-side .cultivation-card-today {
-      grid-template-columns: 72px minmax(0, 1fr);
-    }
-    .today-side .cultivation-card-today > .cultivation-avatar {
-      width: 72px;
-      height: 72px;
-    }
-    .today-side .cultivation-card-today .button {
-      grid-column: 2;
-      justify-self: start;
-    }
-  }
-
-  @media (hover: none), (max-width: 480px) {
-    .today-enter-hint {
-      display: none;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .today-session .today-start,
-    .today-practice-grid .today-practice-action,
-    .daily-word-example summary svg {
+    .today-practice-grid .today-practice-action {
       transition: none;
+    }
+  }
+}
+@layer components {
+  .today-side .cultivation-card-today {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    column-gap: 14px;
+  }
+}
+@layer components {
+  .today-side .cultivation-card-today > .cultivation-avatar {
+    width: 104px;
+    height: 104px;
+  }
+}
+@layer components {
+  .today-side .cultivation-card-today h2 {
+    margin: 2px 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+  }
+}
+@layer components {
+  .today-side .cultivation-card-today p {
+    font-size: var(--ui-meta-size);
+  }
+}
+@layer components {
+  .today-side .cultivation-card-today .button {
+    min-height: 44px;
+    width: auto;
+    padding-inline: 12px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@layer components {
+  .today-side > .cultivation-card-today {
+    --muted: var(--on-calm);
+    color: var(--on-calm);
+    background: var(--calm);
+    border-color: transparent;
+  }
+}
+
+@layer responsive {
+  @media (max-width: 540px) {
+    .today-side .cultivation-card-today {
+      grid-template-columns: 72px minmax(0, 1fr);
+    }
+  }
+}
+
+@layer responsive {
+  @media (max-width: 540px) {
+    .today-side .cultivation-card-today > .cultivation-avatar {
+      width: 72px;
+      height: 72px;
+    }
+  }
+}
+
+@layer responsive {
+  @media (max-width: 540px) {
+    .today-side .cultivation-card-today .button {
+      grid-column: 2;
+      justify-self: start;
     }
   }
 }

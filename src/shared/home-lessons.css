@@ -64,17 +64,6 @@
     border-radius: 24px;
     padding: 24px 28px;
   }
-  .today-side .cultivation-card-today {
-    grid-template-columns: 120px minmax(0, 1fr);
-    column-gap: 22px;
-  }
-  .today-side .cultivation-card-today > .cultivation-avatar {
-    width: 120px;
-    height: 120px;
-  }
-  .today-side .cultivation-card-today h2 {
-    font-size: 26px;
-  }
   .today-side .today-streak {
     display: grid;
     align-content: center;
@@ -312,13 +301,6 @@
     .today-dashboard .today-side > .panel {
       padding: 20px;
     }
-    .today-side .cultivation-card-today {
-      grid-template-columns: 96px minmax(0, 1fr);
-    }
-    .today-side .cultivation-card-today > .cultivation-avatar {
-      width: 96px;
-      height: 96px;
-    }
     .lessons-index .lessons-resume {
       grid-template-columns: minmax(0, 1fr);
       gap: 10px;
@@ -342,6 +324,248 @@
     }
     .topic-tile .scene-art {
       width: 84px;
+    }
+  }
+}
+
+/* Lesson page, study screen and settings */
+@layer identity {
+  .lesson-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(180px, 26%, 280px);
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 32px;
+    border-radius: 28px;
+    padding: 32px 44px;
+    background: var(--accent-soft);
+  }
+  .lesson-hero > .scene-art {
+    width: 100%;
+  }
+  .lesson-hero h1 {
+    margin: 4px 0;
+    font-size: clamp(32px, 4.2vw, 52px);
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+  }
+  .lesson-hero .button {
+    min-height: 56px;
+    margin-top: 22px;
+    padding-inline: 26px;
+    font-size: 17px;
+  }
+  .lesson-hero-progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    max-width: 400px;
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .lesson-hero-progress .progress-track {
+    flex: 1;
+    height: 12px;
+    background: var(--surface);
+  }
+  .lesson-detail-page .lesson-detail-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+  .lesson-detail-page :is(#lesson-words-title, #lesson-practice-title) {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .lesson-words .word-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    border: 0;
+    background: transparent;
+  }
+  .lesson-words .word-row {
+    min-height: 72px;
+    border: 0;
+    border-radius: 16px;
+    padding: 12px 18px;
+    background: var(--surface);
+  }
+  .lesson-words .word-row > svg {
+    display: none;
+  }
+  .lesson-words .word-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+  .lesson-words .word-row:hover {
+    background: var(--accent-soft);
+  }
+  .lesson-words .word-row b {
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .lesson-detail-page .lesson-practice {
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+  .lesson-practice .lesson-practice-rows {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .lesson-practice .lesson-practice-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 76px;
+    border: 0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    background: var(--surface);
+  }
+  .lesson-practice .lesson-practice-row:has(button:not(:disabled):hover) {
+    background: var(--highlight-soft);
+  }
+  .lesson-practice-row h3 {
+    font-size: 15px;
+  }
+  /* The whole card is the button; its short label would repeat on every card. */
+  .lesson-practice .lesson-practice-row button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-color: transparent;
+    border-radius: inherit;
+    background: transparent;
+    color: transparent;
+  }
+
+  .question-prompt > .small-label {
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .settings-page .panel {
+    border-radius: 24px;
+    padding: 28px;
+  }
+
+  @media (max-width: 1000px) {
+    .lesson-practice .lesson-practice-rows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 720px) {
+    .lesson-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      border-radius: 24px;
+      padding: 20px;
+    }
+    .lesson-hero > .scene-art {
+      grid-row: 1;
+      width: 140px;
+      margin-inline: auto;
+    }
+    .lesson-hero .button {
+      width: 100%;
+    }
+    .lesson-words .word-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    .settings-page .panel {
+      padding: 20px 18px;
+    }
+  }
+}
+
+/* Word of the day, on the Knowledge page */
+@layer identity {
+  .knowledge-grid {
+    gap: 16px;
+  }
+  .daily-word {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 14px;
+    border: 0;
+    border-radius: 20px;
+    padding: 28px;
+    background: var(--accent-soft);
+  }
+  .daily-word-term {
+    font-size: 36px;
+    letter-spacing: -0.03em;
+  }
+  .daily-word-example {
+    margin: 0;
+    border: 0;
+    padding: 0;
+  }
+  .daily-word-example summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    list-style: none;
+    cursor: pointer;
+  }
+  .daily-word-example summary svg {
+    transition: transform var(--motion-fast) var(--ease-responsive);
+  }
+  .daily-word-example details[open] summary svg {
+    transform: rotate(180deg);
+  }
+  .daily-word-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .daily-word-example summary svg {
+      transition: none;
+    }
+  }
+}
+@layer identity {
+  .today-side .cultivation-card-today {
+    grid-template-columns: 120px minmax(0, 1fr);
+    column-gap: 22px;
+  }
+}
+@layer identity {
+  .today-side .cultivation-card-today > .cultivation-avatar {
+    width: 120px;
+    height: 120px;
+  }
+}
+@layer identity {
+  .today-side .cultivation-card-today h2 {
+    font-size: 26px;
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .today-side .cultivation-card-today {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+  }
+}
+@layer identity {
+  @media (max-width: 720px) {
+    .today-side .cultivation-card-today > .cultivation-avatar {
+      width: 96px;
+      height: 96px;
     }
   }
 }
