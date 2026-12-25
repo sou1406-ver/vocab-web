@@ -5,6 +5,7 @@ import { validateRootsContent } from "./lib/roots-content.mjs";
 import { validateLexicon } from "./lib/lexicon-content.mjs";
 import { validatePassage } from "./lib/passage-content.mjs";
 import { validateClips, validateReviewSentences, validateWriting } from "./lib/clip-content.mjs";
+import { validateDictationFilms, validatePart5 } from "./lib/daily-content.mjs";
 import { familyForms } from "./lib/word-forms.mjs";
 import { validateLessonContent } from "./lib/lesson-content.mjs";
 const root = new URL("../", import.meta.url);
@@ -35,6 +36,8 @@ for (const id of bookIds) {
       ...writing.flatMap(({ models }) => models),
       ...catalog.words.flatMap(({ examples }) => examples.map(({ text }) => text)),
     ]);
+    validatePart5(await json(`content/books/${id}/part5.json`), catalog.words);
+    validateDictationFilms(await json(`content/books/${id}/dictation-films.json`), clips);
     for (const lesson of [1, 2])
       validateLessonContent(await json(`content/books/${id}/lessons/${lesson}.json`), catalog.words);
   }

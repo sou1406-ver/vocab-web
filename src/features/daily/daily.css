@@ -1,0 +1,121 @@
+.daily-page {
+  max-width: 760px;
+}
+
+.daily-heading {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.daily-heading .text-link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+}
+
+.daily-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.daily-card,
+.daily-form,
+.daily-audio {
+  display: grid;
+  gap: 20px;
+}
+
+.daily-card + .daily-card {
+  margin-top: 0;
+}
+
+.daily-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.daily-prompt,
+.daily-line {
+  max-width: 38em;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Room for the boxes; the finished sentence reads like any other. */
+.daily-line:has(input) {
+  line-height: 3;
+}
+
+.daily-label {
+  font-size: 16px;
+}
+
+.daily-gap {
+  display: inline-block;
+  width: 5em;
+  border-bottom: 2px solid currentcolor;
+}
+
+.daily-line input {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.5;
+}
+
+.daily-explain {
+  display: grid;
+  gap: 8px;
+  max-width: 38em;
+}
+
+.daily-right {
+  color: var(--success-text);
+}
+
+.daily-wrong {
+  color: var(--danger);
+}
+
+/* VOA prints its subtitles in the lowest 30% of the picture, so only the part above them is shown. */
+.daily-film {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 426 / 168;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--surface-soft);
+}
+
+.daily-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.daily-review {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-review li {
+  display: flex;
+  gap: 12px;
+}
+
+.daily-review li > span:first-child {
+  flex: none;
+  padding-top: 3px;
+}

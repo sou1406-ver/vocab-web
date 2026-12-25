@@ -388,3 +388,10 @@ Quy tắc:
 - YouTube lỗi hoặc bị chặn thì lời thoại vẫn hiện dạng chữ và vẫn trả lời được. Đoán đúng hay sai không ghi event, không đổi box.
 - `content/books/toeic-600/writing.json`: tình huống và hai câu mẫu cho bài tập "Đặt câu". Từ không có mục riêng dùng câu gợi ý chung và ví dụ trong sách. Bài dùng câu hỏi `write-sentence` và bằng chứng `self-written` sẵn có, chỉ kiểm tra có dùng từ hoặc dạng từ (`familyForms`), không chấm ngữ pháp, không đổi box hay lịch ôn.
 - `content/books/toeic-600/review-sentences.json`: câu mới cho lượt ôn, mỗi từ ít nhất hai câu không trùng câu trong sách, phim hay câu mẫu (validator chặn trùng). Mỗi lần ôn lấy câu kế tiếp. Chỉ đổi `prompt` của câu ôn: câu nhận nghĩa thêm ngữ cảnh, câu tự nhớ thành điền từ (`cloze`). Từ, đáp án, kỹ năng, box, dueAt và cách chấm không đổi. Hiện có đủ 12 từ của các bài 27, 32 và 42; từ khác giữ câu cũ. Từ tách theo nghĩa chưa hỗ trợ.
+
+## 10. Thử thách mỗi ngày (2026-12-26)
+
+- Hai bài ngoài bài học: `/daily/part-5` (5 câu) và `/daily/dictation` (5 câu, 2 câu từ phim và 3 câu giọng máy). Chỉ có cho sách `toeic-600`.
+- `content/books/toeic-600/part5.json`: câu tự viết, bốn lựa chọn, có bản dịch (`vi`) và giải thích (`why`). Câu `word-form-choice` trong gói bài cũ được dùng lại; chúng không có giải thích nên hiện họ từ. `content/books/toeic-600/dictation-films.json`: địa chỉ tệp của VOA cho các đoạn đã có trong `clips.json` (mốc giây trùng với bản YouTube), không lưu phim trong repo. Khung phim cắt 30% dưới vì VOA in sẵn phụ đề. Validator: `scripts/lib/daily-content.mjs`.
+- Chọn câu: câu ít gặp nhất trước, rồi từ đã học, rồi bài đang học; mỗi từ một câu. Bộ câu và chữ đã gõ lưu ở `localStorage` `vocab:daily:<loại>:<profile>:<sách>` theo ngày, không đồng bộ. Máy khác vẫn biết đã làm xong nhờ event.
+- Mỗi câu ghi một event `practice` có sẵn (`cloze-choice`, `word-form-choice` hoặc `listen-type`), `sessionId` là `daily-<loại>-<ngày>-<số câu>` nên không ghi trùng. Nghe chép chỉ chấm vào event ô của từ trong bài. Có tính chuỗi ngày và số lần đúng/sai của từ đã học; không đổi box, dueAt, lượt đang mở hay lịch sử lượt. Không có trường mới, không migration.

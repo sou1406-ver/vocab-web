@@ -1,0 +1,482 @@
+[
+  {
+    "id": "1-1",
+    "wordId": "agreement-1",
+    "prompt": "After three meetings, the two companies finally signed the ________.",
+    "options": ["agreement", "agree", "agreeable", "agreeably"],
+    "answer": "agreement",
+    "vi": "Sau ba buổi họp, hai công ty cuối cùng đã ký thỏa thuận.",
+    "why": "Sau \"the\" và làm tân ngữ cho \"signed\" nên cần danh từ: agreement.",
+    "status": "draft"
+  },
+  {
+    "id": "1-2",
+    "wordId": "abide-by-1",
+    "prompt": "All visitors must ________ the safety rules while they are in the factory.",
+    "options": ["abide by", "engage in", "resolve", "cancel"],
+    "answer": "abide by",
+    "vi": "Mọi khách tham quan phải tuân thủ quy định an toàn khi ở trong nhà máy.",
+    "why": "\"Abide by the rules\" là cụm cố định: tuân thủ quy định. Các từ còn lại không đi với \"rules\" theo nghĩa này.",
+    "status": "draft"
+  },
+  {
+    "id": "1-3",
+    "wordId": "cancellation-1",
+    "prompt": "Hotel guests who ________ less than 24 hours before arrival will pay for one night.",
+    "options": ["cancel", "cancellation", "canceling", "to cancel"],
+    "answer": "cancel",
+    "vi": "Khách hủy phòng dưới 24 giờ trước khi đến sẽ trả tiền một đêm.",
+    "why": "\"Who\" thay cho \"guests\" (số nhiều), sau nó cần động từ chia ở hiện tại: cancel.",
+    "status": "draft"
+  },
+  {
+    "id": "1-4",
+    "wordId": "determine-1",
+    "prompt": "The manager needs more information to ________ the cause of the delay.",
+    "options": ["determine", "oblige", "attract", "promise"],
+    "answer": "determine",
+    "vi": "Người quản lý cần thêm thông tin để xác định nguyên nhân chậm trễ.",
+    "why": "\"Determine the cause\" nghĩa là xác định nguyên nhân. Ba động từ còn lại không hợp nghĩa.",
+    "status": "draft"
+  },
+  {
+    "id": "1-5",
+    "wordId": "establish-1",
+    "prompt": "The bakery was ________ in 1998 by two sisters from Da Nang.",
+    "options": ["established", "establish", "establishing", "establishment"],
+    "answer": "established",
+    "vi": "Tiệm bánh được hai chị em người Đà Nẵng thành lập năm 1998.",
+    "why": "\"Was ... by\" là câu bị động, cần quá khứ phân từ: established.",
+    "status": "draft"
+  },
+  {
+    "id": "1-6",
+    "wordId": "specific-1",
+    "prompt": "Please be more ________ about the date and time of the delivery.",
+    "options": ["specific", "specify", "specifically", "specification"],
+    "answer": "specific",
+    "vi": "Xin nói cụ thể hơn về ngày giờ giao hàng.",
+    "why": "Sau \"be more\" cần tính từ: specific.",
+    "status": "draft"
+  },
+  {
+    "id": "1-7",
+    "wordId": "resolve-1",
+    "prompt": "The support team usually ________ customer problems within one day.",
+    "options": ["resolves", "resolve", "resolving", "resolution"],
+    "answer": "resolves",
+    "vi": "Đội hỗ trợ thường giải quyết vấn đề của khách trong vòng một ngày.",
+    "why": "Chủ ngữ \"the support team\" số ít, \"usually\" chỉ thói quen, nên động từ thêm -s: resolves.",
+    "status": "draft"
+  },
+  {
+    "id": "1-8",
+    "wordId": "provision-1",
+    "prompt": "The contract includes a ________ that allows either side to leave after one year.",
+    "options": ["provision", "provide", "provided", "provisional"],
+    "answer": "provision",
+    "vi": "Hợp đồng có một điều khoản cho phép mỗi bên rút sau một năm.",
+    "why": "Sau mạo từ \"a\" cần danh từ: provision (điều khoản).",
+    "status": "draft"
+  },
+  {
+    "id": "2-1",
+    "wordId": "attract-2",
+    "prompt": "The new window display ________ many shoppers last weekend.",
+    "options": ["attracted", "attraction", "attractive", "attracting"],
+    "answer": "attracted",
+    "vi": "Tủ kính trưng bày mới đã thu hút nhiều người mua sắm cuối tuần trước.",
+    "why": "Câu chưa có động từ chính, \"last weekend\" chỉ quá khứ: attracted.",
+    "status": "draft"
+  },
+  {
+    "id": "2-2",
+    "wordId": "compare-2",
+    "prompt": "Customers often ________ prices online before they visit a store.",
+    "options": ["compare", "persuade", "satisfy", "inspire"],
+    "answer": "compare",
+    "vi": "Khách hàng thường so sánh giá trên mạng trước khi đến cửa hàng.",
+    "why": "\"Compare prices\" là so sánh giá. Ba từ còn lại phải đi với người, không đi với \"prices\".",
+    "status": "draft"
+  },
+  {
+    "id": "2-3",
+    "wordId": "competition-2",
+    "prompt": "Because of strong ________, the airline lowered its ticket prices.",
+    "options": ["competition", "compete", "competitive", "competitively"],
+    "answer": "competition",
+    "vi": "Vì cạnh tranh mạnh, hãng bay đã giảm giá vé.",
+    "why": "Sau tính từ \"strong\" cần danh từ: competition.",
+    "status": "draft"
+  },
+  {
+    "id": "2-4",
+    "wordId": "consume-2",
+    "prompt": "The new refrigerator ________ less electricity than the old model.",
+    "options": ["consumes", "convinces", "markets", "attracts"],
+    "answer": "consumes",
+    "vi": "Tủ lạnh mới tiêu thụ ít điện hơn mẫu cũ.",
+    "why": "\"Consume electricity\" là tiêu thụ điện. Các động từ khác không đi với \"electricity\" ở đây.",
+    "status": "draft"
+  },
+  {
+    "id": "2-5",
+    "wordId": "convince-2",
+    "prompt": "The sales team ________ the client to order a larger quantity.",
+    "options": ["convinced", "convincing", "convincingly", "to convince"],
+    "answer": "convinced",
+    "vi": "Đội bán hàng đã thuyết phục khách đặt số lượng lớn hơn.",
+    "why": "Câu thiếu động từ chính. Mẫu câu: convince somebody to do something.",
+    "status": "draft"
+  },
+  {
+    "id": "2-6",
+    "wordId": "currently-2",
+    "prompt": "The museum is ________ closed for repairs.",
+    "options": ["currently", "current", "more current", "currents"],
+    "answer": "currently",
+    "vi": "Bảo tàng hiện đang đóng cửa để sửa chữa.",
+    "why": "Giữa \"is\" và \"closed\" cần trạng từ: currently.",
+    "status": "draft"
+  },
+  {
+    "id": "2-7",
+    "wordId": "productive-2",
+    "prompt": "Short breaks can make office workers more ________.",
+    "options": ["productive", "produce", "productively", "production"],
+    "answer": "productive",
+    "vi": "Nghỉ ngắn có thể giúp nhân viên văn phòng làm việc năng suất hơn.",
+    "why": "Mẫu \"make somebody + tính từ\", lại có \"more\" đứng trước: productive.",
+    "status": "draft"
+  },
+  {
+    "id": "2-8",
+    "wordId": "satisfaction-2",
+    "prompt": "The survey measures customer ________ with our delivery service.",
+    "options": ["satisfaction", "satisfy", "satisfied", "satisfactory"],
+    "answer": "satisfaction",
+    "vi": "Khảo sát đo mức hài lòng của khách với dịch vụ giao hàng.",
+    "why": "\"Customer ...\" làm tân ngữ của \"measures\", cần danh từ: satisfaction. Danh từ này đi với giới từ \"with\".",
+    "status": "draft"
+  },
+  {
+    "id": "3-1",
+    "wordId": "consider-3",
+    "prompt": "The company is ________ moving its head office to a smaller city.",
+    "options": ["considering", "consideration", "considerate", "considered"],
+    "answer": "considering",
+    "vi": "Công ty đang cân nhắc chuyển trụ sở về một thành phố nhỏ hơn.",
+    "why": "\"Is ... moving\" cần thì tiếp diễn chủ động: is considering. Sau consider dùng động từ thêm -ing.",
+    "status": "draft"
+  },
+  {
+    "id": "3-2",
+    "wordId": "cover-3",
+    "prompt": "The warranty ________ all repairs during the first two years.",
+    "options": ["covers", "implies", "varies", "expires"],
+    "answer": "covers",
+    "vi": "Bảo hành chi trả mọi sửa chữa trong hai năm đầu.",
+    "why": "Bảo hành \"cover\" nghĩa là chi trả, bao gồm. \"Expire\" nghĩa là hết hạn và không có tân ngữ.",
+    "status": "draft"
+  },
+  {
+    "id": "3-3",
+    "wordId": "expiration-3",
+    "prompt": "Check the ________ date on the card before you order.",
+    "options": ["expiration", "expire", "expired", "to expire"],
+    "answer": "expiration",
+    "vi": "Hãy kiểm tra ngày hết hạn trên thẻ trước khi đặt hàng.",
+    "why": "\"Expiration date\" là cụm danh từ cố định: ngày hết hạn.",
+    "status": "draft"
+  },
+  {
+    "id": "3-4",
+    "wordId": "frequently-3",
+    "prompt": "Our technicians ________ check the machines for damage.",
+    "options": ["frequently", "frequent", "frequency", "more frequent"],
+    "answer": "frequently",
+    "vi": "Kỹ thuật viên của chúng tôi thường xuyên kiểm tra máy xem có hỏng không.",
+    "why": "Đứng trước động từ \"check\" để bổ nghĩa cho nó, cần trạng từ: frequently.",
+    "status": "draft"
+  },
+  {
+    "id": "3-5",
+    "wordId": "protect-3",
+    "prompt": "This cover will ________ the screen from dust and water.",
+    "options": ["protect", "require", "promise", "imply"],
+    "answer": "protect",
+    "vi": "Miếng ốp này sẽ bảo vệ màn hình khỏi bụi và nước.",
+    "why": "Mẫu \"protect something from something\": bảo vệ cái gì khỏi cái gì.",
+    "status": "draft"
+  },
+  {
+    "id": "3-6",
+    "wordId": "reputation-3",
+    "prompt": "The hotel has a good ________ for friendly service.",
+    "options": ["reputation", "reputable", "reputed", "reputably"],
+    "answer": "reputation",
+    "vi": "Khách sạn có tiếng tốt về sự phục vụ thân thiện.",
+    "why": "Sau \"a good\" cần danh từ. \"A reputation for\" là có tiếng về điều gì.",
+    "status": "draft"
+  },
+  {
+    "id": "3-7",
+    "wordId": "require-3",
+    "prompt": "All new drivers are ________ to attend a safety course.",
+    "options": ["required", "requirement", "requires", "requiring"],
+    "answer": "required",
+    "vi": "Mọi tài xế mới phải tham gia khóa học an toàn.",
+    "why": "\"Be required to do something\" là bị yêu cầu phải làm gì, dạng bị động: required.",
+    "status": "draft"
+  },
+  {
+    "id": "3-8",
+    "wordId": "variety-3",
+    "prompt": "The store sells a wide ________ of garden tools.",
+    "options": ["variety", "various", "vary", "variably"],
+    "answer": "variety",
+    "vi": "Cửa hàng bán rất nhiều loại dụng cụ làm vườn.",
+    "why": "\"A wide variety of\" là cụm cố định: nhiều loại. Sau tính từ \"wide\" cần danh từ.",
+    "status": "draft"
+  },
+  {
+    "id": "27-1",
+    "wordId": "adhere-to-27",
+    "prompt": "Speakers are asked to ________ the time limit of ten minutes.",
+    "options": ["adhere to", "conclude", "go ahead", "sell out"],
+    "answer": "adhere to",
+    "vi": "Người trình bày được yêu cầu giữ đúng giới hạn mười phút.",
+    "why": "\"Adhere to the limit\" là tuân theo giới hạn. \"Go ahead\" là tiến hành, \"sell out\" là bán hết, đều không hợp nghĩa.",
+    "status": "draft"
+  },
+  {
+    "id": "27-2",
+    "wordId": "agenda-27",
+    "prompt": "The first item on the ________ is the budget for next year.",
+    "options": ["agenda", "progress", "audience", "waste"],
+    "answer": "agenda",
+    "vi": "Mục đầu tiên trong chương trình họp là ngân sách năm sau.",
+    "why": "\"Item on the agenda\" là một mục trong chương trình họp.",
+    "status": "draft"
+  },
+  {
+    "id": "27-3",
+    "wordId": "bring-up-27",
+    "prompt": "Ms. Lee plans to ________ the parking problem at the next meeting.",
+    "options": ["bring up", "adhere to", "remind", "perform"],
+    "answer": "bring up",
+    "vi": "Lee định nêu vấn đề chỗ đỗ xe trong cuộc họp tới.",
+    "why": "\"Bring up a problem\" là nêu một vấn đề ra để bàn. \"Remind\" phải đi với người.",
+    "status": "draft"
+  },
+  {
+    "id": "27-4",
+    "wordId": "conclude-27",
+    "prompt": "The seminar will ________ with a short question period.",
+    "options": ["conclude", "conclusion", "conclusive", "concluding"],
+    "answer": "conclude",
+    "vi": "Buổi hội thảo sẽ kết thúc bằng phần hỏi đáp ngắn.",
+    "why": "Sau \"will\" cần động từ nguyên thể: conclude.",
+    "status": "draft"
+  },
+  {
+    "id": "27-5",
+    "wordId": "lengthy-27",
+    "prompt": "After a ________ discussion, the board approved the plan.",
+    "options": ["lengthy", "length", "lengthen", "lengthily"],
+    "answer": "lengthy",
+    "vi": "Sau cuộc thảo luận kéo dài, ban giám đốc đã duyệt kế hoạch.",
+    "why": "Đứng trước danh từ \"discussion\" cần tính từ: lengthy.",
+    "status": "draft"
+  },
+  {
+    "id": "27-6",
+    "wordId": "periodically-27",
+    "prompt": "The software ________ checks for updates while you work.",
+    "options": ["periodically", "periodic", "period", "periods"],
+    "answer": "periodically",
+    "vi": "Phần mềm định kỳ kiểm tra bản cập nhật trong lúc bạn làm việc.",
+    "why": "Bổ nghĩa cho động từ \"checks\" cần trạng từ: periodically.",
+    "status": "draft"
+  },
+  {
+    "id": "27-7",
+    "wordId": "priority-27",
+    "prompt": "Finishing the report on time is our top ________ this week.",
+    "options": ["priority", "prior", "prioritize", "prioritized"],
+    "answer": "priority",
+    "vi": "Xong báo cáo đúng hạn là ưu tiên hàng đầu của chúng tôi tuần này.",
+    "why": "\"Top priority\" là ưu tiên hàng đầu. Sau \"our top\" cần danh từ.",
+    "status": "draft"
+  },
+  {
+    "id": "27-8",
+    "wordId": "waste-27",
+    "prompt": "We should not ________ time on problems that are already solved.",
+    "options": ["waste", "wasteful", "wasted", "wasting"],
+    "answer": "waste",
+    "vi": "Ta không nên lãng phí thời gian vào những vấn đề đã giải quyết.",
+    "why": "Sau \"should not\" cần động từ nguyên thể: waste.",
+    "status": "draft"
+  },
+  {
+    "id": "32-1",
+    "wordId": "basic-32",
+    "prompt": "The hotel offers ________ rooms at a low price.",
+    "options": ["basic", "basically", "base", "basics"],
+    "answer": "basic",
+    "vi": "Khách sạn có các phòng cơ bản với giá thấp.",
+    "why": "Đứng trước danh từ \"rooms\" cần tính từ: basic.",
+    "status": "draft"
+  },
+  {
+    "id": "32-2",
+    "wordId": "complete-32",
+    "prompt": "Please ________ this form and return it to the front desk.",
+    "options": ["complete", "completely", "completion", "completing"],
+    "answer": "complete",
+    "vi": "Vui lòng điền xong mẫu này rồi nộp lại quầy lễ tân.",
+    "why": "Sau \"please\" là câu yêu cầu, dùng động từ nguyên thể: complete.",
+    "status": "draft"
+  },
+  {
+    "id": "32-3",
+    "wordId": "excite-32",
+    "prompt": "The staff are ________ about the opening of the new restaurant.",
+    "options": ["excited", "exciting", "excitement", "excite"],
+    "answer": "excited",
+    "vi": "Nhân viên rất hào hứng về việc khai trương nhà hàng mới.",
+    "why": "Người có cảm xúc thì dùng dạng -ed: excited about. \"Exciting\" tả thứ gây hào hứng.",
+    "status": "draft"
+  },
+  {
+    "id": "32-4",
+    "wordId": "forget-32",
+    "prompt": "Do not ________ to lock the door when you leave the office.",
+    "options": ["forget", "predict", "judge", "complete"],
+    "answer": "forget",
+    "vi": "Đừng quên khóa cửa khi rời văn phòng.",
+    "why": "\"Forget to do something\" là quên làm gì. Ba từ còn lại không đi với \"to lock\".",
+    "status": "draft"
+  },
+  {
+    "id": "32-5",
+    "wordId": "mix-up-32",
+    "prompt": "Because of a ________, our table was given to another group.",
+    "options": ["mix-up", "flavor", "patron", "ingredient"],
+    "answer": "mix-up",
+    "vi": "Vì nhầm lẫn, bàn của chúng tôi đã được giao cho nhóm khác.",
+    "why": "Lý do hợp nghĩa là \"a mix-up\": một sự nhầm lẫn.",
+    "status": "draft"
+  },
+  {
+    "id": "32-6",
+    "wordId": "predict-32",
+    "prompt": "It is hard to ________ how many guests will come on a rainy day.",
+    "options": ["predict", "prediction", "predictable", "predictably"],
+    "answer": "predict",
+    "vi": "Khó đoán được bao nhiêu khách sẽ đến vào ngày mưa.",
+    "why": "\"It is hard to\" đi với động từ nguyên thể: predict.",
+    "status": "draft"
+  },
+  {
+    "id": "32-7",
+    "wordId": "randomly-32",
+    "prompt": "Ten customers were ________ chosen to receive a free meal.",
+    "options": ["randomly", "random", "randomness", "more random"],
+    "answer": "randomly",
+    "vi": "Mười khách được chọn ngẫu nhiên để nhận bữa ăn miễn phí.",
+    "why": "Giữa \"were\" và \"chosen\" cần trạng từ: randomly.",
+    "status": "draft"
+  },
+  {
+    "id": "32-8",
+    "wordId": "remind-32",
+    "prompt": "The assistant ________ the manager about her two o'clock appointment.",
+    "options": ["reminded", "reminder", "remind", "reminding"],
+    "answer": "reminded",
+    "vi": "Trợ lý đã nhắc quản lý về cuộc hẹn lúc hai giờ.",
+    "why": "Câu thiếu động từ chính. Chủ ngữ số ít nên \"remind\" không hợp, chỉ còn quá khứ: reminded.",
+    "status": "draft"
+  },
+  {
+    "id": "42-1",
+    "wordId": "action-42",
+    "prompt": "The director called for quick ________ to solve the staffing problem.",
+    "options": ["action", "act", "active", "actively"],
+    "answer": "action",
+    "vi": "Giám đốc kêu gọi hành động nhanh để giải quyết vấn đề nhân sự.",
+    "why": "Sau tính từ \"quick\" cần danh từ: action.",
+    "status": "draft"
+  },
+  {
+    "id": "42-2",
+    "wordId": "approach-42",
+    "prompt": "As the deadline ________, the team worked longer hours.",
+    "options": ["approached", "rehearsed", "sold out", "reviewed"],
+    "answer": "approached",
+    "vi": "Khi hạn chót đến gần, cả nhóm làm việc nhiều giờ hơn.",
+    "why": "\"The deadline approached\" là hạn chót đến gần.",
+    "status": "draft"
+  },
+  {
+    "id": "42-3",
+    "wordId": "audience-42",
+    "prompt": "The ________ clapped for five minutes after the show.",
+    "options": ["audience", "dialogue", "element", "review"],
+    "answer": "audience",
+    "vi": "Khán giả vỗ tay suốt năm phút sau buổi diễn.",
+    "why": "Chủ ngữ của \"clapped\" phải là người: audience (khán giả).",
+    "status": "draft"
+  },
+  {
+    "id": "42-4",
+    "wordId": "creative-42",
+    "prompt": "The agency is looking for ________ people to design its new posters.",
+    "options": ["creative", "create", "creatively", "creation"],
+    "answer": "creative",
+    "vi": "Công ty đang tìm người sáng tạo để thiết kế áp phích mới.",
+    "why": "Đứng trước danh từ \"people\" cần tính từ: creative.",
+    "status": "draft"
+  },
+  {
+    "id": "42-5",
+    "wordId": "experience-42",
+    "prompt": "Applicants must have at least two years of ________ in sales.",
+    "options": ["experience", "experienced", "inexperienced", "experiencing"],
+    "answer": "experience",
+    "vi": "Ứng viên phải có ít nhất hai năm kinh nghiệm bán hàng.",
+    "why": "\"Years of experience\" là số năm kinh nghiệm. Sau \"of\" cần danh từ.",
+    "status": "draft"
+  },
+  {
+    "id": "42-6",
+    "wordId": "occur-42",
+    "prompt": "The error ________ when two people opened the file at the same time.",
+    "options": ["occurred", "occurrence", "occur", "occurring"],
+    "answer": "occurred",
+    "vi": "Lỗi xảy ra khi hai người cùng mở tệp một lúc.",
+    "why": "Câu cần động từ chính. \"Opened\" chỉ quá khứ nên chọn occurred.",
+    "status": "draft"
+  },
+  {
+    "id": "42-7",
+    "wordId": "perform-42",
+    "prompt": "The band will ________ at the company party on Friday.",
+    "options": ["perform", "performance", "performer", "performing"],
+    "answer": "perform",
+    "vi": "Ban nhạc sẽ biểu diễn ở tiệc công ty hôm thứ Sáu.",
+    "why": "Sau \"will\" cần động từ nguyên thể: perform.",
+    "status": "draft"
+  },
+  {
+    "id": "42-8",
+    "wordId": "sell-out-42",
+    "prompt": "Tickets for the concert ________ in less than one hour.",
+    "options": ["sold out", "adhered to", "brought up", "went ahead"],
+    "answer": "sold out",
+    "vi": "Vé buổi hòa nhạc đã bán hết trong chưa đầy một giờ.",
+    "why": "\"Tickets sold out\" là vé đã bán hết.",
+    "status": "draft"
+  }
+]
