@@ -12,8 +12,10 @@
 @import "../shared/v2-layout.css";
 @import "../components/react-bits/StatusMark.css";
 @import "../shared/foundation.css";
+@import "../shared/scene-art.css";
 @import "../shared/identity.css";
 @import "../shared/progress-board.css";
+@import "../shared/home-lessons.css";
 
 @source ".";
 @source "../components";

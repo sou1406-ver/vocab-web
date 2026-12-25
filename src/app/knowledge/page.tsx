@@ -1,9 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { articles } from "../../features/knowledge/articles";
+import { DailyWordToday } from "../../features/DailyWordToday";
+import { LocalReady } from "../LocalReady";
 import { siteOrigin } from "../../lib/site";
 export const metadata: Metadata = {
   title: "Kiến thức",
@@ -16,9 +17,7 @@ export default function Knowledge() {
       <div className="page-heading">
         <div>
           <h1 tabIndex={-1}>Đọc để hiểu thêm</h1>
-          <p className="page-subtitle">Một đoạn ngắn. Vài từ mới. Thêm một chút tự tin.</p>
         </div>
-        <Badge variant="secondary">Tiếng Anh, giải thích tiếng Việt</Badge>
       </div>
       <div className="knowledge-grid">
         {articles
@@ -38,16 +37,9 @@ export default function Knowledge() {
               </CardContent>
             </Card>
           ))}
-        <aside className="panel self-start">
-          <h2 className="mt-4">Để từ mới có ngữ cảnh.</h2>
-          <p className="mt-4 text-muted-foreground">
-            Đọc trọn ý trước. Bấm từ được gạch chân để tra, lưu những từ bạn cần rồi luyện nhớ lại.
-          </p>
-          <p className="mt-4 text-sm text-muted-foreground">
-            Bài kiến thức này là nội dung tự biên soạn trong bản thử nghiệm. Các chủ đề tiếp theo sẽ được bổ sung sau
-            khi dùng thử luồng đầu tiên.
-          </p>
-        </aside>
+        <LocalReady>
+          <DailyWordToday />
+        </LocalReady>
       </div>
     </div>
   );

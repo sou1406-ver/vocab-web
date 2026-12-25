@@ -1,0 +1,54 @@
+@layer components {
+  .scene-art {
+    --art-ink: #351e28;
+    display: block;
+    flex-shrink: 0;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .art-ink {
+    fill: var(--art-ink);
+  }
+  .art-coral {
+    fill: #ff5c34;
+  }
+  .art-lime {
+    fill: #e9f056;
+  }
+  .art-blue {
+    fill: #8fcdf2;
+  }
+  .art-jade {
+    fill: #7f9a6a;
+  }
+  .art-apricot {
+    fill: #ffa766;
+  }
+  .art-white {
+    fill: #fffaf7;
+  }
+  .art-line,
+  .art-line-thick,
+  .art-line-check {
+    stroke: var(--art-ink);
+    stroke-width: 6;
+  }
+  .art-line-thick {
+    stroke-width: 10;
+  }
+  .art-line-check {
+    stroke-width: 14;
+  }
+  .art-line-light,
+  .art-line-light-thick {
+    stroke: #fffaf7;
+    stroke-width: 6;
+  }
+  .art-line-light-thick {
+    stroke-width: 10;
+  }
+  :root[data-theme="dark"] .scene-art {
+    --art-ink: #14090f;
+  }
+}

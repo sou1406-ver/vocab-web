@@ -1,8 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CircleCheck, Flame, Headphones, ListChecks, Pencil, Shuffle } from "@/shared/icons";
+import { ArrowRight, Headphones, ListChecks, Pencil, Shuffle } from "@/shared/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { activeBook } from "../data/catalog";
 import { makeListeningQuestions } from "../data/listening";
@@ -13,15 +12,12 @@ import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
 import { firstLearnSense } from "../domain/learn-flow";
 import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
 import { learningStreak } from "../domain/streak";
-import type { Word } from "../domain/types";
 import { CultivationCard } from "../components/CultivationCard";
-import { LessonEntry } from "../components/LessonEntry";
+import { SceneArt } from "../components/SceneArt";
 import { Button } from "../components/ui/button";
-import { DailyWord } from "./DailyWord";
 import { wordOverview } from "./word-overview";
-import { Chip, Icon, IconTile, KbdHint, SegmentedProgress, type UiTone } from "../shared/ui";
-import { progressTotals, twelveWeekActivity, weekComparison } from "./learning-highlights";
-import { getLessonOverview } from "./lessons-overview";
+import { IconTile, type UiTone } from "../shared/ui";
+import { twelveWeekActivity, weekComparison } from "./learning-highlights";
 
 const vietnamDate = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: TIMEZONE });
 const vietnamHour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: TIMEZONE });
@@ -36,7 +32,6 @@ export function Today() {
     startExercises,
     busy,
     ready,
-    profileKey,
     clock,
     error: storeError,
   } = useApp();
@@ -121,7 +116,6 @@ export function Today() {
     if (action === "review") return void review();
     if (action === "learn") learn();
   };
-  const practiceWord = (word: Word) => void run(() => start([word], "practice", `Luyện từ · ${word.text}`));
   const learned = catalog.words.filter((word) => overview.stats.get(word.id)?.learned);
   const listening = learned.length ? learned.slice(0, 6) : lessonWords.slice(0, 6);
   const quick = [
@@ -178,11 +172,9 @@ export function Today() {
     action: () => Promise<void>;
   }[];
 
-  const dailyWordDay = dayKey(clock, TIMEZONE);
-  const dailyWordKey = `vocab:daily-word:${profileKey}:${book.id}`;
-  const { studied, answeredToday, answeredInSession, reviewedToday } = useMemo(() => {
+  const today = dayKey(clock, TIMEZONE);
+  const { studied, answeredToday, answeredInSession } = useMemo(() => {
     const studied = new Set<string>();
-    const reviewed = new Set<string>();
     let answeredToday = 0;
     let answeredInSession = 0;
     for (const event of data.events) {
@@ -190,36 +182,15 @@ export function Today() {
       if (!Number.isFinite(event.at)) continue;
       const day = dayKey(event.at, TIMEZONE);
       studied.add(day);
-      if (day !== dailyWordDay) continue;
+      if (day !== today) continue;
       answeredToday++;
-      if (event.mode === "review") reviewed.add(overview.canonicalId(event.wordId));
     }
-    return { studied, answeredToday, answeredInSession, reviewedToday: reviewed.size };
-  }, [active?.id, dailyWordDay, data.events, overview]);
+    return { studied, answeredToday, answeredInSession };
+  }, [active?.id, today, data.events]);
   const streak = learningStreak(data.events, clock);
-  const studiedToday = studied.has(dailyWordDay);
-  const week = useMemo(
-    () => weekComparison(twelveWeekActivity(data.events, dailyWordDay)),
-    [data.events, dailyWordDay],
-  );
-  const delta = week.previous ? Math.round((100 * (week.count - week.previous)) / week.previous) : null;
+  const week = useMemo(() => weekComparison(twelveWeekActivity(data.events, today)), [data.events, today]);
   const hour = Number(vietnamHour.format(clock));
   const greeting = hour < 12 ? "Chào buổi sáng" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
-  const stable = useMemo(
-    () => progressTotals(catalog.words, data.progress, overview.skills).stable,
-    [catalog.words, data.progress, overview.skills],
-  );
-  const upcoming = useMemo(() => {
-    const first = Math.max(
-      0,
-      catalog.lessons.findIndex(({ id }) => id === lesson?.id),
-    );
-    return getLessonOverview(catalog, data.progress, data.events, data.settings.timezone, clock).slice(
-      first,
-      first + 3,
-    );
-  }, [catalog, clock, data.events, data.progress, data.settings.timezone, lesson?.id]);
-
   const roundTotal = Math.max(1, active?.questions.length ?? data.settings.dailyNew, active ? 0 : answeredToday);
   const roundDone = Math.min(roundTotal, active ? answeredInSession : answeredToday);
   const left = roundTotal - roundDone;
@@ -237,7 +208,7 @@ export function Today() {
         <h1 tabIndex={-1}>Hôm nay, học một chút</h1>
         <p className="muted">
           <span>
-            {vietnamDate.format(clock)}, {Number(dailyWordDay.slice(8))}/{Number(dailyWordDay.slice(5, 7))}
+            {vietnamDate.format(clock)}, {Number(today.slice(8))}/{Number(today.slice(5, 7))}
           </span>
           {" · "}
           {greeting}
@@ -245,12 +216,7 @@ export function Today() {
       </header>
 
       <section className="today-session" aria-labelledby="hero-title">
-        <span className="today-hero-rings" aria-hidden="true" />
         <div className="today-session-copy">
-          <p className="today-session-label">
-            {done ? <CircleCheck size={16} aria-hidden="true" /> : <Icon name="book" size={16} />}
-            Lượt hôm nay
-          </p>
           <h2 id="hero-title">{headline}</h2>
           <p className="today-workload">
             <span>{remaining ? `${remaining} từ mới trong mục tiêu` : "Đã đạt mục tiêu từ mới"}</span>
@@ -267,15 +233,6 @@ export function Today() {
               </>
             )}
           </p>
-          <div className="today-meter">
-            <SegmentedProgress
-              segments={[
-                { label: "Ôn", count: due.length, tone: "due" },
-                { label: "Mới", count: remaining, tone: "accent" },
-                { label: "Xong", count: Math.min(introduced, data.settings.dailyNew) + reviewedToday, tone: "success" },
-              ]}
-            />
-          </div>
           <div className="today-session-actions">
             {done ? (
               <>
@@ -301,9 +258,6 @@ export function Today() {
                   {active ? "Tiếp tục học" : action === "review" ? reviewLabel : hasChoice ? learnLabel : "Bắt đầu"}{" "}
                   <ArrowRight data-icon="inline-end" aria-hidden="true" />
                 </Button>
-                <span className="today-enter-hint">
-                  <KbdHint>Enter</KbdHint>
-                </span>
                 {hasChoice && (
                   <button
                     className="text-link"
@@ -317,69 +271,36 @@ export function Today() {
               </>
             )}
           </div>
-          <p className="today-footnote muted">
-            {active && (
-              <>
-                <span>{active.title}</span>
-                {" · "}
-              </>
-            )}
-            Một lượt ngắn · Lưu sau mỗi câu
-          </p>
+          <div className="today-goal">
+            <div
+              className="today-goal-bar"
+              role="progressbar"
+              aria-label={active ? "Số câu đã làm trong lượt" : "Số câu đã làm hôm nay"}
+              aria-valuenow={roundDone}
+              aria-valuemin={0}
+              aria-valuemax={roundTotal}
+              aria-valuetext={`${roundDone}/${roundTotal} câu đã làm`}
+            >
+              <span style={{ width: `${(100 * roundDone) / roundTotal}%` }} />
+            </div>
+            <span aria-hidden="true">
+              {roundDone}/{roundTotal} câu
+            </span>
+          </div>
           {(error || storeError) && (
             <p role="alert" className="inline-error">
               {error || storeError}
             </p>
           )}
         </div>
-        <div className="today-question-goal">
-          <div
-            className="today-question-ring"
-            role="progressbar"
-            aria-label={active ? "Số câu đã làm trong lượt" : "Số câu đã làm hôm nay"}
-            aria-valuenow={roundDone}
-            aria-valuemin={0}
-            aria-valuemax={roundTotal}
-            aria-valuetext={`${roundDone}/${roundTotal} câu đã làm`}
-          >
-            <svg viewBox="0 0 148 148" aria-hidden="true">
-              <circle cx="74" cy="74" r="68" />
-              <circle
-                cx="74"
-                cy="74"
-                r="68"
-                pathLength="100"
-                strokeDasharray={`${(100 * roundDone) / roundTotal} 100`}
-                transform="rotate(-90 74 74)"
-              />
-            </svg>
-            <span aria-hidden="true">
-              <b>
-                {roundDone}
-                <small>/{roundTotal}</small>
-              </b>
-              <span className="muted">câu đã làm</span>
-            </span>
-          </div>
-          <Link className="text-link" href="/settings">
-            Điều chỉnh mục tiêu
-          </Link>
-        </div>
+        <SceneArt scene={lesson?.topicId ?? "empty"} />
       </section>
 
       <aside className="today-side" aria-label="Cảnh giới và chuỗi ngày">
-        <CultivationCard stableCount={stable} />
+        <CultivationCard variant="today" />
         <section className="panel today-streak" aria-labelledby="streak-title">
           <div className="today-streak-heading">
-            <IconTile tone="due">
-              <Flame size={19} aria-hidden="true" />
-            </IconTile>
             <h2 id="streak-title">Chuỗi ngày</h2>
-            {delta !== null && (
-              <Chip tone={delta > 0 ? "success" : "neutral"}>
-                {delta === 0 ? "0%" : `${delta > 0 ? "↑" : "↓"} ${Math.abs(delta)}%`} tuần này
-              </Chip>
-            )}
           </div>
           <p className="today-streak-total">
             <strong className="today-streak-value">{streak}</strong> ngày liên tiếp
@@ -391,7 +312,7 @@ export function Today() {
                   className="today-week-dot"
                   data-studied={studied.has(day) || undefined}
                   data-future={future || undefined}
-                  data-today={day === dailyWordDay || undefined}
+                  data-today={day === today || undefined}
                   aria-hidden="true"
                 />
                 <span>
@@ -399,15 +320,12 @@ export function Today() {
                   <span className="sr-only">
                     {" "}
                     {future ? "chưa tới" : studied.has(day) ? "đã học" : "chưa học"}
-                    {day === dailyWordDay ? ", hôm nay" : ""}
+                    {day === today ? ", hôm nay" : ""}
                   </span>
                 </span>
               </li>
             ))}
           </ol>
-          <p className="today-week-note muted">
-            {studiedToday ? "Đã giữ nhịp hôm nay" : streak ? "Học xong hôm nay để giữ chuỗi" : "Bắt đầu chuỗi hôm nay"}
-          </p>
         </section>
       </aside>
 
@@ -428,37 +346,12 @@ export function Today() {
               </IconTile>
               <span className="today-practice-label">
                 <strong>{title}</strong>
-                <span className="muted">{description}</span>
+                <span className="sr-only">{description}</span>
               </span>
             </Button>
           ))}
         </div>
       </section>
-
-      <DailyWord
-        key={`${dailyWordKey}:${dailyWordDay}`}
-        day={dailyWordDay}
-        storageKey={dailyWordKey}
-        words={words}
-        dueIds={due.map(({ wordId }) => overview.canonicalId(wordId))}
-        onPractice={practiceWord}
-      />
-
-      {upcoming.length > 0 && (
-        <section className="panel today-journey" aria-labelledby="today-journey-title">
-          <div className="section-heading">
-            <h2 id="today-journey-title">Tiếp tục hành trình</h2>
-            <Link className="text-link" href="/lessons">
-              Tất cả bài học <Icon name="arrow" size={16} />
-            </Link>
-          </div>
-          <ul className="lessons-entries">
-            {upcoming.map((item, index) => (
-              <LessonEntry key={item.lesson.id} item={item} bookId={book.id} next={index === 0} />
-            ))}
-          </ul>
-        </section>
-      )}
     </div>
   );
 }

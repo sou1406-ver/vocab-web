@@ -1,6 +1,6 @@
 "use client";
 
-import { Illustration } from "../components/Illustration";
+import { SceneArt } from "../components/SceneArt";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -90,15 +90,15 @@ function LearnFlowCard({
   );
 }
 
-export default function Study({ reviewDoneArt }: { reviewDoneArt?: string }) {
+export default function Study() {
   return (
     <GuestStudyNotice>
-      <StudySession reviewDoneArt={reviewDoneArt} />
+      <StudySession />
     </GuestStudyNotice>
   );
 }
 
-export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
+export function StudySession() {
   const {
     data,
     busy,
@@ -242,7 +242,6 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
     const groups = (flow.steps.at(-1)?.group ?? 0) + 1;
     return (
       <div className="page study-page" key={flow.index}>
-        <StudyCultivation count={learnedCount} />
         <div className="study-top">
           <Link className="back-link" href="/" aria-keyshortcuts="Escape">
             ← Tạm dừng
@@ -386,13 +385,7 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
     return (
       <div className="page result-page">
         <StudyCultivation count={learnedCount} />
-        {session.mode === "review" && reviewDoneArt ? (
-          <Illustration src={reviewDoneArt} size={88} alt="Minh họa hoàn thành lượt ôn" />
-        ) : (
-          <div className="result-symbol">
-            <Icon name="circle-check" size={40} />
-          </div>
-        )}
+        <SceneArt scene="review-done" />
         <h1 tabIndex={-1}>Một lượt học, thêm vững vàng</h1>
         {groups.length > 0 && !session.learnFlow && (
           <ul className="sense-results" aria-label="Kết quả theo từ">
@@ -594,7 +587,6 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
   };
   return (
     <div className="page study-page">
-      <StudyCultivation count={learnedCount} />
       <div className="study-top">
         <Link className="back-link" href="/" aria-keyshortcuts="Escape">
           ← Tạm dừng

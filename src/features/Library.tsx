@@ -63,6 +63,7 @@ export default function Library() {
   const article = findArticle(params.get("from") ?? "");
   const from = article ? `/knowledge/${article.slug}` : undefined;
   const [draft, setDraft] = useState(query);
+  const [scopeOpen, setScopeOpen] = useState<boolean>();
   const [filterOpen, setFilterOpen] = useState(false);
   const [bookEntries, setBookEntries] = useState<BookLookupEntry[]>();
   const [dictionary, setDictionary] = useState<DictionaryIndex>();
@@ -252,6 +253,7 @@ export default function Library() {
   }
 
   const filterCount = [filter !== "all", topic, lesson, sort !== "lesson"].filter(Boolean).length;
+  const showScope = scopeOpen ?? Boolean(topic || lesson || sort !== "lesson");
   const hasFilters = Boolean(query || filterCount);
   const lookup = words.find((word) => word.id === wordId) ?? (bookOfWord(wordId) ? wordsById.get(wordId) : undefined);
   const bookEntry =
@@ -366,7 +368,7 @@ export default function Library() {
         <div>
           <h1 tabIndex={-1}>Thư viện</h1>
           <p className="muted">
-            <span className="ui-display">{words.length}</span> từ · {covered} đã học · {savedCount} đã lưu
+            {words.length} từ · {covered} đã học · {savedCount} đã lưu
           </p>
         </div>
         {filter === "saved" && found.length > 0 && (
@@ -409,8 +411,16 @@ export default function Library() {
             <KbdHint>/</KbdHint>
           )}
         </div>
-        {scopeFilters}
+        <button
+          type="button"
+          className="button secondary library-scope-trigger"
+          aria-expanded={showScope}
+          onClick={() => setScopeOpen(!showScope)}
+        >
+          <SlidersHorizontal size={16} aria-hidden="true" /> Lọc theo bài
+        </button>
         {statusFilters}
+        {showScope && scopeFilters}
         <div className="library-mobile-filters">
           <Drawer.Root open={filterOpen} onOpenChange={setFilterOpen} autoFocus>
             <Drawer.Trigger asChild>
@@ -474,12 +484,6 @@ export default function Library() {
                           onClick={(event) => openWord(item.id, event.currentTarget)}
                         >
                           <strong lang="en">{item.text}</strong>
-                          <span className="library-pronunciation">
-                            <span className="library-ipa" lang="en">
-                              {item.ipa}
-                            </span>
-                            <span className="library-pos">{item.pos.toLowerCase()}</span>
-                          </span>
                           <span className="library-meaning">{item.meaning}</span>
                           <span
                             className="library-dot"

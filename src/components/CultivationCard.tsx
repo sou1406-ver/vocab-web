@@ -9,19 +9,15 @@ import { ProgressBar } from "../shared/ui";
 
 export function CultivationCard({
   action = { href: "/leaderboard", label: "Bảng tu luyện" },
-  stableCount,
   variant,
 }: {
   action?: { href: string; label: string };
-  stableCount?: number;
-  variant?: "progress" | "board";
+  variant?: "today" | "progress" | "board";
 }) {
   const { data } = useApp();
   const count = countLearnedWords(data.progress, (id) => Boolean(bookOfWord(id)));
   const realm = cultivationOf(count);
   const total = activeBook(data.settings).catalog.words.length;
-  const onToday = stableCount !== undefined;
-  const onProgress = variant === "progress";
   const nextRealm =
     realm.next === null
       ? "Đã đạt cảnh giới cao nhất. Tiếp tục ôn để nhớ vững hơn."
@@ -30,19 +26,19 @@ export function CultivationCard({
   const nextStep = variant === "board" && realm.next !== null ? cultivationOf(realm.next) : null;
   return (
     <section
-      className={`panel cultivation-card${onToday ? " cultivation-card-today" : ""}${variant ? ` cultivation-card-${variant}` : ""}`}
+      className={`panel cultivation-card${variant ? ` cultivation-card-${variant}` : ""}`}
       aria-labelledby="cultivation-title"
     >
       <CultivationAvatar words={count} seed={seed} decorative />
       <div className="cultivation-card-copy">
-        {(onToday || onProgress) && <p className="today-realm-label">Cảnh giới</p>}
+        {variant !== "board" && <p className="today-realm-label">Cảnh giới</p>}
         <h2 id="cultivation-title">{realm.name}</h2>
-        {!onProgress && (
+        {variant === "board" && (
           <p>
             <strong>
-              {stableCount ?? count}/{total}
+              {count}/{total}
             </strong>{" "}
-            {onToday ? "nhớ ổn định" : "từ đã học qua kiểm tra"}
+            từ đã học qua kiểm tra
           </p>
         )}
         <div className="cultivation-meter">
@@ -65,7 +61,7 @@ export function CultivationCard({
           </p>
         </div>
       )}
-      {variant !== "board" && (
+      {variant === "progress" && (
         <Link href={action.href} className="button secondary">
           {action.label}
         </Link>
