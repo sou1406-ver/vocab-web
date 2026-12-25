@@ -1718,99 +1718,49 @@ html.theme-switching *::after {
     margin-top: 28px;
     margin-bottom: 28px;
   }
-  /* Matte rims carry the tier color. The inlays mark progress within each tier. */
+  /* The frame drawing carries the realm; its two colours come from the tier. */
   .cultivation-avatar {
     --realm-color: var(--muted);
-    --realm-hi: var(--realm-color);
-    --rim-edge: var(--realm-color);
-    --rim-width: 5px;
-    --rim-line: 1.5px;
+    --realm-hi: var(--surface-2);
     display: inline-flex;
     position: relative;
     isolation: isolate;
     flex-shrink: 0;
     width: 64px;
     height: 64px;
-    padding: var(--rim-width);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--realm-hi) 21%, var(--surface));
-  }
-  .cultivation-avatar::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: var(--rim-line) solid var(--rim-edge);
-    pointer-events: none;
+    padding: 19%;
   }
   .cultivation-avatar > .user-avatar {
-    box-sizing: border-box;
-    border: 1px solid color-mix(in srgb, var(--rim-edge) 58%, var(--surface));
+    background: var(--surface);
+  }
+  .cultivation-avatar.is-compact {
+    padding: 2px;
+    border: 2px solid var(--realm-color);
+    border-radius: 50%;
     background: var(--surface);
   }
   .avatar > .cultivation-avatar {
     width: 100%;
     height: 100%;
-    --rim-width: 3px;
   }
   .avatar {
     padding: 0;
   }
-  .cultivation-avatar--0 {
-    --rim-width: 3px;
-    --rim-line: 1px;
-  }
-  .cultivation-avatar-badge {
-    position: absolute;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    right: -1px;
-    bottom: -1px;
-    width: 28%;
-    height: 28%;
-    min-width: 15px;
-    min-height: 15px;
-    border: 1px solid var(--rim-edge);
-    border-radius: 6px;
-    background: var(--surface);
-    color: var(--fg);
-  }
-  .cultivation-avatar-badge svg {
-    width: 70%;
-    height: 70%;
-  }
-  .cultivation-avatar--1,
-  .cultivation-avatar--2,
-  .cultivation-avatar--3 {
+  .cultivation-avatar:is(.cultivation-avatar--1, .cultivation-avatar--2, .cultivation-avatar--3) {
     --realm-color: var(--realm-jade);
     --realm-hi: var(--realm-jade-hi);
   }
-  .cultivation-avatar--4,
-  .cultivation-avatar--5,
-  .cultivation-avatar--6 {
+  .cultivation-avatar:is(.cultivation-avatar--4, .cultivation-avatar--5, .cultivation-avatar--6) {
     --realm-color: var(--realm-silver);
     --realm-hi: var(--realm-silver-hi);
-    --rim-line: 2px;
-    --rim-width: 6px;
   }
-  .cultivation-avatar--7,
-  .cultivation-avatar--8,
-  .cultivation-avatar--9 {
+  .cultivation-avatar:is(.cultivation-avatar--7, .cultivation-avatar--8, .cultivation-avatar--9) {
     --realm-color: var(--realm-gold);
     --realm-hi: var(--realm-gold-hi);
-    --rim-line: 2.5px;
-    --rim-width: 7px;
   }
-  .cultivation-avatar--10,
-  .cultivation-avatar--11 {
+  .cultivation-avatar:is(.cultivation-avatar--10, .cultivation-avatar--11) {
     --realm-color: var(--realm-flame);
     --realm-hi: var(--realm-flame-hi);
-    --rim-line: 3px;
-    --rim-width: 8px;
-  }
-  .cultivation-avatar--11 {
-    --rim-edge: var(--realm-gold);
   }
   .cultivation-card {
     display: flex;
@@ -4740,22 +4690,41 @@ html.theme-switching *::after {
     }
   }
 }
-/* The inlays sit inside the rim at every avatar size. */
+/* Frame drawings fill the avatar box; the portrait sits in the hole. */
 @layer components {
   .realm-ornament {
     position: absolute;
-    inset: -17%;
-    width: 134%;
-    height: 134%;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     pointer-events: none;
+  }
+  .realm-ornament .rf-a {
     fill: var(--realm-color);
   }
-  .realm-ornament .realm-trim {
+  .realm-ornament .rf-b {
+    fill: var(--realm-hi);
+  }
+  .realm-ornament .rf-c {
+    fill: var(--sidebar-bg);
+  }
+  .realm-ornament .rf-gold {
+    fill: var(--highlight);
+  }
+  .realm-ornament :is(.rf-line, .rf-light, .rf-cut, .rf-gold-line) {
     fill: none;
+    stroke: var(--realm-color);
+  }
+  .realm-ornament .rf-light {
     stroke: var(--realm-hi);
   }
-  .realm-ornament .realm-crown {
-    fill: var(--realm-gold);
+  .realm-ornament .rf-cut {
+    stroke: var(--surface);
+  }
+  .realm-ornament .rf-gold-line {
+    stroke: var(--highlight);
   }
 }
 /* Word-part chips that open the root or affix page, and the affix pages themselves. */
