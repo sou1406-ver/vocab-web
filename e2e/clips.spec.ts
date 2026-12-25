@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import clips from "../content/books/toeic-600/clips.json" with { type: "json" };
+import reviews from "../content/books/toeic-600/review-sentences.json" with { type: "json" };
 import { scanAccessibility, setTheme, waitForResult } from "./app-ready";
 import { mockSpeech, readSnapshot } from "./speech-mock";
 
@@ -142,4 +143,69 @@ test("writing practice checks only the word, shows samples and keeps progress", 
   expect(after.events.map((event) => event.contextEvidence?.type)).toEqual(Array(5).fill("self-written"));
   await page.getByRole("link", { name: "Quay lại bài học", exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`${path}$`));
+});
+
+test("the next review shows a sentence the lesson did not use", async ({ page }, info) => {
+  await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 900 });
+  await page.goto("/settings");
+  await page.getByRole("button", { name: "Lưu tuỳ chọn", exact: true }).click();
+  const snapshot = await readSnapshot(page);
+  const ids = ["forget-32", "remind-32", "judge-32"];
+  const at = Date.now();
+  for (const id of ids)
+    snapshot.progress[id] = {
+      startedAt: at - 86_400_000,
+      startedDay: "2026-12-01",
+      tested: true,
+      box: 1,
+      dueAt: at - 1000,
+      correct: 1,
+      incorrect: 0,
+      policyVersion: 1,
+    };
+  await page.evaluate(
+    (value) =>
+      new Promise<void>((resolve, reject) => {
+        const open = indexedDB.open("vocab-learn-v2", 1);
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction("snapshots", "readwrite");
+          tx.objectStore("snapshots").put(value, "guest");
+          tx.onerror = () => reject(tx.error);
+          tx.oncomplete = () => {
+            open.result.close();
+            resolve();
+          };
+        };
+      }),
+    snapshot,
+  );
+  await page.goto("/");
+  await page.reload();
+  await page.getByRole("button", { name: "Ôn trước (3)", exact: true }).click();
+  await expect(page).toHaveURL(/\/study/);
+  const { questions } = (await readSnapshot(page)).session!;
+  expect(questions.map(({ wordId }) => wordId).sort()).toEqual([...ids].sort());
+  for (const [index, question] of questions.entries()) {
+    const { en, vi } = reviews.find(({ wordId }) => wordId === question.wordId)!.sentences[0];
+    const prompt = page.locator(".question-prompt");
+    if (question.kind === "meaning") {
+      await expect(prompt).toContainText(en);
+      if (!index) await page.screenshot({ path: info.outputPath("review.png"), fullPage: true });
+      await page
+        .locator(".answer-option")
+        .filter({ hasText: question.answer as string })
+        .click();
+    } else {
+      expect(question).toMatchObject({ kind: "cloze", prompt: en.replace(question.answer as string, "________") });
+      await page.getByRole("textbox", { name: "Đáp án của bạn", exact: true }).fill(question.answer as string);
+      await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
+    }
+    await expect(page.getByText(vi, { exact: true })).toBeVisible();
+    if (!index) await page.screenshot({ path: info.outputPath("review-answer.png"), fullPage: true });
+    await page.getByRole("button", { name: /^(Từ tiếp theo|Xem kết quả)/ }).click();
+  }
+  await waitForResult(page);
+  const after = await readSnapshot(page);
+  for (const id of ids) expect(after.progress[id].dueAt).toBeGreaterThan(at);
 });

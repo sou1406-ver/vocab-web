@@ -42,6 +42,7 @@ import { ContextExercise, ContextPrelude } from "../components/ContextExercise";
 import { isContextQuestion, scoredAnswer } from "../domain/context";
 import { clipFor } from "../data/clips";
 import { writingQuestions } from "../data/passages";
+import { reviewTranslation } from "../data/review-sentences";
 import { LearnFlowActivity } from "../components/LearnFlowActivity";
 import { lessonPilotFor } from "../data/lesson-pilot";
 import { withLessonWord } from "../domain/lesson-pilot";
@@ -555,9 +556,9 @@ export function StudySession({ reviewDoneArt }: { reviewDoneArt?: string }) {
       : question.kind === "synonym-context"
         ? question.prompt
         : meaningContext || word.examples[0]?.text || "";
-  const feedbackTranslation = word.examples.find(
-    ({ text }) => normalizeAnswer(text) === normalizeAnswer(feedbackSentence),
-  )?.translation;
+  const feedbackTranslation =
+    reviewTranslation(feedbackSentence) ??
+    word.examples.find(({ text }) => normalizeAnswer(text) === normalizeAnswer(feedbackSentence))?.translation;
   const typedValue = projectRevealed(input, answerText, revealed);
   const hintLimit = hintAllowance(answerText);
   const hintOffers = cannotHear ? [] : studyHintOffers(session, word, all, voices.length > 0);

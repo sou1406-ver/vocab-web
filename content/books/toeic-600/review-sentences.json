@@ -1,0 +1,218 @@
+[
+  {
+    "wordId": "basic-32",
+    "sentences": [
+      {
+        "en": "The course teaches basic computer skills to new staff.",
+        "vi": "Khóa học dạy kỹ năng máy tính cơ bản cho nhân viên mới."
+      },
+      {
+        "en": "Washing your hands is a basic rule in every kitchen.",
+        "vi": "Rửa tay là quy tắc cơ bản trong mọi căn bếp."
+      },
+      {
+        "en": "You only need basic English to order food here.",
+        "vi": "Bạn chỉ cần tiếng Anh cơ bản là gọi được món ở đây."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "complete-32",
+    "sentences": [
+      {
+        "en": "We must complete the work before Friday.",
+        "vi": "Chúng ta phải hoàn thành công việc trước thứ Sáu."
+      },
+      {
+        "en": "It takes about two hours to complete the test.",
+        "vi": "Mất khoảng hai tiếng để hoàn thành bài kiểm tra."
+      },
+      {
+        "en": "The builders will complete the new kitchen by June.",
+        "vi": "Thợ xây sẽ hoàn thành căn bếp mới trước tháng Sáu."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "excite-32",
+    "sentences": [
+      {
+        "en": "The news of a pay raise will excite everyone in the office.",
+        "vi": "Tin tăng lương sẽ làm cả văn phòng hào hứng."
+      },
+      {
+        "en": "Plain rice does not excite her, but spicy noodles do.",
+        "vi": "Cơm trắng không làm cô ấy hào hứng, nhưng mì cay thì có."
+      },
+      {
+        "en": "The chef wants to excite guests with a surprise dish.",
+        "vi": "Đầu bếp muốn làm khách hào hứng bằng một món bất ngờ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "flavor-32",
+    "sentences": [
+      {
+        "en": "Add some salt to bring out the flavor of the soup.",
+        "vi": "Thêm chút muối để món súp dậy vị."
+      },
+      {
+        "en": "Which ice cream flavor do you want, vanilla or chocolate?",
+        "vi": "Bạn muốn kem vị nào, vani hay sô-cô-la?"
+      },
+      {
+        "en": "The coffee was cheap, but it had no flavor.",
+        "vi": "Cà phê rẻ nhưng chẳng có vị gì."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "forget-32",
+    "sentences": [
+      {
+        "en": "Write the address down so you don't forget it.",
+        "vi": "Ghi địa chỉ ra để bạn không quên."
+      },
+      {
+        "en": "I often forget people's names, but never their faces.",
+        "vi": "Mình hay quên tên người khác, nhưng không bao giờ quên mặt."
+      },
+      {
+        "en": "Don't forget your passport when you go to the airport.",
+        "vi": "Đừng quên hộ chiếu khi bạn ra sân bay."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "ingredient-32",
+    "sentences": [
+      {
+        "en": "Flour is the main ingredient in bread.",
+        "vi": "Bột mì là nguyên liệu chính của bánh mì."
+      },
+      {
+        "en": "The cook refused to share the secret ingredient in his sauce.",
+        "vi": "Người đầu bếp không chịu tiết lộ nguyên liệu bí mật trong nước sốt."
+      },
+      {
+        "en": "One ingredient was missing, so I went back to the store.",
+        "vi": "Thiếu một nguyên liệu nên mình quay lại cửa hàng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "judge-32",
+    "sentences": [
+      {
+        "en": "You should taste the food before you judge it.",
+        "vi": "Bạn nên nếm món ăn trước khi đánh giá nó."
+      },
+      {
+        "en": "It is not fair to judge a worker after only one day.",
+        "vi": "Đánh giá một nhân viên chỉ sau một ngày là không công bằng."
+      },
+      {
+        "en": "Customers often judge a restaurant by its service.",
+        "vi": "Khách thường đánh giá nhà hàng qua cách phục vụ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mix-up-32",
+    "sentences": [
+      {
+        "en": "Because of a mix-up, two groups were given the same table.",
+        "vi": "Do nhầm lẫn, hai nhóm khách được xếp cùng một bàn."
+      },
+      {
+        "en": "The mix-up happened because two customers had the same name.",
+        "vi": "Sự nhầm lẫn xảy ra vì hai khách trùng tên."
+      },
+      {
+        "en": "Sorry about the mix-up, this is not the dish you ordered.",
+        "vi": "Xin lỗi vì sự nhầm lẫn, đây không phải món bạn gọi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "patron-32",
+    "sentences": [
+      {
+        "en": "The waiter knows what each regular patron likes to drink.",
+        "vi": "Người phục vụ biết mỗi khách quen thích uống gì."
+      },
+      {
+        "en": "A patron left her bag under the table last night.",
+        "vi": "Tối qua có một vị khách để quên túi dưới gầm bàn."
+      },
+      {
+        "en": "Every patron received a free dessert on opening day.",
+        "vi": "Khách nào cũng được tặng món tráng miệng trong ngày khai trương."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "predict-32",
+    "sentences": [
+      {
+        "en": "It is hard to predict the weather in the mountains.",
+        "vi": "Khó mà dự đoán thời tiết trên núi."
+      },
+      {
+        "en": "Experts predict that food prices will go up next year.",
+        "vi": "Các chuyên gia dự đoán giá thực phẩm sẽ tăng vào năm sau."
+      },
+      {
+        "en": "No one could predict who would win the cooking contest.",
+        "vi": "Không ai đoán được người thắng cuộc thi nấu ăn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "randomly-32",
+    "sentences": [
+      {
+        "en": "The computer randomly chooses ten customers for the survey.",
+        "vi": "Máy tính chọn ngẫu nhiên mười khách để khảo sát."
+      },
+      {
+        "en": "Don't answer randomly, read the question first.",
+        "vi": "Đừng trả lời bừa, hãy đọc câu hỏi trước."
+      },
+      {
+        "en": "Guests were randomly placed at different tables.",
+        "vi": "Khách được xếp ngẫu nhiên vào các bàn khác nhau."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "remind-32",
+    "sentences": [
+      {
+        "en": "Could you remind me about the meeting at three?",
+        "vi": "Bạn nhắc mình về cuộc họp lúc ba giờ được không?"
+      },
+      {
+        "en": "These photos remind her of her first job.",
+        "vi": "Những tấm ảnh này gợi cô ấy nhớ công việc đầu tiên."
+      },
+      {
+        "en": "The app will remind you to drink water every hour.",
+        "vi": "Ứng dụng sẽ nhắc bạn uống nước mỗi giờ."
+      }
+    ],
+    "status": "draft"
+  }
+]

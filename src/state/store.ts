@@ -3,6 +3,7 @@ import { readSnapshot, changeSnapshot } from "../data/repository";
 import { validateSnapshot } from "../data/validation";
 import { addSessionContext } from "../data/passages";
 import { clipLines } from "../data/clips";
+import { withReviewSentences } from "../data/review-sentences";
 import { activeBook, bookOfWord } from "../data/catalog";
 import {
   emptySnapshot,
@@ -189,22 +190,13 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
     },
     startReview: (items, title, fromToday) =>
       get().change((data) => {
-        const next = addSessionContext(
-          beginSkillReview(
-            data,
-            sessionCatalog(
-              data,
-              items.map((item) => item.word.id),
-            ),
-            items,
-            title,
-            crypto.randomUUID(),
-            Date.now(),
-            fromToday,
-          ),
+        const words = items.map((item) => item.word);
+        const catalog = sessionCatalog(
           data,
-          items.map((item) => item.word),
+          words.map(({ id }) => id),
         );
+        const review = beginSkillReview(data, catalog, items, title, crypto.randomUUID(), Date.now(), fromToday);
+        const next = addSessionContext(withReviewSentences(review, data, words), data, words);
         return fromToday ? limitTodayReview(next) : next;
       }),
     startExercises: (questions, title, returnTo) =>

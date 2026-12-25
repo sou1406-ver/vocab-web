@@ -42,3 +42,18 @@ export function validateWriting(prompts, words, formsOf) {
       ), "expected two samples using the word");
   });
 }
+
+/** Sentences first met in a review. `seen` lists every sentence the learner may already know. */
+export function validateReviewSentences(items, words, seen) {
+  const known = new Set(seen.map((sentence) => sentence.trim().toLowerCase()));
+  check(items, words, "Review", (item, word, require) => {
+    require(!word.lexeme, "words split by sense are not supported yet");
+    require(Array.isArray(item.sentences) && item.sentences.length >= 2, "expected at least two sentences");
+    for (const { en, vi } of item.sentences) {
+      require(text(en, 200) && text(vi, 200) && !/_{3,}/.test(en), "missing sentence or translation");
+      require([...en.matchAll(pattern(word.text))].length === 1, "the word must appear exactly once");
+      require(!known.has(en.trim().toLowerCase()), `sentence already used: ${en}`);
+      known.add(en.trim().toLowerCase());
+    }
+  });
+}
