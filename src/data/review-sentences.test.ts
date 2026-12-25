@@ -29,8 +29,10 @@ const learned = () => {
 
 it("covers every word of the lessons that have film moments", () => {
   const covered = new Set(list.map(({ wordId }) => wordId));
-  for (const id of [27, 32, 42])
-    for (const word of catalog.words.filter((item) => item.lesson === id)) expect(covered.has(word.id)).toBe(true);
+  // Words split by sense keep their old sentences.
+  for (const id of [24, 27, 29, 31, 32, 40, 42, 49])
+    for (const word of catalog.words.filter((item) => item.lesson === id && !item.lexeme))
+      expect(covered.has(word.id)).toBe(true);
 });
 
 it("rejects sentences the learner has already met", () => {

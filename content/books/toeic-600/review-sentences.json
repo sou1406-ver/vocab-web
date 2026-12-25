@@ -646,5 +646,1067 @@
       }
     ],
     "status": "draft"
+  },
+  {
+    "wordId": "calculation-24",
+    "sentences": [
+      {
+        "en": "Please check this calculation again before you send the bill.",
+        "vi": "Hãy kiểm tra lại phép tính này trước khi gửi hóa đơn."
+      },
+      {
+        "en": "The engineer made a small mistake in one calculation.",
+        "vi": "Kỹ sư mắc một lỗi nhỏ trong một phép tính."
+      },
+      {
+        "en": "This calculation shows how much paint we need.",
+        "vi": "Phép tính này cho biết ta cần bao nhiêu sơn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "deadline-24",
+    "sentences": [
+      {
+        "en": "The team missed the deadline by two days.",
+        "vi": "Nhóm trễ hạn chót hai ngày."
+      },
+      {
+        "en": "Can you move the deadline to next Monday?",
+        "vi": "Bạn dời hạn chót sang thứ Hai tới được không?"
+      },
+      {
+        "en": "Applications sent after the deadline will not be read.",
+        "vi": "Đơn gửi sau hạn chót sẽ không được đọc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "fill-out-24",
+    "sentences": [
+      {
+        "en": "Every patient must fill out this form first.",
+        "vi": "Mọi bệnh nhân phải điền mẫu này trước."
+      },
+      {
+        "en": "It takes five minutes to fill out the survey.",
+        "vi": "Mất năm phút để điền bản khảo sát."
+      },
+      {
+        "en": "New students fill out a card on the first day.",
+        "vi": "Học viên mới điền một tấm thẻ vào ngày đầu."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "give-up-24",
+    "sentences": [
+      {
+        "en": "Many people give up smoking in the new year.",
+        "vi": "Nhiều người bỏ thuốc lá vào năm mới."
+      },
+      {
+        "en": "The climbers had to give up because of the snow.",
+        "vi": "Những người leo núi phải bỏ cuộc vì tuyết."
+      },
+      {
+        "en": "She did not give up after failing the first test.",
+        "vi": "Cô ấy không bỏ cuộc sau khi trượt bài thi đầu tiên."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "joint-24",
+    "sentences": [
+      {
+        "en": "The report was a joint effort by two teams.",
+        "vi": "Bản báo cáo là công sức chung của hai nhóm."
+      },
+      {
+        "en": "The two companies made a joint announcement today.",
+        "vi": "Hai công ty ra thông báo chung hôm nay."
+      },
+      {
+        "en": "They have joint ownership of the small farm.",
+        "vi": "Họ cùng sở hữu trang trại nhỏ này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "owe-24",
+    "sentences": [
+      {
+        "en": "How much do I owe you for the tickets?",
+        "vi": "Tôi nợ bạn bao nhiêu tiền vé?"
+      },
+      {
+        "en": "We owe the supplier three months of payments.",
+        "vi": "Chúng tôi nợ nhà cung cấp ba tháng tiền hàng."
+      },
+      {
+        "en": "I owe you an apology for being late.",
+        "vi": "Tôi nợ bạn một lời xin lỗi vì đến muộn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "penalty-24",
+    "sentences": [
+      {
+        "en": "You will pay a penalty if you cancel the contract early.",
+        "vi": "Bạn sẽ bị phạt nếu hủy hợp đồng sớm."
+      },
+      {
+        "en": "The penalty for a late return is one dollar a day.",
+        "vi": "Tiền phạt trả muộn là một đô la mỗi ngày."
+      },
+      {
+        "en": "The driver received a heavy penalty for speeding.",
+        "vi": "Tài xế bị phạt nặng vì chạy quá tốc độ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "preparation-24",
+    "sentences": [
+      {
+        "en": "The chef starts the preparation at five in the morning.",
+        "vi": "Đầu bếp bắt đầu chuẩn bị từ năm giờ sáng."
+      },
+      {
+        "en": "A long trip needs careful preparation.",
+        "vi": "Chuyến đi dài cần chuẩn bị kỹ."
+      },
+      {
+        "en": "She spoke well without any preparation.",
+        "vi": "Cô ấy nói rất hay dù không chuẩn bị gì."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "refund-24",
+    "sentences": [
+      {
+        "en": "Keep the receipt if you want a refund.",
+        "vi": "Hãy giữ hóa đơn nếu bạn muốn được hoàn tiền."
+      },
+      {
+        "en": "The airline sent me a refund for the canceled flight.",
+        "vi": "Hãng bay hoàn tiền cho tôi vì chuyến bay bị hủy."
+      },
+      {
+        "en": "There is no refund on sale items.",
+        "vi": "Hàng giảm giá không được hoàn tiền."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "spouse-24",
+    "sentences": [
+      {
+        "en": "The health plan also covers your spouse.",
+        "vi": "Gói bảo hiểm sức khỏe cũng chi trả cho vợ hoặc chồng bạn."
+      },
+      {
+        "en": "Write the name of your spouse on this line.",
+        "vi": "Hãy ghi tên vợ hoặc chồng bạn vào dòng này."
+      },
+      {
+        "en": "He moved to Canada with his spouse and two children.",
+        "vi": "Anh ấy chuyển đến Canada cùng vợ và hai con."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "withhold-24",
+    "sentences": [
+      {
+        "en": "The landlord may withhold part of the deposit.",
+        "vi": "Chủ nhà có thể giữ lại một phần tiền cọc."
+      },
+      {
+        "en": "Banks withhold tax on some kinds of interest.",
+        "vi": "Ngân hàng khấu trừ thuế trên một số loại lãi."
+      },
+      {
+        "en": "Please do not withhold bad news from the team.",
+        "vi": "Xin đừng giấu tin xấu với cả nhóm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "anxious-29",
+    "sentences": [
+      {
+        "en": "The passengers became anxious when the train stopped.",
+        "vi": "Hành khách trở nên lo lắng khi tàu dừng lại."
+      },
+      {
+        "en": "He is anxious to hear the test results.",
+        "vi": "Anh ấy nóng lòng chờ kết quả kiểm tra."
+      },
+      {
+        "en": "Do not be anxious about making small mistakes.",
+        "vi": "Đừng lo lắng về những lỗi nhỏ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "ascertain-29",
+    "sentences": [
+      {
+        "en": "The nurse asked questions to ascertain what was wrong.",
+        "vi": "Y tá hỏi để tìm ra vấn đề là gì."
+      },
+      {
+        "en": "It was hard to ascertain who owned the car.",
+        "vi": "Rất khó xác định ai là chủ chiếc xe."
+      },
+      {
+        "en": "Engineers will ascertain whether the bridge is safe.",
+        "vi": "Kỹ sư sẽ xác định cây cầu có an toàn không."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "assume-29",
+    "sentences": [
+      {
+        "en": "I assume you have already eaten lunch.",
+        "vi": "Tôi đoán là bạn đã ăn trưa rồi."
+      },
+      {
+        "en": "Many people assume that expensive means better.",
+        "vi": "Nhiều người cho rằng đắt là tốt hơn."
+      },
+      {
+        "en": "Ms. Tran will assume the role of director in May.",
+        "vi": "Bà Trần sẽ đảm nhận vai trò giám đốc vào tháng Năm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "decade-29",
+    "sentences": [
+      {
+        "en": "The bridge was built over a decade ago.",
+        "vi": "Cây cầu được xây hơn một thập kỷ trước."
+      },
+      {
+        "en": "Phone prices have fallen in the past decade.",
+        "vi": "Giá điện thoại đã giảm trong thập kỷ qua."
+      },
+      {
+        "en": "He spent a decade teaching in small villages.",
+        "vi": "Anh ấy dành mười năm dạy học ở những ngôi làng nhỏ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "examine-29",
+    "sentences": [
+      {
+        "en": "The dentist will examine your teeth first.",
+        "vi": "Nha sĩ sẽ khám răng bạn trước."
+      },
+      {
+        "en": "Officers examine every bag at the gate.",
+        "vi": "Nhân viên kiểm tra mọi chiếc túi ở cổng."
+      },
+      {
+        "en": "We should examine the numbers more closely.",
+        "vi": "Chúng ta nên xem xét các con số kỹ hơn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "experiment-29",
+    "sentences": [
+      {
+        "en": "Teachers often experiment with new ways to teach.",
+        "vi": "Giáo viên thường thử nghiệm cách dạy mới."
+      },
+      {
+        "en": "You can experiment with the settings on the camera.",
+        "vi": "Bạn có thể thử các chế độ cài đặt trên máy ảnh."
+      },
+      {
+        "en": "The bakery wants to experiment with rice flour.",
+        "vi": "Tiệm bánh muốn thử nghiệm với bột gạo."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "logical-29",
+    "sentences": [
+      {
+        "en": "There must be a logical reason for the delay.",
+        "vi": "Hẳn phải có lý do hợp lý cho sự chậm trễ."
+      },
+      {
+        "en": "Put the steps in a logical order.",
+        "vi": "Hãy xếp các bước theo thứ tự hợp lý."
+      },
+      {
+        "en": "Moving closer to work was a logical decision.",
+        "vi": "Chuyển đến gần chỗ làm là quyết định hợp lý."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "research-29",
+    "sentences": [
+      {
+        "en": "The research took more than three years.",
+        "vi": "Cuộc nghiên cứu mất hơn ba năm."
+      },
+      {
+        "en": "New research shows that sleep improves memory.",
+        "vi": "Nghiên cứu mới cho thấy giấc ngủ giúp cải thiện trí nhớ."
+      },
+      {
+        "en": "Her research on local birds won a prize.",
+        "vi": "Nghiên cứu của cô ấy về chim địa phương đã đoạt giải."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "responsibility-29",
+    "sentences": [
+      {
+        "en": "Locking the office is your responsibility tonight.",
+        "vi": "Tối nay khóa văn phòng là trách nhiệm của bạn."
+      },
+      {
+        "en": "The driver took full responsibility for the accident.",
+        "vi": "Tài xế nhận hoàn toàn trách nhiệm về vụ tai nạn."
+      },
+      {
+        "en": "This job comes with more responsibility and better pay.",
+        "vi": "Công việc này có nhiều trách nhiệm hơn và lương cao hơn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "solve-29",
+    "sentences": [
+      {
+        "en": "This small tool will solve your parking problem.",
+        "vi": "Dụng cụ nhỏ này sẽ giải quyết vấn đề đỗ xe của bạn."
+      },
+      {
+        "en": "It took the class an hour to solve the puzzle.",
+        "vi": "Cả lớp mất một tiếng để giải câu đố."
+      },
+      {
+        "en": "More money alone will not solve everything.",
+        "vi": "Chỉ thêm tiền thì không giải quyết được mọi thứ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "supervisor-29",
+    "sentences": [
+      {
+        "en": "Report any broken machine to your supervisor.",
+        "vi": "Hãy báo mọi máy hỏng cho người giám sát của bạn."
+      },
+      {
+        "en": "The night supervisor has the keys to the building.",
+        "vi": "Người giám sát ca đêm giữ chìa khóa tòa nhà."
+      },
+      {
+        "en": "She was promoted to supervisor after two years.",
+        "vi": "Cô ấy được thăng chức làm giám sát sau hai năm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "systematically-29",
+    "sentences": [
+      {
+        "en": "The team systematically tested each part of the car.",
+        "vi": "Nhóm kiểm tra từng bộ phận của xe một cách có hệ thống."
+      },
+      {
+        "en": "He learns new words systematically every night.",
+        "vi": "Tối nào anh ấy cũng học từ mới một cách có hệ thống."
+      },
+      {
+        "en": "The old files were systematically copied to the computer.",
+        "vi": "Hồ sơ cũ được chép vào máy tính một cách có hệ thống."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "appeal-31",
+    "sentences": [
+      {
+        "en": "The game has great appeal for young children.",
+        "vi": "Trò chơi rất hấp dẫn trẻ nhỏ."
+      },
+      {
+        "en": "Free parking adds to the appeal of the mall.",
+        "vi": "Chỗ đỗ xe miễn phí làm trung tâm mua sắm hấp dẫn hơn."
+      },
+      {
+        "en": "City life has lost its appeal for him.",
+        "vi": "Cuộc sống thành phố không còn hấp dẫn anh ấy."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "arrive-31",
+    "sentences": [
+      {
+        "en": "Your package should arrive on Thursday.",
+        "vi": "Gói hàng của bạn sẽ đến vào thứ Năm."
+      },
+      {
+        "en": "Please arrive fifteen minutes before the show.",
+        "vi": "Vui lòng đến trước buổi diễn mười lăm phút."
+      },
+      {
+        "en": "What time does the last train arrive?",
+        "vi": "Chuyến tàu cuối đến lúc mấy giờ?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "compromise-31",
+    "sentences": [
+      {
+        "en": "After a long talk, they found a fair compromise.",
+        "vi": "Sau cuộc nói chuyện dài, họ tìm được một thỏa hiệp công bằng."
+      },
+      {
+        "en": "The new schedule is a compromise between both teams.",
+        "vi": "Lịch mới là sự thỏa hiệp giữa hai nhóm."
+      },
+      {
+        "en": "Neither side was ready for a compromise.",
+        "vi": "Không bên nào sẵn sàng thỏa hiệp."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "daringly-31",
+    "sentences": [
+      {
+        "en": "The young pilot flew daringly close to the water.",
+        "vi": "Phi công trẻ bay táo bạo sát mặt nước."
+      },
+      {
+        "en": "The shop daringly raised its prices before the holiday.",
+        "vi": "Cửa hàng táo bạo tăng giá trước kỳ nghỉ."
+      },
+      {
+        "en": "She daringly painted her whole kitchen black.",
+        "vi": "Cô ấy táo bạo sơn đen cả căn bếp."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "familiar-31",
+    "sentences": [
+      {
+        "en": "I saw a familiar face at the airport.",
+        "vi": "Tôi thấy một gương mặt quen ở sân bay."
+      },
+      {
+        "en": "Are you familiar with this computer program?",
+        "vi": "Bạn có quen dùng chương trình máy tính này không?"
+      },
+      {
+        "en": "The street looked familiar, but I was lost.",
+        "vi": "Con phố trông quen mà tôi vẫn lạc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "guide-31",
+    "sentences": [
+      {
+        "en": "The museum guide speaks three languages.",
+        "vi": "Hướng dẫn viên bảo tàng nói được ba thứ tiếng."
+      },
+      {
+        "en": "Follow the guide and stay with the group.",
+        "vi": "Hãy đi theo hướng dẫn viên và ở cùng đoàn."
+      },
+      {
+        "en": "We hired a local guide for the mountain walk.",
+        "vi": "Chúng tôi thuê một người dẫn đường địa phương để đi bộ trên núi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "majority-31",
+    "sentences": [
+      {
+        "en": "The majority of our customers pay by card.",
+        "vi": "Phần lớn khách hàng của chúng tôi trả bằng thẻ."
+      },
+      {
+        "en": "A small majority voted for the new plan.",
+        "vi": "Đa số sít sao bỏ phiếu cho kế hoạch mới."
+      },
+      {
+        "en": "In the majority of cases, the problem is simple.",
+        "vi": "Trong phần lớn trường hợp, vấn đề rất đơn giản."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mix-31",
+    "sentences": [
+      {
+        "en": "First, mix the flour and the water.",
+        "vi": "Đầu tiên, hãy trộn bột với nước."
+      },
+      {
+        "en": "Oil and water do not mix well.",
+        "vi": "Dầu và nước không hòa vào nhau."
+      },
+      {
+        "en": "Do not mix these two cleaning products.",
+        "vi": "Không được trộn hai loại chất tẩy rửa này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "rely-31",
+    "sentences": [
+      {
+        "en": "Small shops rely on regular customers.",
+        "vi": "Cửa hàng nhỏ sống nhờ khách quen."
+      },
+      {
+        "en": "Do not rely only on the weather report.",
+        "vi": "Đừng chỉ dựa vào bản tin thời tiết."
+      },
+      {
+        "en": "Many villages still rely on this old road.",
+        "vi": "Nhiều ngôi làng vẫn phụ thuộc vào con đường cũ này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "secure-31",
+    "sentences": [
+      {
+        "en": "We must secure a loan before we buy the house.",
+        "vi": "Chúng tôi phải vay được tiền trước khi mua nhà."
+      },
+      {
+        "en": "The team needs one more win to secure first place.",
+        "vi": "Đội cần thêm một trận thắng để chắc chắn đứng đầu."
+      },
+      {
+        "en": "Book early to secure a room near the beach.",
+        "vi": "Hãy đặt sớm để chắc chắn có phòng gần biển."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "subjective-31",
+    "sentences": [
+      {
+        "en": "Music taste is highly subjective.",
+        "vi": "Gu âm nhạc rất chủ quan."
+      },
+      {
+        "en": "The judges tried not to be subjective.",
+        "vi": "Các giám khảo cố không chủ quan."
+      },
+      {
+        "en": "That is only my subjective opinion.",
+        "vi": "Đó chỉ là ý kiến chủ quan của tôi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "suggestion-31",
+    "sentences": [
+      {
+        "en": "The boss liked my suggestion about longer opening hours.",
+        "vi": "Sếp thích đề xuất mở cửa lâu hơn của tôi."
+      },
+      {
+        "en": "Put your suggestion in the box by the door.",
+        "vi": "Hãy bỏ góp ý của bạn vào hộp cạnh cửa."
+      },
+      {
+        "en": "At her suggestion, we took the early train.",
+        "vi": "Theo gợi ý của cô ấy, chúng tôi đi chuyến tàu sớm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "busy-40",
+    "sentences": [
+      {
+        "en": "The phone lines are busy this morning.",
+        "vi": "Sáng nay các đường dây điện thoại đều bận."
+      },
+      {
+        "en": "He is busy with a big order today.",
+        "vi": "Hôm nay anh ấy bận với một đơn hàng lớn."
+      },
+      {
+        "en": "This is the busy season for hotels.",
+        "vi": "Đây là mùa đông khách của khách sạn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "coincide-40",
+    "sentences": [
+      {
+        "en": "The sale will coincide with the school holidays.",
+        "vi": "Đợt giảm giá sẽ trùng với kỳ nghỉ của học sinh."
+      },
+      {
+        "en": "Our travel dates do not coincide this year.",
+        "vi": "Năm nay ngày đi của chúng tôi không trùng nhau."
+      },
+      {
+        "en": "The opening was planned to coincide with the festival.",
+        "vi": "Lễ khai trương được sắp xếp trùng với lễ hội."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "confusion-40",
+    "sentences": [
+      {
+        "en": "Clear signs will prevent confusion at the station.",
+        "vi": "Biển báo rõ ràng sẽ tránh nhầm lẫn ở nhà ga."
+      },
+      {
+        "en": "In the confusion, someone took the wrong bag.",
+        "vi": "Giữa lúc lộn xộn, có người lấy nhầm túi."
+      },
+      {
+        "en": "Two workers with the same name caused confusion.",
+        "vi": "Hai nhân viên trùng tên gây ra nhầm lẫn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "contact-40",
+    "sentences": [
+      {
+        "en": "Contact the front desk if you need more towels.",
+        "vi": "Hãy liên hệ quầy lễ tân nếu bạn cần thêm khăn."
+      },
+      {
+        "en": "We will contact you when the order is ready.",
+        "vi": "Chúng tôi sẽ liên hệ khi đơn hàng sẵn sàng."
+      },
+      {
+        "en": "Did you contact the police about the lost wallet?",
+        "vi": "Bạn đã liên hệ công an về chiếc ví bị mất chưa?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "disappoint-40",
+    "sentences": [
+      {
+        "en": "The last chapter of the book will not disappoint you.",
+        "vi": "Chương cuối của cuốn sách sẽ không làm bạn thất vọng."
+      },
+      {
+        "en": "She worked hard and did not want to disappoint her parents.",
+        "vi": "Cô ấy cố gắng vì không muốn làm bố mẹ thất vọng."
+      },
+      {
+        "en": "Slow service can disappoint even loyal customers.",
+        "vi": "Phục vụ chậm có thể làm cả khách quen thất vọng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "intend-40",
+    "sentences": [
+      {
+        "en": "We intend to open a second shop next year.",
+        "vi": "Chúng tôi dự định mở cửa hàng thứ hai vào năm tới."
+      },
+      {
+        "en": "What do you intend to do after college?",
+        "vi": "Bạn định làm gì sau khi học xong đại học?"
+      },
+      {
+        "en": "I did not intend to stay so long.",
+        "vi": "Tôi không định ở lại lâu như vậy."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "license-40",
+    "sentences": [
+      {
+        "en": "The police officer asked to see my license.",
+        "vi": "Cảnh sát yêu cầu xem bằng lái của tôi."
+      },
+      {
+        "en": "His license expires at the end of the month.",
+        "vi": "Bằng lái của anh ấy hết hạn cuối tháng này."
+      },
+      {
+        "en": "The restaurant lost its license to serve alcohol.",
+        "vi": "Nhà hàng bị mất giấy phép bán rượu bia."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "nervously-40",
+    "sentences": [
+      {
+        "en": "The boy looked nervously at the big dog.",
+        "vi": "Cậu bé lo lắng nhìn con chó to."
+      },
+      {
+        "en": "She nervously opened the letter from the university.",
+        "vi": "Cô ấy hồi hộp mở lá thư của trường đại học."
+      },
+      {
+        "en": "He laughed nervously and changed the subject.",
+        "vi": "Anh ấy cười gượng lo lắng rồi đổi chủ đề."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "optional-40",
+    "sentences": [
+      {
+        "en": "The city tour on the second day is optional.",
+        "vi": "Chuyến tham quan thành phố ngày thứ hai là tùy chọn."
+      },
+      {
+        "en": "Questions with a star are optional.",
+        "vi": "Các câu có dấu sao là không bắt buộc."
+      },
+      {
+        "en": "Wearing a tie is optional at this office.",
+        "vi": "Đeo cà vạt là không bắt buộc ở văn phòng này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "tempt-40",
+    "sentences": [
+      {
+        "en": "Shops use bright windows to tempt buyers.",
+        "vi": "Cửa hàng dùng tủ kính rực rỡ để lôi kéo người mua."
+      },
+      {
+        "en": "Can I tempt you with another piece of cake?",
+        "vi": "Tôi mời bạn thêm miếng bánh nữa nhé?"
+      },
+      {
+        "en": "A higher salary did not tempt him to leave.",
+        "vi": "Mức lương cao hơn cũng không lôi kéo được anh ấy nghỉ việc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "thrill-40",
+    "sentences": [
+      {
+        "en": "Winning the race gave her a great thrill.",
+        "vi": "Thắng cuộc đua làm cô ấy vô cùng phấn khích."
+      },
+      {
+        "en": "He still remembers the thrill of his first flight.",
+        "vi": "Anh ấy vẫn nhớ cảm giác hồi hộp của chuyến bay đầu tiên."
+      },
+      {
+        "en": "Children love the thrill of the fast rides.",
+        "vi": "Trẻ em thích cảm giác phấn khích của trò chơi tốc độ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "tier-40",
+    "sentences": [
+      {
+        "en": "The lowest tier of the plan is free.",
+        "vi": "Bậc thấp nhất của gói là miễn phí."
+      },
+      {
+        "en": "Gold members are in the highest tier.",
+        "vi": "Thành viên vàng ở bậc cao nhất."
+      },
+      {
+        "en": "We sat in the second tier of the stadium.",
+        "vi": "Chúng tôi ngồi ở tầng thứ hai của sân vận động."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "admit-49",
+    "sentences": [
+      {
+        "en": "He would not admit that he broke the window.",
+        "vi": "Cậu ấy không chịu thừa nhận đã làm vỡ cửa sổ."
+      },
+      {
+        "en": "Doctors decided to admit her for one night.",
+        "vi": "Bác sĩ quyết định cho cô ấy nhập viện một đêm."
+      },
+      {
+        "en": "I admit that the first plan was better.",
+        "vi": "Tôi thừa nhận kế hoạch đầu tiên tốt hơn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "authorize-49",
+    "sentences": [
+      {
+        "en": "The director must authorize any large purchase.",
+        "vi": "Giám đốc phải phê duyệt mọi khoản mua lớn."
+      },
+      {
+        "en": "Please sign here to authorize the repair.",
+        "vi": "Vui lòng ký vào đây để cho phép sửa chữa."
+      },
+      {
+        "en": "The city did not authorize the street party.",
+        "vi": "Thành phố không cho phép tổ chức tiệc đường phố."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "designate-49",
+    "sentences": [
+      {
+        "en": "Each team should designate one person to take notes.",
+        "vi": "Mỗi nhóm nên chỉ định một người ghi chép."
+      },
+      {
+        "en": "The school will designate a quiet room for reading.",
+        "vi": "Trường sẽ dành riêng một phòng yên tĩnh để đọc sách."
+      },
+      {
+        "en": "Red lines designate the areas that are closed.",
+        "vi": "Vạch đỏ đánh dấu các khu vực đóng cửa."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "escort-49",
+    "sentences": [
+      {
+        "en": "A security escort walked with us to the exit.",
+        "vi": "Một nhân viên an ninh đi cùng chúng tôi ra cửa."
+      },
+      {
+        "en": "Children may not enter without an adult escort.",
+        "vi": "Trẻ em không được vào nếu không có người lớn đi kèm."
+      },
+      {
+        "en": "The money truck travels with a police escort.",
+        "vi": "Xe chở tiền đi cùng cảnh sát hộ tống."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "identify-49",
+    "sentences": [
+      {
+        "en": "The test can identify the problem early.",
+        "vi": "Xét nghiệm có thể xác định vấn đề từ sớm."
+      },
+      {
+        "en": "Can you identify your suitcase from this list?",
+        "vi": "Bạn có nhận ra va li của mình trong danh sách này không?"
+      },
+      {
+        "en": "Farmers learn to identify dangerous plants.",
+        "vi": "Nông dân học cách nhận biết cây độc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mission-49",
+    "sentences": [
+      {
+        "en": "The mission of the club is to clean the river.",
+        "vi": "Sứ mệnh của câu lạc bộ là làm sạch con sông."
+      },
+      {
+        "en": "The rescue mission lasted until morning.",
+        "vi": "Nhiệm vụ cứu hộ kéo dài đến sáng."
+      },
+      {
+        "en": "Her mission is to teach every child to read.",
+        "vi": "Sứ mệnh của bà ấy là dạy mọi trẻ em biết đọc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "permit-49",
+    "sentences": [
+      {
+        "en": "The library does not permit food near the books.",
+        "vi": "Thư viện không cho phép để đồ ăn gần sách."
+      },
+      {
+        "en": "Will your boss permit you to work from home?",
+        "vi": "Sếp có cho phép bạn làm việc ở nhà không?"
+      },
+      {
+        "en": "We will eat outside if the weather should permit it.",
+        "vi": "Chúng tôi sẽ ăn ngoài trời nếu thời tiết cho phép."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "pertinent-49",
+    "sentences": [
+      {
+        "en": "Only include details that are pertinent to the case.",
+        "vi": "Chỉ đưa vào các chi tiết liên quan đến vụ việc."
+      },
+      {
+        "en": "He made a pertinent comment about the cost.",
+        "vi": "Anh ấy đưa ra nhận xét xác đáng về chi phí."
+      },
+      {
+        "en": "The file contains no pertinent information.",
+        "vi": "Tập hồ sơ không có thông tin nào liên quan."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "procedure-49",
+    "sentences": [
+      {
+        "en": "Learn the emergency procedure before you start work.",
+        "vi": "Hãy học quy trình khẩn cấp trước khi bắt đầu làm việc."
+      },
+      {
+        "en": "The whole procedure takes about twenty minutes.",
+        "vi": "Toàn bộ thủ tục mất khoảng hai mươi phút."
+      },
+      {
+        "en": "There is a new procedure for returning goods.",
+        "vi": "Có quy trình mới cho việc trả hàng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "result-49",
+    "sentences": [
+      {
+        "en": "The result of the vote will be announced tonight.",
+        "vi": "Kết quả bỏ phiếu sẽ được công bố tối nay."
+      },
+      {
+        "en": "We are pleased with the result of the repair.",
+        "vi": "Chúng tôi hài lòng với kết quả sửa chữa."
+      },
+      {
+        "en": "Hard work does not always bring a quick result.",
+        "vi": "Chăm chỉ không phải lúc nào cũng có kết quả nhanh."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "statement-49",
+    "sentences": [
+      {
+        "en": "The bank sends a statement at the end of each month.",
+        "vi": "Ngân hàng gửi bảng sao kê vào cuối mỗi tháng."
+      },
+      {
+        "en": "The company released a statement about the accident.",
+        "vi": "Công ty ra tuyên bố về vụ tai nạn."
+      },
+      {
+        "en": "The witness signed a written statement.",
+        "vi": "Nhân chứng đã ký vào bản tường trình."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "usually-49",
+    "sentences": [
+      {
+        "en": "The office is usually quiet after five.",
+        "vi": "Văn phòng thường yên tĩnh sau năm giờ."
+      },
+      {
+        "en": "We usually eat lunch at the same small cafe.",
+        "vi": "Chúng tôi thường ăn trưa ở cùng một quán nhỏ."
+      },
+      {
+        "en": "Do you usually walk or drive to work?",
+        "vi": "Bạn thường đi bộ hay lái xe đi làm?"
+      }
+    ],
+    "status": "draft"
   }
 ]

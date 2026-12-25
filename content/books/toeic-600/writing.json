@@ -241,5 +241,386 @@
     "prompt": "Kể một thứ mọi người hay lãng phí.",
     "models": ["I wasted two hours looking for my keys.", "Please turn off the lights and do not waste electricity."],
     "status": "draft"
+  },
+  {
+    "wordId": "calculation-24",
+    "prompt": "Kể một lần bạn tính tiền và ra kết quả bất ngờ.",
+    "models": [
+      "My calculation was wrong, so I paid too much.",
+      "A quick calculation shows that we need two more tables."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "deadline-24",
+    "prompt": "Kể một việc bạn phải xong trước một ngày cụ thể.",
+    "models": ["The deadline for my report is Friday.", "We worked all night to meet the deadline."],
+    "status": "draft"
+  },
+  {
+    "wordId": "file-24",
+    "prompt": "Kể một giấy tờ bạn từng nộp cho cơ quan hoặc công ty.",
+    "models": ["She filed a complaint with the airline.", "You must file the form before the end of March."],
+    "status": "draft"
+  },
+  {
+    "wordId": "fill-out-24",
+    "prompt": "Kể một mẫu đơn bạn từng phải điền.",
+    "models": [
+      "I filled out a form at the bank this morning.",
+      "Please fill out this card with your name and address."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "give-up-24",
+    "prompt": "Kể một việc khó bạn suýt bỏ hoặc đã bỏ.",
+    "models": ["I gave up coffee last year.", "Do not give up when the lesson is difficult."],
+    "status": "draft"
+  },
+  {
+    "wordId": "joint-24",
+    "prompt": "Kể một việc hai người hoặc hai nhóm cùng làm chung.",
+    "models": ["My wife and I have a joint savings account.", "The two schools started a joint project."],
+    "status": "draft"
+  },
+  {
+    "wordId": "owe-24",
+    "prompt": "Kể bạn đang nợ ai tiền, hoặc nợ ai một lời cảm ơn.",
+    "models": ["I owe my brother twenty dollars.", "He still owes the bank a lot of money."],
+    "status": "draft"
+  },
+  {
+    "wordId": "penalty-24",
+    "prompt": "Nói điều gì xảy ra khi trả tiền muộn hoặc phạm luật.",
+    "models": ["There is a penalty if you pay the bill late.", "The penalty for parking here is fifty dollars."],
+    "status": "draft"
+  },
+  {
+    "wordId": "preparation-24",
+    "prompt": "Kể bạn chuẩn bị cho một ngày quan trọng thế nào.",
+    "models": ["Good preparation helped me pass the interview.", "The party needed two days of preparation."],
+    "status": "draft"
+  },
+  {
+    "wordId": "refund-24",
+    "prompt": "Kể một lần bạn đòi lại tiền sau khi mua hàng.",
+    "models": [
+      "The shop gave me a full refund for the broken lamp.",
+      "I asked for a refund because the shirt was too small."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "spouse-24",
+    "prompt": "Viết về vợ hoặc chồng của một người bạn biết.",
+    "models": ["Each worker can bring a spouse to the dinner.", "Her spouse works at the same hospital."],
+    "status": "draft"
+  },
+  {
+    "wordId": "withhold-24",
+    "prompt": "Viết về việc công ty giữ lại một khoản tiền, hoặc ai đó giấu thông tin.",
+    "models": ["The company withholds part of my pay for taxes.", "He withheld some important facts from the police."],
+    "status": "draft"
+  },
+  {
+    "wordId": "anxious-29",
+    "prompt": "Kể một lần bạn lo lắng khi chờ tin.",
+    "models": [
+      "I was anxious before my first job interview.",
+      "Parents feel anxious when their children come home late."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "ascertain-29",
+    "prompt": "Viết về việc tìm hiểu cho rõ một điều gì đó.",
+    "models": [
+      "The police are trying to ascertain the cause of the fire.",
+      "We need to ascertain how many people will come."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "assume-29",
+    "prompt": "Kể một lần bạn tưởng là đúng nhưng hóa ra sai.",
+    "models": ["I assumed the shop was open, but it was closed.", "Do not assume that everyone agrees with you."],
+    "status": "draft"
+  },
+  {
+    "wordId": "decade-29",
+    "prompt": "Kể một thay đổi trong mười năm qua ở nơi bạn sống.",
+    "models": ["The town has changed a lot in the last decade.", "She has worked here for more than a decade."],
+    "status": "draft"
+  },
+  {
+    "wordId": "examine-29",
+    "prompt": "Kể ai đó xem xét kỹ một vật, giấy tờ hoặc người bệnh.",
+    "models": ["The doctor examined my knee carefully.", "Examine the contract before you sign it."],
+    "status": "draft"
+  },
+  {
+    "wordId": "experiment-29",
+    "prompt": "Kể một thứ mới bạn từng làm thử, như món ăn hoặc cách học.",
+    "models": ["I like to experiment with new recipes.", "They experimented with different colors for the logo."],
+    "status": "draft"
+  },
+  {
+    "wordId": "logical-29",
+    "prompt": "Nêu một cách giải quyết hợp lý cho một vấn đề nhỏ.",
+    "models": ["Taking the bus is the logical choice on a rainy day.", "Her answer was clear and logical."],
+    "status": "draft"
+  },
+  {
+    "wordId": "research-29",
+    "prompt": "Kể bạn tìm hiểu gì trước khi mua hoặc quyết định một việc.",
+    "models": ["I did some research before I bought my laptop.", "The company spends a lot of money on research."],
+    "status": "draft"
+  },
+  {
+    "wordId": "responsibility-29",
+    "prompt": "Kể một việc bạn chịu trách nhiệm ở nhà hoặc chỗ làm.",
+    "models": ["Feeding the cat is my responsibility.", "The new manager has many responsibilities."],
+    "status": "draft"
+  },
+  {
+    "wordId": "solve-29",
+    "prompt": "Kể một vấn đề bạn đã giải quyết được.",
+    "models": ["We solved the problem in ten minutes.", "Talking calmly can solve many problems."],
+    "status": "draft"
+  },
+  {
+    "wordId": "supervisor-29",
+    "prompt": "Kể về người quản lý trực tiếp của bạn hoặc của ai đó.",
+    "models": ["My supervisor checks our work every Friday.", "Ask your supervisor before you leave early."],
+    "status": "draft"
+  },
+  {
+    "wordId": "systematically-29",
+    "prompt": "Kể cách bạn sắp xếp hoặc làm việc theo từng bước.",
+    "models": ["She systematically checked every box in the room.", "We should test the machines systematically."],
+    "status": "draft"
+  },
+  {
+    "wordId": "appeal-31",
+    "prompt": "Nói điều gì làm một quán ăn hoặc nơi chốn hấp dẫn.",
+    "models": ["The appeal of this beach is its clean water.", "Old houses have a special appeal for me."],
+    "status": "draft"
+  },
+  {
+    "wordId": "arrive-31",
+    "prompt": "Kể bạn đến một nơi lúc mấy giờ và bằng cách nào.",
+    "models": ["I arrived at the station ten minutes early.", "The guests will arrive at seven."],
+    "status": "draft"
+  },
+  {
+    "wordId": "compromise-31",
+    "prompt": "Kể một lần hai người ý khác nhau rồi mỗi bên nhường một chút.",
+    "models": ["We reached a compromise and shared the cost.", "A good compromise makes both sides happy."],
+    "status": "draft"
+  },
+  {
+    "wordId": "daringly-31",
+    "prompt": "Kể một việc táo bạo ai đó đã làm.",
+    "models": ["He daringly jumped from the high rock.", "She daringly told her boss the truth."],
+    "status": "draft"
+  },
+  {
+    "wordId": "familiar-31",
+    "prompt": "Kể một nơi, bài hát hoặc gương mặt quen thuộc với bạn.",
+    "models": ["This song sounds familiar to me.", "I am not familiar with this part of the city."],
+    "status": "draft"
+  },
+  {
+    "wordId": "guide-31",
+    "prompt": "Kể về một người dẫn đường hoặc cuốn sách hướng dẫn đã giúp bạn.",
+    "models": ["Our guide told us funny stories about the old town.", "This book is a useful guide to local food."],
+    "status": "draft"
+  },
+  {
+    "wordId": "majority-31",
+    "prompt": "Nói phần lớn mọi người trong lớp hoặc nhóm bạn thích gì.",
+    "models": [
+      "The majority of my friends drink coffee every day.",
+      "A majority of the workers wanted a longer lunch break."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mix-31",
+    "prompt": "Kể cách làm một món ăn hoặc đồ uống bạn thích.",
+    "models": ["Mix the eggs with a little sugar.", "I mixed orange juice with cold tea."],
+    "status": "draft"
+  },
+  {
+    "wordId": "rely-31",
+    "prompt": "Kể ai hoặc cái gì bạn luôn trông cậy vào.",
+    "models": ["I rely on my phone to wake me up.", "You can rely on her because she is always on time."],
+    "status": "draft"
+  },
+  {
+    "wordId": "secure-31",
+    "prompt": "Kể một thứ khó mới có được, như vé, chỗ ngồi hoặc việc làm.",
+    "models": ["He secured a job at a large bank.", "We secured two seats near the stage."],
+    "status": "draft"
+  },
+  {
+    "wordId": "subjective-31",
+    "prompt": "Nêu một điều mỗi người đánh giá một khác.",
+    "models": ["Beauty is subjective, so people often disagree.", "His review was too subjective to be useful."],
+    "status": "draft"
+  },
+  {
+    "wordId": "suggestion-31",
+    "prompt": "Viết một lời gợi ý cho bạn đang tìm chỗ ăn hoặc đi chơi.",
+    "models": ["My suggestion is to try the fish soup.", "Thank you for your helpful suggestions."],
+    "status": "draft"
+  },
+  {
+    "wordId": "busy-40",
+    "prompt": "Kể một ngày bạn rất bận.",
+    "models": ["I am too busy to cook on weekdays.", "The restaurant is always busy on Saturday night."],
+    "status": "draft"
+  },
+  {
+    "wordId": "coincide-40",
+    "prompt": "Kể hai việc xảy ra cùng lúc.",
+    "models": ["My birthday coincides with a public holiday.", "The meeting coincided with my doctor visit."],
+    "status": "draft"
+  },
+  {
+    "wordId": "confusion-40",
+    "prompt": "Kể một lần mọi người nhầm lẫn vì thông tin không rõ.",
+    "models": ["The new bus numbers caused a lot of confusion.", "There was some confusion about the meeting time."],
+    "status": "draft"
+  },
+  {
+    "wordId": "contact-40",
+    "prompt": "Viết cách liên lạc với bạn hoặc với một công ty.",
+    "models": ["Please contact me by email.", "I contacted the hotel to change my booking."],
+    "status": "draft"
+  },
+  {
+    "wordId": "disappoint-40",
+    "prompt": "Kể một lần bạn thất vọng.",
+    "models": ["The food disappointed us, but the view was lovely.", "I was disappointed when the trip was canceled."],
+    "status": "draft"
+  },
+  {
+    "wordId": "intend-40",
+    "prompt": "Kể một việc bạn định làm trong tháng này.",
+    "models": ["I intend to start running this month.", "She did not intend to hurt your feelings."],
+    "status": "draft"
+  },
+  {
+    "wordId": "license-40",
+    "prompt": "Kể về việc thi hoặc dùng bằng lái.",
+    "models": ["I got my driving license when I was twenty.", "You need a license to sell food here."],
+    "status": "draft"
+  },
+  {
+    "wordId": "nervously-40",
+    "prompt": "Tả ai đó đang hồi hộp.",
+    "models": ["He waited nervously outside the office.", "She smiled nervously before the speech."],
+    "status": "draft"
+  },
+  {
+    "wordId": "optional-40",
+    "prompt": "Kể một thứ không bắt buộc ở lớp học, chuyến đi hoặc khi mua hàng.",
+    "models": ["The evening class is optional.", "Breakfast is optional and costs five dollars."],
+    "status": "draft"
+  },
+  {
+    "wordId": "tempt-40",
+    "prompt": "Kể một món hoặc một việc làm bạn khó cưỡng lại.",
+    "models": ["The smell of fresh bread always tempts me.", "Low prices tempted us to buy more."],
+    "status": "draft"
+  },
+  {
+    "wordId": "thrill-40",
+    "prompt": "Kể một trải nghiệm làm bạn phấn khích.",
+    "models": ["Seeing the ocean for the first time was a thrill.", "It was a thrill to meet my favorite singer."],
+    "status": "draft"
+  },
+  {
+    "wordId": "tier-40",
+    "prompt": "Viết về các bậc giá, tầng bánh hoặc hạng thẻ.",
+    "models": ["The wedding cake had three tiers.", "The top tier of seats costs the most."],
+    "status": "draft"
+  },
+  {
+    "wordId": "admit-49",
+    "prompt": "Kể một lần bạn nhận lỗi, hoặc ai đó phải nhập viện.",
+    "models": ["I admitted that I was wrong.", "The hospital admitted ten patients last night."],
+    "status": "draft"
+  },
+  {
+    "wordId": "authorize-49",
+    "prompt": "Viết về việc ai đó cho phép làm một việc.",
+    "models": ["Only the manager can authorize a refund.", "The bank authorized the payment this morning."],
+    "status": "draft"
+  },
+  {
+    "wordId": "designate-49",
+    "prompt": "Viết về một chỗ hoặc một người được chỉ định cho việc gì.",
+    "models": ["This area is designated for bicycles.", "They designated Mai as the team leader."],
+    "status": "draft"
+  },
+  {
+    "wordId": "escort-49",
+    "prompt": "Viết về một người đi cùng để dẫn đường hoặc bảo vệ.",
+    "models": ["Visitors need an escort inside the factory.", "The president arrived with a police escort."],
+    "status": "draft"
+  },
+  {
+    "wordId": "identify-49",
+    "prompt": "Kể cách bạn nhận ra một người hoặc đồ vật của mình.",
+    "models": ["I identified my bag by its red ribbon.", "Can you identify the man in this photo?"],
+    "status": "draft"
+  },
+  {
+    "wordId": "mission-49",
+    "prompt": "Kể nhiệm vụ của một nhóm hoặc tổ chức bạn biết.",
+    "models": ["Our mission is to help poor students.", "The team completed its mission in two days."],
+    "status": "draft"
+  },
+  {
+    "wordId": "permit-49",
+    "prompt": "Nói điều gì được phép hoặc không được phép ở một nơi.",
+    "models": ["Photos are not permitted in this room.", "The rules permit one small bag for each person."],
+    "status": "draft"
+  },
+  {
+    "wordId": "pertinent-49",
+    "prompt": "Viết về thông tin liên quan mà bạn cần đưa ra.",
+    "models": ["Please send me all the pertinent documents.", "She asked several pertinent questions at the meeting."],
+    "status": "draft"
+  },
+  {
+    "wordId": "procedure-49",
+    "prompt": "Kể các bước phải làm theo ở chỗ làm hoặc trường học.",
+    "models": [
+      "Follow the safety procedure when you use this machine.",
+      "The procedure for getting a visa is quite simple."
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "result-49",
+    "prompt": "Kể kết quả một bài thi hoặc xét nghiệm.",
+    "models": ["I was happy with my test results.", "The result of the game surprised everyone."],
+    "status": "draft"
+  },
+  {
+    "wordId": "statement-49",
+    "prompt": "Viết về bảng kê của ngân hàng hoặc lời phát biểu của ai đó.",
+    "models": ["I check my bank statement every month.", "The mayor made a short statement to the press."],
+    "status": "draft"
+  },
+  {
+    "wordId": "usually-49",
+    "prompt": "Kể một việc bạn hay làm vào buổi sáng.",
+    "models": ["I usually drink tea in the morning.", "The bus is usually late on Mondays."],
+    "status": "draft"
   }
 ]

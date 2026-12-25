@@ -29,8 +29,8 @@ it("accepts the bundled clips and writing prompts and rejects broken ones", () =
 
 it("starts every lesson that has film moments with their lines", () => {
   const lessons = new Map(book.catalog.words.map((word) => [word.id, word.lesson]));
-  expect([...new Set(clips.map(({ wordId }) => lessons.get(wordId)))].sort()).toEqual([27, 32, 42]);
-  for (const id of [27, 42]) {
+  expect([...new Set(clips.map(({ wordId }) => lessons.get(wordId)))].sort()).toEqual([24, 27, 29, 31, 32, 40, 42, 49]);
+  for (const id of [24, 27, 29, 31, 40, 42, 49]) {
     const words = book.catalog.words.filter((word) => word.lesson === id);
     const snapshot = beginGroupedLearn(
       emptySnapshot(),

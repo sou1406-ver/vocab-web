@@ -382,12 +382,12 @@ Quy tắc:
 
 ## 9. Đoạn phim đoán nghĩa và đặt câu (2026-12-26)
 
-- `content/books/toeic-600/clips.json`: mỗi mục là một đoạn của video YouTube cho một từ (`wordId`, `video`, `start`, `end` tính bằng giây, `form` đúng như trong lời thoại, `line.en/vi`, `scene`, `clue`, `source`). Chỉ lưu mã video và mốc giây, không tải hay lưu phim. Validator: `scripts/lib/clip-content.mjs`. Hiện có 7 từ của bài 32, 5 từ của bài 42 và 3 từ của bài 27, nguồn VOA Learning English.
+- `content/books/toeic-600/clips.json`: mỗi mục là một đoạn của video YouTube cho một từ (`wordId`, `video`, `start`, `end` tính bằng giây, `form` đúng như trong lời thoại, `line.en/vi`, `scene`, `clue`, `source`). Chỉ lưu mã video và mốc giây, không tải hay lưu phim. Validator: `scripts/lib/clip-content.mjs`. Hiện có 29 từ: bài 32 (7), 42 (5), 24, 27, 31, 40, 49 (mỗi bài 3) và 29 (2), nguồn VOA Learning English.
 - Bài có ít nhất một đoạn phim mở bằng lượt nhóm sẵn có (`startGroupedLearn`): đoán nghĩa, thẻ từ, nghe, nối, ghép, điền, xếp câu, rồi câu chốt. Bài chưa có phim giữ luồng cũ.
 - Bước `guess` giữ nguyên cấu trúc. Từ có phim dùng lời thoại làm `prompt` và `form` làm `target`; từ không có phim dùng câu trong sách. Giao diện chỉ hiện phim khi lời thoại trong bước đã lưu trùng `line.en`, nên lượt đang dở không lệch khi sửa clip. Không có migration.
 - YouTube lỗi hoặc bị chặn thì lời thoại vẫn hiện dạng chữ và vẫn trả lời được. Đoán đúng hay sai không ghi event, không đổi box.
 - `content/books/toeic-600/writing.json`: tình huống và hai câu mẫu cho bài tập "Đặt câu". Từ không có mục riêng dùng câu gợi ý chung và ví dụ trong sách. Bài dùng câu hỏi `write-sentence` và bằng chứng `self-written` sẵn có, chỉ kiểm tra có dùng từ hoặc dạng từ (`familyForms`), không chấm ngữ pháp, không đổi box hay lịch ôn.
-- `content/books/toeic-600/review-sentences.json`: câu mới cho lượt ôn, mỗi từ ít nhất hai câu không trùng câu trong sách, phim hay câu mẫu (validator chặn trùng). Mỗi lần ôn lấy câu kế tiếp. Chỉ đổi `prompt` của câu ôn: câu nhận nghĩa thêm ngữ cảnh, câu tự nhớ thành điền từ (`cloze`). Từ, đáp án, kỹ năng, box, dueAt và cách chấm không đổi. Hiện có đủ 12 từ của các bài 27, 32 và 42; từ khác giữ câu cũ. Từ tách theo nghĩa chưa hỗ trợ.
+- `content/books/toeic-600/review-sentences.json`: câu mới cho lượt ôn, mỗi từ ít nhất hai câu không trùng câu trong sách, phim hay câu mẫu (validator chặn trùng). Mỗi lần ôn lấy câu kế tiếp. Chỉ đổi `prompt` của câu ôn: câu nhận nghĩa thêm ngữ cảnh, câu tự nhớ thành điền từ (`cloze`). Từ, đáp án, kỹ năng, box, dueAt và cách chấm không đổi. Hiện có đủ 12 từ của các bài 24, 27, 29, 31, 32, 40, 42 và 49 (trừ `file-24` vì tách theo nghĩa); từ khác giữ câu cũ. Từ tách theo nghĩa chưa hỗ trợ.
 
 ## 10. Thử thách mỗi ngày (2026-12-26)
 

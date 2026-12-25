@@ -223,5 +223,215 @@
     },
     "clue": "Pete đứng chờ cà phê lâu tới mức cả hai bị muộn. Waste time là phí thời gian.",
     "status": "draft"
+  },
+  {
+    "wordId": "fill-out-24",
+    "video": "bUvWLxbXtkE",
+    "start": 113.1,
+    "end": 120.9,
+    "form": "fill out",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 15",
+    "scene": "Penelope đưa Anna danh thiếp của một công ty có huấn luyện viên riêng.",
+    "line": {
+      "en": "Try this company. After you fill out an online application, they will match you to the perfect trainer.",
+      "vi": "Thử công ty này xem. Sau khi bạn điền đơn đăng ký trên mạng, họ sẽ tìm cho bạn huấn luyện viên hợp nhất."
+    },
+    "clue": "Muốn có huấn luyện viên thì phải ghi thông tin vào đơn trước. Fill out là điền vào đơn hoặc mẫu.",
+    "status": "draft"
+  },
+  {
+    "wordId": "give-up-24",
+    "video": "HTn-fhGncO0",
+    "start": 192.6,
+    "end": 198.6,
+    "form": "gave up",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 25",
+    "scene": "Mấy đứa trẻ đi cắm trại, nhóm lửa mãi mà củi ướt không cháy.",
+    "line": {
+      "en": "These children tried to light a fire for over an hour. But then they gave up.",
+      "vi": "Mấy đứa trẻ này cố nhóm lửa hơn một tiếng. Nhưng rồi chúng bỏ cuộc."
+    },
+    "clue": "Thử hơn một tiếng không được nên chúng không làm nữa. Give up là bỏ cuộc.",
+    "status": "draft"
+  },
+  {
+    "wordId": "deadline-24",
+    "video": "O08F0xp1UGk",
+    "start": 35.4,
+    "end": 42.05,
+    "form": "deadline",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 10",
+    "scene": "Bruna khuyên Anna đi Peru để viết bài về nước này.",
+    "line": {
+      "en": "Bruna, I don’t have the money or time to go to Peru. My deadline is tomorrow!",
+      "vi": "Bruna ơi, tôi không có tiền cũng không có thời gian đi Peru. Ngày mai là hạn chót nộp bài rồi!"
+    },
+    "clue": "Anna không đi được vì ngày mai phải nộp bài. Deadline là hạn chót.",
+    "status": "draft"
+  },
+  {
+    "wordId": "arrive-31",
+    "video": "6rFolPv2ntQ",
+    "start": 284.7,
+    "end": 288.3,
+    "form": "arrive",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 35",
+    "scene": "Bữa tối rơi hết xuống sàn. Anna hỏi Marsha về những người khách tối nay.",
+    "line": {
+      "en": "They arrive in thirty minutes!",
+      "vi": "Ba mươi phút nữa họ đến nơi!"
+    },
+    "clue": "Marsha hoảng vì khách sắp có mặt mà chưa có đồ ăn. Arrive là đến nơi.",
+    "status": "draft"
+  },
+  {
+    "wordId": "guide-31",
+    "video": "x9MqYQYAGdA",
+    "start": 244.4,
+    "end": 249.15,
+    "form": "guide",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 7",
+    "scene": "Cậu bé vừa kể chuyện về các tòa nhà cho Anna và Penelope nghe suốt chuyến tham quan. Anna tưởng cậu là con của thuyền trưởng.",
+    "line": {
+      "en": "Captain, that was awesome! And your son is a great tour guide!",
+      "vi": "Thuyền trưởng ơi, chuyến đi tuyệt quá! Con trai ông là hướng dẫn viên rất giỏi!"
+    },
+    "clue": "Cậu bé dẫn chuyện cho cả chuyến đi nên Anna khen. Tour guide là hướng dẫn viên du lịch.",
+    "status": "draft"
+  },
+  {
+    "wordId": "suggestion-31",
+    "video": "Dngj5yTCQIY",
+    "start": 140.65,
+    "end": 152.2,
+    "form": "suggestions",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 48",
+    "scene": "Jean đang ghi danh sách nơi nên đi xem ở Washington và hỏi Anna.",
+    "line": {
+      "en": "I’ll put that on my list. Do you have any other suggestions? Well, if you like plants, you can visit the U.S. Botanic Gardens.",
+      "vi": "Tôi sẽ ghi vào danh sách. Bạn còn gợi ý nào khác không? À, nếu thích cây cối, bạn có thể đến Vườn Bách thảo Hoa Kỳ."
+    },
+    "clue": "Jean hỏi xong thì Anna chỉ thêm một chỗ nên đi. Suggestion là lời gợi ý.",
+    "status": "draft"
+  },
+  {
+    "wordId": "license-40",
+    "video": "rn7kmGroxKs",
+    "start": 16.9,
+    "end": 25.6,
+    "form": "license",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 28",
+    "scene": "Anna đứng cạnh ô tô, giơ một tấm thẻ lên khoe.",
+    "line": {
+      "en": "Hello! Guess what this is? This is my driver’s license! I passed my driving test!",
+      "vi": "Xin chào! Đoán xem đây là gì? Đây là bằng lái xe của tôi! Tôi thi lái đậu rồi!"
+    },
+    "clue": "Thi đậu lái xe thì được cấp thẻ này. Driver’s license là bằng lái xe.",
+    "status": "draft"
+  },
+  {
+    "wordId": "busy-40",
+    "video": "uHuChnbaw6k",
+    "start": 85.9,
+    "end": 92.4,
+    "form": "busy",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 8",
+    "scene": "Anna gõ cửa phòng thu, muốn nói chuyện với Jonathan.",
+    "line": {
+      "en": "Yes, I’m busy. When the studio light is on, I am recording my evening show.",
+      "vi": "Có, tôi đang bận. Khi đèn phòng thu sáng là tôi đang thu chương trình buổi tối."
+    },
+    "clue": "Jonathan đang thu chương trình nên không nói chuyện được. Busy là bận.",
+    "status": "draft"
+  },
+  {
+    "wordId": "disappoint-40",
+    "video": "0OVUgXkoF98",
+    "start": 256.95,
+    "end": 261.15,
+    "form": "disappointed",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 28",
+    "scene": "Anna cứ tưởng người đàn ông này là điệp viên, hóa ra chỉ là luật sư thích làm thơ.",
+    "line": {
+      "en": "So, you’re not a spy? You look disappointed.",
+      "vi": "Vậy ông không phải điệp viên à? Trông cô có vẻ thất vọng."
+    },
+    "clue": "Sự thật không thú vị như Anna mong nên mặt Anna xịu xuống. Disappointed là thất vọng.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mission-49",
+    "video": "qDqwN0mXm1o",
+    "start": 271.95,
+    "end": 277.4,
+    "form": "mission",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 49",
+    "scene": "Anna vừa đóng vai điệp viên đi tìm hiểu bảo tàng. Sếp nói chuyện với Anna qua điện thoại.",
+    "line": {
+      "en": "Great. Great. Now, I have another very important mission for you.",
+      "vi": "Tốt. Tốt lắm. Giờ tôi có một nhiệm vụ rất quan trọng nữa cho cô."
+    },
+    "clue": "Sếp giao thêm việc như giao cho điệp viên. Mission là nhiệm vụ.",
+    "status": "draft"
+  },
+  {
+    "wordId": "result-49",
+    "video": "hWgXavrZAXU",
+    "start": 12.7,
+    "end": 20.1,
+    "form": "results",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 30",
+    "scene": "Ashley hỏi Anna đi đâu mà vội thế.",
+    "line": {
+      "en": "The nurse’s office. Today I get the results from my blood test. I’m sure you’re fine. Don’t worry.",
+      "vi": "Đến phòng y tá. Hôm nay tôi lấy kết quả xét nghiệm máu. Chắc chắn bạn ổn mà. Đừng lo."
+    },
+    "clue": "Xét nghiệm xong thì chờ biết mình có khỏe không. Results là kết quả.",
+    "status": "draft"
+  },
+  {
+    "wordId": "admit-49",
+    "video": "OR0d7fb_Ls0",
+    "start": 216.95,
+    "end": 220.4,
+    "form": "admit",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 4",
+    "scene": "Pete chê xiếc không phải nghệ thuật. Anna chỉ cho Pete xem các nghệ sĩ.",
+    "line": {
+      "en": "I will admit, I like their costumes.",
+      "vi": "Tôi thừa nhận là tôi thích trang phục của họ."
+    },
+    "clue": "Pete đang chê mà vẫn phải công nhận một điểm hay. Admit ở đây là thừa nhận.",
+    "status": "draft"
+  },
+  {
+    "wordId": "research-29",
+    "video": "AMjUoPYXkdY",
+    "start": 51.95,
+    "end": 55.65,
+    "form": "research",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 18",
+    "scene": "Cô Weaver giao Pete và Anna thử chăm một bao bột như chăm em bé, ghi chép lại rồi nộp.",
+    "line": {
+      "en": "Okay, Pete, let me see your research first.",
+      "vi": "Được rồi, Pete, cho tôi xem phần nghiên cứu của anh trước."
+    },
+    "clue": "Pete đưa ra cả tập ghi chép sau những ngày thử nghiệm. Research là việc nghiên cứu, tìm hiểu.",
+    "status": "draft"
+  },
+  {
+    "wordId": "responsibility-29",
+    "video": "8aa3uD1Ywjc",
+    "start": 226.95,
+    "end": 231.9,
+    "form": "responsibility",
+    "source": "VOA Learning English, Let's Learn English, Level 2, Lesson 9",
+    "scene": "Anna nói muốn nuôi một con chó. Ashley đã nuôi chó lâu rồi nên khuyên Anna.",
+    "line": {
+      "en": "It’s a big responsibility. You may want to spend time with a dog first.",
+      "vi": "Đó là một trách nhiệm lớn. Bạn nên thử ở cạnh một con chó trước đã."
+    },
+    "clue": "Nuôi chó thì phải chăm nó mỗi ngày nên Ashley khuyên nghĩ kỹ. Responsibility là trách nhiệm.",
+    "status": "draft"
   }
 ]

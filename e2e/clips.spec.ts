@@ -40,9 +40,13 @@ const log = (page: Page) =>
 
 // "least" is how many of the first five words must have a film moment.
 for (const [lesson, least] of [
+  [24, 3],
+  [31, 1],
   [32, 3],
+  [40, 2],
   [42, 2],
   [27, 1],
+  [49, 1],
 ] as const)
   test(`lesson ${lesson} opens with guessing from the film, then memorising, then writing sentences`, async ({
     page,
