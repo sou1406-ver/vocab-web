@@ -58,3 +58,18 @@ test("mobile Library keeps scrolled rows between its fixed controls", async ({ p
     )
     .toBe(true);
 });
+
+test("the phone menu leads straight to the ranking and every label fits", async ({ page }, { project }) => {
+  test.skip(project.name !== "mobile", "The desktop menu lists every page.");
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  const navigation = page.getByRole("navigation", { name: "Điều hướng trên điện thoại" });
+  const labels = navigation.locator("a span");
+  await expect(labels).toHaveText(["Hôm nay", "Bài học", "Luyện tập", "Thư viện", "Kiến thức", "Xếp hạng"]);
+  const spills = await labels.evaluateAll((items) =>
+    items.filter((item) => item.getBoundingClientRect().width > item.parentElement!.getBoundingClientRect().width),
+  );
+  expect(spills).toHaveLength(0);
+  await navigation.getByRole("link", { name: "Xếp hạng" }).tap();
+  await expect(page.getByRole("heading", { name: "Bảng xếp hạng" })).toBeVisible();
+});

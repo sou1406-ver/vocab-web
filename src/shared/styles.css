@@ -3013,8 +3013,15 @@ html.theme-switching *::after {
       white-space: nowrap;
       border-radius: 8px;
     }
+    .mobile-nav:has(a:nth-child(6)) {
+      padding-inline: 4px;
+    }
     .mobile-nav:has(a:nth-child(6)) a {
-      font-size: 12px;
+      font-size: clamp(10.5px, 3.2vw, 12px);
+    }
+    .mobile-nav:has(a:nth-child(7)) a {
+      font-size: clamp(9px, 2.8vw, 11px);
+      letter-spacing: -0.02em;
     }
     .mobile-nav a.active {
       color: var(--fg);

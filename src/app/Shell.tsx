@@ -15,7 +15,15 @@ import { LeaderboardSync } from "../components/LeaderboardSync";
 import { WordLookup } from "../components/WordLookup";
 import { applyDisplayPrefs, getDisplayPrefs } from "../lib/display-prefs";
 import { Toaster } from "sonner";
-const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
+const links: {
+  to: string;
+  label: string;
+  short?: string;
+  icon: IconName;
+  end?: boolean;
+  group?: string;
+  deep?: boolean;
+}[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
   { to: "/lessons", label: "Bài học", icon: "book", group: "Học tập" },
   { to: "/practice", label: "Luyện tập", icon: "practice" },
@@ -23,7 +31,7 @@ const links: { to: string; label: string; icon: IconName; end?: boolean; group?:
   { to: "/knowledge", label: "Kiến thức", icon: "knowledge" },
   { to: "/roots", label: "Gốc từ", icon: "leaf", group: "Học sâu", deep: true },
   { to: "/progress", label: "Tiến độ", icon: "chart", group: "Theo dõi" },
-  { to: "/leaderboard", label: "Bảng tu luyện", icon: "peak" },
+  { to: "/leaderboard", label: "Bảng tu luyện", short: "Xếp hạng", icon: "peak" },
 ];
 
 function keepFocusInView({ currentTarget, target }: FocusEvent<HTMLElement>) {
@@ -247,7 +255,7 @@ export function Shell({ children }: { children: ReactNode }) {
         {!studying && (
           <nav className="mobile-nav" aria-label="Điều hướng trên điện thoại">
             {visibleLinks
-              .filter((link) => link.to !== "/progress" && link.to !== "/leaderboard")
+              .filter((link) => link.to !== "/progress")
               .map((link) => {
                 const active = isCurrent(link.to);
                 return (
@@ -258,7 +266,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     href={link.to}
                   >
                     <Icon name={link.icon} />
-                    <span>{link.label}</span>
+                    <span>{link.short ?? link.label}</span>
                   </Link>
                 );
               })}
