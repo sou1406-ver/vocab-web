@@ -1,4 +1,5 @@
 import { makeQuestions, makeRecognitionQuestions } from "../domain/learning";
+import { questionKey } from "../domain/practice-repeat";
 import { shuffleSeeded } from "../domain/random";
 import type { ClozeChoiceQuestion, Question, Snapshot, Word } from "../domain/types";
 import { makeBuildQuestions } from "./build";
@@ -50,19 +51,21 @@ export const practiceTitles = new Map<PracticeChoice, string>([
   ...practiceGroups.flatMap(({ formats }) => formats.map(([id, title]) => [id, title] as const)),
 ]);
 export const isListeningFormat = (format: PracticeChoice) => format.startsWith("listen-");
-/** Match boards use their own screen and writing takes much longer, so neither joins a mixed round. */
+/**
+ * One turn of a mixed round: mostly typing and building sentences, with choosing as a warm-up.
+ * Match boards, word building and writing stay separate choices.
+ */
 const mixed: readonly PracticeFormat[] = [
   "recognition",
-  "cloze-choice",
-  "listen-choice",
   "typing",
   "verb-form",
+  "cloze-choice",
   "arrange",
   "listen-cloze",
-  "synonyms",
   "word-form",
-  "listen-meaning",
-  "build",
+  "typing",
+  "synonyms",
+  "listen-type",
 ];
 const authoredFormats: readonly PracticeChoice[] = ["mix", "cloze-choice", "word-form"];
 const MATCH_SIZE = 6;
@@ -161,18 +164,22 @@ export function makePractice(request: PracticeRequest): Question[] {
   }
   const queues = mixed
     .filter((item) => canListen || !isListeningFormat(item))
-    .map((item) => questionsFor(item, { ...request, words: shuffleSeeded(words, `${seed}:${item}`) }));
+    .map((item, turn) => questionsFor(item, { ...request, words: shuffleSeeded(words, `${seed}:${turn}`) }));
   const chosen: Question[] = [];
   const used = new Map<string, number>();
+  const asked = new Set<string>();
   // First round of picks uses each word once; later ones may bring a word back in another kind.
-  for (let repeat = 0; chosen.length < count && queues.some((queue) => queue.length); repeat++)
+  for (let repeat = 0; chosen.length < count && repeat <= queues.length; repeat++)
     for (let moved = true; moved && chosen.length < count; ) {
       moved = false;
       for (const queue of queues) {
-        const index = queue.findIndex(({ wordId }) => (used.get(wordId) ?? 0) <= repeat);
+        const index = queue.findIndex(
+          (question) => (used.get(question.wordId) ?? 0) <= repeat && !asked.has(questionKey(question)),
+        );
         if (index < 0) continue;
         const [question] = queue.splice(index, 1);
         used.set(question.wordId, (used.get(question.wordId) ?? 0) + 1);
+        asked.add(questionKey(question));
         chosen.push(question);
         moved = true;
         if (chosen.length === count) break;

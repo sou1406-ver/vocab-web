@@ -7,11 +7,12 @@ import {
   emptySnapshot,
   normalizeAnswer,
 } from "../domain/learning";
-import { audioText } from "../domain/question-kinds";
+import { audioText, isTypedKind } from "../domain/question-kinds";
 import type { Question } from "../domain/types";
 import { singleWordMatch } from "../domain/word-match";
 import { books, type Book } from "./catalog";
 import { validateClozePack } from "./cloze";
+import { explainChoice } from "./explain-choice";
 import { hasPractice, makePractice, packLessons, practiceTitles, type PracticeChoice } from "./practice";
 import { makeArrangeQuestions, sentenceTiles } from "./sentences";
 import { validateSnapshot } from "./validation";
@@ -125,4 +126,54 @@ it("plays the full sentence or the word, never the Vietnamese answer", () => {
     expect(audio).not.toContain("_");
     expect(normalizeAnswer(audio)).toContain(normalizeAnswer(word.text));
   }
+});
+
+describe("learning from a miss", () => {
+  const book = books[0];
+  const start = (questions: Question[], returnTo?: string) => {
+    const begun = beginExerciseSession(emptySnapshot(), book.catalog, questions, "Luyện tập", "miss", 100);
+    return { ...begun, session: { ...begun.session!, ...(returnTo ? { returnTo } : {}) } };
+  };
+
+  it("brings a missed question back once at the end of a practice round, never elsewhere", () => {
+    const questions = round(book, "recognition").slice(0, 2);
+    const wrong = (question: Question) => (question.options as string[]).find((option) => option !== question.answer)!;
+    let state = validateSnapshot(
+      answerQuestion(start(questions, "/practice"), "miss", 0, wrong(questions[0]), false, 101),
+    );
+    expect(state.session!.questions).toHaveLength(3);
+    expect(state.session!.questions[2]).toMatchObject({ kind: questions[0].kind, wordId: questions[0].wordId });
+    state = advanceSession(state, "miss", 0, 102);
+    state = advanceSession(answerQuestion(state, "miss", 1, questions[1].answer, false, 103), "miss", 1, 104);
+    state = validateSnapshot(answerQuestion(state, "miss", 2, wrong(questions[0]), false, 105));
+    expect(state.session!.questions).toHaveLength(3);
+    const lesson = answerQuestion(start(questions), "miss", 0, wrong(questions[0]), false, 101);
+    expect(lesson.session!.questions).toHaveLength(2);
+  });
+
+  it("names what the chosen answer means and the part of speech the sentence needs", () => {
+    const word = book.catalog.words.find(({ text }) => text === "agreement")!;
+    const question = (kind: string, answer: string) => ({ kind, wordId: word.id, prompt: "___", answer }) as Question;
+    expect(explainChoice(question("word-form-choice", "agreement"), "agree", word, book.catalog)).toMatchObject({
+      text: "agree",
+      pos: "v",
+      needs: "n",
+    });
+    const assurance = book.catalog.words.find(({ text }) => text === "assurance")!;
+    const assured = { ...question("word-form-choice", "assured"), wordId: assurance.id } as Question;
+    expect(explainChoice(assured, "assurance", assurance, book.catalog)?.needs).toBeUndefined();
+    const other = book.catalog.words.find(({ text }) => text === "cancellation")!;
+    expect(explainChoice(question("meaning", word.meaning), other.meaning, word, book.catalog)).toMatchObject({
+      text: "cancellation",
+    });
+    expect(explainChoice(question("recall", "agreement"), "zzzz", word, book.catalog)).toBeNull();
+    expect(explainChoice(question("recall", "agreement"), "Agreement", word, book.catalog)).toBeNull();
+  });
+
+  it("asks mostly for typed or built answers in a mix", () => {
+    const mix = round(book, "mix", book.catalog.words, 20);
+    const produced = mix.filter(({ kind }) => isTypedKind(kind) || kind === "arrange").length;
+    expect(produced).toBeGreaterThanOrEqual(12);
+    expect(mix.some(({ kind }) => kind === "build")).toBe(false);
+  });
 });

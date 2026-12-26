@@ -32,3 +32,25 @@ test("verb questions explain the form after the answer", async ({ page }) => {
   await page.getByRole("button", { name: "Kiểm tra" }).click();
   await expect(page.locator(".verb-note")).not.toBeEmpty();
 });
+
+test("a missed choice is explained and the question returns at the end", async ({ page }) => {
+  await page.goto("/practice");
+  await page.getByRole("radio", { name: "Chọn nghĩa, chọn từ" }).check();
+  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await expect(page.locator(".study-counter")).toHaveText("1 / 10");
+  const options = page.locator(".answer-option");
+  await expect(options).toHaveCount(4);
+  // The first option may be right a few times in a row, so try until one is wrong.
+  for (let tries = 1; tries <= 8; tries++) {
+    await options.first().click();
+    await expect(page.locator(".answer-feedback")).toBeVisible();
+    if (await page.locator(".wrong-option").count()) {
+      await expect(page.locator(".choice-note")).toContainText(/danh từ|động từ|tính từ|trạng từ/);
+      await expect(page.getByText("Câu này sẽ quay lại ở cuối lượt.")).toBeVisible();
+      await expect(page.locator(".study-counter")).toHaveText(`${tries} / 11`);
+      return;
+    }
+    await page.getByRole("button", { name: "Từ tiếp theo" }).click();
+  }
+  throw new Error("The first option was right eight times");
+});

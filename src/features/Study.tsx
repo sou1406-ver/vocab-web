@@ -1,5 +1,8 @@
 "use client";
 
+import { explainChoice } from "../data/explain-choice";
+import { posLabel } from "../domain/pos";
+import { comesBack, questionKey } from "../domain/practice-repeat";
 import { audioText, isListeningKind, isTilesKind, isTypedKind } from "../domain/question-kinds";
 import { SceneArt } from "../components/SceneArt";
 import { useEffect, useRef, useState } from "react";
@@ -372,7 +375,13 @@ export function StudySession() {
       }
       const questions =
         session.mode === "practice"
-          ? session.questions.filter((_, index) => events.some((e) => !e.correct && e.id === `${session.id}:${index}`))
+          ? [
+              ...new Map(
+                session.questions
+                  .filter((_, index) => events.some((e) => !e.correct && e.id === `${session.id}:${index}`))
+                  .map((q) => [questionKey(q), q]),
+              ).values(),
+            ]
           : [];
       if (questions.length) {
         if (
@@ -551,12 +560,17 @@ export function StudySession() {
   const typed = isTypedKind(question.kind);
   const vietnameseOptions = question.kind === "meaning" || question.kind === "listen-meaning";
   const answerText = questionAnswerText(question);
+  const wordBook = bookOfWord(word.id);
+  const choiceNote =
+    feedback && !feedback.correct && !feedback.assisted && wordBook
+      ? explainChoice(question, feedback.input, word, wordBook.catalog)
+      : null;
   const authored = "translation" in question ? question.translation : undefined;
   // The blank alone can fit several words of the lesson, so the meaning narrows it to one.
   const clozeCue =
     question.kind === "cloze"
       ? { label: "Nghĩa cần điền", text: word.meaning }
-      : question.kind === "cloze-choice" && bookOfWord(word.id)?.id === "mat-goc"
+      : question.kind === "cloze-choice" && wordBook?.id === "mat-goc"
         ? {
             label: "Nghĩa cả câu",
             text: word.examples.find(
@@ -904,6 +918,12 @@ export function StudySession() {
                   </p>
                 )}
                 {!isTilesKind(question.kind) && feedbackTranslation && <p className="muted">{feedbackTranslation}</p>}
+                {choiceNote && (
+                  <p className="choice-note">
+                    <strong lang="en">{choiceNote.text}</strong> là {posLabel(choiceNote.pos)}: {choiceNote.meaning}
+                    {choiceNote.needs && `. Chỗ này cần ${posLabel(choiceNote.needs)}`}.
+                  </p>
+                )}
                 {question.kind === "word-form" && question.note && <p className="verb-note">{question.note}</p>}
                 {rootFeedback && (
                   <p className="study-root-feedback">
@@ -922,6 +942,7 @@ export function StudySession() {
                     {rootFeedback.explanation}
                   </p>
                 )}
+                {!feedback.correct && comesBack(session) && <p className="muted">Câu này sẽ quay lại ở cuối lượt.</p>}
                 <button
                   className="button primary"
                   ref={nextRef}

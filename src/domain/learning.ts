@@ -1,3 +1,4 @@
+import { repeatMissed } from "./practice-repeat";
 import { isListeningKind, isTypedKind } from "./question-kinds";
 import type {
   AnswerEvent,
@@ -667,7 +668,7 @@ export function answerQuestion(
     events,
     session: session.learnFlow
       ? { ...session, phase: "feedback", feedback }
-      : queueSenseRepair({ ...session, phase: "feedback", feedback }, events),
+      : repeatMissed(queueSenseRepair({ ...session, phase: "feedback", feedback }, events)),
   };
 }
 export function advanceSession(
