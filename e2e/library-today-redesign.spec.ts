@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
+import { scanAccessibility, setTheme } from "./app-ready";
 import { mockSpeech, readSnapshot } from "./speech-mock";
 import type { Snapshot } from "../src/domain/types";
 
@@ -204,23 +204,14 @@ test("Today shows new, in-progress and completed states in both themes", async (
     }
   };
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Thêm một bước tiến" })).toBeVisible();
-  await expect(page.getByText("Không có từ cần ôn", { exact: true })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: /^Ôn trước/ })).toHaveCount(0);
   await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
-  await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
-  const ring = page.getByRole("progressbar", { name: "Số câu đã làm hôm nay" });
-  await expect(ring).toHaveAttribute("aria-valuenow", "0");
-  expect(
-    (await page.getByRole("button", { name: "Bắt đầu", exact: true }).boundingBox())!.height,
-  ).toBeGreaterThanOrEqual(48);
+  await expect(page.locator(".today-dashboard .primary")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /^Ôn từ đến hạn/ })).toBeDisabled();
+  for (const primary of await page.locator(".today-dashboard .primary").all())
+    expect((await primary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await expect(page.locator(".today-streak-value")).toHaveCSS("font-size", "52px");
   await expect(page.locator(".today-side .cultivation-avatar")).toHaveCSS("width", width === 390 ? "96px" : "120px");
-  const art = (await page.locator(".today-session .scene-art").boundingBox())!;
-  const copyPosition = (await page.getByRole("heading", { name: "Thêm một bước tiến" }).boundingBox())!;
-  if (width === 390) expect(art.y + art.height).toBeLessThanOrEqual(copyPosition.y);
-  else expect(art.x).toBeGreaterThanOrEqual(copyPosition.x + copyPosition.width);
   await shoot("new");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -235,20 +226,20 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
 
-  await page.getByRole("button", { name: /^Nối từ/ }).click();
+  await page.goto("/practice");
+  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
   await expect(page).toHaveURL(/\/study$/);
   const started = await readSnapshot(page);
-  expect(started.session!.questions[0].kind).toBe("match");
   // A practice round waits on its own page; Today only counts lessons and reviews.
   await page.goto("/practice");
   await page.getByRole("button", { name: /^Làm tiếp lượt dở/ }).click();
   expect((await readSnapshot(page)).session!.id).toBe(started.session!.id);
   await page.goto("/");
-  await page.locator(".today-session-actions button").first().click();
+  await page.locator(".today-start").click();
   await expect(page).toHaveURL(/\/study$/);
   const lesson = (await readSnapshot(page)).session!;
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /^Còn \d+ câu nữa$/ })).toBeVisible();
+  await expect(page.locator(".today-workload")).toContainText("Đang học dở");
   await shoot("active");
   await page.getByRole("button", { name: "Tiếp tục học" }).click();
   expect((await readSnapshot(page)).session!.id).toBe(lesson.id);
@@ -286,16 +277,12 @@ test("Today shows new, in-progress and completed states in both themes", async (
   );
   await seed(page, completed);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Xong việc hôm nay" })).toBeVisible();
-  await expect(page.getByRole("progressbar", { name: "Số câu đã làm hôm nay" })).toHaveAttribute(
-    "aria-valuenow",
-    String(completed.settings.dailyNew),
-  );
+  await expect(page.locator(".today-workload")).toContainText("Đã đạt mục tiêu từ mới hôm nay");
   await expect(page.locator(".today-week li[data-studied]")).toHaveCount(1);
   await shoot("done");
 });
 
-test("Only review and quick practice start directly using the existing study modes", async ({ page }) => {
+test("A lesson and a review both start straight from Today", async ({ page }) => {
   await mockSpeech(page);
   await page.clock.setFixedTime(at);
   const baseline = await snapshot(page);
@@ -308,34 +295,16 @@ test("Only review and quick practice start directly using the existing study mod
   for (const id of ids) baseline.progress[id] = entry({ due: true, incorrect: 3 });
   await seed(page, baseline);
   await page.goto("/");
-  await expect(page.getByText("12 cần ôn", { exact: true })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Cần ôn hôm nay" })).toHaveCount(0);
-  await expect(page.locator(".today-start")).toHaveText("Ôn trước (12)");
-  await page.getByRole("button", { name: "Học từ mới (10)", exact: true }).click();
+  await expect(page.getByText("12 từ cần ôn", { exact: true })).toBeVisible();
+  await page.locator(".today-start").click();
   await expect(page).toHaveURL(/\/study$/);
   expect((await readSnapshot(page)).session?.mode).toBe("learn");
   await seed(page, baseline);
   await page.goto("/");
-  await page.getByRole("button", { name: "Ôn trước (12)", exact: true }).click();
+  await page.getByRole("button", { name: /^Ôn từ đến hạn/ }).click();
   await expect(page).toHaveURL(/\/study$/);
   const review = (await readSnapshot(page)).session!;
   expect(review.mode).toBe("review");
   // A word with several meanings is reviewed by meaning: "toeic-600:charge-19:fee" belongs to charge-19.
   expect(review.questions.every(({ wordId }) => ids.includes(wordId.split(":")[1] ?? wordId))).toBe(true);
-
-  for (const [label, kind] of [
-    [/^Nghe 5 phút/, "listen-choice"],
-    [/^Từ hay sai/, "cloze"],
-    [/^Đặt câu/, "write-sentence"],
-  ] as const) {
-    await seed(page, baseline);
-    await page.goto("/");
-    await waitForSaved(page);
-    await page.getByRole("button", { name: label }).click();
-    await expect(page).toHaveURL(/\/study$/);
-    const started = await readSnapshot(page);
-    expect(started.session!.mode).toBe("practice");
-    expect(started.session!.questions[0].kind).toBe(kind);
-    expect(started.progress).toEqual(baseline.progress);
-  }
 });

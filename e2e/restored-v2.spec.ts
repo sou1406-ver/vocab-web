@@ -35,19 +35,22 @@ test("brand kit logo follows theme and viewport, with matching app icons", async
   expect(box?.height).toBe(48);
 });
 
-test("Today keeps its daily goal inside a compact responsive hero", async ({ page }, testInfo) => {
+test("Today shows both ways to learn side by side, the same size", async ({ page }, testInfo) => {
   for (const width of [1440, 1024]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Hôm nay, học một chút", exact: true })).toBeVisible();
-    await expect(page.locator(".goal-panel, .hero-art, .sidebar-note")).toHaveCount(0);
-    await expect(page.getByRole("button", { name: "Bắt đầu", exact: true })).toHaveCount(1);
-    const hero = (await page.locator(".today-session").boundingBox())!;
-    const goal = (await page.locator(".today-goal").boundingBox())!;
-    expect(hero.height).toBeLessThan(460);
-    expect(goal.x).toBeGreaterThanOrEqual(hero.x);
-    expect(goal.x + goal.width).toBeLessThanOrEqual(hero.x + hero.width);
-    expect(goal.y + goal.height).toBeLessThanOrEqual(hero.y + hero.height);
+    await expect(page.getByRole("heading", { name: "Hôm nay bạn muốn học kiểu nào?", exact: true })).toBeVisible();
+    await expect(page.locator(".today-way")).toHaveCount(2);
+    const [lesson, daily] = await page.locator(".today-way").evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        return { x, y, width, height };
+      }),
+    );
+    expect(daily.y).toBeCloseTo(lesson.y, 0);
+    expect(daily.width).toBeCloseTo(lesson.width, 0);
+    expect(daily.height).toBeCloseTo(lesson.height, 0);
+    expect(daily.x).toBeGreaterThanOrEqual(lesson.x + lesson.width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width === 1440) await page.screenshot({ path: testInfo.outputPath("today-compact.png") });
   }

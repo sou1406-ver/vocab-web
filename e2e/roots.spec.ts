@@ -132,8 +132,9 @@ test("a root page starts a normal session with its book words", async ({ page })
   const count = Number((await button.textContent())!.match(/\d+/)![0]);
   await button.click();
   await expect(page).toHaveURL(/\/study$/);
-  await expect(page.locator(".study-counter")).toContainText(`/ ${count}`);
+  await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
   const snapshot = await readSnapshot(page);
+  expect(snapshot.session?.learnFlow?.steps.filter(({ kind }) => kind === "card")).toHaveLength(count);
   expect(snapshot.session?.mode).toBe("learn");
   expect(snapshot.session?.title).toBe("Gốc tract");
 });

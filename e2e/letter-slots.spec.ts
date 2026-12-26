@@ -1,10 +1,10 @@
 import { scanAccessibility, setTheme, waitForResult, waitForSaved, openHintLetter } from "./app-ready";
 import { test, expect } from "@playwright/test";
 import { readSnapshot } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 test("letter slots support native editing, phrase spaces and submission", async ({ page }, testInfo) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
@@ -87,8 +87,7 @@ test("hint letters stay locked, record assistance and native input styling is in
   context,
 }, testInfo) => {
   test.setTimeout(90000);
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
@@ -235,8 +234,7 @@ test("typing at End after a hint fills an empty cell and keeps the hinted letter
 });
 
 test("correct answer with a hint within the allowance still receives credit", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();

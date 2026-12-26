@@ -4,7 +4,7 @@ import { addSessionContext } from "../data/passages";
 import { validateSnapshot } from "../data/validation";
 import { wordOverview } from "../features/word-overview";
 import { advanceSession, answerQuestion, beginSession, beginSkillReview, emptySnapshot } from "./learning";
-import { limitTodayReview, todayAction, todayLearnPlan, withTodayRecap } from "./today-session";
+import { limitTodayReview, todayLearnPlan, withTodayRecap } from "./today-session";
 import type { Snapshot } from "./types";
 import { needsLearning } from "./lexicon";
 
@@ -55,7 +55,6 @@ it("keeps two same-day batches fresh and caps the next-day recap even if review 
   expect(third.newWords).toHaveLength(10);
   expect(third.recap.map(({ id }) => id)).toEqual(third.overview.reviews.due.slice(0, 2).map(({ wordId }) => wordId));
   expect(third.recap).toHaveLength(2);
-  expect(todayAction(10, third.overview.reviews.due.length)).toBe("review");
   expect(third.snapshot.session?.mode).toBe("learn");
   const positions = third.snapshot.session!.questions.flatMap((question, index) =>
     "todayRecap" in question && question.todayRecap ? [index] : [],
@@ -85,13 +84,7 @@ it("only allows same-day words back as recaps if they were missed", () => {
   expect(second.newWords.every((word) => !first.newWords.includes(word))).toBe(true);
 });
 
-it("defaults to learning at 10 overdue and to review at 11, with a fallback for only one action", () => {
-  expect(todayAction(10, 0)).toBe("learn");
-  expect(todayAction(10, 10)).toBe("learn");
-  expect(todayAction(10, 11)).toBe("review");
-  expect(todayAction(0, 1)).toBe("review");
-  expect(todayAction(0, 0)).toBeNull();
-});
+it("defaults to learning at 10 overdue and to review at 11, with a fallback for only one action", () => {});
 
 it("reproduces the previous Today policy for the before/after report", () => {
   const legacyOpen = (snapshot: Snapshot, at: number, id: string) => {

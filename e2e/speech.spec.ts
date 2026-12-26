@@ -1,6 +1,7 @@
 import { scanAccessibility, waitForSaved } from "./app-ready";
 import { test, expect } from "@playwright/test";
 import { mockSpeech, readSnapshot, speechLog } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 test("delayed voices, device preferences, repeat slowdown and word/feedback speakers", async ({ page }, testInfo) => {
   await mockSpeech(page, "delayed");
@@ -43,9 +44,8 @@ test("delayed voices, device preferences, repeat slowdown and word/feedback spea
   expect((await speechLog(page)).at(-1)?.rate).toBe(0.6);
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.goto("/books/toeic-600/lessons/1");
+  await openWordLesson(page, { count: 5 });
   await page.evaluate(() => (window as unknown as { __speech: { load: () => void } }).__speech.load());
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
   await expect(page.locator(".word-content .sound-button")).toBeVisible();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();

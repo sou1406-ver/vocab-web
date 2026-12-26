@@ -52,9 +52,7 @@ for (const [lesson, least, book = "toeic-600"] of [
   [1, 2, "mat-goc"],
   [9, 3, "mat-goc"],
 ] as [number, number, string?][])
-  test(`${book} lesson ${lesson} opens with guessing from the film, then memorising, then writing sentences`, async ({
-    page,
-  }, info) => {
+  test(`${book} lesson ${lesson} opens with guessing from the film`, async ({ page }, info) => {
     test.setTimeout(180_000);
     await mockYouTube(page);
     await mockSpeech(page);
@@ -108,7 +106,7 @@ for (const [lesson, least, book = "toeic-600"] of [
         }
         await next.click();
       } else if (step.kind === "card") await next.click();
-      else if (step.kind === "listen") {
+      else if (step.kind === "choose" || step.kind === "hear") {
         await page.locator(".answer-option").filter({ hasText: step.answer }).first().click();
         await next.click();
       } else break;
@@ -124,7 +122,8 @@ test("the guess still works from the line when YouTube cannot open", async ({ pa
   const flow = (await readSnapshot(page)).session!.learnFlow!;
   for (const step of flow.steps) {
     if (step.kind === "guess" && clips.some(({ wordId }) => wordId === step.wordId)) break;
-    if (step.kind === "guess") await page.locator(".answer-option").first().click();
+    if (step.kind === "guess" || step.kind === "choose" || step.kind === "hear")
+      await page.locator(".answer-option").first().click();
     await page.getByRole("button", { name: "Tiếp tục", exact: true }).click();
   }
   await expect(page.getByText(/^Không mở được video/)).toBeVisible();
@@ -198,7 +197,7 @@ test("the next review shows a sentence the lesson did not use", async ({ page },
   );
   await page.goto("/");
   await page.reload();
-  await page.getByRole("button", { name: "Ôn trước (3)", exact: true }).click();
+  await page.getByRole("button", { name: /^Ôn từ đến hạn/ }).click();
   await expect(page).toHaveURL(/\/study/);
   const { questions } = (await readSnapshot(page)).session!;
   expect(questions.map(({ wordId }) => wordId).sort()).toEqual([...ids].sort());

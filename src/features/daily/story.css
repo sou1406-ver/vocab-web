@@ -1,0 +1,320 @@
+.daily-page.daily-home {
+  max-width: 1080px;
+}
+
+.story-page {
+  max-width: 760px;
+}
+
+.story-home {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.story-side,
+.story-card,
+.story-panel,
+.story-done {
+  display: grid;
+  gap: 16px;
+}
+
+.story-card,
+.story-streak {
+  padding: 24px;
+  border-radius: 24px;
+}
+
+.story-card {
+  background: var(--highlight-soft);
+}
+
+.story-card[data-late] {
+  background: var(--accent-soft);
+}
+
+.story-card .scene-art {
+  width: min(100%, 260px);
+  height: auto;
+}
+
+.story-card h2,
+.story-calendar h2 {
+  font-size: 22px;
+}
+
+.story-card .button {
+  justify-self: start;
+}
+
+.story-streak {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  background: var(--streak-soft);
+}
+
+.story-streak > strong {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.story-month {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.story-month h2,
+.story-month .muted {
+  white-space: nowrap;
+}
+
+.story-page h1 {
+  text-wrap: wrap;
+}
+
+.story-month .muted {
+  margin-inline-start: auto;
+}
+
+.story-month .icon-button {
+  font-size: 24px;
+}
+
+.story-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.story-days > span {
+  font-size: 13px;
+}
+
+.story-days button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  min-height: 44px;
+  height: clamp(44px, 5.5vw, 64px);
+  border: 0;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+.story-days button[data-state="done"],
+.story-key li[data-state="done"]::before {
+  background: var(--streak);
+  color: var(--on-highlight);
+}
+
+.story-days button[data-state="late"],
+.story-key li[data-state="late"]::before {
+  background: var(--streak-soft);
+}
+
+.story-days button[data-state="missed"],
+.story-key li[data-state="missed"]::before {
+  border: 2px dashed var(--line);
+  background: none;
+}
+
+.story-days button[data-state="future"] {
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
+.story-days button[data-today] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.story-days button[aria-pressed="true"] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.story-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 14px;
+  list-style: none;
+}
+
+.story-key li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.story-key li::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+}
+
+.story-more-title {
+  margin: 28px 0 12px;
+  font-size: 20px;
+}
+
+.story-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 12px;
+}
+
+.story-more a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.story-more a > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.story-more .ui-chip {
+  flex: none;
+}
+
+.story-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 8px;
+}
+
+.story-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 12px 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+  list-style: none;
+}
+
+.story-stages [aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.story-panel h1,
+.story-done h1 {
+  font-size: var(--ui-title-size, 26px);
+}
+
+.story-done {
+  background: var(--highlight-soft);
+}
+
+.story-text {
+  font-size: 19px;
+  line-height: 1.9;
+}
+
+.story-text.has-blanks {
+  line-height: 2.2;
+}
+
+.story-text mark {
+  padding: 0 5px;
+  border-radius: 6px;
+}
+
+.story-current {
+  background: var(--highlight);
+  color: var(--on-highlight);
+}
+
+.story-text mark.story-target {
+  padding: 0;
+  border-bottom: 2px solid var(--streak);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+}
+
+.story-missed {
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.story-word {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.story-word > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.story-word > p:first-child > strong {
+  font-size: 21px;
+}
+
+.story-meaning {
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.story-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+@media (max-width: 1100px) {
+  .story-month h2 {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 860px) {
+  .story-home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .story-side {
+    order: -1;
+  }
+  .story-card,
+  .story-streak {
+    padding: 18px;
+  }
+}

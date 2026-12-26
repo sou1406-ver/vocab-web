@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
 import { readSnapshot } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 async function answerCurrent(page: Page) {
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
@@ -22,9 +23,7 @@ async function answerCurrent(page: Page) {
 
 test("shows a linked root once per session with an optional discovery link", async ({ page }, info) => {
   test.setTimeout(90000);
-  await page.goto("/roots/tain");
-  await waitForSaved(page);
-  await page.getByRole("button", { name: /^Học \d+ từ trong sách thuộc gốc này$/ }).click();
+  await openWordLesson(page, { wordIds: ["maintain-17", "obtain-17", "entertainment-41"] });
   await expect(page).toHaveURL(/\/study$/);
   const root = page.locator(".study-root-feedback");
   const rootLink = page.getByRole("link", { name: "Xem gốc", exact: true });

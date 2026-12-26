@@ -105,12 +105,8 @@ test("completes the five reviewed lesson stages with durable scores and targeted
   await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
   const initial = (await readSnapshot(page)).session!;
   const flow = initial.learnFlow!;
-  expect(new Set(flow.steps.map(({ kind }) => kind))).toEqual(
-    new Set(["guess", "card", "listen", "match", "tiles", "drag", "speak"]),
-  );
-  const bank = (group: string) => page.getByRole("group", { name: group, exact: true });
+  expect(new Set(flow.steps.map(({ kind }) => kind))).toEqual(new Set(["guess", "card", "choose", "hear", "flash"]));
   const next = page.getByRole("button", { name: "Tiếp tục", exact: true });
-  const check = page.getByRole("button", { name: "Kiểm tra", exact: true });
   for (const [index, step] of flow.steps.entries()) {
     await expect.poll(async () => (await readSnapshot(page)).session?.learnFlow?.index).toBe(index);
     if (step.kind === "guess") {
@@ -124,41 +120,14 @@ test("completes the five reviewed lesson stages with durable scores and targeted
       }
     } else if (step.kind === "card") {
       await next.click();
-    } else if (step.kind === "listen") {
+    } else if (step.kind === "choose" || step.kind === "hear") {
       await page.locator(".answer-option").filter({ hasText: step.answer }).first().click();
       await next.click();
-    } else if (step.kind === "match") {
-      for (const item of step.items) {
-        await bank("Từ tiếng Anh").getByRole("button", { name: item.term, exact: true }).click();
-        await bank("Nghĩa tiếng Việt").getByRole("button", { name: item.meaning, exact: true }).click();
+    } else if (step.kind === "flash") {
+      for (let left = step.items.length; left > 0; left--) {
+        await page.getByRole("button", { name: "Lật thẻ", exact: true }).click();
+        await page.getByRole("button", { name: "Đã thuộc", exact: true }).click();
       }
-      await next.click();
-    } else if (step.kind === "tiles" || step.kind === "arrange") {
-      const tiles = bank(step.kind === "tiles" ? "Các ký tự" : "Các từ");
-      for (const item of step.kind === "tiles" ? Array.from(step.answer) : step.answer) {
-        await tiles
-          .locator("button:not([aria-disabled='true'])")
-          .and(page.getByRole("button", { name: item === " " ? "Dấu cách" : item, exact: true }))
-          .first()
-          .click();
-      }
-      await check.click();
-      await next.click();
-    } else if (step.kind === "drag") {
-      for (const [position, item] of step.items.entries()) {
-        const pick = bank("Từ để điền").getByRole("button", { name: item.answer, exact: true });
-        const blank = page.getByRole("button", { name: `Chỗ trống câu ${position + 1}`, exact: true });
-        if (info.project.name === "desktop") await pick.dragTo(blank);
-        else {
-          await pick.tap();
-          // Tap fallback uses the same question and completion state as drag.
-          await blank.tap();
-        }
-      }
-      await check.click();
-      await next.click();
-    } else {
-      await page.getByRole("button", { name: "Bỏ qua", exact: true }).click();
     }
   }
   await expect(page.getByRole("textbox", { name: "Đáp án của bạn" })).toBeVisible();
@@ -179,7 +148,11 @@ test("completes the five reviewed lesson stages with durable scores and targeted
   await waitForResult(page);
   const result = await readSnapshot(page);
   expect(result.events.map(({ id }) => id)).toEqual(initial.questions.map((_, index) => `${initial.id}:${index}`));
-  expect(result.events.every(({ correct, mode }) => correct && mode === "learn")).toBe(true);
+  expect(result.events.every(({ correct }) => correct)).toBe(true);
+  // Typing a word is what counts as learning it; the listening extra is practice.
+  expect(result.events.map(({ mode }) => mode)).toEqual(
+    initial.questions.map(({ kind }) => (kind === "listen-cloze" ? "practice" : "learn")),
+  );
   await page.getByRole("link", { name: "Quay lại bài học" }).click();
   await expect(page).toHaveURL(new RegExp(path));
   await expect(nav.getByRole("button", { name: /Words to Learn.*Xong/ })).toBeVisible();
@@ -213,7 +186,9 @@ test("completes the five reviewed lesson stages with durable scores and targeted
     .slice(1)
     .flatMap((stage) => lessonQuestionGroups(pilot, stage))
     .filter((q) => q.wordId);
-  expect(final.events.filter(({ mode }) => mode === "practice")).toHaveLength(targeted.length);
+  expect(final.events.slice(result.events.length).filter(({ mode }) => mode === "practice")).toHaveLength(
+    targeted.length,
+  );
   expect(final.progress["abide-by-1"].dueAt).toBe(result.progress["abide-by-1"].dueAt);
   await page.reload();
   await expect(nav.getByRole("button", { name: /Reading.*Xong/ })).toBeVisible();

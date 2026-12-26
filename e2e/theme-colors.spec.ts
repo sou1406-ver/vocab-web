@@ -102,7 +102,7 @@ for (const theme of ["light", "dark"] as const) {
       await expect(link).toHaveCSS("outline-color", rgb("#e9f056"));
       await link.evaluate((element) => (element as HTMLElement).blur());
     }
-    const primary = page.getByRole("button", { name: "Bắt đầu", exact: true });
+    const primary = page.getByRole("button", { name: "Học 5 từ mới", exact: true });
     await expect(primary).toHaveCSS("background-color", rgb(buttonBackground));
     await expect(primary).toHaveCSS("color", rgb(buttonText));
 

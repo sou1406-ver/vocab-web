@@ -1,5 +1,6 @@
 import { scanAccessibility, toggleTheme, waitForSaved } from "./app-ready";
 import { test, expect, type Page } from "@playwright/test";
+import { openWordLesson } from "./word-lesson";
 
 test.skip(
   process.env.E2E_FIREBASE_EMULATOR !== "1",
@@ -65,8 +66,7 @@ test("Google login imports guest only on consent, syncs two devices, queues offl
   await page.getByLabel("Mình gọi bạn là gì?").fill("Dữ liệu khách");
   await page.getByRole("button", { name: "Lưu tuỳ chọn", exact: true }).click();
   await waitForSaved(page);
-  await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  await openWordLesson(page, { count: 5 });
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await expect(page.locator(".answer-feedback")).toBeVisible();

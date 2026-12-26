@@ -188,30 +188,6 @@
   .daily-page {
     margin-inline: auto;
   }
-  .daily-cards {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-  }
-  .daily-cards .daily-card {
-    grid-template-rows: auto auto auto 1fr auto;
-    gap: 14px;
-    padding: 32px;
-    border: 0;
-    border-radius: 28px;
-    background: var(--highlight-soft);
-  }
-  .daily-cards .daily-card + .daily-card {
-    background: var(--accent-soft);
-  }
-  .daily-cards .daily-card h2 {
-    font-size: 32px;
-  }
-  .daily-cards .daily-card > svg {
-    width: min(100%, 280px);
-    height: auto;
-  }
-  .daily-cards .daily-actions {
-    align-self: end;
-  }
   @media (max-width: 720px) {
     .affix-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -219,13 +195,6 @@
     }
     .affix-grid .affix-card {
       padding: 14px;
-    }
-    .daily-cards .daily-card {
-      min-height: 0;
-      padding: 24px;
-    }
-    .daily-cards .daily-card h2 {
-      font-size: 26px;
     }
   }
 }

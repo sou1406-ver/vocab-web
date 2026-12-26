@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { waitForSaved, scanAccessibility } from "./app-ready";
 import type { Snapshot } from "../src/domain/types";
+import { openWordLesson } from "./word-lesson";
 
 async function guest(page: import("@playwright/test").Page): Promise<Snapshot> {
   return page.evaluate(
@@ -22,8 +23,7 @@ async function guest(page: import("@playwright/test").Page): Promise<Snapshot> {
 }
 
 test("learning card fills desktop columns and stacks on mobile in both themes", async ({ page }) => {
-  await page.goto("/books/toeic-600/lessons/19");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  await openWordLesson(page, { lesson: 19, count: 5 });
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible({ timeout: 20000 });
   const reading = page.locator(".study-card .word-reading");
   const reference = page.locator(".study-card .word-reference");
@@ -50,8 +50,7 @@ test("learning card fills desktop columns and stacks on mobile in both themes", 
 test("pilot checks remaining meanings once, reloads the repair and retains original failed events", async ({
   page,
 }) => {
-  await page.goto("/books/toeic-600/lessons/19");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  await openWordLesson(page, { lesson: 19, count: 5 });
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible({ timeout: 20000 });
   await waitForSaved(page);
   await page.evaluate(
@@ -126,8 +125,7 @@ test("pilot checks remaining meanings once, reloads the repair and retains origi
 });
 
 test("saved legacy pilot word learns missing meanings instead of starting practice", async ({ page }) => {
-  await page.goto("/books/toeic-600/lessons/19");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  await openWordLesson(page, { lesson: 19, count: 5 });
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible({ timeout: 20000 });
   await waitForSaved(page);
   await page.evaluate(
@@ -161,17 +159,17 @@ test("saved legacy pilot word learns missing meanings instead of starting practi
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Học từ đã lưu", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
   const state = await guest(page);
   expect(state.session!.mode).toBe("learn");
-  expect(state.session!.questions).toHaveLength(3);
+  // One meaning per round: the main one is known, so the next one comes up.
+  expect(state.session!.questions.map(({ wordId }) => wordId)).toEqual(["toeic-600:charge-19:fee"]);
 });
 
 test("old fingerprint session preserves its answers and progress when ended after the content update", async ({
   page,
 }) => {
-  await page.goto("/books/toeic-600/lessons/19");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  await openWordLesson(page, { lesson: 19, count: 5 });
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible({ timeout: 20000 });
   await waitForSaved(page);
   await page.evaluate(

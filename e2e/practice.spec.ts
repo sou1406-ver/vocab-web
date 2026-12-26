@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { scanAccessibility } from "./app-ready";
 import { readSnapshot } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 test("practice starts from the menu, plays an arranged sentence and returns to the choices", async ({ page }) => {
   await page.goto("/");
@@ -27,8 +28,7 @@ test("practice starts from the menu, plays an arranged sentence and returns to t
 });
 
 test("a lesson is kept while practising and goes on where it stopped", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await expect(page.locator(".answer-option")).toHaveCount(4);
   const word = await page.locator(".question-prompt > p").first().textContent();

@@ -48,16 +48,17 @@ test("an admin reviews and unpublishes a passage that learners can then use", as
     await page.getByRole("button", { name: "Duyệt passage", exact: true }).click();
     await expect(page.getByRole("status").filter({ hasText: "Đã duyệt passage." })).toBeVisible();
     const published = await learner();
-    await published.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
-    await expect(published.getByRole("heading", { name: "Đọc đoạn trước khi học", exact: true })).toBeVisible();
+    const practice = published.getByRole("button", { name: "Luyện trong ngữ cảnh", exact: true });
+    await expect(practice).toBeVisible();
+    await practice.click();
+    await expect(published).toHaveURL(/\/study$/);
     await page.getByRole("button", { name: "Lưu bản nháp", exact: true }).click();
     await expect(page.getByRole("status").filter({ hasText: "Đã lưu bản nháp." })).toBeVisible();
     const unpublished = await learner();
     await expect(unpublished.getByRole("button", { name: "Luyện trong ngữ cảnh", exact: true })).toHaveCount(0);
-    await unpublished.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
-    await expect(unpublished.getByRole("heading", { name: "Làm quen với từ này", exact: true })).toBeVisible();
+    // A round already under way keeps its questions.
     await published.reload();
-    await expect(published.getByRole("heading", { name: "Đọc đoạn trước khi học", exact: true })).toBeVisible();
+    await expect(published.locator(".study-counter")).toBeVisible();
   } finally {
     await Promise.all(learners.map((context) => context.close()));
     await request.delete(endpoint, { headers: { Authorization: "Bearer owner" } });

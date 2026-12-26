@@ -2,11 +2,8 @@ import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { Passage } from "../src/data/passages";
 import { mockSpeech, readSnapshot, speechLog } from "./speech-mock";
-import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
+import { scanAccessibility, waitForSaved } from "./app-ready";
 
-const pilot1 = JSON.parse(
-  readFileSync(new URL("../content/books/toeic-600/passages/1.json", import.meta.url), "utf8"),
-) as Passage;
 const pilot19 = JSON.parse(
   readFileSync(new URL("../content/books/toeic-600/passages/19.json", import.meta.url), "utf8"),
 ) as Passage;
@@ -36,55 +33,8 @@ test("draft passages stay out of learner screens and preserve the old learning f
   await page.goto("/books/toeic-600/lessons/1");
   await expect(page.getByRole("button", { name: "Luyện trong ngữ cảnh", exact: true })).toHaveCount(0);
   await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Làm quen với từ này", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu", exact: true })).toBeVisible();
   expect((await readSnapshot(page)).session!.contextPrelude).toBeUndefined();
-});
-test("reviewed learning follows reading, cards, typing and email cloze with persistent evidence", async ({
-  page,
-}, info) => {
-  await publishFixture(page, pilot1);
-  await mockSpeech(page);
-  await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Đọc đoạn trước khi học", exact: true })).toBeVisible();
-  await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 1000 });
-  for (const theme of ["light", "dark"] as const) {
-    await setTheme(page, theme);
-    expect((await scanAccessibility(page)).violations).toEqual([]);
-    await page.screenshot({ path: info.outputPath(`context-reading-${theme}.png`), fullPage: true });
-  }
-  await page.getByRole("button", { name: "agreement", exact: true }).click();
-  await expect(page.getByRole("dialog", { name: "Chi tiết từ", exact: true })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Đọc đoạn trước khi học", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Đã đọc, học từ", exact: true }).click();
-  for (let i = 0; i < 5; i++) {
-    await expect(page.getByRole("heading", { name: "Làm quen với từ này", exact: true })).toBeVisible();
-    await page.getByRole("button", { name: "Đã xem, thử nhớ lại", exact: true }).click();
-    const state = await readSnapshot(page),
-      q = state.session!.questions[i];
-    expect(q.kind).toBe("recall");
-    await page.getByRole("textbox", { name: "Đáp án của bạn", exact: true }).fill(q.answer as string);
-    await page.getByRole("button", { name: "Kiểm tra", exact: true }).click();
-    await page.getByRole("button", { name: "Từ tiếp theo", exact: true }).click();
-  }
-  await expect(page.getByRole("heading", { name: "Điền từ vào email", exact: true })).toBeVisible();
-  const before = await readSnapshot(page),
-    q = before.session!.questions[5];
-  await page.getByRole("textbox", { name: "Đáp án của bạn", exact: true }).fill(q.answer as string);
-  await page.getByRole("textbox", { name: "Đáp án của bạn", exact: true }).press("Enter");
-  await expect(page.locator(".context-feedback")).toContainText("Đúng");
-  const after = await readSnapshot(page);
-  expect(after.progress).toEqual(before.progress);
-  expect(after.events.at(-1)).toMatchObject({
-    id: `${after.session!.id}:5`,
-    scoringVersion: 7,
-    mode: "practice",
-    contextEvidence: { type: "recall-in-context" },
-  });
-  await page.reload();
-  expect((await readSnapshot(page)).events).toEqual(after.events);
 });
 test("all context formats work with listening fallback and saved self assessment", async ({ page }, info) => {
   await publishFixture(page, pilot19);
@@ -211,8 +161,8 @@ test("due words at box four keep mandatory skill questions before extra passage 
   );
   await page.goto("/");
   await page.reload();
-  await expect(page.locator(".today-start")).toHaveText("Học từ mới (10)");
-  await page.getByRole("button", { name: "Ôn trước (1)", exact: true }).click();
+  await expect(page.locator(".today-start")).toHaveText("Học 5 từ mới");
+  await page.getByRole("button", { name: /^Ôn từ đến hạn/ }).click();
   const state = await readSnapshot(page),
     questions = state.session!.questions;
   expect(state.session!.mode).toBe("review");

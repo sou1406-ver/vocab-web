@@ -12,7 +12,7 @@ test("Part 5: five questions with an explanation, kept after a reload, saved as 
   await page.setViewportSize(sizes(info.project.name));
   await page.goto("/daily");
   expect(await fits(page)).toBe(true);
-  await page.getByRole("link", { name: "Bắt đầu Part 5" }).click();
+  await page.getByRole("link", { name: /^Part 5/ }).click();
   for (let index = 0; index < 5; index++) {
     await expect(page.getByText(`Câu ${index + 1}/5`)).toBeVisible();
     await page.locator(".answer-option").first().click();

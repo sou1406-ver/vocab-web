@@ -16,8 +16,8 @@ test("pending Firebase authentication leaves public reading and guest learning u
   await page.goto(article);
   await expect(page.getByRole("heading", { name: "Đọc một thỏa thuận công việc" })).toBeVisible();
   await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
+  await page.getByRole("button", { name: "Học 5 từ mới", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
 });
 test("retry reopens local storage after a temporary opening failure clears", async ({ page }) => {
   await page.addInitScript(() => {
@@ -32,7 +32,7 @@ test("retry reopens local storage after a temporary opening failure clears", asy
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Thử lại", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hôm nay bạn muốn học kiểu nào?", exact: true })).toBeVisible();
 });
 
 test("public article has server HTML with JavaScript disabled", async ({ browser }) => {
@@ -71,9 +71,8 @@ test("read, inspect inflection/phrase, save, learn and return to reading", async
     .toBeGreaterThan(0);
   await expect(page.locator(".library-row-open").filter({ hasText: /^resolve/ })).toBeVisible();
   await page.getByRole("button", { name: "Học từ đã lưu", exact: true }).click();
-  await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
-  await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
-  await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
+  await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
   await expect(page.getByRole("link", { name: "Quay lại bài đang đọc", exact: true })).toBeVisible();
   await waitForSaved(page);
@@ -95,7 +94,7 @@ test("lookup/save do not count as learning, accessible dialog and blocked local 
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await page.goto("/");
-  await expect(page.locator(".today-workload")).toContainText("10 từ mới");
+  await expect(page.locator(".today-workload")).toContainText("còn 10 từ mới");
   await page.addInitScript(() => {
     Object.defineProperty(window, "indexedDB", {
       get() {

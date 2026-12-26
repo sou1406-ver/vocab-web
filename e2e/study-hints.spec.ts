@@ -1,12 +1,12 @@
 import { expect, test, type Page } from "@playwright/test";
 import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
 import { mockSpeech, readSnapshot, speechLog } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 const hint = (page: Page, step = "") => page.getByRole("button", { name: new RegExp(`^Gợi ý: ${step}`) });
 
 async function startRecall(page: Page) {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();

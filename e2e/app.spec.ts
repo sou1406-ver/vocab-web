@@ -2,15 +2,14 @@ import { scanAccessibility, waitForResult, waitForSaved } from "./app-ready";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { Catalog, Snapshot } from "../src/domain/types";
+import { openWordLesson } from "./word-lesson";
 
 const catalog = JSON.parse(
   readFileSync(new URL("../src/content/books/toeic-600/catalog.json", import.meta.url), "utf8"),
 ) as Catalog;
 
 test("learn, reload, finish, and retry without duplicated credit", async ({ page }) => {
-  await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Hôm nay, học một chút", exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
@@ -35,7 +34,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await waitForResult(page);
   await expect(page.getByText("Từ sai lùi một mốc ôn")).toBeVisible();
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.locator(".today-workload")).toContainText("8 từ mới");
+  await expect(page.locator(".today-workload")).toContainText("còn 8 từ mới");
 });
 
 test("search, keyboard dialog, theme and no horizontal overflow", async ({ page }) => {
@@ -99,8 +98,7 @@ test("old lesson links redirect to the TOEIC book", async ({ page }) => {
 });
 
 test("two tabs keep one answer and the same resume point", async ({ page, context }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   const other = await context.newPage();
   await waitForSaved(page);
@@ -151,8 +149,8 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await waitForSaved(page);
   await expect(page.getByText("Đã nhập dữ liệu.", { exact: false })).toBeVisible();
   await page.goto("/");
-  await expect(page.getByText("43 cần ôn", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: /^Ôn trước/ }).click();
+  await expect(page.getByText("43 từ cần ôn", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: /^Ôn từ đến hạn/ }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 15");
   // Legacy words with no skill history review recall first.
   await expect(page.locator(".skill-tag")).toHaveText("Tự nhớ");
@@ -160,7 +158,7 @@ test("overdue backlog stays visible after ending a short review batch", async ({
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
   await waitForResult(page);
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.getByText("42 cần ôn", { exact: true })).toBeVisible();
+  await expect(page.getByText("42 từ cần ôn", { exact: true })).toBeVisible();
 });
 
 test("dark mode and compact sidebar remain accessible", async ({ page }) => {

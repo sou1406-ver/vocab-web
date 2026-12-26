@@ -26,7 +26,7 @@ export function DailyFrame({
     <div className="page daily-page">
       <header className="daily-heading">
         <Link className="text-link" href="/daily">
-          Thử thách hôm nay
+          Thử thách ngày
         </Link>
         <h1 tabIndex={-1}>{names[kind]}</h1>
         {step < DAILY_SIZE && (

@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { dayKey, emptySnapshot } from "../src/domain/learning";
 import { waitForSaved, waitForResult, scanAccessibility, setTheme } from "./app-ready";
 import { readSnapshot } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 async function capture(page: Page, info: TestInfo, screen: string) {
   const width = info.project.name === "mobile" ? 390 : 1440;
@@ -79,9 +80,7 @@ test("a real tenth learned word shows Luyện Khí once and survives reload with
       }),
     seed,
   );
-  await page.reload();
-  await waitForSaved(page);
-  await page.getByRole("button", { name: "Bắt đầu", exact: true }).click();
+  await openWordLesson(page);
   await capture(page, info, "bar");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   const before = await readSnapshot(page);

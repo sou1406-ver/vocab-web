@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { readSnapshot } from "./speech-mock";
 import { scanAccessibility, setTheme, waitForSaved } from "./app-ready";
+import { openWordLesson } from "./word-lesson";
 
 test("study supports Enter, numbered choices, H hints and Escape without losing progress", async ({ page }, info) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await openWordLesson(page);
   await expect(page.getByRole("region", { name: "Tu vi trong lượt", exact: true })).toHaveCount(0);
   await expect(page.getByRole("progressbar", { name: "Tiến độ lượt học", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại", exact: true }).press("Enter");

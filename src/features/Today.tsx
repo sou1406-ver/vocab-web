@@ -3,18 +3,15 @@
 import { useOpenLesson } from "../state/use-open-lesson";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Headphones, ListChecks, Pencil, Shuffle } from "@/shared/icons";
+import { ArrowRight } from "@/shared/icons";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { activeBook } from "../data/catalog";
-import { makeListeningQuestions } from "../data/listening";
-import { makeMatchQuestions } from "../data/match";
-import { quickWritingQuestions } from "../data/passages";
 import { useApp } from "../state/provider";
 import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
 import { DAILY_SIZE, dailyCount, hasDaily } from "../domain/daily";
-import { firstLearnSense } from "../domain/learn-flow";
-import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
-import { shuffleSeeded } from "../domain/random";
+import { todayLearnPlan, todayReviewLimit } from "../domain/today-session";
+import { storyFor } from "../data/stories";
+import { storyDays } from "../domain/story";
 import { learningStreak } from "../domain/streak";
 import { BookSwitch } from "../components/BookSwitch";
 import { CultivationCard } from "../components/CultivationCard";
@@ -22,7 +19,7 @@ import { SceneArt } from "../components/SceneArt";
 import { StreakFire } from "../components/StreakFire";
 import { Button } from "../components/ui/button";
 import { wordOverview } from "./word-overview";
-import { Icon, IconTile, type UiTone } from "../shared/ui";
+import { Icon } from "../shared/ui";
 import { twelveWeekActivity, weekComparison } from "./learning-highlights";
 
 const vietnamDate = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: TIMEZONE });
@@ -30,7 +27,7 @@ const vietnamHour = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycl
 const labels = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
 export function Today() {
-  const { data, start, startTodayLearn, startReview, startExercises, busy, ready, clock, error: storeError } = useApp();
+  const { data, startTodayLearn, startReview, busy, ready, clock, error: storeError } = useApp();
   const router = useRouter();
   const [error, setError] = useState("");
   const startButton = useRef<HTMLButtonElement>(null);
@@ -42,22 +39,12 @@ export function Today() {
   }, [catalog, data, clock]);
   const { due } = overview.reviews;
   const { lesson: active, goOn } = useOpenLesson();
-  const introduced = introducedToday(data, clock);
-  const remaining = Math.max(0, data.settings.dailyNew - introduced);
-  const lesson =
-    catalog.lessons.find((item) =>
-      catalog.words.some((word) => word.lesson === item.id && !data.progress[firstLearnSense(word).id]?.tested),
-    ) ?? catalog.lessons[0];
-  const lessonWords = catalog.words.filter((word) => word.lesson === lesson?.id);
-  const { newWords: nextWords } = useMemo(
-    () => todayLearnPlan(catalog.words, due, data, clock, words),
+  const remaining = Math.max(0, data.settings.dailyNew - introducedToday(data, clock));
+  const nextWords = useMemo(
+    () => todayLearnPlan(catalog.words, due, data, clock, words).newWords.slice(0, 5),
     [catalog, due, data, clock, words],
   );
-  const action = todayAction(nextWords.length, due.length);
-  const hasChoice = !active && Boolean(nextWords.length && due.length);
-  const learnLabel = `Học từ mới (${nextWords.length})`;
-  const reviewLabel = `Ôn trước (${due.length})`;
-  const done = !active && (action === null || (!due.length && remaining === 0));
+  const lesson = catalog.lessons.find(({ id }) => id === nextWords[0]?.lesson);
   useEffect(() => {
     const startOnEnter = (event: KeyboardEvent) => {
       if (
@@ -80,15 +67,6 @@ export function Today() {
     window.addEventListener("keydown", startOnEnter);
     return () => window.removeEventListener("keydown", startOnEnter);
   }, []);
-  const minutes = Math.max(
-    1,
-    Math.ceil(action === "review" ? Math.min(due.length, todayReviewLimit) / 3 : nextWords.length * 1.1),
-  );
-  const weak = words
-    .filter((word) => (overview.stats.get(word.id)?.incorrect ?? 0) > 0)
-    .sort((a, b) => overview.stats.get(b.id)!.incorrect - overview.stats.get(a.id)!.incorrect);
-  const learnableWriting = quickWritingQuestions(book, data.progress, 3, String(data.history.length));
-
   const run = async (task: () => Promise<boolean>) => {
     setError("");
     try {
@@ -105,109 +83,27 @@ export function Today() {
       });
       return startReview(items, "Ôn từ đến hạn", true);
     });
-  const learn = () => void run(startTodayLearn);
   const begin = () => {
     if (active) return void goOn();
-    if (action === "review") return void review();
-    if (action === "learn") learn();
+    void run(startTodayLearn);
   };
-  const learned = catalog.words.filter((word) => overview.stats.get(word.id)?.learned);
-  // Each round picks six other learned words instead of repeating the first six of the book.
-  const listening = (id: string) =>
-    learned.length ? shuffleSeeded(learned, `${id}:listen`).slice(0, 6) : lessonWords.slice(0, 6);
-  const quick = [
-    {
-      title: "Nghe 5 phút",
-      description: "Nghe rồi chọn từ",
-      Icon: Headphones,
-      tone: "accent",
-      available: learned.length + lessonWords.length > 0,
-      action: () =>
-        run(() =>
-          startExercises(
-            (id, snapshot) => makeListeningQuestions(listening(id), catalog, "listen-choice", id, snapshot.progress),
-            "Nghe 5 phút",
-          ),
-        ),
-    },
-    {
-      title: "Nối từ",
-      description: "Ghép từ với nghĩa",
-      Icon: Shuffle,
-      tone: "due",
-      available: Boolean(lesson),
-      action: () =>
-        run(() =>
-          startExercises(
-            (id, snapshot) => makeMatchQuestions(catalog, lesson.topicId, snapshot.progress, id),
-            `Nối từ · ${lesson.title}`,
-          ),
-        ),
-    },
-    {
-      title: "Từ hay sai",
-      description: `${weak.length} từ từng làm sai`,
-      Icon: ListChecks,
-      tone: "danger",
-      available: weak.length > 0,
-      action: () => run(() => start(weak.slice(0, 5), "practice", "Luyện từ hay sai")),
-    },
-    {
-      title: "Đặt câu",
-      description: learnableWriting.length ? "Dùng từ đã học" : "Mở sau khi học từ",
-      Icon: Pencil,
-      tone: "success",
-      available: learnableWriting.length > 0,
-      action: () => run(() => startExercises(learnableWriting, "Đặt câu với từ đã học")),
-    },
-  ] satisfies {
-    title: string;
-    description: string;
-    Icon: typeof Headphones;
-    tone: UiTone;
-    available: boolean;
-    action: () => Promise<void>;
-  }[];
 
   const today = dayKey(clock, TIMEZONE);
-  const { studied, answeredToday, answeredInSession } = useMemo(() => {
-    const studied = new Set<string>();
-    let answeredToday = 0;
-    let answeredInSession = 0;
-    for (const event of data.events) {
-      if (event.sessionId === active?.id) answeredInSession++;
-      if (!Number.isFinite(event.at)) continue;
-      const day = dayKey(event.at, TIMEZONE);
-      studied.add(day);
-      if (day !== today) continue;
-      answeredToday++;
-    }
-    return { studied, answeredToday, answeredInSession };
-  }, [active?.id, today, data.events]);
-  const streak = learningStreak(data.events, clock);
-  const dailyTotal = DAILY_SIZE * 2;
-  const dailyDone = (["part-5", "dictation"] as const).reduce(
-    (sum, kind) => sum + Math.min(DAILY_SIZE, dailyCount(data.events, today, kind)),
-    0,
+  const studied = useMemo(
+    () => new Set(data.events.filter(({ at }) => Number.isFinite(at)).map(({ at }) => dayKey(at, TIMEZONE))),
+    [data.events],
   );
+  const streak = learningStreak(data.events, clock);
+  const daily = hasDaily(book.id);
+  const story = storyFor(today);
+  const storyDone = storyDays(data.events).has(today);
   const week = useMemo(() => weekComparison(twelveWeekActivity(data.events, today)), [data.events, today]);
   const hour = Number(vietnamHour.format(clock));
   const greeting = hour < 12 ? "Chào buổi sáng" : hour < 18 ? "Chào buổi chiều" : "Chào buổi tối";
-  const roundTotal = Math.max(1, active?.questions.length ?? data.settings.dailyNew, active ? 0 : answeredToday);
-  const roundDone = Math.min(roundTotal, active ? answeredInSession : answeredToday);
-  const left = roundTotal - roundDone;
-  const headline = done
-    ? "Xong việc hôm nay"
-    : active
-      ? left
-        ? `Còn ${left} câu nữa`
-        : "Sẵn sàng xem kết quả"
-      : "Thêm một bước tiến";
-
   return (
     <div className="page today-page today-dashboard ui-styled-page">
       <header className="today-heading">
-        <h1 tabIndex={-1}>Hôm nay, học một chút</h1>
+        <h1 tabIndex={-1}>{daily ? "Hôm nay bạn muốn học kiểu nào?" : "Hôm nay, học một chút"}</h1>
         <p className="muted">
           <span>
             {vietnamDate.format(clock)}, {Number(today.slice(8))}/{Number(today.slice(5, 7))}
@@ -218,86 +114,89 @@ export function Today() {
         <BookSwitch />
       </header>
 
-      <section className="today-session" aria-labelledby="hero-title">
-        <div className="today-session-copy">
-          <h2 id="hero-title">{headline}</h2>
-          <p className="today-workload">
-            <span>{remaining ? `${remaining} từ mới trong mục tiêu` : "Đã đạt mục tiêu từ mới"}</span>
-            {due.length > 0 && (
+      <div className="today-ways">
+        <section className="today-way" aria-labelledby="way-lesson">
+          <SceneArt scene={lesson?.topicId ?? "empty"} />
+          <h2 id="way-lesson">Học theo bài</h2>
+          <ul className="today-workload">
+            {active ? (
               <>
-                <span aria-hidden="true">·</span>
-                <span className="today-review-count">{due.length} cần ôn</span>
+                <li>Đang học dở: {active.title}</li>
+                <li>Bấm để học tiếp đúng chỗ vừa dừng</li>
               </>
-            )}
-            {!done && (
+            ) : lesson ? (
               <>
-                <span aria-hidden="true">·</span>
-                <span>khoảng {minutes} phút</span>
-              </>
-            )}
-          </p>
-          <div className="today-session-actions">
-            {done ? (
-              <>
-                <a className="button primary today-start" href="#today-practice">
-                  Luyện thêm một lượt <ArrowRight size={16} aria-hidden="true" />
-                </a>
-                {nextWords.length > 0 && (
-                  <button type="button" className="text-link" disabled={!ready || busy} onClick={learn}>
-                    {learnLabel}
-                  </button>
-                )}
+                <li>
+                  Bài {lesson.id}, {lesson.title}
+                </li>
+                <li>
+                  {nextWords.length} từ mỗi lượt, khoảng {Math.ceil(nextWords.length * 1.6)} phút
+                </li>
+                <li>{remaining ? `Mục tiêu hôm nay còn ${remaining} từ mới` : "Đã đạt mục tiêu từ mới hôm nay"}</li>
               </>
             ) : (
-              <>
-                <Button
-                  type="button"
-                  ref={startButton}
-                  aria-keyshortcuts="Enter"
-                  className="primary today-start min-h-12 text-[15px]"
-                  disabled={!ready || busy}
-                  onClick={begin}
-                >
-                  {active ? "Tiếp tục học" : action === "review" ? reviewLabel : hasChoice ? learnLabel : "Bắt đầu"}{" "}
-                  <ArrowRight data-icon="inline-end" aria-hidden="true" />
-                </Button>
-                {hasChoice && (
-                  <button
-                    className="text-link"
-                    type="button"
-                    disabled={!ready || busy}
-                    onClick={action === "review" ? learn : () => void review()}
-                  >
-                    {action === "review" ? learnLabel : reviewLabel}
-                  </button>
-                )}
-              </>
+              <li>Bạn đã học hết từ trong sách này</li>
             )}
-          </div>
-          <div className="today-goal">
-            <div
-              className="today-goal-bar"
-              role="progressbar"
-              aria-label={active ? "Số câu đã làm trong lượt" : "Số câu đã làm hôm nay"}
-              aria-valuenow={roundDone}
-              aria-valuemin={0}
-              aria-valuemax={roundTotal}
-              aria-valuetext={`${roundDone}/${roundTotal} câu đã làm`}
-            >
-              <span style={{ width: `${(100 * roundDone) / roundTotal}%` }} />
+          </ul>
+          <Button
+            type="button"
+            ref={startButton}
+            aria-keyshortcuts="Enter"
+            className="primary today-start"
+            disabled={!ready || busy || (!active && !nextWords.length)}
+            onClick={begin}
+          >
+            {active ? "Tiếp tục học" : `Học ${nextWords.length} từ mới`}{" "}
+            <ArrowRight data-icon="inline-end" aria-hidden="true" />
+          </Button>
+        </section>
+        {daily && (
+          <section className="today-way" aria-labelledby="way-daily">
+            <SceneArt scene={story.scene} />
+            <h2 id="way-daily">Thử thách ngày</h2>
+            <ul>
+              <li>Đoạn hôm nay: {story.title}</li>
+              <li>3 từ mới và ôn vài từ cũ, khoảng 4 phút</li>
+              <li>Ngày nào lỡ thì làm bù trong lịch</li>
+            </ul>
+            <div className="today-way-actions">
+              <Link className="button primary" href={storyDone ? "/daily" : `/daily/story/${today}`}>
+                {storyDone ? "Xong hôm nay, xem lịch" : "Làm thử thách"}
+              </Link>
+              {!storyDone && (
+                <Link className="text-link" href="/daily">
+                  Xem lịch
+                </Link>
+              )}
             </div>
-            <span aria-hidden="true">
-              {roundDone}/{roundTotal} câu
-            </span>
-          </div>
-          {(error || storeError) && (
-            <p role="alert" className="inline-error">
-              {error || storeError}
-            </p>
-          )}
-        </div>
-        <SceneArt scene={lesson?.topicId ?? "empty"} />
-      </section>
+          </section>
+        )}
+      </div>
+      {(error || storeError) && (
+        <p role="alert" className="inline-error">
+          {error || storeError}
+        </p>
+      )}
+      <div className="today-small">
+        <button type="button" disabled={!ready || busy || !due.length} onClick={() => void review()}>
+          <strong>Ôn từ đến hạn</strong>
+          <span>{due.length ? `${due.length} từ cần ôn` : "Chưa có từ nào đến hạn"}</span>
+        </button>
+        {daily &&
+          (["part-5", "dictation"] as const).map((kind) => {
+            const count = Math.min(DAILY_SIZE, dailyCount(data.events, today, kind));
+            return (
+              <Link key={kind} href={`/daily/${kind}`}>
+                <strong>{kind === "part-5" ? "Part 5 mỗi ngày" : "Nghe chép"}</strong>
+                <span>{count === DAILY_SIZE ? "Xong hôm nay" : `${count}/${DAILY_SIZE} câu`}</span>
+              </Link>
+            );
+          })}
+        <Link href="/practice">
+          <strong>Luyện tập</strong>
+          <span>Tự chọn từ và dạng bài</span>
+        </Link>
+      </div>
 
       <aside className="today-side" aria-label="Cảnh giới và chuỗi ngày">
         <CultivationCard variant="today" />
@@ -340,44 +239,6 @@ export function Today() {
           </ol>
         </section>
       </aside>
-
-      {hasDaily(book.id) ? (
-        <Link className="today-daily" href="/daily">
-          <SceneArt scene="dictation" />
-          <span>
-            <strong>Thử thách hôm nay</strong>
-            <span>Part 5 và nghe chép</span>
-          </span>
-          <span className="today-daily-count">
-            {dailyDone === dailyTotal ? "Xong" : `${dailyDone}/${dailyTotal} câu`}
-            <ArrowRight aria-hidden="true" />
-          </span>
-        </Link>
-      ) : null}
-
-      <section id="today-practice" className="today-practice" aria-labelledby="today-practice-title">
-        <h2 id="today-practice-title">Luyện nhanh</h2>
-        <div className="today-practice-grid">
-          {quick.map(({ title, description, Icon: PracticeIcon, tone, available, action }) => (
-            <Button
-              key={title}
-              type="button"
-              variant="ghost"
-              className="today-practice-action h-auto min-h-11 w-full justify-start rounded-lg px-3 py-3 text-left whitespace-normal focus-visible:ring-2 focus-visible:ring-inset disabled:opacity-100"
-              disabled={busy || !available}
-              onClick={() => void action()}
-            >
-              <IconTile tone={tone}>
-                <PracticeIcon data-icon="inline-start" aria-hidden="true" />
-              </IconTile>
-              <span className="today-practice-label">
-                <strong>{title}</strong>
-                <span className="sr-only">{description}</span>
-              </span>
-            </Button>
-          ))}
-        </div>
-      </section>
     </div>
   );
 }

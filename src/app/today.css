@@ -17,73 +17,8 @@
     text-transform: capitalize;
   }
 
-  .today-dashboard > :is(.today-side, .today-practice, .today-journey) {
+  .today-dashboard > .today-side {
     margin-block: 20px 0;
-  }
-
-  .today-session {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template: "copy goal" / minmax(0, 1fr) minmax(196px, 28%);
-    align-items: center;
-    gap: clamp(14px, 3vw, 36px);
-    min-height: 260px;
-    padding: 32px;
-    overflow: hidden;
-    border-radius: 16px;
-    background: var(--accent-soft);
-  }
-
-  .today-session-copy {
-    grid-area: copy;
-    min-width: 0;
-  }
-
-  .today-session h2 {
-    font-size: 34px;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.24;
-    overflow-wrap: anywhere;
-  }
-
-  .today-workload {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 7px;
-    margin: 8px 0 11px;
-    color: var(--muted);
-  }
-
-  .today-review-count {
-    color: var(--due-text);
-    font-weight: 700;
-  }
-
-  .today-session-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 12px;
-    margin-top: 12px;
-  }
-
-  .today-session .today-start {
-    min-height: 48px;
-    font-size: 15px;
-    font-weight: 700;
-    transition: transform var(--motion-fast) var(--ease-responsive);
-  }
-
-  .today-session-actions .text-link {
-    min-height: 44px;
-    font-size: var(--ui-meta-size);
-  }
-
-  .today-session-actions .text-link:disabled {
-    color: var(--muted);
-    text-decoration: none;
   }
 
   .today-side {
@@ -92,7 +27,7 @@
     gap: 20px;
   }
 
-  .today-dashboard :is(.today-side > .panel, .today-journey) {
+  .today-dashboard .today-side > .panel {
     min-width: 0;
     border-radius: 16px;
     padding: clamp(14px, 2vw, 21px);
@@ -126,7 +61,7 @@
     content: "";
   }
 
-  .today-dashboard :is(.today-practice, .today-streak, .today-journey) h2 {
+  .today-dashboard .today-streak h2 {
     font-size: var(--ui-section-size);
     font-weight: var(--ui-heading-weight);
   }
@@ -238,46 +173,6 @@
     outline: 2px solid var(--due-text);
     outline-offset: 2px;
   }
-
-  .today-practice-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    margin-top: 8px;
-  }
-
-  .today-practice-grid .today-practice-action {
-    min-height: 64px;
-    gap: 9px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    transition: transform var(--motion-fast) var(--ease-responsive);
-  }
-
-  .today-practice-grid .today-practice-action:not(:hover),
-  .today-practice-grid .today-practice-action:disabled {
-    background: var(--surface);
-  }
-
-  .today-practice-label {
-    display: grid;
-    gap: 2px;
-    min-width: 0;
-    color: var(--fg);
-    line-height: 1.35;
-  }
-
-  .today-practice-label strong {
-    font-weight: var(--ui-heading-weight);
-  }
-
-  .today-practice-label .muted {
-    font-size: var(--ui-meta-size);
-  }
-
-  .today-practice-action:disabled .today-practice-label {
-    color: var(--muted);
-  }
 }
 
 @layer components {
@@ -304,24 +199,6 @@
   @media (max-width: 780px) {
     .today-side {
       grid-template-columns: minmax(0, 1fr);
-    }
-    .today-practice-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 540px) {
-    .today-session {
-      grid-template: "goal" "copy" / minmax(0, 1fr);
-      gap: 8px;
-      padding: 20px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .today-session .today-start,
-    .today-practice-grid .today-practice-action {
-      transition: none;
     }
   }
 }

@@ -1,6 +1,7 @@
 import { scanAccessibility } from "./app-ready";
 import { test, expect } from "@playwright/test";
 import { mockSpeech } from "./speech-mock";
+import { openWordLesson } from "./word-lesson";
 
 test("word dialog responds on press, remains usable during its fade and restores focus", async ({ page }, testInfo) => {
   await mockSpeech(page);
@@ -82,8 +83,7 @@ test("reduced motion and transparency keep dialog geometry, keyboard and study f
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(opener).toBeFocused();
-  await page.goto("/books/toeic-600/lessons/1");
-  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  await openWordLesson(page, { count: 5 });
   await expect(page.locator(".study-step")).toBeVisible();
   expect(await page.locator(".study-step").evaluate((node) => getComputedStyle(node).animationName)).toBe("none");
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();

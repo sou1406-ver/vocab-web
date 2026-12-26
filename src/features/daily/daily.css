@@ -1,4 +1,4 @@
-.daily-page:not(:has(.daily-cards)) {
+.daily-page {
   max-width: 760px;
 }
 
@@ -13,11 +13,6 @@
   align-items: center;
   justify-self: start;
   min-height: 44px;
-}
-
-.daily-cards {
-  display: grid;
-  gap: 16px;
 }
 
 .daily-card,

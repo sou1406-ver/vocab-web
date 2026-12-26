@@ -48,11 +48,6 @@ export function withTodayRecap(snapshot: Snapshot, newWords: readonly Word[], re
   return { ...snapshot, session: { ...session, questions } };
 }
 
-export function todayAction(newCount: number, dueCount: number) {
-  if (dueCount && (!newCount || dueCount > 10)) return "review";
-  return newCount ? "learn" : null;
-}
-
 export function todayLearnPlan(
   words: readonly Word[],
   due: readonly ReviewItem[],
