@@ -29,7 +29,8 @@ export function ReadingView({ reading }: { reading: Reading }) {
           <header>
             <div>
               <p className="article-kind">
-                {reading.kind} · {reading.minutes} phút
+                {reading.bookId === "mat-goc" ? "Bài đọc nền tảng" : "Bài đọc TOEIC"} · {reading.kind} ·{" "}
+                {reading.minutes} phút
               </p>
               <h1 tabIndex={-1}>{reading.title}</h1>
               <p>{reading.description}</p>
@@ -61,7 +62,7 @@ export function ReadingView({ reading }: { reading: Reading }) {
             </dl>
           </section>
           <div className="article-actions">
-            <Link className="button primary" href={`/books/toeic-600/lessons/${reading.lessonId}`}>
+            <Link className="button primary" href={`/books/${reading.bookId}/lessons/${reading.lessonId}`}>
               Học Bài {reading.lessonId}
             </Link>
             <Link className="button secondary" href={`/library?filter=saved&from=${reading.slug}`}>

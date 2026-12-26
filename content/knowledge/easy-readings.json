@@ -1,0 +1,587 @@
+[
+  {
+    "slug": "hello-i-am-nam",
+    "topicId": "me",
+    "lessonId": 1,
+    "kind": "Giới thiệu",
+    "title": "Xin chào, mình là Nam",
+    "description": "Một bạn sinh viên tự giới thiệu.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Hello! My [[mat-goc:name-1|name]] is Nam. I am twenty years [[mat-goc:old-1|old]]. I [[mat-goc:live-1|live]] in Hue. I am a [[mat-goc:student-1|student]].",
+        "vi": "Xin chào! Tên mình là Nam. Mình hai mươi tuổi. Mình sống ở Huế. Mình là sinh viên."
+      },
+      {
+        "en": "I have a [[mat-goc:new-1|new]] [[mat-goc:friend-1|friend]]. Her name is Anna. She is a [[mat-goc:teacher-1|teacher]]. She [[mat-goc:like-1|likes]] her [[mat-goc:job-1|job]].",
+        "vi": "Mình có một người bạn mới. Bạn ấy tên là Anna. Bạn ấy là giáo viên. Bạn ấy thích công việc của mình."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "My name is ...",
+        "vi": "Tên tôi là ..."
+      },
+      {
+        "en": "twenty years old",
+        "vi": "hai mươi tuổi"
+      },
+      {
+        "en": "I live in ...",
+        "vi": "Tôi sống ở ..."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Where does Nam live?",
+        "options": ["In Hanoi", "In Hue", "In a school", "With Anna"],
+        "answer": "In Hue",
+        "why": "“I live in Hue” nghĩa là mình sống ở Huế."
+      },
+      {
+        "prompt": "What does Anna do?",
+        "options": ["She is a student.", "She is a doctor.", "She is a cook.", "She is a teacher."],
+        "answer": "She is a teacher.",
+        "why": "“She is a teacher” nghĩa là bạn ấy là giáo viên."
+      },
+      {
+        "prompt": "How old is Nam?",
+        "options": ["20", "12", "22", "30"],
+        "answer": "20",
+        "why": "“Twenty” là hai mươi."
+      }
+    ]
+  },
+  {
+    "slug": "my-small-family",
+    "topicId": "me",
+    "lessonId": 2,
+    "kind": "Kể chuyện",
+    "title": "Gia đình nhỏ của Lan",
+    "description": "Lan kể về bố mẹ và em trai.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "This is my [[mat-goc:family-2|family]]. There are four people. My [[mat-goc:father-2|father]] is a cook. My [[mat-goc:mother-2|mother]] works in a bank.",
+        "vi": "Đây là gia đình mình. Nhà mình có bốn người. Bố mình là đầu bếp. Mẹ mình làm ở ngân hàng."
+      },
+      {
+        "en": "I have one [[mat-goc:brother-2|brother]]. He is ten. I do not have a [[mat-goc:sister-2|sister]]. On Sunday, my [[mat-goc:parent-2|parents]] cook together, and we eat a big lunch. I [[mat-goc:love-2|love]] Sundays!",
+        "vi": "Mình có một em trai. Em ấy mười tuổi. Mình không có chị em gái. Chủ nhật, bố mẹ mình cùng nấu ăn và cả nhà ăn một bữa trưa thật to. Mình rất thích Chủ nhật!"
+      }
+    ],
+    "phrases": [
+      {
+        "en": "There are four people.",
+        "vi": "Có bốn người."
+      },
+      {
+        "en": "work in a bank",
+        "vi": "làm ở ngân hàng"
+      },
+      {
+        "en": "cook together",
+        "vi": "cùng nhau nấu ăn"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Who works in a bank?",
+        "options": ["The father", "The brother", "The mother", "Lan"],
+        "answer": "The mother",
+        "why": "“My mother works in a bank.”"
+      },
+      {
+        "prompt": "How many brothers does Lan have?",
+        "options": ["Two", "Four", "One", "Ten"],
+        "answer": "One",
+        "why": "“I have one brother.” Số mười là tuổi của em trai."
+      },
+      {
+        "prompt": "What does the family do on Sunday?",
+        "options": [
+          "They go to the bank.",
+          "They eat lunch together.",
+          "They visit a sister.",
+          "They eat at a restaurant."
+        ],
+        "answer": "They eat lunch together.",
+        "why": "Chủ nhật bố mẹ nấu ăn và cả nhà ăn trưa cùng nhau."
+      }
+    ]
+  },
+  {
+    "slug": "tom-is-sick",
+    "topicId": "me",
+    "lessonId": 3,
+    "kind": "Tin nhắn",
+    "title": "Hôm nay Tom bị ốm",
+    "description": "Tom nhắn cho bạn và bạn hỏi thăm.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Tom: Hi Mai. I [[mat-goc:feel-3|feel]] bad today. My [[mat-goc:head-3|head]] [[mat-goc:hurt-3|hurts]], and I am very [[mat-goc:tired-3|tired]].",
+        "vi": "Tom: Chào Mai. Hôm nay mình thấy không khoẻ. Đầu mình đau và mình rất mệt."
+      },
+      {
+        "en": "Mai: Oh no! Are you [[mat-goc:hungry-3|hungry]]? I can bring you some soup.",
+        "vi": "Mai: Ôi! Bạn có đói không? Mình mang súp cho bạn được."
+      },
+      {
+        "en": "Tom: Yes, please. I am [[mat-goc:sick-3|sick]], so I can't cook. Thank you for your [[mat-goc:help-3|help]]!",
+        "vi": "Tom: Có, nhờ bạn nhé. Mình ốm nên không nấu được. Cảm ơn bạn đã giúp!"
+      },
+      {
+        "en": "Mai: I will come at six. If you are not better tomorrow, please see a [[mat-goc:doctor-3|doctor]].",
+        "vi": "Mai: Sáu giờ mình tới. Nếu mai bạn không đỡ thì đi khám bác sĩ nhé."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "I feel bad.",
+        "vi": "Tôi thấy không khoẻ."
+      },
+      {
+        "en": "My head hurts.",
+        "vi": "Đầu tôi đau."
+      },
+      {
+        "en": "see a doctor",
+        "vi": "đi khám bác sĩ"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is wrong with Tom?",
+        "options": ["His leg hurts.", "He is late.", "He is sad about Mai.", "His head hurts."],
+        "answer": "His head hurts.",
+        "why": "“My head hurts” nghĩa là đầu mình đau."
+      },
+      {
+        "prompt": "What will Mai bring?",
+        "options": ["Soup", "Water", "A book", "Bread"],
+        "answer": "Soup",
+        "why": "Mai nói “I can bring you some soup”."
+      },
+      {
+        "prompt": "When will Mai come?",
+        "options": ["Tomorrow", "At six", "At ten", "In the morning"],
+        "answer": "At six",
+        "why": "“I will come at six” nghĩa là sáu giờ mình tới."
+      }
+    ]
+  },
+  {
+    "slug": "a-day-with-hoa",
+    "topicId": "home",
+    "lessonId": 4,
+    "kind": "Kể chuyện",
+    "title": "Một ngày của Hoa",
+    "description": "Hoa làm gì từ sáng đến tối?",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Every [[mat-goc:morning-4|morning]], Hoa gets up at six. She [[mat-goc:drink-4|drinks]] tea and [[mat-goc:eat-4|eats]] an egg. Then she [[mat-goc:go-4|goes]] to work by bus.",
+        "vi": "Mỗi buổi sáng, Hoa dậy lúc sáu giờ. Chị ấy uống trà và ăn một quả trứng. Rồi chị ấy đi làm bằng xe buýt."
+      },
+      {
+        "en": "She [[mat-goc:start-4|starts]] work at eight and [[mat-goc:finish-4|finishes]] at five. In the evening, she reads a book. She goes to [[mat-goc:bed-6|bed]] at ten and [[mat-goc:sleep-4|sleeps]] well. It is a good [[mat-goc:day-4|day]].",
+        "vi": "Chị ấy bắt đầu làm lúc tám giờ và xong lúc năm giờ. Buổi tối, chị ấy đọc sách. Mười giờ chị ấy đi ngủ và ngủ ngon. Đó là một ngày tốt lành."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "get up at six",
+        "vi": "dậy lúc sáu giờ"
+      },
+      {
+        "en": "go to work by bus",
+        "vi": "đi làm bằng xe buýt"
+      },
+      {
+        "en": "go to bed",
+        "vi": "đi ngủ"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What does Hoa drink in the morning?",
+        "options": ["Coffee", "Milk", "Water", "Tea"],
+        "answer": "Tea",
+        "why": "“She drinks tea” nghĩa là chị ấy uống trà."
+      },
+      {
+        "prompt": "What time does she finish work?",
+        "options": ["At five", "At six", "At eight", "At ten"],
+        "answer": "At five",
+        "why": "“Starts at eight and finishes at five”: bắt đầu tám giờ, xong năm giờ."
+      },
+      {
+        "prompt": "What does she do in the evening?",
+        "options": ["She cooks.", "She takes a bus.", "She reads.", "She goes to a store."],
+        "answer": "She reads.",
+        "why": "“In the evening, she reads a book.”"
+      }
+    ]
+  },
+  {
+    "slug": "breakfast-at-the-corner",
+    "topicId": "home",
+    "lessonId": 5,
+    "kind": "Thực đơn",
+    "title": "Bữa sáng ở quán đầu phố",
+    "description": "Đọc thực đơn ngắn và chọn món.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Good morning! [[mat-goc:breakfast-5|Breakfast]] is from 6 to 10. We have [[mat-goc:rice-5|rice]] with [[mat-goc:meat-5|meat]], [[mat-goc:bread-5|bread]] with eggs, and fresh [[mat-goc:fruit-5|fruit]].",
+        "vi": "Chào buổi sáng! Bữa sáng từ 6 đến 10 giờ. Quán có cơm thịt, bánh mì trứng và trái cây tươi."
+      },
+      {
+        "en": "Drinks: [[mat-goc:hot-5|hot]] [[mat-goc:coffee-5|coffee]], tea, and orange juice. [[mat-goc:water-5|Water]] is free. Our [[mat-goc:food-5|food]] is not very spicy. Please tell us if you do not eat meat.",
+        "vi": "Đồ uống: cà phê nóng, trà và nước cam. Nước lọc miễn phí. Đồ ăn của quán không cay lắm. Vui lòng báo quán nếu bạn không ăn thịt."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "from 6 to 10",
+        "vi": "từ 6 đến 10 giờ"
+      },
+      {
+        "en": "Water is free.",
+        "vi": "Nước lọc miễn phí."
+      },
+      {
+        "en": "Please tell us.",
+        "vi": "Vui lòng báo cho chúng tôi."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "You do not have to pay for one drink. Which one?",
+        "options": ["Tea", "Coffee", "Water", "Orange juice"],
+        "answer": "Water",
+        "why": "“Water is free” nghĩa là nước lọc không mất tiền."
+      },
+      {
+        "prompt": "Can you have breakfast at 11?",
+        "options": ["Yes, all day.", "No, it ends at 10.", "Yes, but only fruit.", "No, it starts at 12."],
+        "answer": "No, it ends at 10.",
+        "why": "Bữa sáng chỉ từ 6 đến 10 giờ."
+      },
+      {
+        "prompt": "What comes with eggs?",
+        "options": ["Rice", "Meat", "Fruit", "Bread"],
+        "answer": "Bread",
+        "why": "“Bread with eggs” là bánh mì trứng."
+      }
+    ]
+  },
+  {
+    "slug": "a-note-on-the-table",
+    "topicId": "home",
+    "lessonId": 6,
+    "kind": "Lời nhắn",
+    "title": "Mảnh giấy trên bàn",
+    "description": "Mẹ để lại lời nhắn cho con.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Hi Minh, I am at work. Your lunch is on the [[mat-goc:table-6|table]] in the [[mat-goc:kitchen-6|kitchen]]. Please [[mat-goc:close-6|close]] the [[mat-goc:window-6|window]] if it rains.",
+        "vi": "Minh ơi, mẹ đang ở chỗ làm. Bữa trưa của con ở trên bàn trong bếp. Nếu trời mưa thì con đóng cửa sổ nhé."
+      },
+      {
+        "en": "Your [[mat-goc:room-6|room]] is not [[mat-goc:clean-6|clean]]! There are books on your [[mat-goc:bed-6|bed]] and shoes near the [[mat-goc:door-6|door]]. Please clean it before dinner. I will be home at six. Love, Mom",
+        "vi": "Phòng con không sạch! Có sách trên giường và giày ở gần cửa. Con dọn trước bữa tối nhé. Sáu giờ mẹ về. Yêu con, Mẹ"
+      }
+    ],
+    "phrases": [
+      {
+        "en": "on the table",
+        "vi": "trên bàn"
+      },
+      {
+        "en": "if it rains",
+        "vi": "nếu trời mưa"
+      },
+      {
+        "en": "before dinner",
+        "vi": "trước bữa tối"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Where is Minh's lunch?",
+        "options": ["In the kitchen", "On his bed", "Near the door", "At his mom's work"],
+        "answer": "In the kitchen",
+        "why": "Bữa trưa ở trên bàn trong bếp."
+      },
+      {
+        "prompt": "What is on the bed?",
+        "options": ["Shoes", "Books", "Lunch", "A note"],
+        "answer": "Books",
+        "why": "“There are books on your bed.” Giày thì ở gần cửa."
+      },
+      {
+        "prompt": "What must Minh do before dinner?",
+        "options": ["Cook dinner", "Buy new shoes", "Open the window", "Clean his room"],
+        "answer": "Clean his room",
+        "why": "“Please clean it before dinner”, “it” là căn phòng."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-get-to-my-house",
+    "topicId": "out",
+    "lessonId": 7,
+    "kind": "Tin nhắn",
+    "title": "Đường đến nhà mình",
+    "description": "Chỉ đường từ bến xe đến nhà.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Hi Ben! My house is not [[mat-goc:far-7|far]] from the [[mat-goc:bus-7|bus]] [[mat-goc:station-7|station]]. You can [[mat-goc:walk-7|walk]]. It takes ten minutes.",
+        "vi": "Chào Ben! Nhà mình không xa bến xe buýt. Bạn đi bộ được. Mất mười phút."
+      },
+      {
+        "en": "First, go down Green [[mat-goc:street-7|Street]]. Turn [[mat-goc:left-7|left]] at the bank. Then turn [[mat-goc:right-7|right]] at the school. My house is [[mat-goc:near-7|near]] a small park. The door is blue. If you come by [[mat-goc:car-7|car]], you can park on the street.",
+        "vi": "Đầu tiên, đi dọc phố Green. Rẽ trái ở chỗ ngân hàng. Rồi rẽ phải ở chỗ trường học. Nhà mình ở gần một công viên nhỏ. Cửa màu xanh. Nếu đi ô tô, bạn có thể đỗ trên phố."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "turn left at the bank",
+        "vi": "rẽ trái ở chỗ ngân hàng"
+      },
+      {
+        "en": "It takes ten minutes.",
+        "vi": "Mất mười phút."
+      },
+      {
+        "en": "by car",
+        "vi": "bằng ô tô"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What should Ben do at the bank?",
+        "options": ["Turn left", "Turn right", "Take a bus", "Stop there"],
+        "answer": "Turn left",
+        "why": "“Turn left at the bank.” Rẽ phải là ở chỗ trường học."
+      },
+      {
+        "prompt": "What color is the door?",
+        "options": ["Green", "Red", "Blue", "White"],
+        "answer": "Blue",
+        "why": "“The door is blue.” Green là tên phố."
+      },
+      {
+        "prompt": "What is near the house?",
+        "options": ["A bank", "A bus station", "A park", "A store"],
+        "answer": "A park",
+        "why": "“My house is near a small park.”"
+      }
+    ]
+  },
+  {
+    "slug": "a-new-bag",
+    "topicId": "out",
+    "lessonId": 8,
+    "kind": "Hội thoại",
+    "title": "Mua một chiếc túi",
+    "description": "Khách hỏi giá và chọn túi rẻ hơn.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Woman: Hello. I [[mat-goc:want-8|want]] to [[mat-goc:buy-8|buy]] a bag. How much is this one?",
+        "vi": "Khách: Xin chào. Tôi muốn mua một cái túi. Cái này bao nhiêu tiền?"
+      },
+      {
+        "en": "Man: It is 50 dollars.",
+        "vi": "Người bán: 50 đô."
+      },
+      {
+        "en": "Woman: Oh, that is [[mat-goc:expensive-8|expensive]]. Do you have a [[mat-goc:cheap-8|cheaper]] one?",
+        "vi": "Khách: Ồ, đắt quá. Có cái nào rẻ hơn không?"
+      },
+      {
+        "en": "Man: Yes. The black bag is 20 dollars. It is a good [[mat-goc:price-8|price]].",
+        "vi": "Người bán: Có. Cái túi đen 20 đô. Giá tốt đấy."
+      },
+      {
+        "en": "Woman: Great, I will take it. Can I [[mat-goc:pay-8|pay]] by card?",
+        "vi": "Khách: Hay quá, tôi lấy cái đó. Tôi trả bằng thẻ được không?"
+      },
+      {
+        "en": "Man: Sorry, this [[mat-goc:store-8|store]] only takes cash.",
+        "vi": "Người bán: Xin lỗi, cửa hàng chỉ nhận tiền mặt."
+      },
+      {
+        "en": "Woman: That's OK. I have some [[mat-goc:money-8|money]] here.",
+        "vi": "Khách: Không sao. Tôi có tiền đây."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "How much is this one?",
+        "vi": "Cái này bao nhiêu tiền?"
+      },
+      {
+        "en": "I will take it.",
+        "vi": "Tôi lấy cái này."
+      },
+      {
+        "en": "pay by card",
+        "vi": "trả bằng thẻ"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "How much does the woman pay?",
+        "options": ["50 dollars", "20 dollars", "30 dollars", "70 dollars"],
+        "answer": "20 dollars",
+        "why": "Chị ấy lấy cái túi đen giá 20 đô."
+      },
+      {
+        "prompt": "Why does she not buy the first bag?",
+        "options": ["It is too small.", "It is black.", "It is old.", "It costs too much."],
+        "answer": "It costs too much.",
+        "why": "“That is expensive” nghĩa là đắt quá."
+      },
+      {
+        "prompt": "How does she pay?",
+        "options": ["With cash", "With a card", "By phone", "She does not pay."],
+        "answer": "With cash",
+        "why": "Cửa hàng chỉ nhận tiền mặt, và chị ấy có mang tiền."
+      }
+    ]
+  },
+  {
+    "slug": "late-for-the-movie",
+    "topicId": "study",
+    "lessonId": 9,
+    "kind": "Tin nhắn",
+    "title": "Muộn giờ xem phim",
+    "description": "Hai người bạn đổi giờ hẹn.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Linh: Where are you? The movie starts at seven, and it is 6:50 [[mat-goc:now-9|now]]!",
+        "vi": "Linh: Bạn đang ở đâu? Phim bắt đầu lúc bảy giờ, mà bây giờ là 6 giờ 50 rồi!"
+      },
+      {
+        "en": "Duc: I am so sorry! I am going to be [[mat-goc:late-9|late]]. My bus did not come on [[mat-goc:time-9|time]].",
+        "vi": "Đức: Mình xin lỗi nhé! Mình sắp muộn rồi. Xe buýt của mình không đến đúng giờ."
+      },
+      {
+        "en": "Linh: It's OK. We can go [[mat-goc:tomorrow-9|tomorrow]]. The movie is here all [[mat-goc:week-9|week]].",
+        "vi": "Linh: Không sao. Mai mình đi cũng được. Phim chiếu cả tuần mà."
+      },
+      {
+        "en": "Duc: Thank you! I will be [[mat-goc:early-9|early]] tomorrow. Let's have dinner [[mat-goc:today-9|today]]. I will pay!",
+        "vi": "Đức: Cảm ơn bạn! Mai mình sẽ đến sớm. Hôm nay mình đi ăn tối nhé. Mình trả tiền!"
+      }
+    ],
+    "phrases": [
+      {
+        "en": "I am so sorry!",
+        "vi": "Tôi rất xin lỗi!"
+      },
+      {
+        "en": "on time",
+        "vi": "đúng giờ"
+      },
+      {
+        "en": "all week",
+        "vi": "cả tuần"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why is Duc late?",
+        "options": ["He was asleep.", "His bus was late.", "He forgot the movie.", "He was at dinner."],
+        "answer": "His bus was late.",
+        "why": "“My bus did not come on time” nghĩa là xe buýt không đến đúng giờ."
+      },
+      {
+        "prompt": "When will they see the movie?",
+        "options": ["Today at seven", "Next month", "After dinner today", "Tomorrow"],
+        "answer": "Tomorrow",
+        "why": "Linh nói “We can go tomorrow”."
+      },
+      {
+        "prompt": "What will they do today?",
+        "options": ["Eat dinner", "Watch the movie", "Take a bus trip", "Go home early"],
+        "answer": "Eat dinner",
+        "why": "Đức rủ “Let's have dinner today”."
+      }
+    ]
+  },
+  {
+    "slug": "how-i-learn-english",
+    "topicId": "study",
+    "lessonId": 10,
+    "kind": "Lời khuyên",
+    "title": "Mình học tiếng Anh thế nào?",
+    "description": "Ba việc nhỏ mỗi ngày của một người mới học.",
+    "minutes": 2,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Two years ago, I did not [[mat-goc:understand-10|understand]] English. Now I can [[mat-goc:speak-10|speak]] a little. I [[mat-goc:learn-10|learn]] for twenty minutes every day.",
+        "vi": "Hai năm trước, mình không hiểu tiếng Anh. Giờ mình nói được một chút. Mỗi ngày mình học hai mươi phút."
+      },
+      {
+        "en": "First, I [[mat-goc:read-10|read]] a short story. Then I [[mat-goc:listen-10|listen]] to it. Last, I [[mat-goc:write-10|write]] three new [[mat-goc:word-10|words]] in my book. If I have a [[mat-goc:question-10|question]], I [[mat-goc:ask-10|ask]] my teacher.",
+        "vi": "Đầu tiên, mình đọc một câu chuyện ngắn. Rồi mình nghe nó. Cuối cùng, mình viết ba từ mới vào vở. Nếu có câu hỏi, mình hỏi giáo viên."
+      },
+      {
+        "en": "I still make mistakes, but that is OK. You can do it, too!",
+        "vi": "Mình vẫn mắc lỗi, nhưng không sao cả. Bạn cũng làm được!"
+      }
+    ],
+    "phrases": [
+      {
+        "en": "every day",
+        "vi": "mỗi ngày"
+      },
+      {
+        "en": "make mistakes",
+        "vi": "mắc lỗi"
+      },
+      {
+        "en": "You can do it!",
+        "vi": "Bạn làm được mà!"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "How long does the writer learn every day?",
+        "options": ["Two hours", "Three minutes", "Twenty minutes", "Two years"],
+        "answer": "Twenty minutes",
+        "why": "“I learn for twenty minutes every day.”"
+      },
+      {
+        "prompt": "What does the writer do first?",
+        "options": ["Write new words", "Listen to a song", "Read a story", "Ask a teacher"],
+        "answer": "Read a story",
+        "why": "“First, I read a short story.”"
+      },
+      {
+        "prompt": "How many new words does the writer write?",
+        "options": ["Two", "Three", "Ten", "Twenty"],
+        "answer": "Three",
+        "why": "“I write three new words in my book.”"
+      }
+    ]
+  }
+]

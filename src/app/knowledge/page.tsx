@@ -21,6 +21,10 @@ const shelves = [
   { href: "/particles", title: "Giới từ", count: particles.length },
   { href: "/core-words", title: "Từ đa nghĩa", count: coreWords.length },
 ];
+const readingLevels = [
+  { id: "mat-goc", title: "Nền tảng: ngắn, dễ" },
+  { id: "toeic-600", title: "TOEIC" },
+] as const;
 const grammarLevels = [
   { id: "co-ban", title: "Nền tảng" },
   { id: "toeic", title: "TOEIC Part 5" },
@@ -54,17 +58,26 @@ const NoteLists = ({ levels }: { levels: typeof grammarLevels | typeof slangLeve
 
 export default function Knowledge() {
   const reading = (
-    <ul className="topic-tiles reading-tiles" aria-label="Bài đọc theo chủ đề">
-      {readings.map(({ slug, topicId, kind, title }, index) => (
-        <li key={slug}>
-          <Link className="topic-tile" data-tone={index % 5} href={`/knowledge/${slug}`}>
-            <SceneArt scene={topicId} />
-            <strong>{title}</strong>
-            <span>{kind}</span>
-          </Link>
-        </li>
+    <div className="reading-levels">
+      {readingLevels.map(({ id, title }) => (
+        <section key={id} aria-labelledby={`reading-${id}`}>
+          <h3 id={`reading-${id}`}>{title}</h3>
+          <ul className="topic-tiles reading-tiles" aria-labelledby={`reading-${id}`}>
+            {readings
+              .filter(({ bookId }) => bookId === id)
+              .map(({ slug, topicId, kind, title }, index) => (
+                <li key={slug}>
+                  <Link className="topic-tile" data-tone={index % 5} href={`/knowledge/${slug}`}>
+                    <SceneArt scene={topicId} />
+                    <strong>{title}</strong>
+                    <span>{kind}</span>
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </div>
   );
   return (
     <div className="page knowledge-page">

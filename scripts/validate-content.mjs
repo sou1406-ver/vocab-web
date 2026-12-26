@@ -81,9 +81,13 @@ for (const article of articles) {
 }
 const readings = await json("content/knowledge/readings.json");
 validateReadings(readings, await json("src/content/books/toeic-600/catalog.json"), slugs);
+const easyReadings = await json("content/knowledge/easy-readings.json");
+validateReadings(easyReadings, await json("src/content/books/mat-goc/catalog.json"), slugs);
 const grammar = await json("content/knowledge/grammar.json");
 validateGrammar(grammar, slugs);
-console.log(`Validated ${readings.length} readings, ${grammar.length} grammar notes`);
+console.log(
+  `Validated ${readings.length} TOEIC readings, ${easyReadings.length} easy readings, ${grammar.length} grammar notes`,
+);
 console.log(
   `Validated ${articles.length} article(s), ${summaries.join("; ")}; no duplicate IDs or broken vocabulary links.`,
 );

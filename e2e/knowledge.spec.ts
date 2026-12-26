@@ -116,7 +116,7 @@ test("a short reading: look up a word, read the translation, answer the question
   page,
 }) => {
   await page.goto("/knowledge");
-  await expect(page.getByRole("list", { name: "Bài đọc theo chủ đề" }).getByRole("listitem")).toHaveCount(20);
+  await expect(page.getByRole("list", { name: "TOEIC", exact: true }).getByRole("listitem")).toHaveCount(20);
   await page.getByRole("link", { name: /^Chuyến bay đi Osaka bị hoãn/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Chuyến bay đi Osaka bị hoãn" })).toBeVisible();
   await page.getByText("Xem bản dịch").first().click();
@@ -153,4 +153,19 @@ test("grammar notes: two levels, tables and mistakes fit the page", async ({ pag
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
   expect((await scanAccessibility(page)).violations.map((v) => v.id)).toEqual([]);
+});
+
+test("an easy reading opens a beginner word and leads to its beginner lesson", async ({ page }) => {
+  await page.goto("/knowledge");
+  await expect(page.getByRole("list", { name: "Nền tảng: ngắn, dễ" }).getByRole("listitem")).toHaveCount(10);
+  expect((await scanAccessibility(page)).violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole("link", { name: /^Xin chào, mình là Nam/ }).click();
+  await expect(page.getByText("Bài đọc nền tảng")).toBeVisible();
+  await page.getByRole("button", { name: "Tra teacher", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Chi tiết từ" });
+  await expect(dialog.getByRole("heading", { name: "teacher", exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("link", { name: "Học Bài 1", exact: true }).click();
+  await expect(page).toHaveURL(/\/books\/mat-goc\/lessons\/1$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
