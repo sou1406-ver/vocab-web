@@ -1,0 +1,59 @@
+@layer identity {
+  .test-choice {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-block: 16px;
+  }
+  .test-choice .segmented {
+    flex-wrap: wrap;
+    background: var(--bg);
+  }
+  .test-lesson {
+    max-width: 420px;
+    margin-block: 12px;
+  }
+  .test-lesson,
+  .test-launch .admin-field {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .test-launch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr) auto);
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .test-realms {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .test-realms li {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .test-realms .button {
+    width: 100%;
+  }
+  .test-pages :is(th, td) {
+    white-space: nowrap;
+  }
+  @media (max-width: 860px) {
+    .test-launch {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .test-realms {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

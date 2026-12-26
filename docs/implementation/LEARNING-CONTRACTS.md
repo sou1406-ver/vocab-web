@@ -255,7 +255,8 @@ Builder chung `word-list` (`scripts/books/word-list.mjs`) đọc thẳng `words.
 ## Quyền kiểm tra nội dung
 
 - Firebase ID token có claim `contentReviewer: true` mới mở trang `/admin` (khu “Kiểm soát nội dung” và “Kiểm tra tính năng”) và mục “Admin” trong menu avatar; `/review` cũ chuyển hướng sang `/admin#content`. Email ở client không phải cơ chế cấp quyền. Claim không nằm trong snapshot, backup hay hồ sơ học.
-- Phần xem trước chỉ đọc catalog/gói bài tập và dùng lại bộ sinh câu hỏi với seed xem trước; sandbox thử dạng bài/giả lập tiến độ chạy trên store trong bộ nhớ. Không tạo session/event thật, không đổi tiến độ và không đọc dữ liệu học của tài khoản khác.
+- Phần xem trước chỉ đọc catalog/gói bài tập và dùng lại bộ sinh câu hỏi với seed xem trước. Không tạo session/event thật, không đổi tiến độ và không đọc dữ liệu học của tài khoản khác.
+- Chế độ thử (`/admin#test`): cả web chạy trên một snapshot giả giữ trong tab (`sessionStorage` `vocab:test-mode:v1`), profile `test:<id>`. Store thật, IndexedDB, đồng bộ và BXH không nhận gì từ các màn đang thử; thao tác đổi tài khoản thật (username, ẩn BXH, nhập dữ liệu khách, khôi phục) bị chặn, riêng sửa nội dung trong Admin vẫn là sửa thật. “Qua ngày mới” lùi mọi mốc thời gian trong snapshot một ngày (`passDays`), không đổi đồng hồ. Thoát hoặc đóng tab là mất dữ liệu thử.
 - Kiểm tra BXH chỉ đọc `leaderboard/*` (tối đa 500 với claim reviewer, 50 nếu rules chưa có quy tắc đó) và gắn cảnh báo; không sửa hay ẩn ai.
 - Script cấp quyền giới hạn ở tài khoản Google đã xác minh khớp chính xác email được chỉ định bằng `--email`, project `vocab-web-next`, xác nhận UID trước khi cập nhật riêng claim reviewer. Không thay rules hoặc quyền đọc/ghi `users/{uid}`; mọi dữ liệu học vẫn chỉ chủ UID truy cập.
 

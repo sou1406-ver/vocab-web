@@ -1,0 +1,61 @@
+@layer identity {
+  .test-mode-bar {
+    position: fixed;
+    z-index: 60;
+    inset-block-end: calc(16px + var(--mobile-nav-clearance, 0px));
+    inset-inline-end: 16px;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    max-width: calc(100vw - 32px);
+    padding: 4px 4px 4px 14px;
+    border-radius: 16px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 14px;
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+  .test-mode-bar strong {
+    margin-inline-end: 6px;
+    white-space: nowrap;
+  }
+  .test-mode-bar :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .test-mode-bar :is(a, button):hover {
+    background: color-mix(in srgb, var(--bg) 18%, transparent);
+  }
+  .test-mode-bar :is(a, button):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+  }
+  /* On phones the bar would hide the end of a page. */
+  @media (max-width: 680px) {
+    .test-mode-bar {
+      gap: 0;
+      padding-inline-start: 10px;
+      font-size: 13px;
+    }
+    .test-mode-bar strong {
+      margin-inline-end: 0;
+    }
+    .test-mode-bar :is(a, button) {
+      padding-inline: 8px;
+    }
+    :root:has(.test-mode-bar) main {
+      padding-bottom: 72px;
+    }
+  }
+}

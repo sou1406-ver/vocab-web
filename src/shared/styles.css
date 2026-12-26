@@ -4000,15 +4000,6 @@ html.theme-switching *::after {
     align-items: end;
     gap: 14px;
   }
-  .admin-sandbox {
-    border: 2px dashed var(--line);
-    border-radius: var(--radius);
-    background: var(--bg);
-  }
-  .admin-sandbox > .page,
-  .admin-sandbox--live .page {
-    padding: 24px;
-  }
 }
 @layer responsive {
   @media (max-width: 860px) {
@@ -4033,10 +4024,6 @@ html.theme-switching *::after {
     }
     .admin-field--inline {
       max-width: none;
-    }
-    .admin-sandbox > .page,
-    .admin-sandbox--live .page {
-      padding: 16px 12px;
     }
   }
 }
@@ -4613,11 +4600,11 @@ html.theme-switching *::after {
     }
   }
 }
-/* Admin: two areas (content control, feature check) above their own tabs. */
+/* Admin: three areas (try the site, content control, feature check) above their own tabs. */
 @layer components {
   .admin-areas {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
     margin-bottom: 22px;
   }

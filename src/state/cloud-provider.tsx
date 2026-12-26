@@ -33,7 +33,16 @@ interface CloudActions {
   acceptRestored: () => Promise<void>;
 }
 const CloudContext = createContext<(CloudState & CloudActions) | null>(null);
-export function CloudProvider({ store, children }: { store: StoreApi<AppState>; children: ReactNode }) {
+export function CloudProvider({
+  store,
+  testing = false,
+  children,
+}: {
+  store: StoreApi<AppState>;
+  /** Test mode: the account stays signed in, but nothing on it may change. */
+  testing?: boolean;
+  children: ReactNode;
+}) {
   const [state, setState] = useState<CloudState>({
     user: null,
     account: null,
@@ -245,6 +254,10 @@ export function CloudProvider({ store, children }: { store: StoreApi<AppState>; 
       if (ticket === lifetime.current) setState((previous) => ({ ...previous, working: false }));
     }
   };
+  const runOnAccount: typeof run = async (work) => {
+    if (!testing) return run(work);
+    setState((previous) => ({ ...previous, error: "Đang ở chế độ thử. Hãy thoát chế độ thử để đổi tài khoản thật." }));
+  };
   const actions: CloudActions = {
     login: async () => {
       // Normally prepared already; if not, load first (the browser may then ask to allow the popup).
@@ -253,13 +266,13 @@ export function CloudProvider({ store, children }: { store: StoreApi<AppState>; 
     },
     prepare,
     setUsername: (name) =>
-      run(async () => {
+      runOnAccount(async () => {
         const uid = state.user?.uid;
         if (!uid || !profiles.current) return;
         await profiles.current.claimUsername(uid, name);
       }),
     setLeaderboardHidden: (hidden) =>
-      run(async () => {
+      runOnAccount(async () => {
         const uid = state.user?.uid;
         if (!uid || !state.account || !profiles.current) return;
         await profiles.current.setLeaderboardHidden(uid, hidden);
@@ -267,7 +280,7 @@ export function CloudProvider({ store, children }: { store: StoreApi<AppState>; 
     logout: () => run((firebase) => firebase.logoutGoogle()),
     retry: () => sync.current?.retry(),
     decideGuest: (merge) =>
-      run(async () => {
+      runOnAccount(async () => {
         const profile = store.getState().profileKey;
         const ticket = lifetime.current;
         if (!profile.startsWith("user:")) return;
@@ -290,7 +303,7 @@ export function CloudProvider({ store, children }: { store: StoreApi<AppState>; 
         }
       }),
     acceptRestored: () =>
-      run(async () => {
+      runOnAccount(async () => {
         const profile = store.getState().profileKey;
         const ticket = lifetime.current;
         if (!profile.startsWith("user:")) return;

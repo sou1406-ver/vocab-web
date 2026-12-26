@@ -1,23 +1,14 @@
 "use client";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { SandboxProvider, useApp } from "../state/provider";
+import { useApp } from "../state/provider";
 import { useCloud } from "../state/cloud-provider";
-import { activeBook, bookById, books } from "../data/catalog";
-import { exerciseEntry, loadClozeLesson } from "../data/cloze";
-import { needsAuthoredPack, previewFormats, previewQuestions, type PreviewFormat } from "../data/preview-questions";
+import { books } from "../data/catalog";
 import { countLearnedWords, cultivationOf, cultivationRealms } from "../domain/cultivation";
-import { emptySnapshot } from "../domain/learning";
-import { simulateSnapshot, type SimulatedProgress } from "../domain/simulate";
 import { avatarSeeds } from "../lib/avatar";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { CultivationAvatar } from "../components/CultivationAvatar";
 import { syncLabels } from "../components/AccountPanel";
-import { WordContext } from "../app/context";
-import { WordDialog } from "../shared/ui";
-import { Today } from "./Today";
-import { StudySession } from "./Study";
-import type { Question, Snapshot, Word } from "../domain/types";
 import { auditFlagLabels, auditLeaderboard, type RawLeaderboardEntry } from "../domain/leaderboard-audit";
 
 const ContentPreview = dynamic(() => import("./ContentReviewTools"), {
@@ -36,7 +27,17 @@ const LessonPilotEditor = dynamic(() => import("./AdminLessonPilot"), {
   loading: () => <p role="status">Đang mở bản nháp bài học…</p>,
 });
 
+const TestPanel = dynamic(() => import("./AdminTestPanel"), {
+  loading: () => <p role="status">Đang mở bảng thử…</p>,
+});
+
 const areas = [
+  {
+    id: "test",
+    label: "Thử cả web",
+    hint: "Mở thẳng mọi màn hình bằng dữ liệu giả",
+    tabs: [],
+  },
   {
     id: "content",
     label: "Kiểm soát nội dung",
@@ -52,12 +53,10 @@ const areas = [
   {
     id: "features",
     label: "Kiểm tra tính năng",
-    hint: "Hệ thống, khung avatar, giả lập tiến độ, chạy thử dạng bài",
+    hint: "Hệ thống, khung avatar, bảng xếp hạng",
     tabs: [
       ["system", "Hệ thống"],
       ["avatar", "Khung avatar"],
-      ["progress", "Giả lập tiến độ"],
-      ["exercise", "Thử dạng bài"],
       ["leaderboard", "Bảng xếp hạng"],
     ],
   },
@@ -71,15 +70,13 @@ const panels: Record<string, () => ReactNode> = {
   "lesson-pilot": () => <LessonPilotEditor />,
   system: () => <SystemPanel />,
   avatar: () => <AvatarPanel />,
-  progress: () => <ProgressPanel />,
-  exercise: () => <ExercisePanel />,
   leaderboard: () => <LeaderboardAudit />,
 };
 
 export default function AdminTools() {
-  const [area, setArea] = useState<Area>("content");
-  const [tabs, setTabs] = useState<Record<Area, string>>({ content: "words", features: "system" });
-  // #content / #features deep-link to an area, e.g. the old /review address redirects to #content.
+  const [area, setArea] = useState<Area>("test");
+  const [tabs, setTabs] = useState<Record<Exclude<Area, "test">, string>>({ content: "words", features: "system" });
+  // #test / #content / #features deep-link to an area, e.g. the old /review address redirects to #content.
   useEffect(() => {
     const fromHash = window.location.hash.slice(1);
     if (areas.some((item) => item.id === fromHash)) setArea(fromHash as Area);
@@ -114,22 +111,28 @@ export default function AdminTools() {
         idPrefix="admin-area"
       />
       <div id={`admin-area-panel-${area}`} role="tabpanel" aria-labelledby={`admin-area-tab-${area}`}>
-        <TabList
-          label={current.label}
-          className="admin-tabs"
-          items={current.tabs.map(([id, label]) => ({ id, label }))}
-          value={tabs[area]}
-          onChange={(id) => setTabs((previous) => ({ ...previous, [area]: id }))}
-          idPrefix={`admin-${area}`}
-        />
-        <div
-          id={`admin-${area}-panel-${tabs[area]}`}
-          role="tabpanel"
-          aria-labelledby={`admin-${area}-tab-${tabs[area]}`}
-          className="admin-panel"
-        >
-          {panels[tabs[area]]?.()}
-        </div>
+        {area === "test" ? (
+          <TestPanel />
+        ) : (
+          <>
+            <TabList
+              label={current.label}
+              className="admin-tabs"
+              items={current.tabs.map(([id, label]) => ({ id, label }))}
+              value={tabs[area]}
+              onChange={(id) => setTabs((previous) => ({ ...previous, [area]: id }))}
+              idPrefix={`admin-${area}`}
+            />
+            <div
+              id={`admin-${area}-panel-${tabs[area]}`}
+              role="tabpanel"
+              aria-labelledby={`admin-${area}-tab-${tabs[area]}`}
+              className="admin-panel"
+            >
+              {panels[tabs[area]]?.()}
+            </div>
+          </>
+        )}
       </div>
     </div>
   );
@@ -358,232 +361,6 @@ function AvatarPanel() {
         </ul>
       </section>
     </div>
-  );
-}
-
-const presets: [string, SimulatedProgress][] = [
-  ["Người mới", { learned: 0, due: 0, streak: 0, introducedToday: 0 }],
-  ["Đang học đều", { learned: 50, due: 5, streak: 6, introducedToday: 4 }],
-  ["Tồn nhiều từ ôn", { learned: 220, due: 90, streak: 0, introducedToday: 0 }],
-  ["Học hết sách", { learned: 600, due: 0, streak: 45, introducedToday: 0 }],
-];
-const progressFields: [keyof SimulatedProgress, string][] = [
-  ["learned", "Từ đã ghi nhớ"],
-  ["due", "Từ đến hạn ôn"],
-  ["introducedToday", "Từ mới hôm nay"],
-  ["streak", "Chuỗi ngày học"],
-];
-function ProgressPanel() {
-  const { data } = useApp();
-  const book = activeBook(data.settings);
-  const [form, setForm] = useState<SimulatedProgress>(presets[1][1]);
-  const [sim, setSim] = useState(() => ({
-    run: 0,
-    snapshot: simulateSnapshot(data.settings, book.catalog, presets[1][1]),
-  }));
-  const apply = (values: SimulatedProgress) => {
-    setForm(values);
-    setSim((previous) => ({ run: previous.run + 1, snapshot: simulateSnapshot(data.settings, book.catalog, values) }));
-  };
-  return (
-    <div className="admin-stack">
-      <section className="panel" aria-labelledby="admin-sim-title">
-        <h2 id="admin-sim-title">Dữ liệu giả lập</h2>
-        <p className="muted">
-          Màn Hôm nay bên dưới chạy bằng dữ liệu giả trong bộ nhớ, chỉ để xem. Tiến độ thật, bảng xếp hạng và đồng bộ
-          không bị ảnh hưởng.
-        </p>
-        <div className="admin-presets">
-          {presets.map(([label, values]) => (
-            <button key={label} type="button" className="button secondary" onClick={() => apply(values)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <form
-          className="admin-form"
-          onSubmit={(event) => {
-            event.preventDefault();
-            apply(form);
-          }}
-        >
-          {progressFields.map(([key, label]) => (
-            <label key={key} className="admin-field">
-              {label}
-              <input
-                type="number"
-                min={0}
-                max={key === "streak" ? 3650 : book.catalog.words.length}
-                value={form[key]}
-                onChange={(event) => setForm({ ...form, [key]: Number(event.target.value) })}
-              />
-            </label>
-          ))}
-          <button className="button primary" type="submit">
-            Áp dụng
-          </button>
-        </form>
-      </section>
-      <section className="admin-sandbox" aria-label="Xem trước màn Hôm nay với dữ liệu giả lập" inert>
-        <SandboxProvider key={sim.run} initial={sim.snapshot}>
-          <Today />
-        </SandboxProvider>
-      </section>
-    </div>
-  );
-}
-
-type RunFormat = "learn" | PreviewFormat;
-const runFormats: readonly (readonly [RunFormat, string])[] = [["learn", "Học từ mới (5 từ)"], ...previewFormats];
-interface Run {
-  id: number;
-  title: string;
-  words?: Word[];
-  questions?: Question[];
-}
-function ExercisePanel() {
-  const { data } = useApp();
-  const [bookId, setBookId] = useState(activeBook(data.settings).id);
-  const book = bookById(bookId) ?? activeBook(data.settings);
-  const [lessonId, setLessonId] = useState(book.catalog.lessons[0].id);
-  const lesson = book.catalog.lessons.find((item) => item.id === lessonId) ?? book.catalog.lessons[0];
-  const [format, setFormat] = useState<RunFormat>("learn");
-  const [run, setRun] = useState<Run>();
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const label = runFormats.find(([value]) => value === format)?.[1] ?? format;
-  const launch = async () => {
-    setError("");
-    const title = `Sandbox · ${label} · Bài ${lesson.id}`;
-    if (format === "learn") {
-      const words = book.catalog.words.filter((word) => word.lesson === lesson.id).slice(0, 5);
-      return setRun({ id: Date.now(), title, words });
-    }
-    setLoading(true);
-    try {
-      const authored =
-        needsAuthoredPack(format) && exerciseEntry(book, lesson.id)?.count
-          ? await loadClozeLesson(book, lesson.id)
-          : [];
-      const questions = previewQuestions(format, book, lesson, authored, `admin:${book.id}:${lesson.id}:${Date.now()}`);
-      if (questions.length) setRun({ id: Date.now(), title, questions });
-      else {
-        setRun(undefined);
-        setError("Bài này chưa có câu phù hợp cho dạng đã chọn.");
-      }
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Không tải được bài tập.");
-    } finally {
-      setLoading(false);
-    }
-  };
-  return (
-    <div className="admin-stack">
-      <section className="panel" aria-labelledby="admin-run-title">
-        <h2 id="admin-run-title">Chạy thử một dạng bài</h2>
-        <p className="muted">
-          Dùng đúng màn học thật nhưng lượt chỉ nằm trong bộ nhớ: không tạo câu trả lời, không đổi hộp ôn, mất khi tải
-          lại trang.
-        </p>
-        <div className="review-controls">
-          <label>
-            Giáo trình
-            <select
-              value={book.id}
-              onChange={(event) => {
-                setBookId(event.target.value);
-                setLessonId((bookById(event.target.value) ?? book).catalog.lessons[0].id);
-              }}
-            >
-              {books.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.shortTitle}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Bài học
-            <select value={lesson.id} onChange={(event) => setLessonId(Number(event.target.value))}>
-              {book.catalog.lessons.map((item) => (
-                <option key={item.id} value={item.id}>
-                  Bài {item.id} · {item.title}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            Dạng bài
-            <select value={format} onChange={(event) => setFormat(event.target.value as RunFormat)}>
-              {runFormats.map(([value, text]) => (
-                <option key={value} value={value}>
-                  {text}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="admin-presets">
-          <button className="button primary" type="button" disabled={loading} onClick={() => void launch()}>
-            {loading ? "Đang tải…" : run ? "Chạy lại" : "Chạy thử"}
-          </button>
-          {run && (
-            <button className="button secondary" type="button" onClick={() => setRun(undefined)}>
-              Đóng lượt thử
-            </button>
-          )}
-        </div>
-        {error && (
-          <p role="alert" className="inline-error">
-            {error}
-          </p>
-        )}
-      </section>
-      {run && (
-        <section className="admin-sandbox admin-sandbox--live" aria-label="Lượt thử trong sandbox">
-          <SandboxProvider key={run.id} initial={{ ...emptySnapshot(), settings: { ...data.settings } }}>
-            <SandboxRun run={run} />
-          </SandboxProvider>
-        </section>
-      )}
-    </div>
-  );
-}
-
-function SandboxRun({ run }: { run: Run }) {
-  const { ready, data, error, start, startExercises, change } = useApp();
-  const started = useRef(false);
-  const [word, setWord] = useState<Word | null>(null);
-  const opener = useRef<HTMLElement | null>(null);
-  useEffect(() => {
-    if (!ready || started.current) return;
-    started.current = true;
-    void (run.words ? start(run.words, "learn", run.title) : startExercises(run.questions ?? [], run.title));
-  }, [ready, run, start, startExercises]);
-  // Same peek rule as the real shell, applied to the sandbox session only.
-  const inspect = async (selected: Word) => {
-    opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    const session = data.session;
-    if (session?.phase === "question" && session.questions[session.index].wordId === selected.id) {
-      const saved = await change((state: Snapshot) =>
-        state.session?.id === session.id && state.session.index === session.index
-          ? { ...state, session: { ...state.session, peeked: true } }
-          : state,
-      );
-      if (!saved) return;
-    }
-    setWord(selected);
-  };
-  return (
-    <WordContext.Provider value={(selected) => void inspect(selected)}>
-      {error && (
-        <p role="alert" className="inline-error">
-          {error}
-        </p>
-      )}
-      {data.session ? <StudySession /> : !error && <p role="status">Đang mở lượt thử…</p>}
-      <WordDialog word={word} close={() => setWord(null)} opener={opener} />
-    </WordContext.Provider>
   );
 }
 
