@@ -2,21 +2,9 @@ import { readFile } from "node:fs/promises";
 import { expect, test } from "@playwright/test";
 import { scanAccessibility } from "./app-ready";
 
-test("the short pages fit one laptop screen", async ({ page }, info) => {
-  test.skip(info.project.name === "mobile", "laptop layout");
-  await page.setViewportSize({ width: 1536, height: 730 });
-  for (const path of ["/", "/lessons", "/knowledge", "/progress", "/leaderboard", "/settings"]) {
-    await page.goto(path);
-    await expect(page.locator(".one-screen h1")).toBeVisible();
-    await expect
-      .poll(() => page.evaluate(() => document.documentElement.scrollHeight - innerHeight), { message: path })
-      .toBeLessThanOrEqual(0);
-  }
-});
-
 test("all lessons are one click away, grouped by topic", async ({ page }) => {
   await page.goto("/lessons");
-  await expect(page.locator(".topic-range").first()).toHaveText("Bài 1–5");
+  await expect(page.locator(".topic-tile").first()).toContainText("Bài 1–5");
   await page.getByRole("button", { name: "Cả 50 bài", exact: true }).click();
   await expect(page.locator(".all-lessons a")).toHaveCount(50);
   expect((await scanAccessibility(page)).violations.map((v) => v.id)).toEqual([]);

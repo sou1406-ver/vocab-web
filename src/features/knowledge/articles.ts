@@ -27,7 +27,7 @@ export interface GrammarNote {
   slug: string;
   title: string;
   description: string;
-  level: "co-ban" | "toeic";
+  level: "co-ban" | "toeic" | "tu-long";
   minutes: number;
   status: string;
   sections: {

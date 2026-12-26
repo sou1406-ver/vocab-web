@@ -4,9 +4,9 @@ import { useState, type ReactNode } from "react";
 export function KnowledgeTabs({ panels }: { panels: { id: string; label: string; content: ReactNode }[] }) {
   const [shown, setShown] = useState(panels[0].id);
   return (
-    <>
-      <div className="page-heading">
-        <h1 tabIndex={-1}>Kiến thức</h1>
+    <section className="knowledge-texts" aria-labelledby="knowledge-texts-title">
+      <header>
+        <h2 id="knowledge-texts-title">{panels.find(({ id }) => id === shown)?.label}</h2>
         {panels.length > 1 && (
           <div className="segmented" role="group" aria-label="Loại bài">
             {panels.map(({ id, label }) => (
@@ -16,12 +16,12 @@ export function KnowledgeTabs({ panels }: { panels: { id: string; label: string;
             ))}
           </div>
         )}
-      </div>
+      </header>
       {panels.map(({ id, content }) => (
-        <div className="knowledge-panel" key={id} hidden={shown !== id}>
+        <div key={id} hidden={shown !== id}>
           {content}
         </div>
       ))}
-    </>
+    </section>
   );
 }

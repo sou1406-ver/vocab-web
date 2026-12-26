@@ -345,8 +345,6 @@
       flex-wrap: wrap;
     }
   }
-  @media (max-width: 760px) {
-  }
   @media (max-width: 680px) {
     .mobile-brand {
       display: block;

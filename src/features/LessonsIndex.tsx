@@ -82,7 +82,7 @@ export default function LessonsIndex() {
   };
 
   return (
-    <div className="page one-screen lessons-index ui-styled-page">
+    <div className="page lessons-index ui-styled-page">
       <header className="lessons-index-heading">
         <h1 tabIndex={-1}>Bài học</h1>
         <div className="segmented" role="group" aria-label="Cách xem bài học">
@@ -154,7 +154,7 @@ export default function LessonsIndex() {
           ))}
         </div>
       ) : (
-        <div className="topic-browser">
+        <>
           <ul className="topic-tiles" aria-label="Chủ đề">
             {topics.map(({ topic, items, learned, total }, index) => (
               <li key={topic.id}>
@@ -170,7 +170,7 @@ export default function LessonsIndex() {
                   <span>
                     {learned}/{total} từ
                   </span>
-                  <span className="topic-range">{lessonRange(items)}</span>
+                  <span>{lessonRange(items)}</span>
                 </button>
               </li>
             ))}
@@ -198,7 +198,7 @@ export default function LessonsIndex() {
               ))}
             </ul>
           </section>
-        </div>
+        </>
       )}
     </div>
   );

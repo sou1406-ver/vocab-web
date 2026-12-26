@@ -65,7 +65,7 @@ export default function Progress() {
     .sort((a, b) => data.progress[b.id].incorrect - data.progress[a.id].incorrect)
     .slice(0, 5);
   return (
-    <div className="page one-screen progress-page ui-styled-page">
+    <div className="page progress-page ui-styled-page">
       <header className="page-heading">
         <h1 tabIndex={-1}>Tiến độ</h1>
       </header>

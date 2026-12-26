@@ -202,7 +202,7 @@ export function Today() {
       : "Thêm một bước tiến";
 
   return (
-    <div className="page one-screen today-page today-dashboard ui-styled-page">
+    <div className="page today-page today-dashboard ui-styled-page">
       <header className="today-heading">
         <h1 tabIndex={-1}>Hôm nay, học một chút</h1>
         <p className="muted">

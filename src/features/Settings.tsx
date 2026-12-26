@@ -113,7 +113,7 @@ export default function Settings() {
     }
   };
   return (
-    <div className="page one-screen settings-page">
+    <div className="page settings-page">
       <div className="page-heading">
         <h1 tabIndex={-1}>Cài đặt</h1>
         <div className="segmented" role="group" aria-label="Nhóm cài đặt">

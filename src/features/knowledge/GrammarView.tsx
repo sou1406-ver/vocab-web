@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArticleQuiz } from "./ArticleQuiz";
 import type { GrammarNote } from "./articles";
 
+const kinds = { "co-ban": "Ngữ pháp · Nền tảng", toeic: "Ngữ pháp · TOEIC Part 5", "tu-long": "Từ lóng" };
+
 // **bold** and [[English]] are the only marks allowed in a note.
 function marked(text: string) {
   return text.split(/(\*\*[^*]+\*\*|\[\[[^\]]+\]\])/).map((part, index) => {
@@ -27,7 +29,7 @@ export function GrammarView({ note }: { note: GrammarNote }) {
           <header>
             <div>
               <p className="article-kind">
-                Ngữ pháp · {note.level === "toeic" ? "TOEIC Part 5" : "Nền tảng"} · {note.minutes} phút
+                {kinds[note.level]} · {note.minutes} phút
               </p>
               <h1 tabIndex={-1}>{note.title}</h1>
               <p>{note.description}</p>

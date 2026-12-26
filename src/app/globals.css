@@ -16,7 +16,7 @@
 @import "../shared/identity.css";
 @import "../shared/progress-board.css";
 @import "../shared/home-lessons.css";
-@import "../shared/one-screen.css";
+@import "../shared/content-pages.css";
 
 @source ".";
 @source "../components";

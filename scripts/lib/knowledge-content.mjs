@@ -40,7 +40,7 @@ export function validateReadings(readings, catalog, slugs = new Set()) {
 export function validateGrammar(notes, slugs = new Set()) {
   for (const note of notes) {
     validateHead(note, slugs);
-    assert(["co-ban", "toeic"].includes(note.level), `${note.slug}: invalid level`);
+    assert(["co-ban", "toeic", "tu-long"].includes(note.level), `${note.slug}: invalid level`);
     assert(note.sections?.length, `${note.slug}: no sections`);
     for (const { heading, text: lines, table, examples = [] } of note.sections) {
       assert(text(heading) && Array.isArray(lines) && lines.every(text), `${note.slug}: invalid section`);
