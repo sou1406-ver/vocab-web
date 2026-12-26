@@ -74,10 +74,6 @@
     border-color: transparent;
     border-radius: 24px;
   }
-  .hint-budget {
-    margin-top: 12px;
-    font-size: 14px;
-  }
   .question-prompt:has(> .sr-only:only-child) {
     min-height: 0;
     margin: 0;
@@ -208,9 +204,6 @@
   }
   .daily-cards .daily-card h2 {
     font-size: 32px;
-  }
-  .daily-cards .daily-card p {
-    max-width: 30em;
   }
   .daily-cards .daily-card > svg {
     width: min(100%, 280px);

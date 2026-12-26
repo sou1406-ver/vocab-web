@@ -23,7 +23,6 @@ export function CultivationCard({
       ? "Đã đạt cảnh giới cao nhất. Tiếp tục ôn để nhớ vững hơn."
       : `Còn ${realm.next - count} từ tới ${cultivationOf(realm.next).name}.`;
   const seed = data.settings.avatarSeed ?? (data.settings.name.trim() || "Vocab guest");
-  const nextStep = variant === "board" && realm.next !== null ? cultivationOf(realm.next) : null;
   return (
     <section
       className={`panel cultivation-card${variant ? ` cultivation-card-${variant}` : ""}`}
@@ -38,31 +37,16 @@ export function CultivationCard({
             <strong>
               {count}/{total}
             </strong>{" "}
-            từ đã học qua kiểm tra
+            từ đã học
           </p>
         )}
         <div className="cultivation-meter">
           <ProgressBar value={realm.progress} label={`Tiến tới cảnh giới tiếp theo: ${Math.round(realm.progress)}%`} />
         </div>
         <p className="muted">{nextRealm}</p>
-        {variant === "board" && (
-          <Link href={action.href} className="button primary">
-            {action.label}
-          </Link>
-        )}
       </div>
-      {nextStep && (
-        <div className="cultivation-next">
-          <CultivationAvatar words={nextStep.words} seed={seed} decorative />
-          <p>
-            Tiếp theo
-            <strong>{nextStep.name}</strong>
-            {nextStep.words} từ
-          </p>
-        </div>
-      )}
-      {variant === "progress" && (
-        <Link href={action.href} className="button secondary">
+      {(variant === "progress" || variant === "board") && (
+        <Link href={action.href} className={`button ${variant === "board" ? "primary" : "secondary"}`}>
           {action.label}
         </Link>
       )}
