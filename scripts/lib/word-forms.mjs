@@ -51,6 +51,13 @@ const irregular = {
   draw: ["drew", "drawn"],
   offset: ["offset"],
   withhold: ["withheld"],
+  eat: ["ate", "eaten"],
+  drink: ["drank", "drunk"],
+  sleep: ["slept"],
+  speak: ["spoke", "spoken"],
+  understand: ["understood"],
+  drive: ["drove", "driven"],
+  hurt: ["hurt"],
 };
 const doubleFinal = new Set([
   "admit",

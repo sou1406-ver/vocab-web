@@ -282,6 +282,12 @@
     margin-inline: auto;
   }
 
+  /* A book with four topics fills the row instead of leaving a gap. */
+  @media (min-width: 1001px) {
+    .topic-tiles:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 1000px) {
     .topic-tiles {
       grid-template-columns: repeat(3, minmax(0, 1fr));

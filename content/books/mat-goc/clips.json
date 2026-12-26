@@ -1,0 +1,452 @@
+[
+  {
+    "wordId": "mat-goc:name-1",
+    "video": "x2SQcTFvVzw",
+    "start": 197.3,
+    "end": 201.25,
+    "form": "name",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 26",
+    "scene": "Anna va phải một người đang chơi cùng trò chơi với mình ở công viên, rồi làm quen.",
+    "line": {
+      "en": "This game is a lot of fun. Hey, what’s your name?",
+      "vi": "Trò chơi này vui thật. Này, bạn tên gì?"
+    },
+    "clue": "Người kia trả lời “Dan”. Name là tên.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:live-1",
+    "video": "THMKsKMTyqg",
+    "start": 153.3,
+    "end": 156.75,
+    "form": "live",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 7",
+    "scene": "Anna gặp Jonathan ở chỗ làm và nhắc rằng hai người từng gặp nhau.",
+    "line": {
+      "en": "Jonathan, hi! Remember me? I live in your building.",
+      "vi": "Chào Jonathan! Nhớ tôi không? Tôi sống ở cùng tòa nhà với anh."
+    },
+    "clue": "Anna và Jonathan ở chung một tòa nhà. Live là sống, ở.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:new-1",
+    "video": "Z5PF-vJdUdc",
+    "start": 33.35,
+    "end": 38.65,
+    "form": "new",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 4",
+    "scene": "Anna vừa chuyển đến thành phố và nói chuyện với Pete.",
+    "line": {
+      "en": "You know, Pete, I am new to D.C. The city is big.",
+      "vi": "Pete biết không, tôi mới đến D.C. Thành phố này lớn thật."
+    },
+    "clue": "Anna vừa chuyển đến nên thấy thành phố lạ và lớn. New là mới.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:family-2",
+    "video": "91sCUUVTDV8",
+    "start": 138.45,
+    "end": 141.1,
+    "form": "family",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 17",
+    "scene": "Marsha bảo tối thứ Sáu nào cũng về thăm bố mẹ. Anna hỏi thêm.",
+    "line": {
+      "en": "What do you and your family do together?",
+      "vi": "Bạn và gia đình thường làm gì cùng nhau?"
+    },
+    "clue": "Marsha vừa nhắc đến bố mẹ nên Anna hỏi về cả nhà. Family là gia đình.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:mother-2",
+    "video": "cyRaZA9ZD08",
+    "start": 61.7,
+    "end": 68.1,
+    "form": "mother",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 12",
+    "scene": "Anna nhớ nhà, lấy ảnh ra cho Marsha xem.",
+    "line": {
+      "en": "This is my mother and this is my father. They are rodeo clowns.",
+      "vi": "Đây là mẹ tôi, còn đây là bố tôi. Họ làm chú hề ở hội cưỡi bò."
+    },
+    "clue": "Anna chỉ từng người trong ảnh gia đình. Mother là mẹ, father là bố.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:love-2",
+    "video": "34LhID6vT1k",
+    "start": 192.0,
+    "end": 197.0,
+    "form": "love",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 10",
+    "scene": "Ashley vừa đến chơi. Anna mừng rỡ ra đón.",
+    "line": {
+      "en": "I love having my friends over. Come on!",
+      "vi": "Tôi rất thích có bạn bè đến chơi. Vào đi!"
+    },
+    "clue": "Nhìn Anna vui thế nào khi bạn đến. Love là yêu, rất thích.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sad-3",
+    "video": "he12VfXp5Ec",
+    "start": 118.35,
+    "end": 121.85,
+    "form": "sad",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 18",
+    "scene": "Anna phải đọc tin về một chú vịt con bị lạc mẹ mà không được tỏ cảm xúc.",
+    "line": {
+      "en": "This story is very sad.",
+      "vi": "Câu chuyện này buồn quá."
+    },
+    "clue": "Vịt con lạc mẹ làm Anna mủi lòng. Sad là buồn.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sick-3",
+    "video": "d_4TVWhqX4E",
+    "start": 67.45,
+    "end": 72.75,
+    "form": "sick",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 27",
+    "scene": "Anna gọi điện xin nghỉ làm.",
+    "line": {
+      "en": "I do not feel well. I think I’m sick.",
+      "vi": "Tôi thấy không khỏe. Chắc tôi ốm rồi."
+    },
+    "clue": "Anna không khỏe nên không đi làm được. Sick là ốm, bệnh.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:tired-3",
+    "video": "_demyJmMyCo",
+    "start": 55.1,
+    "end": 61.2,
+    "form": "tired",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 29",
+    "scene": "Anna ngồi làm việc ngoài trời với Marsha sau một ngày dài.",
+    "line": {
+      "en": "I am tired. Today was a busy day at work.",
+      "vi": "Tôi mệt quá. Hôm nay ở chỗ làm bận suốt."
+    },
+    "clue": "Làm việc bận cả ngày nên Anna cần nghỉ. Tired là mệt.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:eat-4",
+    "video": "5WLS7sBaiqE",
+    "start": 50.95,
+    "end": 53.4,
+    "form": "eat",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 5",
+    "scene": "Marsha và Anna đang giới thiệu từng phòng trong một ngôi nhà đẹp.",
+    "line": {
+      "en": "I eat in the kitchen.",
+      "vi": "Tôi ăn ở trong bếp."
+    },
+    "clue": "Xem Anna làm gì trong bếp. Eat là ăn.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sleep-4",
+    "video": "5WLS7sBaiqE",
+    "start": 121.35,
+    "end": 124.7,
+    "form": "sleep",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 5",
+    "scene": "Anna và Marsha đang ở trong phòng ngủ của ngôi nhà.",
+    "line": {
+      "en": "I sleep in the bedroom.",
+      "vi": "Tôi ngủ ở phòng ngủ."
+    },
+    "clue": "Bedroom là phòng ngủ, còn sleep là ngủ.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:start-4",
+    "video": "rn7kmGroxKs",
+    "start": 113.7,
+    "end": 117.0,
+    "form": "start",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 28",
+    "scene": "Anna đang ngồi sau tay lái, đã thắt dây an toàn. Người dạy lái ngồi cạnh.",
+    "line": {
+      "en": "Great. Please start the car.",
+      "vi": "Tốt lắm. Bạn khởi động xe đi."
+    },
+    "clue": "Muốn đi thì xe phải nổ máy trước. Start là bắt đầu, start the car là khởi động xe.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hot-5",
+    "video": "lgEodUvA5Po",
+    "start": 52.8,
+    "end": 55.95,
+    "form": "hot",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 19",
+    "scene": "Tàu điện không chạy nên Anna phải đi bộ đi làm giữa mùa hè. Sếp nói chuyện với Anna qua điện thoại.",
+    "line": {
+      "en": "That’s too bad. It’s really hot today.",
+      "vi": "Tiếc quá. Hôm nay trời nóng thật."
+    },
+    "clue": "Đi bộ giữa mùa hè thì rất nóng. Hot là nóng.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:coffee-5",
+    "video": "cyRaZA9ZD08",
+    "start": 34.7,
+    "end": 37.6,
+    "form": "coffee",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 12",
+    "scene": "Anna ngồi trong công viên. Marsha mang đồ uống đến.",
+    "line": {
+      "en": "Anna, here’s your coffee.",
+      "vi": "Anna, cà phê của bạn đây."
+    },
+    "clue": "Marsha đưa cho Anna một cốc đồ uống. Coffee là cà phê.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:cook-5",
+    "video": "5WLS7sBaiqE",
+    "start": 44.65,
+    "end": 48.6,
+    "form": "cook",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 5",
+    "scene": "Marsha dẫn Anna xem nhà bếp.",
+    "line": {
+      "en": "We cook in the kitchen.",
+      "vi": "Chúng tôi nấu ăn trong bếp."
+    },
+    "clue": "Kitchen là nhà bếp, chỗ để nấu ăn. Cook là nấu ăn.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:door-6",
+    "video": "NXYXu9Kcb7o",
+    "start": 210.45,
+    "end": 213.5,
+    "form": "door",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 36",
+    "scene": "Có tiếng chuông. Khách của Anna và Marsha đã đến.",
+    "line": {
+      "en": "That’s our guests! I’ll answer the door.",
+      "vi": "Khách đến rồi! Để tôi ra mở cửa."
+    },
+    "clue": "Khách đang đứng chờ bên ngoài. Answer the door là ra mở cửa.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:clean-6",
+    "video": "NXYXu9Kcb7o",
+    "start": 166.3,
+    "end": 172.35,
+    "form": "clean",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 36",
+    "scene": "Marsha vừa dọn nhà xong thì thấy Anna đang bày bừa nấu nướng.",
+    "line": {
+      "en": "Okay, the apartment is clean. The kitchen is not.",
+      "vi": "Được rồi, căn hộ sạch rồi. Nhà bếp thì chưa."
+    },
+    "clue": "Marsha dọn xong căn hộ, còn bếp vẫn bừa bộn. Clean là sạch.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:room-6",
+    "video": "5WLS7sBaiqE",
+    "start": 53.5,
+    "end": 58.0,
+    "form": "room",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 5",
+    "scene": "Marsha và Anna sang chỗ có ghế ngồi nghỉ.",
+    "line": {
+      "en": "We relax in the living room.",
+      "vi": "Chúng tôi nghỉ ngơi ở phòng khách."
+    },
+    "clue": "Living room là phòng khách, room là phòng.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:car-7",
+    "video": "vlNqXVmMPNY",
+    "start": 11.75,
+    "end": 18.0,
+    "form": "car",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 47",
+    "scene": "Pete đang cúi xuống làm gì đó thì Anna đi tới.",
+    "line": {
+      "en": "Oh! Hi, Anna. Right now, I am fixing my car.",
+      "vi": "Ồ! Chào Anna. Tôi đang sửa ô tô của mình."
+    },
+    "clue": "Nhìn xem Pete đang sửa cái gì. Car là ô tô.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:drive-7",
+    "video": "2juFXfLsSJk",
+    "start": 134.05,
+    "end": 137.7,
+    "form": "drive",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 20",
+    "scene": "Anna hỏi để tìm xem Pete có thể làm nghề gì.",
+    "line": {
+      "en": "Next question. Can you drive?",
+      "vi": "Câu tiếp theo. Anh có biết lái xe không?"
+    },
+    "clue": "Nếu biết lái, Pete có thể lái taxi hoặc xe buýt. Drive là lái xe.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:near-7",
+    "video": "34LhID6vT1k",
+    "start": 146.3,
+    "end": 150.2,
+    "form": "near",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 10",
+    "scene": "Ashley đang tìm đường đến nhà Anna và gọi điện hỏi.",
+    "line": {
+      "en": "Yes. My apartment is near a coffee shop.",
+      "vi": "Đúng rồi. Căn hộ của tôi ở gần một quán cà phê."
+    },
+    "clue": "Anna chỉ một chỗ dễ thấy ngay cạnh nhà mình. Near là gần.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:buy-8",
+    "video": "8_npDNRKGIE",
+    "start": 125.5,
+    "end": 129.0,
+    "form": "buy",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 11",
+    "scene": "Anna cần mua tem thư. Anna vừa ghé ngân hàng rút tiền.",
+    "line": {
+      "en": "Now I have cash. I can buy stamps.",
+      "vi": "Giờ tôi có tiền mặt rồi. Tôi mua tem được rồi."
+    },
+    "clue": "Có tiền rồi thì Anna lấy được món mình cần. Buy là mua.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:money-8",
+    "video": "4z_TK18v2u8",
+    "start": 149.7,
+    "end": 158.65,
+    "form": "money",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 43",
+    "scene": "Anna mất ví, không về nhà được. Anna gọi điện nhờ Jonathan.",
+    "line": {
+      "en": "Well, I was wondering if you could give me some money.",
+      "vi": "À, không biết anh có thể đưa tôi ít tiền không."
+    },
+    "clue": "Anna mất ví nên phải nhờ người khác. Money là tiền.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:expensive-8",
+    "video": "oPEzfd7ZKQs",
+    "start": 101.2,
+    "end": 107.0,
+    "form": "expensive",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 38",
+    "scene": "Penelope đến thăm Anna và khen tòa nhà đẹp.",
+    "line": {
+      "en": "I love your apartment building, Anna. Is your rent expensive?",
+      "vi": "Tôi thích tòa nhà của bạn quá, Anna. Tiền thuê nhà có đắt không?"
+    },
+    "clue": "Nhà đẹp thì tiền thuê thường cao. Expensive là đắt.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:today-9",
+    "video": "d_4TVWhqX4E",
+    "start": 44.6,
+    "end": 49.7,
+    "form": "today",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 27",
+    "scene": "Anna bị ốm và gọi điện cho sếp.",
+    "line": {
+      "en": "Ms. Weaver, Hi. I can’t come to work today.",
+      "vi": "Chào cô Weaver. Hôm nay tôi không đi làm được."
+    },
+    "clue": "Anna đang ốm ngay lúc này nên xin nghỉ. Today là hôm nay.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:yesterday-9",
+    "video": "uHuChnbaw6k",
+    "start": 92.15,
+    "end": 94.35,
+    "form": "yesterday",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 8",
+    "scene": "Lần trước Anna làm phiền Jonathan khi anh đang thu chương trình.",
+    "line": {
+      "en": "Right. Sorry about yesterday.",
+      "vi": "Ừ nhỉ. Xin lỗi anh chuyện hôm qua."
+    },
+    "clue": "Anna xin lỗi về chuyện đã xảy ra. Yesterday là hôm qua.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:late-9",
+    "video": "DGAUQIcY8FA",
+    "start": 57.0,
+    "end": 61.1,
+    "form": "late",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 50",
+    "scene": "Anna chạy vội vào lớp và hỏi mình có đến kịp không.",
+    "line": {
+      "en": "You’re a little late. But don’t worry. The professor isn’t here yet.",
+      "vi": "Bạn đến hơi muộn. Nhưng đừng lo. Giáo sư chưa đến."
+    },
+    "clue": "Lớp đã đến giờ mà Anna mới vào. Late là muộn.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:learn-10",
+    "video": "xfMnWypEufs",
+    "start": 171.85,
+    "end": 179.15,
+    "form": "learn",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 31",
+    "scene": "Ashley cho Anna mượn xe đạp để đi xem bóng chày. Hóa ra Anna chưa biết đi.",
+    "line": {
+      "en": "Thanks! I really want to learn how to ride one.",
+      "vi": "Cảm ơn bạn! Tôi rất muốn học cách đi xe đạp."
+    },
+    "clue": "Anna chưa biết đi xe đạp nên muốn học. Learn là học.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:write-10",
+    "video": "2juFXfLsSJk",
+    "start": 233.0,
+    "end": 236.25,
+    "form": "write",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 20",
+    "scene": "Anna vừa khen Pete có nhiều người đọc blog.",
+    "line": {
+      "en": "Writing is easy. Everyone can write.",
+      "vi": "Viết thì dễ mà. Ai cũng viết được."
+    },
+    "clue": "Pete đang nói về việc viết blog. Write là viết.",
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:understand-10",
+    "video": "jCSHkjcmZvs",
+    "start": 182.55,
+    "end": 187.0,
+    "form": "understand",
+    "source": "VOA Learning English, Let's Learn English, Level 1, Lesson 41",
+    "scene": "Sếp vừa cho Anna xem mấy tấm áp phích và muốn Anna làm theo.",
+    "line": {
+      "en": "So, Anna, do you understand what I want?",
+      "vi": "Vậy Anna, cô có hiểu tôi muốn gì không?"
+    },
+    "clue": "Sếp muốn chắc rằng Anna đã rõ. Understand là hiểu.",
+    "status": "draft"
+  }
+]

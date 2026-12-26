@@ -220,7 +220,7 @@ Ngày 26/10/2026. Nội dung tách theo quyển để thêm sách mà không đ�
 - **Generator:** synonym/build tra chủ đề và sourceVersion theo quyển của từng từ; cloze tải và kiểm tra gói theo quyển (`loadClozeLesson(book, lessonId)`, `validateClozePack(pack, entry, catalog)`).
 - **URL:** `/books/<bookId>/lessons/<n>`, sinh tĩnh cho mọi bài; `/lessons/<n>` chuyển hướng 308 về `toeic-600`.
 
-Chưa làm: builder chung cho quyển mới (mỗi quyển tự viết builder), lọc theo quyển trong Thư viện, tách tiến độ hiển thị theo quyển trong lịch sử phiên.
+Builder chung `word-list` (`scripts/books/word-list.mjs`) đọc thẳng `words.json` của quyển mới. Chưa làm: lọc theo quyển trong Thư viện, tách tiến độ hiển thị theo quyển trong lịch sử phiên.
 
 ## Tu luyện và bảng xếp hạng (2026-10-31)
 
@@ -395,3 +395,13 @@ Quy tắc:
 - `content/books/toeic-600/part5.json`: câu tự viết, bốn lựa chọn, có bản dịch (`vi`) và giải thích (`why`). Câu `word-form-choice` trong gói bài cũ được dùng lại; chúng không có giải thích nên hiện họ từ. `content/books/toeic-600/dictation-films.json`: địa chỉ tệp của VOA cho các đoạn đã có trong `clips.json` (mốc giây trùng với bản YouTube), không lưu phim trong repo. Khung phim cắt 30% dưới vì VOA in sẵn phụ đề. Validator: `scripts/lib/daily-content.mjs`.
 - Chọn câu: câu ít gặp nhất trước, rồi từ đã học, rồi bài đang học; mỗi từ một câu. Bộ câu và chữ đã gõ lưu ở `localStorage` `vocab:daily:<loại>:<profile>:<sách>` theo ngày, không đồng bộ. Máy khác vẫn biết đã làm xong nhờ event.
 - Mỗi câu ghi một event `practice` có sẵn (`cloze-choice`, `word-form-choice` hoặc `listen-type`), `sessionId` là `daily-<loại>-<ngày>-<số câu>` nên không ghi trùng. Nghe chép chỉ chấm vào event ô của từ trong bài. Có tính chuỗi ngày và số lần đúng/sai của từ đã học; không đổi box, dueAt, lượt đang mở hay lịch sử lượt. Không có trường mới, không migration.
+
+## 11. Đã làm: lộ trình cho người mất gốc
+
+Ngày 26/12/2026. Quyển thứ hai `mat-goc`: 10 bài, 100 từ thông dụng, 4 chủ đề (`me`, `home`, `out`, `study`). Quyển TOEIC vẫn là mặc định; ID, tiến độ và fingerprint `f572d3ae21a8` không đổi. Người học đổi lộ trình bằng `settings.bookId`.
+
+- `content/books/mat-goc/words.json`: chủ đề, bài và từ viết đúng dạng catalog. ID là `mat-goc:<từ>-<bài>`. Mỗi từ dạy một nghĩa, nghĩa không trùng nhau trong quyển, có hai câu ví dụ.
+- `dictionary.json`: nối từng từ với nghĩa tương ứng trong từ điển, cùng dạng với quyển TOEIC.
+- `clips.json`, `writing.json`, `review-sentences.json`: cùng dạng và validator với quyển TOEIC (mục 8 và 9). Mỗi bài có 3 đoạn phim, ít nhất một đoạn nằm trong 5 từ đầu.
+- Thử thách mỗi ngày (mục 10) vẫn chỉ dành cho TOEIC.
+- Nội dung do AI viết, trạng thái `draft`, chưa có người duyệt.

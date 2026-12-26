@@ -1,0 +1,505 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "wordId": "mat-goc:name-1",
+      "entryId": "en:name",
+      "senseIds": ["en:name#n1"]
+    },
+    {
+      "wordId": "mat-goc:live-1",
+      "entryId": "en:live",
+      "senseIds": ["en:live#v1"]
+    },
+    {
+      "wordId": "mat-goc:new-1",
+      "entryId": "en:new",
+      "senseIds": ["en:new#adj1"]
+    },
+    {
+      "wordId": "mat-goc:friend-1",
+      "entryId": "en:friend",
+      "senseIds": ["en:friend#n1"]
+    },
+    {
+      "wordId": "mat-goc:work-1",
+      "entryId": "en:work",
+      "senseIds": ["en:work#v1"]
+    },
+    {
+      "wordId": "mat-goc:job-1",
+      "entryId": "en:job",
+      "senseIds": ["en:job#n1"]
+    },
+    {
+      "wordId": "mat-goc:student-1",
+      "entryId": "en:student",
+      "senseIds": ["en:student#n1"]
+    },
+    {
+      "wordId": "mat-goc:teacher-1",
+      "entryId": "en:teacher",
+      "senseIds": ["en:teacher#n1"]
+    },
+    {
+      "wordId": "mat-goc:old-1",
+      "entryId": "en:old",
+      "senseIds": ["en:old#adj1", "en:old#adj2"]
+    },
+    {
+      "wordId": "mat-goc:like-1",
+      "entryId": "en:like",
+      "senseIds": ["en:like#v1"]
+    },
+    {
+      "wordId": "mat-goc:family-2",
+      "entryId": "en:family",
+      "senseIds": ["en:family#n1"]
+    },
+    {
+      "wordId": "mat-goc:mother-2",
+      "entryId": "en:mother",
+      "senseIds": ["en:mother#n1"]
+    },
+    {
+      "wordId": "mat-goc:father-2",
+      "entryId": "en:father",
+      "senseIds": ["en:father#n1"]
+    },
+    {
+      "wordId": "mat-goc:love-2",
+      "entryId": "en:love",
+      "senseIds": ["en:love#v1", "en:love#v2"]
+    },
+    {
+      "wordId": "mat-goc:child-2",
+      "entryId": "en:child",
+      "senseIds": ["en:child#n1", "en:child#n2"]
+    },
+    {
+      "wordId": "mat-goc:brother-2",
+      "entryId": "en:brother",
+      "senseIds": ["en:brother#n1"]
+    },
+    {
+      "wordId": "mat-goc:sister-2",
+      "entryId": "en:sister",
+      "senseIds": ["en:sister#n1"]
+    },
+    {
+      "wordId": "mat-goc:husband-2",
+      "entryId": "en:husband",
+      "senseIds": ["en:husband#n1"]
+    },
+    {
+      "wordId": "mat-goc:wife-2",
+      "entryId": "en:wife",
+      "senseIds": ["en:wife#n1"]
+    },
+    {
+      "wordId": "mat-goc:parent-2",
+      "entryId": "en:parent",
+      "senseIds": ["en:parent#n1"]
+    },
+    {
+      "wordId": "mat-goc:feel-3",
+      "entryId": "en:feel",
+      "senseIds": ["en:feel#v1"]
+    },
+    {
+      "wordId": "mat-goc:sad-3",
+      "entryId": "en:sad",
+      "senseIds": ["en:sad#adj1"]
+    },
+    {
+      "wordId": "mat-goc:sick-3",
+      "entryId": "en:sick",
+      "senseIds": ["en:sick#adj1"]
+    },
+    {
+      "wordId": "mat-goc:happy-3",
+      "entryId": "en:happy",
+      "senseIds": ["en:happy#adj1"]
+    },
+    {
+      "wordId": "mat-goc:hungry-3",
+      "entryId": "en:hungry",
+      "senseIds": ["en:hungry#adj1"]
+    },
+    {
+      "wordId": "mat-goc:tired-3",
+      "entryId": "en:tired",
+      "senseIds": []
+    },
+    {
+      "wordId": "mat-goc:head-3",
+      "entryId": "en:head",
+      "senseIds": ["en:head#n1"]
+    },
+    {
+      "wordId": "mat-goc:hurt-3",
+      "entryId": "en:hurt",
+      "senseIds": ["en:hurt#v1"]
+    },
+    {
+      "wordId": "mat-goc:doctor-3",
+      "entryId": "en:doctor",
+      "senseIds": ["en:doctor#n1"]
+    },
+    {
+      "wordId": "mat-goc:help-3",
+      "entryId": "en:help",
+      "senseIds": ["en:help#v1"]
+    },
+    {
+      "wordId": "mat-goc:morning-4",
+      "entryId": "en:morning",
+      "senseIds": ["en:morning#n1"]
+    },
+    {
+      "wordId": "mat-goc:eat-4",
+      "entryId": "en:eat",
+      "senseIds": ["en:eat#v1"]
+    },
+    {
+      "wordId": "mat-goc:sleep-4",
+      "entryId": "en:sleep",
+      "senseIds": ["en:sleep#v1"]
+    },
+    {
+      "wordId": "mat-goc:start-4",
+      "entryId": "en:start",
+      "senseIds": ["en:start#v1"]
+    },
+    {
+      "wordId": "mat-goc:go-4",
+      "entryId": "en:go",
+      "senseIds": ["en:go#v1"]
+    },
+    {
+      "wordId": "mat-goc:night-4",
+      "entryId": "en:night",
+      "senseIds": ["en:night#n1"]
+    },
+    {
+      "wordId": "mat-goc:drink-4",
+      "entryId": "en:drink",
+      "senseIds": ["en:drink#v1"]
+    },
+    {
+      "wordId": "mat-goc:come-4",
+      "entryId": "en:come",
+      "senseIds": ["en:come#v1"]
+    },
+    {
+      "wordId": "mat-goc:finish-4",
+      "entryId": "en:finish",
+      "senseIds": ["en:finish#v1"]
+    },
+    {
+      "wordId": "mat-goc:day-4",
+      "entryId": "en:day",
+      "senseIds": ["en:day#n1"]
+    },
+    {
+      "wordId": "mat-goc:hot-5",
+      "entryId": "en:hot",
+      "senseIds": ["en:hot#adj1"]
+    },
+    {
+      "wordId": "mat-goc:coffee-5",
+      "entryId": "en:coffee",
+      "senseIds": ["en:coffee#n1"]
+    },
+    {
+      "wordId": "mat-goc:cook-5",
+      "entryId": "en:cook",
+      "senseIds": ["en:cook#v1"]
+    },
+    {
+      "wordId": "mat-goc:water-5",
+      "entryId": "en:water",
+      "senseIds": ["en:water#n1"]
+    },
+    {
+      "wordId": "mat-goc:food-5",
+      "entryId": "en:food",
+      "senseIds": ["en:food#n1"]
+    },
+    {
+      "wordId": "mat-goc:rice-5",
+      "entryId": "en:rice",
+      "senseIds": ["en:rice#n1"]
+    },
+    {
+      "wordId": "mat-goc:bread-5",
+      "entryId": "en:bread",
+      "senseIds": ["en:bread#n1"]
+    },
+    {
+      "wordId": "mat-goc:meat-5",
+      "entryId": "en:meat",
+      "senseIds": ["en:meat#n1"]
+    },
+    {
+      "wordId": "mat-goc:fruit-5",
+      "entryId": "en:fruit",
+      "senseIds": ["en:fruit#n1"]
+    },
+    {
+      "wordId": "mat-goc:breakfast-5",
+      "entryId": "en:breakfast",
+      "senseIds": ["en:breakfast#n1"]
+    },
+    {
+      "wordId": "mat-goc:kitchen-6",
+      "entryId": "en:kitchen",
+      "senseIds": ["en:kitchen#n1"]
+    },
+    {
+      "wordId": "mat-goc:door-6",
+      "entryId": "en:door",
+      "senseIds": ["en:door#n1"]
+    },
+    {
+      "wordId": "mat-goc:clean-6",
+      "entryId": "en:clean",
+      "senseIds": ["en:clean#adj1"]
+    },
+    {
+      "wordId": "mat-goc:house-6",
+      "entryId": "en:house",
+      "senseIds": ["en:house#n1"]
+    },
+    {
+      "wordId": "mat-goc:room-6",
+      "entryId": "en:room",
+      "senseIds": ["en:room#n1"]
+    },
+    {
+      "wordId": "mat-goc:window-6",
+      "entryId": "en:window",
+      "senseIds": ["en:window#n1"]
+    },
+    {
+      "wordId": "mat-goc:table-6",
+      "entryId": "en:table",
+      "senseIds": ["en:table#n1"]
+    },
+    {
+      "wordId": "mat-goc:bed-6",
+      "entryId": "en:bed",
+      "senseIds": ["en:bed#n1"]
+    },
+    {
+      "wordId": "mat-goc:open-6",
+      "entryId": "en:open",
+      "senseIds": ["en:open#v1"]
+    },
+    {
+      "wordId": "mat-goc:close-6",
+      "entryId": "en:close",
+      "senseIds": ["en:close#v1"]
+    },
+    {
+      "wordId": "mat-goc:car-7",
+      "entryId": "en:car",
+      "senseIds": ["en:car#n1"]
+    },
+    {
+      "wordId": "mat-goc:drive-7",
+      "entryId": "en:drive",
+      "senseIds": ["en:drive#v1"]
+    },
+    {
+      "wordId": "mat-goc:bus-7",
+      "entryId": "en:bus",
+      "senseIds": ["en:bus#n1"]
+    },
+    {
+      "wordId": "mat-goc:street-7",
+      "entryId": "en:street",
+      "senseIds": ["en:street#n1"]
+    },
+    {
+      "wordId": "mat-goc:near-7",
+      "entryId": "en:near",
+      "senseIds": ["en:near#prep1"]
+    },
+    {
+      "wordId": "mat-goc:walk-7",
+      "entryId": "en:walk",
+      "senseIds": ["en:walk#v1"]
+    },
+    {
+      "wordId": "mat-goc:far-7",
+      "entryId": "en:far",
+      "senseIds": ["en:far#adv1"]
+    },
+    {
+      "wordId": "mat-goc:station-7",
+      "entryId": "en:station",
+      "senseIds": ["en:station#n1"]
+    },
+    {
+      "wordId": "mat-goc:left-7",
+      "entryId": "en:left",
+      "senseIds": ["en:left#adj1"]
+    },
+    {
+      "wordId": "mat-goc:right-7",
+      "entryId": "en:right",
+      "senseIds": ["en:right#adj2"]
+    },
+    {
+      "wordId": "mat-goc:buy-8",
+      "entryId": "en:buy",
+      "senseIds": ["en:buy#v1"]
+    },
+    {
+      "wordId": "mat-goc:money-8",
+      "entryId": "en:money",
+      "senseIds": ["en:money#n1"]
+    },
+    {
+      "wordId": "mat-goc:expensive-8",
+      "entryId": "en:expensive",
+      "senseIds": ["en:expensive#adj1"]
+    },
+    {
+      "wordId": "mat-goc:store-8",
+      "entryId": "en:store",
+      "senseIds": ["en:store#n1"]
+    },
+    {
+      "wordId": "mat-goc:want-8",
+      "entryId": "en:want",
+      "senseIds": ["en:want#v1"]
+    },
+    {
+      "wordId": "mat-goc:sell-8",
+      "entryId": "en:sell",
+      "senseIds": ["en:sell#v1"]
+    },
+    {
+      "wordId": "mat-goc:price-8",
+      "entryId": "en:price",
+      "senseIds": ["en:price#n1"]
+    },
+    {
+      "wordId": "mat-goc:cheap-8",
+      "entryId": "en:cheap",
+      "senseIds": ["en:cheap#adj1"]
+    },
+    {
+      "wordId": "mat-goc:pay-8",
+      "entryId": "en:pay",
+      "senseIds": ["en:pay#v1"]
+    },
+    {
+      "wordId": "mat-goc:need-8",
+      "entryId": "en:need",
+      "senseIds": ["en:need#v1"]
+    },
+    {
+      "wordId": "mat-goc:today-9",
+      "entryId": "en:today",
+      "senseIds": ["en:today#adv1"]
+    },
+    {
+      "wordId": "mat-goc:yesterday-9",
+      "entryId": "en:yesterday",
+      "senseIds": ["en:yesterday#adv1"]
+    },
+    {
+      "wordId": "mat-goc:late-9",
+      "entryId": "en:late",
+      "senseIds": ["en:late#adj1"]
+    },
+    {
+      "wordId": "mat-goc:tomorrow-9",
+      "entryId": "en:tomorrow",
+      "senseIds": ["en:tomorrow#adv1"]
+    },
+    {
+      "wordId": "mat-goc:time-9",
+      "entryId": "en:time",
+      "senseIds": ["en:time#n1", "en:time#n3"]
+    },
+    {
+      "wordId": "mat-goc:now-9",
+      "entryId": "en:now",
+      "senseIds": ["en:now#adv1"]
+    },
+    {
+      "wordId": "mat-goc:week-9",
+      "entryId": "en:week",
+      "senseIds": ["en:week#n1"]
+    },
+    {
+      "wordId": "mat-goc:month-9",
+      "entryId": "en:month",
+      "senseIds": ["en:month#n1"]
+    },
+    {
+      "wordId": "mat-goc:year-9",
+      "entryId": "en:year",
+      "senseIds": ["en:year#n1"]
+    },
+    {
+      "wordId": "mat-goc:early-9",
+      "entryId": "en:early",
+      "senseIds": ["en:early#adj1"]
+    },
+    {
+      "wordId": "mat-goc:learn-10",
+      "entryId": "en:learn",
+      "senseIds": ["en:learn#v1"]
+    },
+    {
+      "wordId": "mat-goc:write-10",
+      "entryId": "en:write",
+      "senseIds": ["en:write#v1"]
+    },
+    {
+      "wordId": "mat-goc:understand-10",
+      "entryId": "en:understand",
+      "senseIds": ["en:understand#v1"]
+    },
+    {
+      "wordId": "mat-goc:speak-10",
+      "entryId": "en:speak",
+      "senseIds": ["en:speak#v1"]
+    },
+    {
+      "wordId": "mat-goc:listen-10",
+      "entryId": "en:listen",
+      "senseIds": ["en:listen#v1"]
+    },
+    {
+      "wordId": "mat-goc:read-10",
+      "entryId": "en:read",
+      "senseIds": ["en:read#v1"]
+    },
+    {
+      "wordId": "mat-goc:ask-10",
+      "entryId": "en:ask",
+      "senseIds": ["en:ask#v1"]
+    },
+    {
+      "wordId": "mat-goc:answer-10",
+      "entryId": "en:answer",
+      "senseIds": ["en:answer#n1"]
+    },
+    {
+      "wordId": "mat-goc:question-10",
+      "entryId": "en:question",
+      "senseIds": ["en:question#n1"]
+    },
+    {
+      "wordId": "mat-goc:word-10",
+      "entryId": "en:word",
+      "senseIds": ["en:word#n1"]
+    }
+  ]
+}

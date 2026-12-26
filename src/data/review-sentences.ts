@@ -1,7 +1,9 @@
-import list from "../../content/books/toeic-600/review-sentences.json";
+import beginnerList from "../../content/books/mat-goc/review-sentences.json";
+import toeicList from "../../content/books/toeic-600/review-sentences.json";
 import { singleWordMatch } from "../domain/word-match";
 import type { Snapshot, Word } from "../domain/types";
 
+const list = [...toeicList, ...beginnerList];
 const byWord = new Map(list.map((item) => [item.wordId, item.sentences]));
 const translations = new Map(list.flatMap(({ sentences }) => sentences.map(({ en, vi }) => [en, vi] as const)));
 

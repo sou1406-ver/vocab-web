@@ -1,0 +1,12 @@
+{
+  "id": "mat-goc",
+  "title": "Tiếng Anh cho người mất gốc",
+  "shortTitle": "Mất gốc",
+  "targetLanguage": "en",
+  "explanationLanguage": "vi",
+  "uiLanguage": "vi",
+  "expectedLessons": 10,
+  "expectedEntries": 100,
+  "status": "local-preview",
+  "source": "Written for this project; common everyday words with drafts that still need a language review."
+}

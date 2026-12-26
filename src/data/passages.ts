@@ -1,6 +1,7 @@
 import pilot1 from "../../content/books/toeic-600/passages/1.json";
 import pilot19 from "../../content/books/toeic-600/passages/19.json";
-import writingPrompts from "../../content/books/toeic-600/writing.json";
+import beginnerWriting from "../../content/books/mat-goc/writing.json";
+import toeicWriting from "../../content/books/toeic-600/writing.json";
 import { validatePassage } from "../../scripts/lib/passage-content.mjs";
 import { familyForms } from "../../scripts/lib/word-forms.mjs";
 import { appliedEdits, fingerprint } from "./content-edits";
@@ -111,7 +112,9 @@ export function contextQuestions(passage: Passage, book: Book): ContextQuestion[
   ];
 }
 
-const writingByWord = new Map((writingPrompts as WritingPrompt[]).map((item) => [item.wordId, item]));
+const writingByWord = new Map(
+  [...toeicWriting, ...beginnerWriting].map((item): [string, WritingPrompt] => [item.wordId, item]),
+);
 
 // The learner's own sentence is checked only for using the word (or a form of it), then compared with two samples.
 function writingQuestion(book: Book, word: Word, lessonWords: readonly Word[]): ContextQuestion | undefined {

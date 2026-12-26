@@ -23,20 +23,20 @@ for (const id of bookIds) {
     json(`src/content/books/${id}/book.json`),
     json(`src/content/books/${id}/catalog.json`),
   ]);
+  const clips = await json(`content/books/${id}/clips.json`);
+  const writing = await json(`content/books/${id}/writing.json`);
+  validateClips(clips, catalog.words);
+  validateWriting(writing, catalog.words, familyForms);
+  validateReviewSentences(await json(`content/books/${id}/review-sentences.json`), catalog.words, [
+    ...clips.map(({ line }) => line.en),
+    ...writing.flatMap(({ models }) => models),
+    ...catalog.words.flatMap(({ examples }) => examples.map(({ text }) => text)),
+  ]);
   if (id === "toeic-600") {
     const { lexiconReport } = await readBookLexicon(json, catalog.words, id);
     console.log("Canonical lexicon", JSON.stringify(lexiconReport));
     for (const lesson of [1, 19])
       validatePassage(await json(`content/books/${id}/passages/${lesson}.json`), catalog.words);
-    const clips = await json(`content/books/${id}/clips.json`);
-    const writing = await json(`content/books/${id}/writing.json`);
-    validateClips(clips, catalog.words);
-    validateWriting(writing, catalog.words, familyForms);
-    validateReviewSentences(await json(`content/books/${id}/review-sentences.json`), catalog.words, [
-      ...clips.map(({ line }) => line.en),
-      ...writing.flatMap(({ models }) => models),
-      ...catalog.words.flatMap(({ examples }) => examples.map(({ text }) => text)),
-    ]);
     validatePart5(await json(`content/books/${id}/part5.json`), catalog.words);
     validateDictationFilms(await json(`content/books/${id}/dictation-films.json`), clips);
     for (const lesson of [1, 2])

@@ -1,0 +1,602 @@
+[
+  {
+    "wordId": "mat-goc:name-1",
+    "prompt": "Giới thiệu tên của bạn hoặc của một người bạn.",
+    "models": ["My name is Minh.", "Her name is Anna."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:live-1",
+    "prompt": "Nói bạn đang sống ở đâu.",
+    "models": ["I live in Da Nang.", "My friend lives near the river."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:new-1",
+    "prompt": "Kể một thứ mới bạn vừa có.",
+    "models": ["I have a new bag.", "He has a new job."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:friend-1",
+    "prompt": "Viết một câu về một người bạn của bạn.",
+    "models": ["My friend likes music.", "I have many friends at school."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:work-1",
+    "prompt": "Nói bạn hoặc người nhà làm việc ở đâu.",
+    "models": ["My father works in a hotel.", "I work at home."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:job-1",
+    "prompt": "Kể về công việc của bạn hoặc công việc bạn muốn có.",
+    "models": ["I want a job in a school.", "Her job is very hard."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:student-1",
+    "prompt": "Viết một câu về học sinh ở lớp bạn.",
+    "models": ["There are thirty students in my class.", "He is a good student."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:teacher-1",
+    "prompt": "Viết một câu về một giáo viên bạn nhớ.",
+    "models": ["My English teacher is funny.", "I like my new teacher."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:old-1",
+    "prompt": "Kể về một đồ vật cũ trong nhà bạn.",
+    "models": ["I have an old bike.", "This is an old photo of my family."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:like-1",
+    "prompt": "Nói một điều bạn thích.",
+    "models": ["I like cats.", "My mother likes flowers."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:family-2",
+    "prompt": "Nói gia đình bạn có mấy người.",
+    "models": ["There are four people in my family.", "My family is big."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:mother-2",
+    "prompt": "Viết một câu về mẹ của bạn.",
+    "models": ["My mother likes tea.", "His mother is tall."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:father-2",
+    "prompt": "Viết một câu về bố của bạn.",
+    "models": ["My father reads every night.", "Her father is a teacher."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:love-2",
+    "prompt": "Nói người hoặc điều bạn yêu nhất.",
+    "models": ["I love my mother.", "He loves music."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:child-2",
+    "prompt": "Viết một câu về một đứa trẻ bạn biết.",
+    "models": ["The child is happy.", "That child is my cousin."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:brother-2",
+    "prompt": "Viết một câu về anh trai, em trai của bạn hoặc của ai đó.",
+    "models": ["My brother plays football.", "She has two brothers."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sister-2",
+    "prompt": "Viết một câu về chị gái, em gái của bạn hoặc của ai đó.",
+    "models": ["My sister can swim.", "I have two sisters."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:husband-2",
+    "prompt": "Viết một câu về chồng của một người bạn biết.",
+    "models": ["Her husband is kind.", "My sister and her husband live here."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:wife-2",
+    "prompt": "Viết một câu về vợ của một người bạn biết.",
+    "models": ["His wife is a doctor.", "My brother and his wife have a baby."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:parent-2",
+    "prompt": "Viết một câu về bố mẹ của bạn.",
+    "models": ["My parents are at home.", "I live with my parents."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:feel-3",
+    "prompt": "Nói hôm nay bạn cảm thấy thế nào.",
+    "models": ["I feel great.", "She feels cold."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sad-3",
+    "prompt": "Kể một điều làm bạn buồn.",
+    "models": ["I am sad today.", "The film is very sad."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sick-3",
+    "prompt": "Kể một lần bạn bị ốm.",
+    "models": ["I was sick last week.", "My dog is sick."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:happy-3",
+    "prompt": "Kể một điều làm bạn vui.",
+    "models": ["I am happy when it is sunny.", "My children are happy."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hungry-3",
+    "prompt": "Nói bạn thường ăn gì khi đói.",
+    "models": ["I eat bread when I am hungry.", "The cat is hungry."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:tired-3",
+    "prompt": "Nói lúc nào trong ngày bạn thấy mệt.",
+    "models": ["I am tired at night.", "My father is tired today."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:head-3",
+    "prompt": "Viết một câu về cái đầu, ví dụ đội mũ hoặc bị đau.",
+    "models": ["I hit my head on the door.", "She has a flower on her head."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hurt-3",
+    "prompt": "Nói chỗ nào trên người bạn bị đau.",
+    "models": ["My back hurts.", "I hurt my hand yesterday."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:doctor-3",
+    "prompt": "Viết một câu về một lần đi khám bác sĩ.",
+    "models": ["I went to the doctor yesterday.", "The doctor is nice."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:help-3",
+    "prompt": "Kể một việc bạn giúp người khác.",
+    "models": ["I help my brother with his homework.", "He helps old people."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:morning-4",
+    "prompt": "Nói bạn làm gì vào buổi sáng.",
+    "models": ["I drink tea in the morning.", "She works every morning."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:eat-4",
+    "prompt": "Nói bạn thường ăn gì vào bữa trưa.",
+    "models": ["I eat rice for lunch.", "They eat at school."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sleep-4",
+    "prompt": "Nói bạn ngủ mấy tiếng hoặc ngủ lúc mấy giờ.",
+    "models": ["I sleep at eleven.", "My cat sleeps all day."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:start-4",
+    "prompt": "Nói lớp học hoặc giờ làm của bạn bắt đầu lúc nào.",
+    "models": ["My class starts at nine.", "We start early."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:go-4",
+    "prompt": "Nói bạn đi đâu vào cuối tuần.",
+    "models": ["I go to the park on Sunday.", "We go to the market every day."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:night-4",
+    "prompt": "Nói bạn thường làm gì vào buổi tối.",
+    "models": ["I watch TV at night.", "We talk every night."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:drink-4",
+    "prompt": "Nói bạn thích uống gì.",
+    "models": ["I drink a lot of water.", "My father drinks coffee."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:come-4",
+    "prompt": "Mời một người bạn đến nhà bạn.",
+    "models": ["Please come to my party.", "She comes to my house on Sunday."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:finish-4",
+    "prompt": "Nói bạn học xong hoặc làm xong lúc mấy giờ.",
+    "models": ["I finish school at four.", "He finished his dinner."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:day-4",
+    "prompt": "Kể một việc bạn làm mỗi ngày.",
+    "models": ["I walk every day.", "It was a good day."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hot-5",
+    "prompt": "Viết một câu về trời nóng hoặc đồ ăn nóng.",
+    "models": ["It is hot today.", "I like hot milk."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:coffee-5",
+    "prompt": "Nói bạn có thích cà phê không.",
+    "models": ["I do not like coffee.", "My mother makes good coffee."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:cook-5",
+    "prompt": "Nói ai nấu ăn ở nhà bạn.",
+    "models": ["My mother cooks every day.", "I can cook eggs."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:water-5",
+    "prompt": "Nói mỗi ngày bạn uống bao nhiêu nước.",
+    "models": ["I drink two bottles of water a day.", "The plants need water."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:food-5",
+    "prompt": "Kể một món ăn hoặc loại đồ ăn bạn thích.",
+    "models": ["My favorite food is pizza.", "This food is too hot."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:rice-5",
+    "prompt": "Nói bạn ăn cơm với món gì.",
+    "models": ["I eat rice with eggs.", "She cooks rice very well."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:bread-5",
+    "prompt": "Nói bạn ăn bánh mì với gì.",
+    "models": ["I like bread with butter.", "We buy bread every morning."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:meat-5",
+    "prompt": "Nói bạn thích loại thịt nào hoặc có ăn thịt không.",
+    "models": ["I eat meat twice a week.", "My dog loves meat."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:fruit-5",
+    "prompt": "Kể loại trái cây bạn thích.",
+    "models": ["My favorite fruit is mango.", "We have fresh fruit."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:breakfast-5",
+    "prompt": "Nói sáng nay bạn ăn gì.",
+    "models": ["I had eggs for breakfast.", "He never eats breakfast."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:kitchen-6",
+    "prompt": "Tả nhà bếp của bạn.",
+    "models": ["My kitchen is small.", "We eat in the kitchen."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:door-6",
+    "prompt": "Viết một câu về cửa ra vào nhà bạn.",
+    "models": ["The door is blue.", "Open the door, please."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:clean-6",
+    "prompt": "Tả một nơi sạch sẽ.",
+    "models": ["The kitchen is clean.", "I like a clean house."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:house-6",
+    "prompt": "Tả ngôi nhà của bạn.",
+    "models": ["My house is old.", "There are three rooms in my house."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:room-6",
+    "prompt": "Tả phòng của bạn.",
+    "models": ["My room has one window.", "The children are in their room."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:window-6",
+    "prompt": "Nói bạn nhìn thấy gì qua cửa sổ.",
+    "models": ["I see trees from my window.", "The window is open."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:table-6",
+    "prompt": "Nói có gì trên bàn của bạn.",
+    "models": ["There is a cup on the table.", "My table is small."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:bed-6",
+    "prompt": "Nói bạn đi ngủ lúc mấy giờ.",
+    "models": ["I go to bed late.", "My bed is near the window."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:open-6",
+    "prompt": "Viết một câu bảo ai đó mở một thứ.",
+    "models": ["Please open the box.", "She opened the window."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:close-6",
+    "prompt": "Viết một câu nhờ ai đó đóng một thứ.",
+    "models": ["Please close the window.", "He closed his book."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:car-7",
+    "prompt": "Viết một câu về một chiếc ô tô.",
+    "models": ["The red car is fast.", "They have two cars."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:drive-7",
+    "prompt": "Nói bạn có biết lái xe không.",
+    "models": ["I cannot drive.", "My mother drives very well."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:bus-7",
+    "prompt": "Nói bạn đi xe buýt đi đâu.",
+    "models": ["I go to work by bus.", "This bus goes to the park."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:street-7",
+    "prompt": "Tả con phố nơi bạn sống.",
+    "models": ["My street is quiet.", "There is a school on my street."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:near-7",
+    "prompt": "Nói nhà bạn ở gần chỗ nào.",
+    "models": ["I live near the market.", "The hotel is near the sea."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:walk-7",
+    "prompt": "Nói bạn hay đi bộ đi đâu.",
+    "models": ["I walk to the market.", "She walks her dog every day."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:far-7",
+    "prompt": "Nói một nơi ở xa nhà bạn.",
+    "models": ["My school is far from my house.", "He lives very far away."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:station-7",
+    "prompt": "Nói cách đến nhà ga hoặc bến xe gần nhà bạn.",
+    "models": ["I walk to the station.", "The station is big."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:left-7",
+    "prompt": "Chỉ đường cho ai đó, có rẽ trái.",
+    "models": ["Turn left at the school.", "Look left before you go."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:right-7",
+    "prompt": "Chỉ đường cho ai đó, có rẽ phải.",
+    "models": ["Turn right after the park.", "Go right at the big tree."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:buy-8",
+    "prompt": "Kể một thứ bạn muốn mua.",
+    "models": ["I want to buy a bike.", "She bought two books."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:money-8",
+    "prompt": "Nói bạn dùng tiền vào việc gì.",
+    "models": ["I spend my money on food.", "He needs more money."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:expensive-8",
+    "prompt": "Kể một thứ bạn thấy đắt.",
+    "models": ["The shoes are too expensive.", "This is an expensive hotel."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:store-8",
+    "prompt": "Nói về một cửa hàng gần nhà bạn.",
+    "models": ["There is a food store near my house.", "I like this store."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:want-8",
+    "prompt": "Nói một điều bạn muốn làm hôm nay.",
+    "models": ["I want to sleep.", "He wants a new phone."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sell-8",
+    "prompt": "Nói một cửa hàng gần nhà bạn bán gì.",
+    "models": ["This shop sells bread.", "My aunt sells fish."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:price-8",
+    "prompt": "Nói giá một món đồ bạn hay mua.",
+    "models": ["The price of milk is high.", "I like the price."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:cheap-8",
+    "prompt": "Kể một thứ rẻ mà tốt.",
+    "models": ["The food here is cheap and good.", "I bought a cheap pen."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:pay-8",
+    "prompt": "Nói bạn thường trả tiền bằng cách nào.",
+    "models": ["I pay by phone.", "My father pays for my books."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:need-8",
+    "prompt": "Nói một thứ bạn đang cần.",
+    "models": ["I need more time.", "She needs a new bag."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:today-9",
+    "prompt": "Kể một việc bạn làm hôm nay.",
+    "models": ["I am at home today.", "Today I feel good."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:yesterday-9",
+    "prompt": "Kể một việc bạn đã làm hôm qua.",
+    "models": ["I cooked dinner yesterday.", "Yesterday I was sick."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:late-9",
+    "prompt": "Kể một lần bạn đến muộn.",
+    "models": ["I was late for class.", "The train is late."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:tomorrow-9",
+    "prompt": "Nói một việc bạn sẽ làm ngày mai.",
+    "models": ["I will go to the market tomorrow.", "Tomorrow I have a test."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:time-9",
+    "prompt": "Nói bạn có nhiều thời gian rảnh không.",
+    "models": ["I have free time on Sunday.", "It is time for bed."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:now-9",
+    "prompt": "Nói bây giờ bạn đang làm gì.",
+    "models": ["I am studying now.", "She is sleeping now."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:week-9",
+    "prompt": "Kể một việc bạn làm mỗi tuần.",
+    "models": ["I swim every week.", "She was here last week."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:month-9",
+    "prompt": "Nói tháng bạn thích nhất hoặc một việc bạn làm mỗi tháng.",
+    "models": ["My favorite month is May.", "I visit my parents every month."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:year-9",
+    "prompt": "Kể một việc bạn làm mỗi năm.",
+    "models": ["I visit Hue every year.", "She was born in the year 2000."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:early-9",
+    "prompt": "Nói một việc bạn làm sớm vào buổi sáng.",
+    "models": ["I have an early class.", "I was ten minutes early."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:learn-10",
+    "prompt": "Nói một điều bạn đang học.",
+    "models": ["I want to learn to cook.", "She learns English at home."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:write-10",
+    "prompt": "Nói bạn hay viết gì.",
+    "models": ["I write emails at work.", "She writes short stories."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:understand-10",
+    "prompt": "Nói một điều bạn hiểu hoặc chưa hiểu.",
+    "models": ["I do not understand this word.", "He understands English."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:speak-10",
+    "prompt": "Nói bạn biết những thứ tiếng nào.",
+    "models": ["I speak Vietnamese.", "She speaks two languages."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:listen-10",
+    "prompt": "Nói bạn thích nghe gì.",
+    "models": ["I listen to music on the bus.", "He never listens to me."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:read-10",
+    "prompt": "Nói bạn thích đọc gì.",
+    "models": ["I read the news every day.", "My son reads well."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:ask-10",
+    "prompt": "Kể một điều bạn hay hỏi người khác.",
+    "models": ["I always ask my mother.", "He asked my name."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:answer-10",
+    "prompt": "Viết một câu về câu trả lời của bạn ở lớp.",
+    "models": ["My answer was wrong.", "That is a good answer."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:question-10",
+    "prompt": "Viết một câu về một câu hỏi bạn muốn hỏi.",
+    "models": ["I have a question about the test.", "He asks good questions."],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:word-10",
+    "prompt": "Viết một câu về một từ tiếng Anh bạn mới học.",
+    "models": ["My favorite word is home.", "I learn ten words a day."],
+    "status": "draft"
+  }
+]

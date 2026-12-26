@@ -1,0 +1,12 @@
+{
+  "sourceQuestions": 0,
+  "catalogQuestions": 100,
+  "count": 100,
+  "byKind": {
+    "word-form-choice": 0,
+    "cloze-choice": 100
+  },
+  "recovered": [],
+  "skipped": [],
+  "linked": []
+}

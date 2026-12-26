@@ -3,7 +3,11 @@ import toeic600Book from "./toeic-600/book.json";
 import toeic600Catalog from "./toeic-600/catalog.json";
 import toeic600Lexicon from "./toeic-600/lexicon-source.json";
 import toeic600Exercises from "./toeic-600/exercise-manifest.json";
+import matGocBook from "./mat-goc/book.json";
+import matGocCatalog from "./mat-goc/catalog.json";
+import matGocExercises from "./mat-goc/exercise-manifest.json";
 
 export const registry = [
   { lexiconSource: toeic600Lexicon, meta: toeic600Book, catalog: toeic600Catalog, exercises: toeic600Exercises },
+  { lexiconSource: undefined, meta: matGocBook, catalog: matGocCatalog, exercises: matGocExercises },
 ];

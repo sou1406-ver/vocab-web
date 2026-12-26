@@ -1,0 +1,1802 @@
+[
+  {
+    "wordId": "mat-goc:name-1",
+    "sentences": [
+      {
+        "en": "Please write your name here.",
+        "vi": "Vui lòng viết tên bạn vào đây."
+      },
+      {
+        "en": "I know your name.",
+        "vi": "Tôi biết tên bạn."
+      },
+      {
+        "en": "His name is very long.",
+        "vi": "Tên anh ấy rất dài."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:live-1",
+    "sentences": [
+      {
+        "en": "Do you live with your parents?",
+        "vi": "Bạn có sống cùng bố mẹ không?"
+      },
+      {
+        "en": "We live on the second floor.",
+        "vi": "Chúng tôi ở tầng hai."
+      },
+      {
+        "en": "Fish live in water.",
+        "vi": "Cá sống dưới nước."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:new-1",
+    "sentences": [
+      {
+        "en": "This is my new teacher.",
+        "vi": "Đây là giáo viên mới của tôi."
+      },
+      {
+        "en": "Your new shoes are nice.",
+        "vi": "Đôi giày mới của bạn đẹp đấy."
+      },
+      {
+        "en": "We need a new table.",
+        "vi": "Chúng tôi cần một cái bàn mới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:friend-1",
+    "sentences": [
+      {
+        "en": "She is a good friend.",
+        "vi": "Cô ấy là một người bạn tốt."
+      },
+      {
+        "en": "I am waiting for my friend.",
+        "vi": "Tôi đang đợi bạn tôi."
+      },
+      {
+        "en": "Can my friend come too?",
+        "vi": "Bạn tôi đến cùng được không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:work-1",
+    "sentences": [
+      {
+        "en": "We work in the same office.",
+        "vi": "Chúng tôi làm cùng văn phòng."
+      },
+      {
+        "en": "Do you work on Sunday?",
+        "vi": "Bạn có làm việc vào Chủ nhật không?"
+      },
+      {
+        "en": "I work with nice people.",
+        "vi": "Tôi làm việc với những người dễ mến."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:job-1",
+    "sentences": [
+      {
+        "en": "This is a good job.",
+        "vi": "Đây là một công việc tốt."
+      },
+      {
+        "en": "She got a job last week.",
+        "vi": "Cô ấy vừa có việc làm tuần trước."
+      },
+      {
+        "en": "This job is not easy.",
+        "vi": "Công việc này không dễ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:student-1",
+    "sentences": [
+      {
+        "en": "The student is reading.",
+        "vi": "Học sinh ấy đang đọc bài."
+      },
+      {
+        "en": "My sister is a student at this school.",
+        "vi": "Em gái tôi là học sinh trường này."
+      },
+      {
+        "en": "One student is late today.",
+        "vi": "Hôm nay có một học sinh đi muộn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:teacher-1",
+    "sentences": [
+      {
+        "en": "Ask the teacher for help.",
+        "vi": "Hãy nhờ giáo viên giúp."
+      },
+      {
+        "en": "Her mother is a teacher.",
+        "vi": "Mẹ cô ấy là giáo viên."
+      },
+      {
+        "en": "The teacher has a red pen.",
+        "vi": "Giáo viên có một cây bút đỏ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:old-1",
+    "sentences": [
+      {
+        "en": "We live in an old house.",
+        "vi": "Chúng tôi sống trong một ngôi nhà cũ."
+      },
+      {
+        "en": "The old man is my neighbor.",
+        "vi": "Ông cụ ấy là hàng xóm của tôi."
+      },
+      {
+        "en": "This old car still runs.",
+        "vi": "Chiếc xe cũ này vẫn chạy."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:like-1",
+    "sentences": [
+      {
+        "en": "Do you like your class?",
+        "vi": "Bạn có thích lớp mình không?"
+      },
+      {
+        "en": "I like the blue shirt.",
+        "vi": "Tôi thích chiếc áo xanh."
+      },
+      {
+        "en": "Children like ice cream.",
+        "vi": "Trẻ con thích kem."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:family-2",
+    "sentences": [
+      {
+        "en": "His family lives in Hue.",
+        "vi": "Gia đình anh ấy sống ở Huế."
+      },
+      {
+        "en": "We had a family dinner last night.",
+        "vi": "Tối qua chúng tôi ăn tối cùng gia đình."
+      },
+      {
+        "en": "Is your family well?",
+        "vi": "Gia đình bạn khỏe không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:mother-2",
+    "sentences": [
+      {
+        "en": "I call my mother every day.",
+        "vi": "Ngày nào tôi cũng gọi cho mẹ."
+      },
+      {
+        "en": "The baby wants his mother.",
+        "vi": "Em bé đòi mẹ."
+      },
+      {
+        "en": "My mother gets up at five.",
+        "vi": "Mẹ tôi dậy lúc năm giờ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:father-2",
+    "sentences": [
+      {
+        "en": "I look like my father.",
+        "vi": "Tôi trông giống bố."
+      },
+      {
+        "en": "His father has a farm.",
+        "vi": "Bố anh ấy có một trang trại."
+      },
+      {
+        "en": "My father is forty years old.",
+        "vi": "Bố tôi bốn mươi tuổi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:love-2",
+    "sentences": [
+      {
+        "en": "They love their dog.",
+        "vi": "Họ yêu con chó của họ."
+      },
+      {
+        "en": "I love the sea.",
+        "vi": "Tôi rất thích biển."
+      },
+      {
+        "en": "Do you love your job?",
+        "vi": "Bạn có yêu công việc của mình không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:child-2",
+    "sentences": [
+      {
+        "en": "Every child needs love.",
+        "vi": "Đứa trẻ nào cũng cần tình yêu thương."
+      },
+      {
+        "en": "The child is playing in the park.",
+        "vi": "Đứa bé đang chơi trong công viên."
+      },
+      {
+        "en": "A child can use this phone.",
+        "vi": "Trẻ con cũng dùng được chiếc điện thoại này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:brother-2",
+    "sentences": [
+      {
+        "en": "Her brother works in Japan.",
+        "vi": "Anh trai cô ấy làm việc ở Nhật."
+      },
+      {
+        "en": "My brother is taller than me.",
+        "vi": "Em trai tôi cao hơn tôi."
+      },
+      {
+        "en": "Is he your brother?",
+        "vi": "Cậu ấy là em trai bạn à?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sister-2",
+    "sentences": [
+      {
+        "en": "I share a room with my sister.",
+        "vi": "Tôi ở chung phòng với chị gái."
+      },
+      {
+        "en": "His sister sings well.",
+        "vi": "Em gái anh ấy hát hay."
+      },
+      {
+        "en": "My sister lives in the city.",
+        "vi": "Chị tôi sống ở thành phố."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:husband-2",
+    "sentences": [
+      {
+        "en": "This is my husband, Tom.",
+        "vi": "Đây là chồng tôi, Tom."
+      },
+      {
+        "en": "Her husband is at home today.",
+        "vi": "Hôm nay chồng cô ấy ở nhà."
+      },
+      {
+        "en": "My husband can drive.",
+        "vi": "Chồng tôi biết lái xe."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:wife-2",
+    "sentences": [
+      {
+        "en": "He met his wife at work.",
+        "vi": "Anh ấy gặp vợ ở chỗ làm."
+      },
+      {
+        "en": "My wife is sleeping.",
+        "vi": "Vợ tôi đang ngủ."
+      },
+      {
+        "en": "His wife speaks French.",
+        "vi": "Vợ anh ấy nói tiếng Pháp."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:parent-2",
+    "sentences": [
+      {
+        "en": "Come to school with a parent.",
+        "vi": "Hãy đến trường cùng bố hoặc mẹ."
+      },
+      {
+        "en": "She is a parent now.",
+        "vi": "Giờ cô ấy đã làm mẹ."
+      },
+      {
+        "en": "A parent is waiting outside.",
+        "vi": "Một phụ huynh đang đợi bên ngoài."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:feel-3",
+    "sentences": [
+      {
+        "en": "They feel tired after work.",
+        "vi": "Họ thấy mệt sau giờ làm."
+      },
+      {
+        "en": "Do you feel better now?",
+        "vi": "Bây giờ bạn thấy đỡ hơn chưa?"
+      },
+      {
+        "en": "I feel happy with my friends.",
+        "vi": "Ở bên bạn bè tôi thấy vui."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sad-3",
+    "sentences": [
+      {
+        "en": "Why are you sad?",
+        "vi": "Sao bạn buồn?"
+      },
+      {
+        "en": "She was sad when he left.",
+        "vi": "Cô ấy buồn khi anh ấy đi."
+      },
+      {
+        "en": "It is a sad story.",
+        "vi": "Đó là một câu chuyện buồn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sick-3",
+    "sentences": [
+      {
+        "en": "He is too sick to work.",
+        "vi": "Anh ấy ốm quá không làm việc được."
+      },
+      {
+        "en": "She stayed home because she was sick.",
+        "vi": "Cô ấy ở nhà vì bị ốm."
+      },
+      {
+        "en": "Are you sick?",
+        "vi": "Bạn ốm à?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:happy-3",
+    "sentences": [
+      {
+        "en": "The teacher is happy with my work.",
+        "vi": "Giáo viên hài lòng với bài của tôi."
+      },
+      {
+        "en": "You look happy today.",
+        "vi": "Hôm nay trông bạn vui thế."
+      },
+      {
+        "en": "Music makes me happy.",
+        "vi": "Âm nhạc làm tôi vui."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hungry-3",
+    "sentences": [
+      {
+        "en": "Are you hungry now?",
+        "vi": "Bây giờ bạn có đói không?"
+      },
+      {
+        "en": "We were hungry after the game.",
+        "vi": "Chúng tôi đói sau trận đấu."
+      },
+      {
+        "en": "A hungry dog came to our door.",
+        "vi": "Một con chó đói đến trước cửa nhà tôi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:tired-3",
+    "sentences": [
+      {
+        "en": "She is too tired to cook.",
+        "vi": "Cô ấy mệt quá không nấu ăn nổi."
+      },
+      {
+        "en": "My eyes are tired.",
+        "vi": "Mắt tôi mỏi."
+      },
+      {
+        "en": "The tired man sat down.",
+        "vi": "Người đàn ông mệt mỏi ngồi xuống."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:head-3",
+    "sentences": [
+      {
+        "en": "Put your hand on your head.",
+        "vi": "Đặt tay lên đầu."
+      },
+      {
+        "en": "The ball hit his head.",
+        "vi": "Quả bóng trúng đầu cậu ấy."
+      },
+      {
+        "en": "Her head is hot.",
+        "vi": "Đầu cô ấy nóng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hurt-3",
+    "sentences": [
+      {
+        "en": "Does your arm hurt?",
+        "vi": "Tay bạn có đau không?"
+      },
+      {
+        "en": "My eyes hurt after class.",
+        "vi": "Mắt tôi đau sau giờ học."
+      },
+      {
+        "en": "Be careful, you may hurt the cat.",
+        "vi": "Cẩn thận, bạn có thể làm con mèo đau đấy."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:doctor-3",
+    "sentences": [
+      {
+        "en": "Call the doctor now.",
+        "vi": "Gọi bác sĩ ngay đi."
+      },
+      {
+        "en": "Her son wants to be a doctor.",
+        "vi": "Con trai cô ấy muốn làm bác sĩ."
+      },
+      {
+        "en": "The doctor gave me some medicine.",
+        "vi": "Bác sĩ cho tôi ít thuốc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:help-3",
+    "sentences": [
+      {
+        "en": "Let me help you with that bag.",
+        "vi": "Để tôi xách giúp bạn cái túi đó."
+      },
+      {
+        "en": "They help us every day.",
+        "vi": "Ngày nào họ cũng giúp chúng tôi."
+      },
+      {
+        "en": "This book will help you.",
+        "vi": "Quyển sách này sẽ giúp bạn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:morning-4",
+    "sentences": [
+      {
+        "en": "We have class in the morning.",
+        "vi": "Chúng tôi có lớp vào buổi sáng."
+      },
+      {
+        "en": "The shop opens at eight in the morning.",
+        "vi": "Cửa hàng mở lúc tám giờ sáng."
+      },
+      {
+        "en": "I saw him this morning.",
+        "vi": "Sáng nay tôi thấy anh ấy."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:eat-4",
+    "sentences": [
+      {
+        "en": "Do you eat meat?",
+        "vi": "Bạn có ăn thịt không?"
+      },
+      {
+        "en": "Let us eat outside.",
+        "vi": "Mình ra ngoài ăn đi."
+      },
+      {
+        "en": "Rabbits eat grass.",
+        "vi": "Thỏ ăn cỏ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sleep-4",
+    "sentences": [
+      {
+        "en": "I cannot sleep when it is hot.",
+        "vi": "Trời nóng tôi không ngủ được."
+      },
+      {
+        "en": "The children sleep in this room.",
+        "vi": "Bọn trẻ ngủ ở phòng này."
+      },
+      {
+        "en": "Did you sleep well?",
+        "vi": "Bạn ngủ có ngon không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:start-4",
+    "sentences": [
+      {
+        "en": "When does the film start?",
+        "vi": "Khi nào phim bắt đầu?"
+      },
+      {
+        "en": "Let us start with page one.",
+        "vi": "Chúng ta bắt đầu từ trang một nhé."
+      },
+      {
+        "en": "I want to start a new life.",
+        "vi": "Tôi muốn bắt đầu cuộc sống mới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:go-4",
+    "sentences": [
+      {
+        "en": "Where do you want to go?",
+        "vi": "Bạn muốn đi đâu?"
+      },
+      {
+        "en": "I have to go now.",
+        "vi": "Tôi phải đi bây giờ."
+      },
+      {
+        "en": "Let us go to the beach.",
+        "vi": "Mình đi biển đi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:night-4",
+    "sentences": [
+      {
+        "en": "The city is quiet at night.",
+        "vi": "Thành phố yên tĩnh về đêm."
+      },
+      {
+        "en": "He works all night.",
+        "vi": "Anh ấy làm việc suốt đêm."
+      },
+      {
+        "en": "It rained last night.",
+        "vi": "Đêm qua trời mưa."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:drink-4",
+    "sentences": [
+      {
+        "en": "What do you want to drink?",
+        "vi": "Bạn muốn uống gì?"
+      },
+      {
+        "en": "Cats drink milk.",
+        "vi": "Mèo uống sữa."
+      },
+      {
+        "en": "Do not drink this water.",
+        "vi": "Đừng uống nước này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:come-4",
+    "sentences": [
+      {
+        "en": "Can you come with me?",
+        "vi": "Bạn đi cùng tôi được không?"
+      },
+      {
+        "en": "They come home late.",
+        "vi": "Họ về nhà muộn."
+      },
+      {
+        "en": "Come and sit down.",
+        "vi": "Đến đây ngồi đi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:finish-4",
+    "sentences": [
+      {
+        "en": "Did you finish the book?",
+        "vi": "Bạn đọc xong quyển sách chưa?"
+      },
+      {
+        "en": "We must finish today.",
+        "vi": "Chúng ta phải làm xong hôm nay."
+      },
+      {
+        "en": "What time do you finish?",
+        "vi": "Mấy giờ bạn xong?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:day-4",
+    "sentences": [
+      {
+        "en": "Have a nice day!",
+        "vi": "Chúc bạn một ngày tốt lành!"
+      },
+      {
+        "en": "What day is it today?",
+        "vi": "Hôm nay là thứ mấy?"
+      },
+      {
+        "en": "She works ten hours a day.",
+        "vi": "Cô ấy làm việc mười tiếng một ngày."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:hot-5",
+    "sentences": [
+      {
+        "en": "Be careful, the soup is hot.",
+        "vi": "Cẩn thận, súp nóng đấy."
+      },
+      {
+        "en": "I need a hot shower.",
+        "vi": "Tôi cần tắm nước nóng."
+      },
+      {
+        "en": "This room is too hot.",
+        "vi": "Phòng này nóng quá."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:coffee-5",
+    "sentences": [
+      {
+        "en": "Two cups of coffee, please.",
+        "vi": "Cho tôi hai cốc cà phê."
+      },
+      {
+        "en": "Do you want coffee or tea?",
+        "vi": "Bạn uống cà phê hay trà?"
+      },
+      {
+        "en": "The coffee is cold now.",
+        "vi": "Cà phê nguội rồi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:cook-5",
+    "sentences": [
+      {
+        "en": "Who will cook tonight?",
+        "vi": "Tối nay ai nấu ăn?"
+      },
+      {
+        "en": "We cook fish on Fridays.",
+        "vi": "Chúng tôi nấu cá vào thứ Sáu."
+      },
+      {
+        "en": "Cook the meat for one hour.",
+        "vi": "Nấu thịt trong một tiếng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:water-5",
+    "sentences": [
+      {
+        "en": "Is there any water in the bottle?",
+        "vi": "Trong chai còn nước không?"
+      },
+      {
+        "en": "There is water on the floor.",
+        "vi": "Có nước trên sàn."
+      },
+      {
+        "en": "She washed it with water.",
+        "vi": "Cô ấy rửa nó bằng nước."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:food-5",
+    "sentences": [
+      {
+        "en": "We have no food at home.",
+        "vi": "Ở nhà không còn đồ ăn."
+      },
+      {
+        "en": "Dogs need food too.",
+        "vi": "Chó cũng cần thức ăn."
+      },
+      {
+        "en": "Bring some food to the party.",
+        "vi": "Mang chút đồ ăn đến bữa tiệc nhé."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:rice-5",
+    "sentences": [
+      {
+        "en": "The rice is ready.",
+        "vi": "Cơm chín rồi."
+      },
+      {
+        "en": "They grow rice in this village.",
+        "vi": "Ở làng này người ta trồng lúa."
+      },
+      {
+        "en": "Can I have more rice?",
+        "vi": "Cho tôi thêm cơm được không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:bread-5",
+    "sentences": [
+      {
+        "en": "Cut the bread, please.",
+        "vi": "Cắt bánh mì giúp tôi nhé."
+      },
+      {
+        "en": "There is some bread on the table.",
+        "vi": "Có ít bánh mì trên bàn."
+      },
+      {
+        "en": "He makes bread at home.",
+        "vi": "Anh ấy làm bánh mì ở nhà."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:meat-5",
+    "sentences": [
+      {
+        "en": "How much is this meat?",
+        "vi": "Chỗ thịt này bao nhiêu tiền?"
+      },
+      {
+        "en": "Keep the meat in the fridge.",
+        "vi": "Để thịt trong tủ lạnh."
+      },
+      {
+        "en": "She bought meat and rice.",
+        "vi": "Cô ấy mua thịt và gạo."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:fruit-5",
+    "sentences": [
+      {
+        "en": "The market sells fresh fruit.",
+        "vi": "Chợ bán trái cây tươi."
+      },
+      {
+        "en": "Do you want some fruit?",
+        "vi": "Bạn ăn chút trái cây không?"
+      },
+      {
+        "en": "This fruit is very sweet.",
+        "vi": "Loại quả này rất ngọt."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:breakfast-5",
+    "sentences": [
+      {
+        "en": "What do you want for breakfast?",
+        "vi": "Bạn muốn ăn gì cho bữa sáng?"
+      },
+      {
+        "en": "We had breakfast at the hotel.",
+        "vi": "Chúng tôi ăn sáng ở khách sạn."
+      },
+      {
+        "en": "She makes breakfast for us.",
+        "vi": "Cô ấy làm bữa sáng cho chúng tôi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:kitchen-6",
+    "sentences": [
+      {
+        "en": "The kitchen has a big window.",
+        "vi": "Nhà bếp có một cửa sổ lớn."
+      },
+      {
+        "en": "Who is in the kitchen?",
+        "vi": "Ai ở trong bếp thế?"
+      },
+      {
+        "en": "Put the cups in the kitchen.",
+        "vi": "Để cốc vào bếp nhé."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:door-6",
+    "sentences": [
+      {
+        "en": "Knock on the door first.",
+        "vi": "Hãy gõ cửa trước."
+      },
+      {
+        "en": "The door is open.",
+        "vi": "Cửa đang mở."
+      },
+      {
+        "en": "I lost the key to this door.",
+        "vi": "Tôi mất chìa khóa cửa này rồi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:clean-6",
+    "sentences": [
+      {
+        "en": "Are your hands clean?",
+        "vi": "Tay bạn có sạch không?"
+      },
+      {
+        "en": "The water in the river is clean.",
+        "vi": "Nước sông sạch."
+      },
+      {
+        "en": "Use a clean cup.",
+        "vi": "Dùng cốc sạch nhé."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:house-6",
+    "sentences": [
+      {
+        "en": "The white house is new.",
+        "vi": "Ngôi nhà màu trắng là nhà mới."
+      },
+      {
+        "en": "We bought a house last year.",
+        "vi": "Năm ngoái chúng tôi mua một ngôi nhà."
+      },
+      {
+        "en": "There is a tree behind the house.",
+        "vi": "Có một cái cây sau nhà."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:room-6",
+    "sentences": [
+      {
+        "en": "Whose room is this?",
+        "vi": "Đây là phòng của ai?"
+      },
+      {
+        "en": "The room is dark.",
+        "vi": "Căn phòng tối."
+      },
+      {
+        "en": "Please wait in the next room.",
+        "vi": "Vui lòng đợi ở phòng bên cạnh."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:window-6",
+    "sentences": [
+      {
+        "en": "She is looking out of the window.",
+        "vi": "Cô ấy đang nhìn ra ngoài cửa sổ."
+      },
+      {
+        "en": "Someone broke the window.",
+        "vi": "Ai đó làm vỡ cửa sổ."
+      },
+      {
+        "en": "I want a seat by the window.",
+        "vi": "Tôi muốn ngồi cạnh cửa sổ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:table-6",
+    "sentences": [
+      {
+        "en": "Your keys are under the table.",
+        "vi": "Chìa khóa của bạn ở dưới bàn."
+      },
+      {
+        "en": "This table is made of wood.",
+        "vi": "Cái bàn này làm bằng gỗ."
+      },
+      {
+        "en": "A table for two, please.",
+        "vi": "Cho tôi bàn hai người."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:bed-6",
+    "sentences": [
+      {
+        "en": "He is still in bed.",
+        "vi": "Anh ấy vẫn còn nằm trên giường."
+      },
+      {
+        "en": "The dog sleeps under my bed.",
+        "vi": "Con chó ngủ dưới giường tôi."
+      },
+      {
+        "en": "She made the bed.",
+        "vi": "Cô ấy đã dọn giường."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:open-6",
+    "sentences": [
+      {
+        "en": "Can you open this bottle?",
+        "vi": "Bạn mở chai này được không?"
+      },
+      {
+        "en": "Do not open the letter.",
+        "vi": "Đừng mở lá thư."
+      },
+      {
+        "en": "The doors open at nine.",
+        "vi": "Cửa mở lúc chín giờ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:close-6",
+    "sentences": [
+      {
+        "en": "Did you close the gate?",
+        "vi": "Bạn đóng cổng chưa?"
+      },
+      {
+        "en": "Shops close at ten here.",
+        "vi": "Ở đây cửa hàng đóng cửa lúc mười giờ."
+      },
+      {
+        "en": "Close the box, please.",
+        "vi": "Đóng hộp lại giúp tôi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:car-7",
+    "sentences": [
+      {
+        "en": "Where is your car?",
+        "vi": "Xe của bạn ở đâu?"
+      },
+      {
+        "en": "The car is very old.",
+        "vi": "Chiếc ô tô rất cũ."
+      },
+      {
+        "en": "Please wait in the car.",
+        "vi": "Vui lòng đợi trong xe."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:drive-7",
+    "sentences": [
+      {
+        "en": "Do not drive too fast.",
+        "vi": "Đừng lái xe quá nhanh."
+      },
+      {
+        "en": "He is learning to drive.",
+        "vi": "Anh ấy đang học lái xe."
+      },
+      {
+        "en": "Can you drive me home?",
+        "vi": "Bạn chở tôi về nhà được không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:bus-7",
+    "sentences": [
+      {
+        "en": "We missed the last bus.",
+        "vi": "Chúng tôi lỡ chuyến xe buýt cuối."
+      },
+      {
+        "en": "Which bus goes to the hospital?",
+        "vi": "Xe buýt nào đi đến bệnh viện?"
+      },
+      {
+        "en": "The bus stops here.",
+        "vi": "Xe buýt dừng ở đây."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:street-7",
+    "sentences": [
+      {
+        "en": "Do not play in the street.",
+        "vi": "Đừng chơi dưới lòng đường."
+      },
+      {
+        "en": "The bank is across the street.",
+        "vi": "Ngân hàng ở bên kia đường."
+      },
+      {
+        "en": "This street has many shops.",
+        "vi": "Con phố này có nhiều cửa hàng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:near-7",
+    "sentences": [
+      {
+        "en": "Is there a bank near here?",
+        "vi": "Gần đây có ngân hàng không?"
+      },
+      {
+        "en": "Sit near me.",
+        "vi": "Ngồi gần tôi này."
+      },
+      {
+        "en": "Her office is near the station.",
+        "vi": "Văn phòng cô ấy gần nhà ga."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:walk-7",
+    "sentences": [
+      {
+        "en": "It is too far to walk.",
+        "vi": "Xa quá, không đi bộ được."
+      },
+      {
+        "en": "Let us walk by the lake.",
+        "vi": "Mình đi dạo bên hồ đi."
+      },
+      {
+        "en": "The baby can walk now.",
+        "vi": "Em bé biết đi rồi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:far-7",
+    "sentences": [
+      {
+        "en": "We walked very far today.",
+        "vi": "Hôm nay chúng tôi đi bộ rất xa."
+      },
+      {
+        "en": "Do not go too far.",
+        "vi": "Đừng đi xa quá."
+      },
+      {
+        "en": "The beach is far from the city.",
+        "vi": "Bãi biển cách xa thành phố."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:station-7",
+    "sentences": [
+      {
+        "en": "Meet me at the train station.",
+        "vi": "Gặp tôi ở ga tàu nhé."
+      },
+      {
+        "en": "The next station is Oxford.",
+        "vi": "Ga tiếp theo là Oxford."
+      },
+      {
+        "en": "Get off at this station.",
+        "vi": "Xuống ở ga này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:left-7",
+    "sentences": [
+      {
+        "en": "The bus turned left.",
+        "vi": "Xe buýt rẽ trái."
+      },
+      {
+        "en": "Do I go left here?",
+        "vi": "Tôi rẽ trái ở đây à?"
+      },
+      {
+        "en": "Move the table left a little.",
+        "vi": "Dịch cái bàn sang trái một chút."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:right-7",
+    "sentences": [
+      {
+        "en": "The car turned right.",
+        "vi": "Chiếc ô tô rẽ phải."
+      },
+      {
+        "en": "You need to go right here.",
+        "vi": "Đến đây bạn cần rẽ phải."
+      },
+      {
+        "en": "Do not turn right on this street.",
+        "vi": "Đừng rẽ phải ở phố này."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:buy-8",
+    "sentences": [
+      {
+        "en": "Where can I buy milk?",
+        "vi": "Tôi có thể mua sữa ở đâu?"
+      },
+      {
+        "en": "Did you buy the tickets?",
+        "vi": "Bạn mua vé chưa?"
+      },
+      {
+        "en": "They buy a new car every year.",
+        "vi": "Năm nào họ cũng mua ô tô mới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:money-8",
+    "sentences": [
+      {
+        "en": "How much money do you have?",
+        "vi": "Bạn có bao nhiêu tiền?"
+      },
+      {
+        "en": "The money is in my bag.",
+        "vi": "Tiền ở trong túi tôi."
+      },
+      {
+        "en": "He gave me some money.",
+        "vi": "Anh ấy đưa tôi ít tiền."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:expensive-8",
+    "sentences": [
+      {
+        "en": "Meat is expensive now.",
+        "vi": "Bây giờ thịt đắt."
+      },
+      {
+        "en": "I cannot buy it because it is expensive.",
+        "vi": "Tôi không mua được vì nó đắt."
+      },
+      {
+        "en": "Is this bag expensive?",
+        "vi": "Cái túi này có đắt không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:store-8",
+    "sentences": [
+      {
+        "en": "This store sells shoes.",
+        "vi": "Cửa hàng này bán giày."
+      },
+      {
+        "en": "The store is closed today.",
+        "vi": "Hôm nay cửa hàng đóng cửa."
+      },
+      {
+        "en": "She works in a book store.",
+        "vi": "Cô ấy làm ở hiệu sách."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:want-8",
+    "sentences": [
+      {
+        "en": "What do you want?",
+        "vi": "Bạn muốn gì?"
+      },
+      {
+        "en": "I want to learn English.",
+        "vi": "Tôi muốn học tiếng Anh."
+      },
+      {
+        "en": "We want two tickets.",
+        "vi": "Chúng tôi muốn hai vé."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:sell-8",
+    "sentences": [
+      {
+        "en": "Do you sell stamps here?",
+        "vi": "Ở đây có bán tem không?"
+      },
+      {
+        "en": "We sell more in summer.",
+        "vi": "Mùa hè chúng tôi bán được nhiều hơn."
+      },
+      {
+        "en": "He will sell his house.",
+        "vi": "Anh ấy sẽ bán nhà."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:price-8",
+    "sentences": [
+      {
+        "en": "That is a good price.",
+        "vi": "Giá đó được đấy."
+      },
+      {
+        "en": "The price is on the box.",
+        "vi": "Giá ghi trên hộp."
+      },
+      {
+        "en": "They changed the price again.",
+        "vi": "Họ lại đổi giá rồi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:cheap-8",
+    "sentences": [
+      {
+        "en": "The tickets are very cheap.",
+        "vi": "Vé rất rẻ."
+      },
+      {
+        "en": "We stayed at a cheap hotel.",
+        "vi": "Chúng tôi ở một khách sạn rẻ."
+      },
+      {
+        "en": "Is fruit cheap here?",
+        "vi": "Trái cây ở đây có rẻ không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:pay-8",
+    "sentences": [
+      {
+        "en": "You can pay here.",
+        "vi": "Bạn có thể trả tiền ở đây."
+      },
+      {
+        "en": "Who will pay for dinner?",
+        "vi": "Ai sẽ trả tiền bữa tối?"
+      },
+      {
+        "en": "I need to pay the driver.",
+        "vi": "Tôi cần trả tiền cho tài xế."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:need-8",
+    "sentences": [
+      {
+        "en": "Do you need help?",
+        "vi": "Bạn có cần giúp không?"
+      },
+      {
+        "en": "We need eggs and milk.",
+        "vi": "Chúng ta cần trứng và sữa."
+      },
+      {
+        "en": "You need to rest.",
+        "vi": "Bạn cần nghỉ ngơi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:today-9",
+    "sentences": [
+      {
+        "en": "Today is my birthday.",
+        "vi": "Hôm nay là sinh nhật tôi."
+      },
+      {
+        "en": "Are you working today?",
+        "vi": "Hôm nay bạn có đi làm không?"
+      },
+      {
+        "en": "It is not raining today.",
+        "vi": "Hôm nay trời không mưa."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:yesterday-9",
+    "sentences": [
+      {
+        "en": "Where were you yesterday?",
+        "vi": "Hôm qua bạn ở đâu?"
+      },
+      {
+        "en": "The shop was closed yesterday.",
+        "vi": "Hôm qua cửa hàng đóng cửa."
+      },
+      {
+        "en": "We played football yesterday.",
+        "vi": "Hôm qua chúng tôi chơi bóng đá."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:late-9",
+    "sentences": [
+      {
+        "en": "Sorry, I am late.",
+        "vi": "Xin lỗi, tôi đến muộn."
+      },
+      {
+        "en": "Do not be late tomorrow.",
+        "vi": "Mai đừng đến muộn nhé."
+      },
+      {
+        "en": "We had a late lunch.",
+        "vi": "Chúng tôi ăn trưa muộn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:tomorrow-9",
+    "sentences": [
+      {
+        "en": "They will arrive tomorrow.",
+        "vi": "Ngày mai họ sẽ đến."
+      },
+      {
+        "en": "Is there school tomorrow?",
+        "vi": "Ngày mai có đi học không?"
+      },
+      {
+        "en": "We can finish it tomorrow.",
+        "vi": "Ngày mai chúng ta làm xong cũng được."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:time-9",
+    "sentences": [
+      {
+        "en": "We have a lot of time.",
+        "vi": "Chúng ta có nhiều thời gian."
+      },
+      {
+        "en": "It is time to go home.",
+        "vi": "Đến giờ về nhà rồi."
+      },
+      {
+        "en": "Do you have time for coffee?",
+        "vi": "Bạn có thời gian uống cà phê không?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:now-9",
+    "sentences": [
+      {
+        "en": "What are you doing now?",
+        "vi": "Bây giờ bạn đang làm gì?"
+      },
+      {
+        "en": "The rain has stopped now.",
+        "vi": "Giờ thì mưa tạnh rồi."
+      },
+      {
+        "en": "I need it now.",
+        "vi": "Tôi cần nó ngay bây giờ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:week-9",
+    "sentences": [
+      {
+        "en": "There is a test this week.",
+        "vi": "Tuần này có bài kiểm tra."
+      },
+      {
+        "en": "He stayed for one week.",
+        "vi": "Anh ấy ở lại một tuần."
+      },
+      {
+        "en": "How was your week?",
+        "vi": "Tuần của bạn thế nào?"
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:month-9",
+    "sentences": [
+      {
+        "en": "We moved here last month.",
+        "vi": "Chúng tôi chuyển đến đây tháng trước."
+      },
+      {
+        "en": "February is a short month.",
+        "vi": "Tháng Hai là tháng ngắn."
+      },
+      {
+        "en": "I pay for my room every month.",
+        "vi": "Tháng nào tôi cũng trả tiền phòng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:year-9",
+    "sentences": [
+      {
+        "en": "Happy New Year!",
+        "vi": "Chúc mừng năm mới!"
+      },
+      {
+        "en": "It was a hard year for us.",
+        "vi": "Đó là một năm khó khăn với chúng tôi."
+      },
+      {
+        "en": "He will finish school next year.",
+        "vi": "Sang năm cậu ấy sẽ học xong."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:early-9",
+    "sentences": [
+      {
+        "en": "It is too early to eat dinner.",
+        "vi": "Còn sớm quá, chưa ăn tối được."
+      },
+      {
+        "en": "He is always early for work.",
+        "vi": "Anh ấy luôn đi làm sớm."
+      },
+      {
+        "en": "She had an early breakfast.",
+        "vi": "Cô ấy ăn sáng sớm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:learn-10",
+    "sentences": [
+      {
+        "en": "We learn new words in class.",
+        "vi": "Chúng tôi học từ mới trong lớp."
+      },
+      {
+        "en": "He wants to learn to swim.",
+        "vi": "Anh ấy muốn học bơi."
+      },
+      {
+        "en": "You can learn a lot from books.",
+        "vi": "Bạn có thể học được nhiều từ sách."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:write-10",
+    "sentences": [
+      {
+        "en": "Write the answer in your book.",
+        "vi": "Viết câu trả lời vào vở."
+      },
+      {
+        "en": "My son can write his name.",
+        "vi": "Con trai tôi biết viết tên mình."
+      },
+      {
+        "en": "Please write to me soon.",
+        "vi": "Nhớ viết cho tôi sớm nhé."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:understand-10",
+    "sentences": [
+      {
+        "en": "I did not understand the question.",
+        "vi": "Tôi không hiểu câu hỏi."
+      },
+      {
+        "en": "They understand Vietnamese.",
+        "vi": "Họ hiểu tiếng Việt."
+      },
+      {
+        "en": "Now I understand why you are sad.",
+        "vi": "Giờ tôi hiểu vì sao bạn buồn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:speak-10",
+    "sentences": [
+      {
+        "en": "Can I speak to Mr. Hill?",
+        "vi": "Cho tôi nói chuyện với ông Hill được không?"
+      },
+      {
+        "en": "We speak English in class.",
+        "vi": "Chúng tôi nói tiếng Anh trong lớp."
+      },
+      {
+        "en": "Do not speak so fast.",
+        "vi": "Đừng nói nhanh thế."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:listen-10",
+    "sentences": [
+      {
+        "en": "Please listen to this song.",
+        "vi": "Hãy nghe bài hát này."
+      },
+      {
+        "en": "They listen to the news every morning.",
+        "vi": "Sáng nào họ cũng nghe tin tức."
+      },
+      {
+        "en": "Listen, the baby is crying.",
+        "vi": "Nghe kìa, em bé đang khóc."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:read-10",
+    "sentences": [
+      {
+        "en": "Read the text two times.",
+        "vi": "Đọc bài hai lần."
+      },
+      {
+        "en": "She likes to read at home.",
+        "vi": "Cô ấy thích đọc sách ở nhà."
+      },
+      {
+        "en": "We read a short story today.",
+        "vi": "Hôm nay chúng tôi đọc một truyện ngắn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:ask-10",
+    "sentences": [
+      {
+        "en": "Do not be afraid to ask.",
+        "vi": "Đừng ngại hỏi."
+      },
+      {
+        "en": "They ask the same thing every day.",
+        "vi": "Ngày nào họ cũng hỏi đúng chuyện đó."
+      },
+      {
+        "en": "Ask him where he lives.",
+        "vi": "Hỏi xem anh ấy sống ở đâu."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:answer-10",
+    "sentences": [
+      {
+        "en": "Choose the best answer.",
+        "vi": "Chọn câu trả lời đúng nhất."
+      },
+      {
+        "en": "The answer is on page ten.",
+        "vi": "Đáp án ở trang mười."
+      },
+      {
+        "en": "I am waiting for your answer.",
+        "vi": "Tôi đang chờ câu trả lời của bạn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:question-10",
+    "sentences": [
+      {
+        "en": "Please answer my question.",
+        "vi": "Làm ơn trả lời câu hỏi của tôi."
+      },
+      {
+        "en": "That is a hard question.",
+        "vi": "Đó là một câu hỏi khó."
+      },
+      {
+        "en": "Read each question first.",
+        "vi": "Đọc từng câu hỏi trước."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "wordId": "mat-goc:word-10",
+    "sentences": [
+      {
+        "en": "How do you say this word?",
+        "vi": "Từ này đọc thế nào?"
+      },
+      {
+        "en": "Look up the word in the book.",
+        "vi": "Tra từ này trong sách."
+      },
+      {
+        "en": "I forgot the word for water in French.",
+        "vi": "Tôi quên mất từ chỉ nước trong tiếng Pháp."
+      }
+    ],
+    "status": "draft"
+  }
+]

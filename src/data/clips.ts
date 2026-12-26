@@ -1,4 +1,5 @@
-import clipList from "../../content/books/toeic-600/clips.json";
+import beginnerClips from "../../content/books/mat-goc/clips.json";
+import toeicClips from "../../content/books/toeic-600/clips.json";
 import type { GuessLines } from "../domain/learn-flow";
 import type { Word } from "../domain/types";
 
@@ -17,7 +18,7 @@ export interface Clip {
   status: string;
 }
 
-const clips = new Map<string, Clip>(clipList.map((clip) => [clip.wordId, clip]));
+const clips = new Map<string, Clip>([...toeicClips, ...beginnerClips].map((clip) => [clip.wordId, clip]));
 
 export const clipFor = (word: Pick<Word, "id" | "groupWordId"> | undefined) =>
   word && clips.get(word.groupWordId ?? word.id);

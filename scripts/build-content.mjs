@@ -2,13 +2,14 @@ import { readFile, writeFile, mkdir, readdir, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { buildClozeContent } from "./build-cloze-content.mjs";
 import { buildToeic600 } from "./books/toeic-600.mjs";
+import { buildWordList } from "./books/word-list.mjs";
 import { validateRootsContent } from "./lib/roots-content.mjs";
 import { learningFingerprintPayload } from "./lib/lexicon-content.mjs";
 import { dictionaryFiles, linkBook, readDictionary, validateDictionary } from "./lib/dictionary-content.mjs";
 
 // Each book is declared in content/books/<id>/book.json and converted by the builder it names.
 // Output: src/content/books/<id>/*.json, public/exercises/<id>/ and src/content/books/registry.ts.
-const builders = { "toeic-600": buildToeic600 };
+const builders = { "toeic-600": buildToeic600, "word-list": buildWordList };
 const root = new URL("../", import.meta.url);
 const read = async (path) => JSON.parse(await readFile(new URL(path, root), "utf8"));
 const BOOK_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -23,7 +24,7 @@ for (const entry of (await readdir(new URL("content/books/", root), { withFileTy
   if (!book.title?.trim() || !book.shortTitle?.trim()) throw new Error(`Book ${book.id} needs title and shortTitle`);
   const build = builders[book.builder];
   if (!build) throw new Error(`Unknown builder for ${book.id}: ${book.builder}`);
-  books.push({ book, ...(await build(root)) });
+  books.push({ book, ...(await build(root, book)) });
 }
 if (!books.length) throw new Error("No books in content/books/");
 // The original book keeps its first registry slot so it stays the default for existing learners.

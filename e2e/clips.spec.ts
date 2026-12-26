@@ -1,9 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
-import clips from "../content/books/toeic-600/clips.json" with { type: "json" };
+import beginnerClips from "../content/books/mat-goc/clips.json" with { type: "json" };
+import toeicClips from "../content/books/toeic-600/clips.json" with { type: "json" };
 import reviews from "../content/books/toeic-600/review-sentences.json" with { type: "json" };
 import { scanAccessibility, setTheme, waitForResult } from "./app-ready";
 import { mockSpeech, readSnapshot } from "./speech-mock";
 
+const clips = [...toeicClips, ...beginnerClips];
 const path = "/books/toeic-600/lessons/32";
 
 // Stands in for YouTube: time runs 20 times faster and the player records what it was asked to do.
@@ -39,7 +41,7 @@ const log = (page: Page) =>
   page.evaluate(() => (window as unknown as { clipLog: [string, (string | number)?][] }).clipLog);
 
 // "least" is how many of the first five words must have a film moment.
-for (const [lesson, least] of [
+for (const [lesson, least, book = "toeic-600"] of [
   [24, 3],
   [31, 1],
   [32, 3],
@@ -47,15 +49,17 @@ for (const [lesson, least] of [
   [42, 2],
   [27, 1],
   [49, 1],
-] as const)
-  test(`lesson ${lesson} opens with guessing from the film, then memorising, then writing sentences`, async ({
+  [1, 2, "mat-goc"],
+  [9, 3, "mat-goc"],
+] as [number, number, string?][])
+  test(`${book} lesson ${lesson} opens with guessing from the film, then memorising, then writing sentences`, async ({
     page,
   }, info) => {
     test.setTimeout(180_000);
     await mockYouTube(page);
     await mockSpeech(page);
     await page.setViewportSize({ width: info.project.name === "mobile" ? 390 : 1440, height: 900 });
-    await page.goto(`/books/toeic-600/lessons/${lesson}`);
+    await page.goto(`/books/${book}/lessons/${lesson}`);
     await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
     await expect(page).toHaveURL(/\/study/);
     const flow = (await readSnapshot(page)).session!.learnFlow!;
