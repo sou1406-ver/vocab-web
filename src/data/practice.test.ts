@@ -13,7 +13,15 @@ import { singleWordMatch } from "../domain/word-match";
 import { books, type Book } from "./catalog";
 import { validateClozePack } from "./cloze";
 import { explainChoice } from "./explain-choice";
-import { hasPractice, makePractice, packLessons, practiceTitles, type PracticeChoice } from "./practice";
+import {
+  hasPractice,
+  makePractice,
+  packLessons,
+  pickWords,
+  practiceTitles,
+  wordLevels,
+  type PracticeChoice,
+} from "./practice";
 import { makeArrangeQuestions, sentenceTiles } from "./sentences";
 import { validateSnapshot } from "./validation";
 import { makeVerbFormQuestions, verbForms } from "./verb-forms";
@@ -128,6 +136,63 @@ describe.each(books.map((book) => [book.id, book] as const))("practice rounds of
   });
 });
 
+describe("words of a practice round", () => {
+  const [book] = books;
+  const words = book.catalog.words.slice(0, 40);
+  const event = (index: number, correct: boolean, questionKind: Question["kind"], at = 100) => ({
+    id: `e${index}:${at}`,
+    sessionId: "s",
+    wordId: words[index].id,
+    at,
+    day: "2026-12-26",
+    correct,
+    assisted: false,
+    mode: "practice" as const,
+    questionKind,
+  });
+  const snapshot = (events: Snapshot["events"]) => ({ ...emptySnapshot(), events });
+
+  it("brings missed words back, leaves room for new ones and keeps known words for last", () => {
+    const state = snapshot([
+      ...words.slice(0, 10).map((_, index) => event(index, false, "meaning")),
+      ...words.slice(10, 30).map((_, index) => event(index + 10, true, "recall")),
+    ]);
+    const picked = pickWords(words, state, 10, "seed").map(({ id }) => words.findIndex((word) => word.id === id));
+    expect(picked.filter((index) => index < 10)).toHaveLength(4);
+    expect(picked.filter((index) => index >= 30)).toHaveLength(6);
+    expect(pickWords(words, state, 40, "seed")).toHaveLength(40);
+  });
+
+  it("judges a word by its latest answer", () => {
+    const levels = wordLevels(
+      snapshot([
+        event(0, false, "recall", 1),
+        event(0, true, "recall", 2),
+        event(1, true, "meaning"),
+        event(2, false, "arrange"),
+      ]),
+    );
+    expect(words.slice(0, 4).map(({ id }) => levels.get(id))).toEqual(["known", "met", "missed", undefined]);
+  });
+
+  it("never asks a new word from memory alone", () => {
+    const kinds = Array.from({ length: 12 }, (_, turn) =>
+      makePractice({
+        format: "mix",
+        words: shuffled(turn),
+        book,
+        packs: [],
+        count: 10,
+        seed: `${turn}`,
+        progress: {},
+        canListen: true,
+      }),
+    ).flat();
+    expect(kinds.some(({ kind }) => kind === "recall" || kind === "cloze")).toBe(false);
+  });
+  const shuffled = (turn: number) => book.catalog.words.slice(turn * 10, turn * 10 + 10);
+});
+
 it("rejects a wrong order and shows the whole sentence", () => {
   const [question] = makeArrangeQuestions(books[0].catalog.words, books[0].catalog, "seed");
   const begun = beginExerciseSession(emptySnapshot(), books[0].catalog, [question], "Câu", "one", 100);
@@ -208,7 +273,8 @@ describe("learning from a miss", () => {
   it("asks mostly for typed or built answers in a mix", () => {
     const mix = round(book, "mix", book.catalog.words, 20);
     const produced = mix.filter(({ kind }) => isTypedKind(kind) || kind === "arrange").length;
-    expect(produced).toBeGreaterThanOrEqual(12);
-    expect(mix.some(({ kind }) => kind === "build")).toBe(false);
+    // These words are all new, so typing from the meaning alone is left out and a little more is chosen.
+    expect(produced).toBeGreaterThan(mix.length / 2);
+    expect(mix.some(({ kind }) => kind === "match" || kind === "write-sentence")).toBe(false);
   });
 });

@@ -1,34 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
 import { SceneArt } from "../components/SceneArt";
-import { activeBook } from "../data/catalog";
-import { loadClozeLesson } from "../data/cloze";
-import {
-  hasPractice,
-  isListeningFormat,
-  makePractice,
-  packLessons,
-  practiceGroups,
-  practiceTitles,
-  type PracticeChoice,
-} from "../data/practice";
-import type { Word } from "../domain/types";
-import { useEnglishVoices } from "../lib/use-english-voices";
+import { practiceGroups, practiceTitles, type PracticeChoice } from "../data/practice";
 import { Icon, type IconName } from "../shared/ui";
 import { useApp } from "../state/provider";
-import { wordOverview } from "./word-overview";
+import { usePracticeRound } from "./practice-round";
 import "./practice.css";
 
-type Scope = "learned" | "weak" | "due" | "saved" | "lesson" | "topic";
-interface Choice {
-  scope?: Scope;
-  lessonId?: number;
-  topicId?: string;
-  format: PracticeChoice;
-  count: number;
-}
 const counts = [10, 20, 30];
 const formatIcons: Record<PracticeChoice, IconName> = {
   mix: "target",
@@ -47,106 +26,12 @@ const formatIcons: Record<PracticeChoice, IconName> = {
   "listen-cloze": "headphones",
   "listen-type": "keyboard",
 };
-// Coming back for another round in the same tab keeps what was chosen; nothing here is saved.
-let lastChoice: Choice = { format: "mix", count: 10 };
-
 export function Practice() {
-  const { data, clock, busy, ready, startExercises } = useApp();
+  const { data, busy, ready } = useApp();
   const router = useRouter();
-  const voices = useEnglishVoices();
-  const canListen = voices.length > 0;
-  const [choice, setChoice] = useState(lastChoice);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-  const running = useRef(false);
-  const book = activeBook(data.settings);
-  const { catalog } = book;
+  const round = usePracticeRound();
+  const { catalog, scopes, scope, lessonId, topicId, format, usable, change, canListen, loading, error } = round;
   const active = data.session && data.session.phase !== "complete";
-
-  const { groups, currentLesson } = useMemo(() => {
-    const { stats } = wordOverview(catalog.words, data, clock);
-    const saved = new Set(data.savedWords ?? []);
-    const pick = (test: (word: Word) => boolean) => catalog.words.filter(test);
-    return {
-      groups: {
-        learned: pick(({ id }) => stats.get(id)!.learned),
-        weak: pick(({ id }) => stats.get(id)!.incorrect > 0),
-        due: pick(({ id }) => Boolean(stats.get(id)!.due)),
-        saved: pick(({ id }) => saved.has(id)),
-      },
-      currentLesson: catalog.words.find(({ id }) => !stats.get(id)!.learned)?.lesson ?? catalog.lessons[0].id,
-    };
-  }, [catalog, clock, data]);
-
-  const lessonId = catalog.lessons.some(({ id }) => id === choice.lessonId) ? choice.lessonId! : currentLesson;
-  const topicId =
-    catalog.topics.find(({ id }) => id === choice.topicId)?.id ??
-    catalog.lessons.find(({ id }) => id === lessonId)!.topicId;
-  const scopes: { id: Scope; title: string; words: Word[] }[] = [
-    { id: "learned", title: "Từ đã học", words: groups.learned },
-    { id: "weak", title: "Từ hay sai", words: groups.weak },
-    { id: "due", title: "Từ đến hạn ôn", words: groups.due },
-    { id: "saved", title: "Từ đã lưu", words: groups.saved },
-    { id: "lesson", title: "Theo bài", words: catalog.words.filter(({ lesson }) => lesson === lessonId) },
-    {
-      id: "topic",
-      title: "Theo chủ đề",
-      words: catalog.words.filter(({ lesson }) => catalog.lessons.find(({ id }) => id === lesson)?.topicId === topicId),
-    },
-  ];
-  const wanted = scopes.find(({ id }) => id === choice.scope);
-  const scope = wanted?.words.length ? wanted : groups.learned.length >= 6 ? scopes[0] : scopes[4];
-  const usable = (format: PracticeChoice) =>
-    (canListen || !isListeningFormat(format)) && hasPractice(format, scope.words, book);
-  const format = usable(choice.format) ? choice.format : "mix";
-  const change = (next: Partial<Choice>) => {
-    lastChoice = { ...choice, ...next };
-    setChoice(lastChoice);
-    setError("");
-  };
-
-  const begin = async () => {
-    if (active) return router.push("/study");
-    if (running.current) return;
-    running.current = true;
-    setLoading(true);
-    setError("");
-    try {
-      const packs = await Promise.all(
-        packLessons(format, scope.words, crypto.randomUUID()).map((lesson) =>
-          loadClozeLesson(book, lesson).catch((reason: unknown) => {
-            // A mix can do without one lesson's written questions; a single format cannot.
-            if (format === "mix") return [];
-            throw reason;
-          }),
-        ),
-      );
-      const started = await startExercises(
-        (seed, snapshot) => {
-          const questions = makePractice({
-            format,
-            words: scope.words,
-            book,
-            packs: packs.flat(),
-            count: choice.count,
-            seed,
-            progress: snapshot.progress,
-            canListen,
-          });
-          if (!questions.length) throw new Error("Nhóm từ này chưa có câu cho dạng đã chọn. Hãy đổi nhóm từ.");
-          return questions;
-        },
-        `Luyện tập · ${practiceTitles.get(format)}`,
-        "/practice",
-      );
-      if (started) router.push("/study");
-    } catch (reason) {
-      setError(reason instanceof Error ? reason.message : "Chưa mở được bài luyện. Hãy thử lại.");
-    } finally {
-      running.current = false;
-      setLoading(false);
-    }
-  };
 
   const formatOption = (id: PracticeChoice) => (
     <label className="practice-option practice-tile" key={id}>
@@ -160,7 +45,9 @@ export function Practice() {
       <span>
         <Icon name={formatIcons[id]} size={24} />
         {practiceTitles.get(id)}
-        {id === "mix" && <small>Chủ yếu tự gõ, chia từ và xếp câu</small>}
+        {id === "mix" && (
+          <small>Nghe, điền câu, gõ từ, chia từ, xếp câu. Sai mới hiện lại từ; lượt sau ưu tiên từ chưa thuộc.</small>
+        )}
       </span>
     </label>
   );
@@ -170,14 +57,15 @@ export function Practice() {
       <header className="practice-heading">
         <div>
           <h1 tabIndex={-1}>Luyện tập</h1>
-          <p className="muted">Chọn từ và dạng bài rồi làm luôn. Lịch ôn của bạn không đổi.</p>
+          <p className="muted">Bấm Bắt đầu là làm luôn, chưa học từ cũng được. Lịch ôn của bạn không đổi.</p>
         </div>
         <SceneArt scene="study" />
       </header>
       <form
         onSubmit={(event) => {
           event.preventDefault();
-          void begin();
+          if (active) router.push("/study");
+          else void round.begin();
         }}
       >
         <fieldset className="practice-field">
@@ -226,14 +114,17 @@ export function Practice() {
         <fieldset className="practice-field">
           <legend>Dạng bài</legend>
           <div className="practice-mix">{formatOption("mix")}</div>
-          <div className="practice-groups">
-            {practiceGroups.map(({ title, formats }) => (
-              <div className="practice-group" key={title} role="group" aria-label={title}>
-                <p className="practice-group-title">{title}</p>
-                <div className="practice-tiles">{formats.map(([id]) => formatOption(id))}</div>
-              </div>
-            ))}
-          </div>
+          <details className="practice-single" open={format !== "mix" || undefined}>
+            <summary>Chỉ luyện một dạng</summary>
+            <div className="practice-groups">
+              {practiceGroups.map(({ title, formats }) => (
+                <div className="practice-group" key={title} role="group" aria-label={title}>
+                  <p className="practice-group-title">{title}</p>
+                  <div className="practice-tiles">{formats.map(([id]) => formatOption(id))}</div>
+                </div>
+              ))}
+            </div>
+          </details>
           {!canListen && (
             <p className="muted">
               Bài nghe cần giọng đọc tiếng Anh trên máy.{" "}
@@ -251,7 +142,7 @@ export function Practice() {
                 <button
                   key={count}
                   type="button"
-                  aria-pressed={choice.count === count}
+                  aria-pressed={round.count === count}
                   onClick={() => change({ count })}
                 >
                   {count}

@@ -91,31 +91,6 @@ export default function Leaderboard() {
         </div>
       </div>
       <CultivationCard variant="board" action={{ href: "/lessons", label: "Học thêm từ" }} />
-      <section className="panel cultivation-realms" aria-labelledby="realms-title">
-        <div className="section-heading">
-          <h2 id="realms-title">12 cảnh giới tu luyện</h2>
-          <span className="muted">
-            Bạn đang ở cảnh giới {ownRealm + 1}/{cultivationRealms.length}
-          </span>
-        </div>
-        <ol>
-          {cultivationRealms.map((realm, index) => (
-            <li
-              key={realm.name}
-              style={{ "--step": index } as CSSProperties}
-              className={index < ownRealm ? "is-reached" : index === ownRealm ? "is-current" : "is-locked"}
-              aria-current={index === ownRealm ? "step" : undefined}
-            >
-              <CultivationAvatar words={realm.words} seed={ownSeed} decorative />
-              <div className="realm-step">
-                <strong>{realm.name}</strong>
-                <span>{realm.words} từ</span>
-                {index === ownRealm && <em className="realm-here">Bạn ở đây</em>}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
       <div className="leaderboard-columns">
         <section className={uid ? "panel" : "panel is-guest"} aria-labelledby="ranking-title">
           <div className="section-heading">
@@ -210,6 +185,31 @@ export default function Leaderboard() {
           )}
         </section>
       </div>
+      <section className="panel cultivation-realms" aria-labelledby="realms-title">
+        <div className="section-heading">
+          <h2 id="realms-title">12 cảnh giới tu luyện</h2>
+          <span className="muted">
+            Bạn đang ở cảnh giới {ownRealm + 1}/{cultivationRealms.length}
+          </span>
+        </div>
+        <ol>
+          {cultivationRealms.map((realm, index) => (
+            <li
+              key={realm.name}
+              style={{ "--step": index } as CSSProperties}
+              className={index < ownRealm ? "is-reached" : index === ownRealm ? "is-current" : "is-locked"}
+              aria-current={index === ownRealm ? "step" : undefined}
+            >
+              <CultivationAvatar words={realm.words} seed={ownSeed} decorative />
+              <div className="realm-step">
+                <strong>{realm.name}</strong>
+                <span>{realm.words} từ</span>
+                {index === ownRealm && <em className="realm-here">Bạn ở đây</em>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
     </div>
   );
 }

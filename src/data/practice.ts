@@ -1,7 +1,7 @@
 import { makeQuestions, makeRecognitionQuestions } from "../domain/learning";
 import { questionKey } from "../domain/practice-repeat";
 import { shuffleSeeded } from "../domain/random";
-import type { ClozeChoiceQuestion, Question, Snapshot, Word } from "../domain/types";
+import type { AnswerEvent, ClozeChoiceQuestion, Question, Snapshot, Word } from "../domain/types";
 import { makeBuildQuestions } from "./build";
 import type { Book } from "./catalog";
 import { makeCatalogClozeQuestions, makeWordFormQuestions } from "./cloze";
@@ -51,25 +51,62 @@ export const practiceTitles = new Map<PracticeChoice, string>([
   ...practiceGroups.flatMap(({ formats }) => formats.map(([id, title]) => [id, title] as const)),
 ]);
 export const isListeningFormat = (format: PracticeChoice) => format.startsWith("listen-");
-/**
- * One turn of a mixed round: mostly typing and building sentences, with choosing as a warm-up.
- * Match boards, word building and writing stay separate choices.
- */
+/** Kinds of the practice flow. Match boards and writing take the whole screen, so they stay separate choices. */
 const mixed: readonly PracticeFormat[] = [
   "recognition",
-  "typing",
-  "verb-form",
-  "cloze-choice",
   "arrange",
   "listen-cloze",
-  "word-form",
+  "cloze-choice",
   "typing",
+  "listen-meaning",
+  "verb-form",
   "synonyms",
   "listen-type",
+  "word-form",
+  "listen-choice",
+  "build",
 ];
 const authoredFormats: readonly PracticeChoice[] = ["mix", "cloze-choice", "word-form"];
 const MATCH_SIZE = 6;
-const MAX_PACKS = 6;
+const MAX_PACKS = 10;
+
+type Level = "missed" | "met" | "known";
+const producedKinds: readonly Question["kind"][] = [
+  "recall",
+  "cloze",
+  "word-form",
+  "build",
+  "arrange",
+  "listen-cloze",
+  "listen-type",
+];
+
+/** How each word went last time, in any mode: missed, only recognised, or produced from memory. */
+export function wordLevels({ events, progress }: Pick<Snapshot, "events" | "progress">) {
+  const last = new Map<string, AnswerEvent>();
+  for (const event of events)
+    if (event.questionKind !== "write-sentence" && event.at >= (last.get(event.wordId)?.at ?? 0))
+      last.set(event.wordId, event);
+  const levels = new Map<string, Level>();
+  for (const [id, entry] of Object.entries(progress)) if (entry.tested) levels.set(id, "met");
+  for (const [id, { correct, questionKind }] of last)
+    levels.set(id, !correct ? "missed" : questionKind && producedKinds.includes(questionKind) ? "known" : "met");
+  return levels;
+}
+
+/**
+ * The words of one round. Words missed last time come back first, up to two in five so new words still turn up; words
+ * already produced from memory are used only when nothing else is left.
+ */
+export function pickWords(words: readonly Word[], snapshot: Snapshot, count: number, seed: string) {
+  const levels = wordLevels(snapshot);
+  const shuffled = shuffleSeeded(words, `${seed}:pick`);
+  const missed = shuffled.filter(({ id }) => levels.get(id) === "missed");
+  const known = shuffled.filter(({ id }) => levels.get(id) === "known");
+  const rest = shuffled.filter(({ id }) => levels.get(id) !== "missed" && levels.get(id) !== "known");
+  const returning = Math.ceil(count * 0.4);
+  return [...missed.slice(0, returning), ...rest, ...missed.slice(returning), ...known].slice(0, count);
+}
 
 /** Lessons whose written exercises this round needs, a few at a time so a large word set stays quick to open. */
 export function packLessons(format: PracticeChoice, words: readonly Word[], seed: string) {
@@ -85,6 +122,7 @@ interface PracticeRequest {
   count: number;
   seed: string;
   progress: Snapshot["progress"];
+  levels?: ReadonlyMap<string, Level>;
   canListen: boolean;
 }
 
@@ -157,36 +195,56 @@ function questionsFor(
 
 /** One practice round: shuffled words, no repeated question, and in a mix the kinds take turns. */
 export function makePractice(request: PracticeRequest): Question[] {
-  const { format, count, seed, canListen } = request;
+  const { format, count, seed } = request;
   const words = shuffleSeeded(request.words, `${seed}:words`);
   if (format !== "mix") {
     const limit = format === "match" ? Math.max(MATCH_SIZE, Math.floor(count / MATCH_SIZE) * MATCH_SIZE) : count;
     return questionsFor(format, { ...request, words, count: limit }).slice(0, limit);
   }
-  const queues = mixed
-    .filter((item) => canListen || !isListeningFormat(item))
-    .map((item, turn) => questionsFor(item, { ...request, words: shuffleSeeded(words, `${seed}:${turn}`) }));
-  const chosen: Question[] = [];
-  const used = new Map<string, number>();
+  return mixedRound({ ...request, words });
+}
+
+// Picking an option counts double, so a round asks for about twice as many typed or built answers.
+const choosing: readonly PracticeFormat[] = [
+  "recognition",
+  "cloze-choice",
+  "synonyms",
+  "listen-meaning",
+  "listen-choice",
+];
+
+/** Every word once, in changing kinds. A new word is never asked from memory alone; a missed one returns by itself. */
+function mixedRound(request: PracticeRequest): Question[] {
+  const { words, count, seed, levels, canListen } = request;
+  const pools = mixed
+    .filter((format) => canListen || !isListeningFormat(format))
+    .map((format) => ({
+      format,
+      used: 0,
+      cost: choosing.includes(format) ? 2 : 1,
+      questions: questionsFor(format, { ...request, count: words.length }),
+    }));
   const asked = new Set<string>();
-  // First round of picks uses each word once; later ones may bring a word back in another kind.
-  for (let repeat = 0; chosen.length < count && repeat <= queues.length; repeat++)
-    for (let moved = true; moved && chosen.length < count; ) {
-      moved = false;
-      for (const queue of queues) {
-        const index = queue.findIndex(
-          (question) => (used.get(question.wordId) ?? 0) <= repeat && !asked.has(questionKey(question)),
-        );
-        if (index < 0) continue;
-        const [question] = queue.splice(index, 1);
-        used.set(question.wordId, (used.get(question.wordId) ?? 0) + 1);
-        asked.add(questionKey(question));
-        chosen.push(question);
-        moved = true;
-        if (chosen.length === count) break;
-      }
+  // The kind asked least so far that still has a new question for this word, so the kinds keep changing.
+  const ask = (word: Word, first: boolean) => {
+    for (const pool of [...pools].sort((a, b) => a.used - b.used)) {
+      if (first && pool.format === "typing" && !levels?.has(word.id)) continue;
+      const question = pool.questions.find((item) => item.wordId === word.id && !asked.has(questionKey(item)));
+      if (!question) continue;
+      pool.used += pool.cost;
+      asked.add(questionKey(question));
+      return [question];
     }
-  return chosen;
+    return [];
+  };
+  const chosen = words.slice(0, count).flatMap((word) => ask(word, true));
+  // A small set runs out of words first: go round again with whatever has not been asked.
+  for (let turn = 0, moved = true; moved && chosen.length < count; turn++) {
+    const more = shuffleSeeded(words, `${seed}:again:${turn}`).flatMap((word) => ask(word, false));
+    moved = more.length > 0;
+    chosen.push(...more);
+  }
+  return chosen.slice(0, count);
 }
 
 /** Whether the chosen words have anything to ask in this format; cheap enough to run while choosing. */

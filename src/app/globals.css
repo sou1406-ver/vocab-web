@@ -17,6 +17,7 @@
 @import "../shared/progress-board.css";
 @import "../shared/home-lessons.css";
 @import "../shared/content-pages.css";
+@import "../shared/tall-screen.css";
 
 @source ".";
 @source "../components";

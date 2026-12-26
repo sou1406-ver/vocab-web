@@ -2,7 +2,7 @@
 
 import { explainChoice } from "../data/explain-choice";
 import { posLabel } from "../domain/pos";
-import { comesBack, questionKey } from "../domain/practice-repeat";
+import { comesBack, PRACTICE_ROUTE, questionKey } from "../domain/practice-repeat";
 import { audioText, isListeningKind, isTilesKind, isTypedKind } from "../domain/question-kinds";
 import { SceneArt } from "../components/SceneArt";
 import { useEffect, useRef, useState } from "react";
@@ -26,6 +26,8 @@ import {
   type StudyHintOffer,
 } from "../domain/study-hints";
 import { StudyHintCues, StudyHintMenu } from "../components/StudyHintMenu";
+import { usePracticeRound } from "./practice-round";
+import "./practice.css";
 import { shuffleSeeded } from "../domain/random";
 import { BuildAnswer } from "../components/BuildAnswer";
 import { singleWordMatch } from "../domain/word-match";
@@ -118,6 +120,7 @@ export function StudySession() {
     advanceLearnActivity,
   } = useApp();
   const store = useAppStore();
+  const practiceRound = usePracticeRound();
   const voices = useEnglishVoices();
   const router = useRouter();
   const sandbox = useSandbox();
@@ -485,8 +488,21 @@ export function StudySession() {
           </section>
         )}
         <div className="result-actions">
+          {session.returnTo === PRACTICE_ROUTE && !sandbox && (
+            <button
+              className="button primary"
+              disabled={busy || practiceRound.loading}
+              onClick={() => void practiceRound.begin()}
+            >
+              {practiceRound.loading ? "Đang mở…" : "Luyện tiếp"} <Icon name="arrow" size={18} />
+            </button>
+          )}
           {(wrongWords.length > 0 || isMatch) && (
-            <button className="button primary" onClick={() => void retry()} disabled={busy}>
+            <button
+              className={`button ${session.returnTo === PRACTICE_ROUTE ? "secondary" : "primary"}`}
+              onClick={() => void retry()}
+              disabled={busy}
+            >
               {isMatch ? "Nối bảng mới" : "Luyện lại từ vừa sai"} <Icon name="repeat" size={18} />
             </button>
           )}
@@ -501,7 +517,10 @@ export function StudySession() {
               Đặt câu với từ vừa học
             </button>
           )}
-          <Link className={`button ${wrongWords.length || isMatch ? "secondary" : "primary"}`} href="/">
+          <Link
+            className={`button ${wrongWords.length || isMatch || session.returnTo === PRACTICE_ROUTE ? "secondary" : "primary"}`}
+            href="/"
+          >
             Hoàn tất <Icon name="check" size={18} />
           </Link>
           <Link className="text-link" href="/lessons">
@@ -511,7 +530,7 @@ export function StudySession() {
         {session.returnTo && (
           <Link className="reading-return" href={session.returnTo} scroll={false}>
             {session.returnTo === "/practice"
-              ? "Chọn bài luyện khác"
+              ? "Đổi từ hoặc dạng bài"
               : session.returnTo.startsWith("/books/")
                 ? "Quay lại bài học"
                 : "Quay lại bài đang đọc"}
@@ -925,6 +944,21 @@ export function StudySession() {
                     <strong lang="en">{choiceNote.text}</strong> là {posLabel(choiceNote.pos)}: {choiceNote.meaning}
                     {choiceNote.needs && `. Chỗ này cần ${posLabel(choiceNote.needs)}`}.
                   </p>
+                )}
+                {!feedback.correct && session.returnTo === PRACTICE_ROUTE && (
+                  <div className="missed-word">
+                    <p>
+                      <strong lang="en">{word.text}</strong> <Pos pos={word.pos} />
+                      {word.ipa && <span lang="en">{word.ipa}</span>}
+                      <Speak text={word.text} />
+                    </p>
+                    <p>{word.meaning}</p>
+                    {!feedbackSentence && word.examples[0] && (
+                      <p className="feedback-example" lang="en">
+                        <ExampleText target={word.text} text={word.examples[0].text} />
+                      </p>
+                    )}
+                  </div>
                 )}
                 {question.kind === "word-form" && question.note && <p className="verb-note">{question.note}</p>}
                 {rootFeedback && (
