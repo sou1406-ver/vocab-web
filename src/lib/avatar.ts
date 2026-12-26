@@ -9,5 +9,5 @@ export function avatarIndex(seed: string): number {
 
 export function avatarSource(seed: string): string {
   const index = avatarIndex(seed);
-  return `/avatars/notionists/${String(index + 1).padStart(2, "0")}.svg`;
+  return `/avatars/cartoon/${String(index + 1).padStart(2, "0")}.svg`;
 }

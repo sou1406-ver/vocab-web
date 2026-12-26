@@ -27,7 +27,7 @@ test("twenty static avatars load locally and the selected image persists", async
     })),
   );
   expect(new Set(sources.map((image) => image.src)).size).toBe(20);
-  expect(sources.every((image) => image.src?.startsWith("/avatars/notionists/") && image.loaded)).toBe(true);
+  expect(sources.every((image) => image.src?.startsWith("/avatars/cartoon/") && image.loaded)).toBe(true);
   await expect(picker.getByRole("button", { name: "Đổi bộ avatar" })).toHaveCount(0);
   await page.getByRole("button", { name: "Lưu tuỳ chọn" }).click();
   await waitForSaved(page);

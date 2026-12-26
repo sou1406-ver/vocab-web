@@ -173,7 +173,7 @@ Session.index giữ ở question đầu của bảng cho tới khi cả 6 cặp 
 
 Sau 6 event mới sang feedback của bảng; advance nhảy 6 question hoặc kết thúc lượt. Kết thúc sớm giữ các event đã hoàn tất, không tạo event giả cho cặp chưa nối xong. Từ màn kết quả, “Nối bảng mới” mở lại đủ 6 cặp của chủ đề với seed mới, không dùng bộ retry chỉ gồm vài cặp sai. Catalog/fingerprint và ID event giữ nguyên.
 
-Avatar dùng 20 ảnh Notionists SVG tĩnh lưu trong public, không có thư viện/API sinh ảnh lúc chạy. `settings.avatarSeed` vẫn optional, chuỗi không rỗng tối đa 200 ký tự, schemaVersion 2. Seed cũ và tên được ánh xạ ổn định sang một ảnh; không tự viết lại dữ liệu cũ. Chọn ảnh mới lưu seed preset; backup giữ nguyên lựa chọn. Không đổi tiến độ hoặc catalog/fingerprint.
+Avatar dùng 20 ảnh SVG tĩnh kiểu cartoon lưu trong `public/avatars/cartoon` (id lưu vẫn là `notionists-01` đến `notionists-20`), không có thư viện/API sinh ảnh lúc chạy. `settings.avatarSeed` vẫn optional, chuỗi không rỗng tối đa 200 ký tự, schemaVersion 2. Seed cũ và tên được ánh xạ ổn định sang một ảnh; không tự viết lại dữ liệu cũ. Chọn ảnh mới lưu seed preset; backup giữ nguyên lựa chọn. Không đổi tiến độ hoặc catalog/fingerprint.
 
 ## 5. Hợp đồng đăng nhập và đồng bộ (28/10/2026)
 
@@ -226,7 +226,7 @@ Builder chung `word-list` (`scripts/books/word-list.mjs`) đọc thẳng `words.
 
 - Không thêm điểm EXP hoặc cấp độ vào snapshot. `schemaVersion: 2`, fingerprint catalog và cách chấm/lịch ôn giữ nguyên. Đếm mỗi ID có `progress.tested` một lần và chỉ nhận ID thuộc sách qua `bookOfWord`; từ riêng/ID đã bỏ không tăng số từ xếp hạng. Làm lại một từ không cộng thêm.
 - 12 cảnh giới theo số từ: Phàm Nhân 0, Luyện Khí 10, Trúc Cơ 25, Kim Đan 50, Nguyên Anh 80, Hóa Thần 120, Luyện Hư 180, Hợp Thể 250, Đại Thừa 330, Độ Kiếp 420, Chân Tiên 520, Tiên Đế 600. Đây là thước đo tích lũy từ đã học và kiểm tra, không chứng minh đã nhớ vững.
-- Avatar vẫn là 20 ảnh Notionists DiceBear tĩnh. Khung CSS và huy hiệu Lucide đổi theo cảnh giới; gương mặt/seed đã chọn không đổi khi tiến hóa. Không sinh hình hoặc gọi API ảnh khi sử dụng.
+- Avatar là 20 ảnh SVG tĩnh kiểu cartoon. Khung CSS và huy hiệu Lucide đổi theo cảnh giới; gương mặt/seed đã chọn không đổi khi tiến hóa. Không sinh hình hoặc gọi API ảnh khi sử dụng.
 - Collection `leaderboard/{uid}` chỉ dành cho tài khoản có username và không bật ẩn. Trường bắt buộc: `version: 1`, `username` (3–20 ký tự a–z, 0–9, \_), `avatar` (index 0–19), `learnedCount` (số nguyên 0–100000), `updatedAt` (server timestamp). UID là ID document, không sao chép email, snapshot hay nhật ký học sang collection này.
 - Người đã đăng nhập được đọc hồ sơ công khai và query tối đa 50 mục, sắp `learnedCount` giảm dần. Cùng số từ được cùng hạng. Không suy đoán thứ hạng ngoài top 50. Chỉ chủ UID được ghi/xóa hồ sơ; validator được áp dụng cho cả create/update. Collection `users/{uid}` tiếp tục riêng tư.
 - Khi trạng thái tài khoản đã đồng bộ, số từ và index avatar cập nhật cho hồ sơ đã tham gia. Transaction đọc lại hồ sơ tài khoản và chỉ ghi khi username hoàn tất, không bật ẩn. Số từ/avatar được lấy từ lịch sử confirmed, không lấy bản pending; không dùng tiến độ khách hoặc tài khoản khác để ghi điểm.

@@ -11,4 +11,4 @@ Logo Vocab là thẻ từ nằm trong túi cam, dùng cùng kiểu chữ Vocab �
 
 Không đổi màu hoặc bóp méo logo. Token giao diện trong `src/shared/styles.css` độc lập với màu minh họa của logo; dùng màu chữ đủ tương phản trên nền tương ứng.
 
-Avatar là 20 ảnh Notionists SVG tĩnh trong `public/avatars/notionists/`, không phải một phần của logo. Ứng dụng tải ảnh tại chỗ, không gọi API sinh avatar.
+Avatar là 20 ảnh SVG tĩnh kiểu cartoon trong `public/avatars/cartoon/`, không phải một phần của logo. Ứng dụng tải ảnh tại chỗ, không gọi API sinh avatar.

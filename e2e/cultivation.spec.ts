@@ -20,7 +20,7 @@ test("cultivation frames advance by learned words while keeping the selected Dic
   await expect(card).toBeVisible();
   const portrait = page.locator(".cultivation-card .cultivation-avatar");
   const original = await portrait.locator("img").getAttribute("src");
-  expect(original).toBe("/avatars/notionists/05.svg");
+  expect(original).toBe("/avatars/cartoon/05.svg");
   await expect(portrait).toHaveClass(/cultivation-avatar--0\b/);
   await page.evaluate(
     async (ids) => {
