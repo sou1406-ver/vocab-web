@@ -74,6 +74,28 @@
     border-color: transparent;
     border-radius: 24px;
   }
+  .hint-budget {
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  .question-prompt:has(> .sr-only:only-child) {
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .listening-controls .button {
+    min-height: 64px;
+    margin-bottom: 8px;
+    padding-inline: 28px;
+    border: 0;
+    border-radius: 32px;
+    background: var(--accent-soft);
+    font-size: 17px;
+  }
+  .answer-feedback .sound-button {
+    margin-left: 8px;
+    vertical-align: middle;
+  }
   .question-prompt > p {
     font-family: inherit;
     font-weight: 700;
@@ -127,6 +149,10 @@
   .ui-chip {
     font-size: 12px;
   }
+  .roots-page .page-heading .button {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
   .roots-grid {
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
     gap: 12px;
@@ -170,8 +196,8 @@
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
   }
   .daily-cards .daily-card {
-    grid-template-rows: auto auto 1fr auto;
-    min-height: 320px;
+    grid-template-rows: auto auto auto 1fr auto;
+    gap: 14px;
     padding: 32px;
     border: 0;
     border-radius: 28px;
@@ -187,13 +213,20 @@
     max-width: 30em;
   }
   .daily-cards .daily-card > svg {
-    width: 56px;
-    height: 56px;
+    width: min(100%, 280px);
+    height: auto;
   }
   .daily-cards .daily-actions {
     align-self: end;
   }
   @media (max-width: 720px) {
+    .affix-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .affix-grid .affix-card {
+      padding: 14px;
+    }
     .daily-cards .daily-card {
       min-height: 0;
       padding: 24px;

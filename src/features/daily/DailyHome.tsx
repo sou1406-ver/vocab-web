@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DAILY_SIZE, dailyCount, type DailyKind } from "../../domain/daily";
 import { dayKey } from "../../domain/learning";
 import { Chip } from "../../shared/ui";
-import { Headphones, ListChecks } from "@/shared/icons";
+import { SceneArt } from "../../components/SceneArt";
 import { useApp } from "../../state/provider";
 import "./daily.css";
 
@@ -27,7 +27,7 @@ export function DailyHome() {
           const done = count === DAILY_SIZE;
           return (
             <section className="panel daily-card" key={kind} aria-labelledby={`daily-${kind}`}>
-              {kind === "dictation" ? <Headphones aria-hidden="true" /> : <ListChecks aria-hidden="true" />}
+              <SceneArt scene={kind} />
               <h2 id={`daily-${kind}`}>{title}</h2>
               <p>{text}</p>
               <p>

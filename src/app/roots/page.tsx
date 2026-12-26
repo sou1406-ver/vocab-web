@@ -57,15 +57,12 @@ export default function Page() {
       <div className="page-heading">
         <div>
           <h1 tabIndex={-1}>Gốc từ</h1>
-          <p className="page-subtitle">{roots.length} gốc từ — nhìn những từ quen thuộc từ một góc khác.</p>
+          <p className="page-subtitle">Kho tham khảo, không tính vào tiến độ. Mở một gốc để xem họ từ và thử nhanh.</p>
         </div>
+        <Link className="button secondary" href="/affixes">
+          Tiền tố & hậu tố →
+        </Link>
       </div>
-      <p className="roots-intro muted">
-        Kho mở rộng để tham khảo, không tính vào tiến độ. Mỗi gốc có phần “Thử nhanh” để tự kiểm tra.
-      </p>
-      <Link className="text-link roots-affix-link" href="/affixes">
-        Xem tiền tố & hậu tố →
-      </Link>
       <RootsExplorer cards={cards} />
     </div>
   );

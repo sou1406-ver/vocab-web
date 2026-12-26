@@ -16,7 +16,7 @@ import {
 } from "../data/practice";
 import type { Word } from "../domain/types";
 import { useEnglishVoices } from "../lib/use-english-voices";
-import { Icon } from "../shared/ui";
+import { Icon, type IconName } from "../shared/ui";
 import { useApp } from "../state/provider";
 import { wordOverview } from "./word-overview";
 import "./practice.css";
@@ -30,6 +30,23 @@ interface Choice {
   count: number;
 }
 const counts = [10, 20, 30];
+const formatIcons: Record<PracticeChoice, IconName> = {
+  mix: "target",
+  recognition: "circle-check",
+  typing: "keyboard",
+  match: "match",
+  synonyms: "swap",
+  "cloze-choice": "blank",
+  "verb-form": "review",
+  "word-form": "shapes",
+  build: "puzzle",
+  arrange: "order",
+  writing: "write",
+  "listen-choice": "audio",
+  "listen-meaning": "bulb",
+  "listen-cloze": "headphones",
+  "listen-type": "keyboard",
+};
 // Coming back for another round in the same tab keeps what was chosen; nothing here is saved.
 let lastChoice: Choice = { format: "mix", count: 10 };
 
@@ -132,7 +149,7 @@ export function Practice() {
   };
 
   const formatOption = (id: PracticeChoice) => (
-    <label className="practice-option" key={id}>
+    <label className="practice-option practice-tile" key={id}>
       <input
         type="radio"
         name="format"
@@ -140,7 +157,11 @@ export function Practice() {
         disabled={!usable(id)}
         onChange={() => change({ format: id })}
       />
-      <span>{practiceTitles.get(id)}</span>
+      <span>
+        <Icon name={formatIcons[id]} size={24} />
+        {practiceTitles.get(id)}
+        {id === "mix" && <small>Chủ yếu tự gõ, chia từ và xếp câu</small>}
+      </span>
     </label>
   );
 
@@ -204,12 +225,12 @@ export function Practice() {
         </fieldset>
         <fieldset className="practice-field">
           <legend>Dạng bài</legend>
-          <div className="practice-options">{formatOption("mix")}</div>
+          <div className="practice-mix">{formatOption("mix")}</div>
           <div className="practice-groups">
             {practiceGroups.map(({ title, formats }) => (
-              <div key={title} role="group" aria-label={title}>
+              <div className="practice-group" key={title} role="group" aria-label={title}>
                 <p className="practice-group-title">{title}</p>
-                <div className="practice-options">{formats.map(([id]) => formatOption(id))}</div>
+                <div className="practice-tiles">{formats.map(([id]) => formatOption(id))}</div>
               </div>
             ))}
           </div>

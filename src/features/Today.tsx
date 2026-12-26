@@ -343,6 +343,7 @@ export function Today() {
 
       {hasDaily(book.id) ? (
         <Link className="today-daily" href="/daily">
+          <SceneArt scene="dictation" />
           <span>
             <strong>Thử thách hôm nay</strong>
             <span>Part 5 và nghe chép</span>

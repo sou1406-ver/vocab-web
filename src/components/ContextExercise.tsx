@@ -26,7 +26,7 @@ function StudyFrame({ title, children }: { title: string; children: React.ReactN
       </div>
       <ProgressBar value={(session.index / session.questions.length) * 100} label="Tiến độ lượt học" />
       <h1 tabIndex={-1}>{title}</h1>
-      {children}
+      <div className="study-card context-card">{children}</div>
     </div>
   );
 }

@@ -562,6 +562,68 @@ const scenes: Record<string, ReactNode> = {
       <path d="m66 158 8-20M190 158l-6-20" stroke="#4d2a38" strokeWidth="7" />
     </>
   ),
+  // Daily Part 5: a test paper with one gap, bubbles to fill in and the clock running.
+  "part-5": (
+    <>
+      <path d="M0 0h240v180H0z" fill={apricot} stroke="none" />
+      <path d="M0 132h240v48H0z" fill={wine} />
+      <path d="M0 132h240v6H0z" fill={coral} stroke="none" />
+      <circle cx="42" cy="44" r="25" fill={paper} />
+      <path d="M42 28v16l11 7" fill="none" strokeWidth="4" />
+      <path d="M30 14 20 6M54 14l10-8" fill="none" strokeWidth="4" />
+      <Person x={182} y={62} size={1.12} cut="bun" locks={ink} top={deep} glasses />
+      <path d="M58 40 140 28 156 150 74 162Z" fill={paper} />
+      <path d="M68 52l28-4M124 44l8-1M70 64l50-7" fill="none" strokeWidth="3.4" />
+      <path d="M100 47.500l19-2.7" fill="none" stroke={coral} strokeWidth="3.8" />
+      {[0, 1, 2, 3].map((row) => (
+        <g key={row} transform={`translate(${82 + row * 2.6} ${83 + row * 18}) rotate(-8)`}>
+          <circle r="6" fill={row === 1 ? coral : paper} />
+          <path d={`M13 0h${[34, 42, 28, 38][row]}`} fill="none" strokeWidth="3" />
+        </g>
+      ))}
+      <Arm d="M206 112Q196 134 160 124" color={deep} />
+      <path d="M150 128 108 106" stroke={lime} strokeWidth="8" />
+      <path d="m104 109-9-10 13 2z" fill={peach} />
+      <path d="M196 148h30v8h-30zM192 156h38v8h-38z" fill={lime} />
+    </>
+  ),
+  // Daily dictation: headphones on, a line of sound turning into written words.
+  dictation: (
+    <>
+      <path d="M0 0h240v180H0z" fill={mint} stroke="none" />
+      <circle cx="78" cy="78" r="66" fill={blue} />
+      <Person x={78} y={74} size={1.35} cut="bob" locks={wine} skin="light" top={lime}>
+        <path d="M-24-6C-26-40 26-40 24-6" fill="none" stroke={ink} strokeWidth="9" />
+        <path d="M-24-6C-26-40 26-40 24-6" fill="none" stroke={coral} strokeWidth="4.5" />
+        <rect x="-30" y="-12" width="11" height="19" rx="5" fill={coral} />
+        <rect x="19" y="-12" width="11" height="19" rx="5" fill={coral} />
+      </Person>
+      <path
+        d="M134 22h86a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-66l-16 13 3-13h-7a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10Z"
+        fill={paper}
+      />
+      {[12, 26, 38, 20, 32, 14, 28, 18].map((height, index) => (
+        <path
+          key={index}
+          d={`M${140 + index * 11.5} ${50 - height / 2}v${height}`}
+          fill="none"
+          stroke={index % 2 ? deep : coral}
+          strokeWidth="3.9"
+        />
+      ))}
+      <path d="M0 142h240v38H0z" fill={apricot} />
+      <path d="M0 142h240v5H0z" fill={coral} stroke="none" />
+      <path d="M138 106 224 100 230 160 144 166Z" fill={paper} />
+      <path
+        d="M150 120l26-2M206 116l10-.700M152 134l12-.800M190 131l26-1.800M154 148l40-2.8"
+        fill="none"
+        strokeWidth="3.4"
+      />
+      <path d="M182 110l17-1.2 1 12-17 1.200zM169 126l15-1 1 11-15 1z" fill={lime} />
+      <Arm d="M112 126Q128 158 150 150" color={lime} />
+      <path d="M150 154 176 128" stroke={coral} strokeWidth="6" />
+    </>
+  ),
   // A check-up: the doctor goes through the results.
   health: (
     <>

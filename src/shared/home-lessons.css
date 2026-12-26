@@ -78,13 +78,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 18px 24px;
+    padding: 14px 24px 14px 16px;
     border-radius: 22px;
     background: var(--highlight-soft);
     color: var(--ink);
     text-decoration: none;
   }
-  .today-daily > span:first-child {
+  .today-daily > .scene-art {
+    width: 88px;
+    height: auto;
+  }
+  .today-daily > .scene-art + span {
+    flex: 1;
     display: grid;
     gap: 2px;
   }

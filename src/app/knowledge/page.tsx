@@ -1,7 +1,5 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SceneArt } from "../../components/SceneArt";
 import { grammarNotes, guides, readings } from "../../features/knowledge/articles";
 import { DailyWordToday } from "../../features/DailyWordToday";
@@ -86,18 +84,17 @@ export default function Knowledge() {
       </div>
       <div className="knowledge-grid">
         {guides.map(({ slug, title, description, minutes }) => (
-          <Card key={slug} className="overflow-hidden rounded-[20px] border-border shadow-none">
-            <CardHeader className="knowledge-cover gap-3 p-7">
-              <span className="text-sm">{minutes} phút đọc</span>
-              <CardTitle className="text-3xl font-bold leading-tight">{title}</CardTitle>
-              <CardDescription>{description}</CardDescription>
-            </CardHeader>
-            <CardContent className="p-7">
-              <Button asChild className="min-h-11">
-                <Link href={`/knowledge/${slug}`}>Đọc bài →</Link>
-              </Button>
-            </CardContent>
-          </Card>
+          <section key={slug} className="knowledge-cover" aria-labelledby={`guide-${slug}`}>
+            <div>
+              <span>{minutes} phút đọc</span>
+              <h2 id={`guide-${slug}`}>{title}</h2>
+              <p>{description}</p>
+              <Link className="button primary" href={`/knowledge/${slug}`}>
+                Đọc bài →
+              </Link>
+            </div>
+            <SceneArt scene="business" />
+          </section>
         ))}
         <LocalReady>
           <DailyWordToday />

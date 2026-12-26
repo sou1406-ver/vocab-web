@@ -1343,10 +1343,6 @@ html.theme-switching *::after {
     font-weight: 400;
     margin-top: 5px;
   }
-  .roots-intro {
-    max-width: 38em;
-    margin-bottom: 24px;
-  }
   .roots-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -4617,10 +4613,6 @@ html.theme-switching *::after {
   .affix-card span {
     color: var(--muted);
     font-size: 14px;
-  }
-  .roots-affix-link {
-    display: inline-flex;
-    margin-bottom: 22px;
   }
 }
 /* Keyboard shortcut hints on the study screen; hidden where there is no physical keyboard. */

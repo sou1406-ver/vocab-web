@@ -732,7 +732,9 @@ export function StudySession() {
               className={`question-prompt ${question.kind === "cloze" || question.kind === "cloze-choice" || question.kind === "word-form-choice" || question.kind === "word-form" || question.kind === "synonym-context" || question.kind === "listen-cloze" || question.kind === "arrange" ? "sentence-prompt" : ""}`}
             >
               {repeatedClozeBlank && <span className="small-label">Điền cùng một từ vào các chỗ trống</span>}
+              {/* The heading already says "Nghe và gõ từ"; only the sentence kind has something to read here. */}
               <p
+                className={listening && question.kind !== "listen-cloze" ? "sr-only" : undefined}
                 lang={
                   question.kind === "recall" ||
                   question.kind === "word-choice" ||
@@ -880,7 +882,7 @@ export function StudySession() {
               </form>
             )}
             {typed && session.phase === "question" && (
-              <p className="muted" role="status">
+              <p className="muted hint-budget" role="status">
                 Gợi ý: {revealed.length}/{hintLimit} chữ trong hạn mức.{" "}
                 {revealed.length > hintLimit
                   ? "Đã vượt hạn mức, câu này được tính là có hỗ trợ."
