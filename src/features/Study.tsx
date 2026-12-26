@@ -1,5 +1,6 @@
 "use client";
 
+import { countsForSchedule } from "../domain/schedule";
 import { explainChoice } from "../data/explain-choice";
 import { posLabel } from "../domain/pos";
 import { comesBack, PRACTICE_ROUTE, questionKey } from "../domain/practice-repeat";
@@ -28,11 +29,14 @@ import {
 import { StudyHintCues, StudyHintMenu } from "../components/StudyHintMenu";
 import { usePracticeRound } from "./practice-round";
 import "./practice.css";
+import "./study-focus.css";
 import { shuffleSeeded } from "../domain/random";
 import { BuildAnswer } from "../components/BuildAnswer";
 import { singleWordMatch } from "../domain/word-match";
 import { MatchBoard } from "../components/MatchBoard";
 import { makeMatchQuestions } from "../data/match";
+import { PracticeResult } from "../components/PracticeResult";
+import { SessionTrack } from "../components/SessionTrack";
 import { ListenPrompt } from "../components/ListenPrompt";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import StatusMark from "../components/react-bits/StatusMark";
@@ -166,7 +170,7 @@ export function StudySession() {
       if (document.querySelector("[role='dialog'], [data-study-hint-open]")) return;
       if (event.key === "Escape" && !sandbox) {
         event.preventDefault();
-        router.push("/");
+        router.push(store.getState().data.session?.returnTo === PRACTICE_ROUTE ? PRACTICE_ROUTE : "/");
         return;
       }
       if (activity || target?.closest("input, textarea, select, [contenteditable='true']")) return;
@@ -205,6 +209,7 @@ export function StudySession() {
     answer,
     breakthrough,
     router,
+    store,
     sandbox,
     data.customWords,
     data.settings,
@@ -411,6 +416,18 @@ export function StudySession() {
       }
       if (await start(wrongWords, "practice", "Luyện lại từ vừa sai", session.returnTo)) openStudy();
     };
+    if (session.returnTo === PRACTICE_ROUTE && !isMatch)
+      return (
+        <PracticeResult
+          correct={correct}
+          total={events.length}
+          missed={wrongWords}
+          busy={busy || practiceRound.loading}
+          error={practiceRound.error}
+          onNext={() => void practiceRound.begin()}
+          onRetry={() => void retry()}
+        />
+      );
     return (
       <div className="page result-page">
         <StudyCultivation count={learnedCount} />
@@ -451,7 +468,9 @@ export function StudySession() {
           <span>
             <Icon name="repeat" size={18} />
             {session.mode === "practice"
-              ? "Luyện thêm không tăng bậc ôn"
+              ? events.some(countsForSchedule)
+                ? "Từ sai lùi một mốc ôn, từ đến hạn trả lời đúng thì lên một mốc"
+                : "Dạng này chỉ để luyện, lịch ôn giữ nguyên"
               : "Lịch ôn đã được cập nhật cho từ đủ điều kiện"}
           </span>
         </div>
@@ -488,21 +507,8 @@ export function StudySession() {
           </section>
         )}
         <div className="result-actions">
-          {session.returnTo === PRACTICE_ROUTE && !sandbox && (
-            <button
-              className="button primary"
-              disabled={busy || practiceRound.loading}
-              onClick={() => void practiceRound.begin()}
-            >
-              {practiceRound.loading ? "Đang mở…" : "Luyện tiếp"} <Icon name="arrow" size={18} />
-            </button>
-          )}
           {(wrongWords.length > 0 || isMatch) && (
-            <button
-              className={`button ${session.returnTo === PRACTICE_ROUTE ? "secondary" : "primary"}`}
-              onClick={() => void retry()}
-              disabled={busy}
-            >
+            <button className="button primary" onClick={() => void retry()} disabled={busy}>
               {isMatch ? "Nối bảng mới" : "Luyện lại từ vừa sai"} <Icon name="repeat" size={18} />
             </button>
           )}
@@ -517,10 +523,7 @@ export function StudySession() {
               Đặt câu với từ vừa học
             </button>
           )}
-          <Link
-            className={`button ${wrongWords.length || isMatch || session.returnTo === PRACTICE_ROUTE ? "secondary" : "primary"}`}
-            href="/"
-          >
+          <Link className={`button ${wrongWords.length || isMatch ? "secondary" : "primary"}`} href="/">
             Hoàn tất <Icon name="check" size={18} />
           </Link>
           <Link className="text-link" href="/lessons">
@@ -654,7 +657,11 @@ export function StudySession() {
   return (
     <div className="page study-page">
       <div className="study-top">
-        <Link className="back-link" href="/" aria-keyshortcuts="Escape">
+        <Link
+          className="back-link"
+          href={session.returnTo === PRACTICE_ROUTE ? PRACTICE_ROUTE : "/"}
+          aria-keyshortcuts="Escape"
+        >
           ← Tạm dừng
         </Link>
         <span>
@@ -665,10 +672,7 @@ export function StudySession() {
           {session.index + 1} / {session.questions.length}
         </span>
       </div>
-      <ProgressBar
-        value={((session.index + Number(session.phase === "feedback")) / session.questions.length) * 100}
-        label="Tiến độ lượt học"
-      />
+      <SessionTrack session={session} events={events} />
       <div className="study-heading">
         <p className="study-mode">
           {session.learnFlow

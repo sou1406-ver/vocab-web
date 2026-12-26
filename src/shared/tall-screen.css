@@ -67,15 +67,6 @@
     .article-columns {
       grid-template-columns: minmax(0, 1fr);
     }
-    /* There is room for every kind of exercise here, so the list needs no opening. */
-    @supports selector(::details-content) {
-      .practice-single > summary {
-        display: none;
-      }
-      .practice-single::details-content {
-        content-visibility: visible;
-      }
-    }
     .library-alphabet {
       max-height: calc(100dvh / var(--page-scale) - var(--library-tools-clearance) - 20px);
     }

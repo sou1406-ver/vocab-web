@@ -8,7 +8,7 @@ import { useEnglishVoices } from "../lib/use-english-voices";
 import { cancelSpeech, speak } from "../lib/speech";
 import { containsForm, type ContextQuestion, type ContextText } from "../domain/context";
 import type { Word } from "../domain/types";
-import { ProgressBar } from "../shared/ui";
+import { SessionTrack } from "./SessionTrack";
 import "./context-exercise.css";
 
 function StudyFrame({ title, children }: { title: string; children: React.ReactNode }) {
@@ -24,7 +24,7 @@ function StudyFrame({ title, children }: { title: string; children: React.ReactN
           {session.index + 1}/{session.questions.length}
         </span>
       </div>
-      <ProgressBar value={(session.index / session.questions.length) * 100} label="Tiến độ lượt học" />
+      <SessionTrack session={session} events={data.events} />
       <h1 tabIndex={-1}>{title}</h1>
       <div className="study-card context-card">{children}</div>
     </div>

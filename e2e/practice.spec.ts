@@ -1,20 +1,17 @@
 import { expect, test } from "@playwright/test";
+import { scanAccessibility } from "./app-ready";
 
 test("practice starts from the menu, plays an arranged sentence and returns to the choices", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "Luyện tập", exact: true }).filter({ visible: true }).click();
   await expect(page.getByRole("heading", { name: "Luyện tập", level: 1 })).toBeVisible();
-  await expect(page.getByRole("radio", { name: "Trộn nhiều dạng" })).toBeChecked();
   await expect(page.getByRole("radio", { name: /Từ đã học/ })).toHaveCount(0);
   // Any word of the book can come up, so nothing has to be studied first.
   await expect(page.getByRole("radio", { name: /Ngẫu nhiên cả quyển/ })).toBeChecked();
   await page.getByRole("radio", { name: /Theo bài/ }).check();
   await page.getByLabel("Chọn bài").selectOption("2");
-  await page.getByText("Chỉ luyện một dạng").click();
-  await page.getByRole("radio", { name: "Sắp xếp câu" }).check();
-  await expect(page.getByRole("radio", { name: "Sắp xếp câu" })).toBeChecked();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Sắp xếp câu" }).click();
   await expect(page.getByRole("heading", { name: "Xếp thành câu đúng" })).toBeVisible();
   const tiles = page.getByRole("group", { name: "Các mảnh để ghép" }).getByRole("button");
   for (let index = 0; index < (await tiles.count()); index++) await tiles.nth(index).click();
@@ -27,9 +24,7 @@ test("practice starts from the menu, plays an arranged sentence and returns to t
 test("verb questions explain the form after the answer", async ({ page }) => {
   await page.goto("/practice");
   await page.getByRole("radio", { name: /Theo chủ đề/ }).check();
-  await page.getByText("Chỉ luyện một dạng").click();
-  await page.getByRole("radio", { name: "Chia động từ" }).check();
-  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Chia động từ" }).click();
   await expect(page.getByRole("heading", { name: "Chia động từ trong ngoặc" })).toBeVisible();
   const input = page.locator("#typed-answer");
   await input.click();
@@ -40,9 +35,7 @@ test("verb questions explain the form after the answer", async ({ page }) => {
 
 test("a missed choice is explained and the question returns at the end", async ({ page }) => {
   await page.goto("/practice");
-  await page.getByText("Chỉ luyện một dạng").click();
-  await page.getByRole("radio", { name: "Chọn nghĩa, chọn từ" }).check();
-  await page.getByRole("button", { name: "Bắt đầu" }).click();
+  await page.getByRole("button", { name: "Chọn nghĩa, chọn từ" }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 10");
   const options = page.locator(".answer-option");
   await expect(options).toHaveCount(4);
@@ -70,6 +63,13 @@ test("one press runs a mixed round and another goes straight on", async ({ page 
   await expect(page.locator(".missed-word")).toBeVisible();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
   await page.getByRole("button", { name: "Kết thúc tại đây" }).click();
+  await expect(page.getByRole("heading", { name: "Còn 1 từ chưa thuộc" })).toBeVisible();
+  expect((await scanAccessibility(page)).violations).toEqual([]);
+  // The missed word is waiting on the practice page too.
+  await page.getByRole("link", { name: "Đổi từ hoặc dạng bài" }).click();
+  await expect(page.getByRole("button", { name: "Luyện 1 từ này" })).toBeVisible();
+  expect((await scanAccessibility(page)).violations).toEqual([]);
+  await page.goto("/study");
   await page.getByRole("button", { name: "Luyện tiếp" }).click();
   await expect(page.locator(".study-counter")).toHaveText("1 / 10");
 });
@@ -81,7 +81,6 @@ test("an upright monitor uses the labelled rail and its full height", async ({ p
   const nav = page.locator(".sidebar .nav-item").first();
   await expect(nav.locator("span")).toBeVisible();
   expect((await page.locator(".sidebar").boundingBox())!.width).toBeLessThan(130);
-  await expect(page.getByRole("radio", { name: "Sắp xếp câu" })).toBeAttached();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   const footer = (await page.locator(".app-footer").boundingBox())!;
   expect(footer.y + footer.height).toBeGreaterThan(1700);

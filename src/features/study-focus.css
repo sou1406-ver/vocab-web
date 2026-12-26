@@ -1,0 +1,164 @@
+/* A running round has the whole window: no menu, no top bar, and help or the explanation beside the question. */
+@layer utilities {
+  .app-shell.is-focused {
+    display: block;
+    padding-bottom: 0;
+  }
+  .is-focused > .sidebar,
+  .is-focused .topbar,
+  .is-focused .app-footer {
+    display: none;
+  }
+  .is-focused .study-page {
+    max-width: 1120px;
+    padding-top: 24px;
+  }
+  .is-focused .study-top {
+    min-height: 44px;
+    margin-bottom: 8px;
+  }
+  .is-focused .study-heading {
+    margin: 16px 0 14px;
+  }
+  .is-focused .answer-feedback .missed-word {
+    margin-top: 12px;
+  }
+  .session-track {
+    display: flex;
+    gap: 4px;
+  }
+  .session-track i {
+    flex: 1;
+    height: 10px;
+    border-radius: 5px;
+    background: var(--line);
+  }
+  .session-track i[data-state="now"] {
+    background: var(--fg);
+  }
+  .session-track i[data-state="right"] {
+    background: var(--success);
+  }
+  .session-track i[data-state="wrong"] {
+    background: var(--primary);
+  }
+  .study-page .study-card {
+    border: 0;
+    border-radius: 28px;
+  }
+  @media (min-width: 1000px) and (orientation: landscape) {
+    .is-focused .study-card:has(> .question-prompt) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      grid-template-rows: repeat(7, auto) 1fr;
+      column-gap: 36px;
+      min-height: 440px;
+      padding: 24px 24px 24px 36px;
+    }
+    .is-focused .study-card:has(> .question-prompt) > * {
+      grid-column: 1;
+      min-width: 0;
+    }
+    .is-focused .study-card > .question-help,
+    .is-focused .study-card > .answer-feedback {
+      grid-column: 2;
+      grid-row: 1 / span 8;
+      margin: 0;
+    }
+    .is-focused .study-card > .answer-feedback .button {
+      margin-top: 14px;
+    }
+    .is-focused .study-card > .answer-feedback {
+      padding: 18px 20px;
+      border-radius: 18px;
+    }
+    .is-focused .study-card > .answer-feedback > .button {
+      width: 100%;
+      justify-content: center;
+    }
+    .is-focused .study-card > .question-help {
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 18px;
+      background: var(--bg);
+    }
+    .is-focused .question-help > .text-link,
+    .is-focused .question-help .study-hint-trigger {
+      justify-content: flex-start;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      font-size: 15px;
+      text-align: left;
+    }
+    /* The help column sits at the top of the card, so the hints open downwards inside it. */
+    .is-focused .question-help .study-hint-menu {
+      position: static;
+      width: auto;
+      max-height: none;
+      margin-top: 8px;
+      box-shadow: none;
+    }
+  }
+  .practice-result header {
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    padding: 36px 24px;
+    border-radius: 32px;
+    background: var(--accent-soft);
+    text-align: center;
+  }
+  .practice-result header h1 {
+    font-size: clamp(28px, 4vw, 42px);
+  }
+  .practice-result header > p b {
+    font-size: 24px;
+  }
+  .practice-result-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 16px;
+    margin-top: 18px;
+  }
+  .practice-result-actions .button {
+    min-height: 54px;
+  }
+  .practice-result ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .practice-result li {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 18px;
+    border-radius: 22px;
+    background: var(--blush);
+  }
+  .practice-result li > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+  .practice-result li > div > button:first-child {
+    min-height: 44px;
+    font-size: 21px;
+    font-weight: 700;
+    text-align: left;
+  }
+  .practice-result li p[lang="en"] {
+    font-size: 15px;
+  }
+}

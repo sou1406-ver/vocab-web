@@ -33,7 +33,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Xem kết quả" }).click();
   await waitForResult(page);
-  await expect(page.getByText("Luyện thêm không tăng bậc ôn")).toBeVisible();
+  await expect(page.getByText("Từ sai lùi một mốc ôn")).toBeVisible();
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
   await expect(page.locator(".today-workload")).toContainText("8 từ mới");
 });

@@ -2,34 +2,44 @@
   .practice-page {
     max-width: none;
   }
-  .practice-heading {
+  .practice-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 24px;
-    margin-bottom: 24px;
-    padding: 20px 28px;
-    border-radius: 28px;
+    gap: 20px 32px;
+    padding: 28px 32px;
+    border-radius: 32px;
     background: var(--accent-soft);
   }
-  .practice-heading .muted {
-    color: var(--fg);
+  .practice-hero > * {
+    grid-column: 1 / -1;
   }
-  .practice-heading svg {
-    display: block;
-    width: 100%;
+  .practice-hero > .practice-intro {
+    grid-column: 1;
+  }
+  .practice-hero > svg {
+    grid-column: 2;
+    width: 190px;
     height: auto;
   }
-  .practice-field {
+  .practice-intro h1 {
+    margin-bottom: 8px;
+    font-size: clamp(32px, 4vw, 46px);
+  }
+  .practice-intro p {
+    max-width: 34em;
+    color: var(--fg);
+    font-size: 17px;
+  }
+  .practice-source {
     min-width: 0;
-    margin: 0 0 16px;
+    margin: 0;
     padding: 0;
     border: 0;
   }
-  .practice-field legend {
+  .practice-source legend {
+    margin-bottom: 10px;
     padding: 0;
-    margin-bottom: 12px;
-    font-size: 18px;
     font-weight: 700;
   }
   .practice-options {
@@ -76,14 +86,6 @@
     outline: 2px solid var(--fg);
     outline-offset: 2px;
   }
-  .practice-option:has(:disabled) {
-    cursor: not-allowed;
-  }
-  .practice-option input:disabled + span {
-    background: transparent;
-    color: var(--muted);
-    box-shadow: inset 0 0 0 1px var(--line);
-  }
   .practice-select {
     width: min(100%, 460px);
     min-height: 44px;
@@ -95,48 +97,104 @@
     color: var(--fg);
     font: inherit;
   }
-  .practice-tile > span {
-    width: 100%;
-    border-radius: 16px;
-  }
-  .practice-mix .practice-tile {
+  .practice-memory-bar {
     display: flex;
+    gap: 3px;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 6px;
   }
-  .practice-mix .practice-tile > span {
+  .practice-memory-bar i {
+    flex-basis: 0;
+  }
+  .practice-memory [data-level="known"] {
+    --level: var(--success);
+  }
+  .practice-memory [data-level="met"] {
+    --level: var(--highlight);
+  }
+  .practice-memory [data-level="missed"] {
+    --level: var(--primary);
+  }
+  .practice-memory [data-level="new"] {
+    --level: var(--surface);
+  }
+  .practice-memory-bar i {
+    background: var(--level);
+  }
+  .practice-memory ul {
+    display: flex;
     flex-wrap: wrap;
-    gap: 4px 12px;
-    min-height: 60px;
-    padding: 10px 20px;
-    font-size: 17px;
+    gap: 4px 20px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
   }
-  /* The middle group has six kinds and the others four, so it takes three tiles a row to their two. */
-  .practice-single > summary {
+  .practice-memory li::before {
+    content: "";
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    margin-right: 7px;
+    border: 1px solid color-mix(in srgb, var(--fg) 40%, transparent);
+    border-radius: 50%;
+    background: var(--level);
+  }
+  .practice-start {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+  }
+  .practice-start > .button {
+    min-width: 200px;
+    min-height: 58px;
+    border-radius: 18px;
+    font-size: 19px;
+  }
+  .practice-title {
     display: flex;
     align-items: center;
-    width: fit-content;
+    justify-content: space-between;
+    gap: 12px;
     min-height: 44px;
-    margin-top: 8px;
-    padding-right: 8px;
-    font-weight: 600;
-    cursor: pointer;
+    margin: 28px 0 12px;
   }
-  .practice-single > summary::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    margin: 0 12px 0 4px;
-    border: solid currentColor;
-    border-width: 0 2px 2px 0;
-    transform: rotate(-45deg);
+  .practice-title h2 {
+    font-size: 22px;
   }
-  .practice-single[open] > summary::before {
-    transform: rotate(45deg);
+  .practice-missed ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
+  .practice-missed li button {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    width: 100%;
+    height: 100%;
+    min-height: 76px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--blush);
+    color: var(--fg);
+    text-align: left;
+  }
+  .practice-missed li b {
+    font-size: 18px;
+  }
+  .practice-missed li button:hover {
+    outline: 2px solid var(--fg);
+  }
+  /* The middle group has six kinds and the others four, so it takes three tiles a row to their two. */
   .practice-groups {
     display: grid;
     grid-template-columns: 2fr 3fr 2fr;
     gap: 12px;
-    margin-block: 12px;
   }
   .practice-group {
     padding: 16px;
@@ -149,10 +207,9 @@
   .practice-group:nth-child(3) {
     background: var(--blush);
   }
-  .practice-group-title {
+  .practice-group h3 {
     margin-bottom: 10px;
-    color: var(--fg);
-    font-weight: 700;
+    font-size: 16px;
   }
   .practice-tiles {
     display: grid;
@@ -162,41 +219,31 @@
   .practice-group:nth-child(2) .practice-tiles {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .practice-group .practice-tile > span {
+  .practice-tiles button {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: space-between;
+    gap: 8px;
     min-height: 88px;
     padding: 12px;
-    line-height: 1.3;
-  }
-  .practice-group .practice-option input:disabled + span {
-    background: color-mix(in srgb, var(--surface) 45%, transparent);
+    border-radius: 16px;
+    background: var(--surface);
     color: var(--fg);
-    box-shadow: none;
-  }
-  .practice-count {
-    display: flex;
-    align-items: center;
-    gap: 10px;
     font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
   }
-  .practice-start {
-    position: sticky;
-    bottom: 0;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding-block: 12px;
-    background: var(--bg);
+  .practice-tiles button:hover:not(:disabled) {
+    background: var(--highlight);
+    color: #351e28;
+  }
+  .practice-tiles button:disabled {
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+    opacity: 1;
+    cursor: not-allowed;
   }
   @media (max-width: 1180px) {
-    .practice-heading {
-      grid-template-columns: minmax(0, 1fr) 132px;
-      padding-block: 14px;
-    }
     .practice-groups {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -205,39 +252,39 @@
     }
   }
   @media (max-width: 860px) {
-    .practice-heading {
-      grid-template-columns: minmax(0, 1fr) 96px;
-      gap: 12px;
-      padding: 16px;
-      border-radius: 24px;
+    .practice-hero {
+      gap: 18px;
+      padding: 20px;
+      border-radius: 26px;
     }
+    .practice-hero > svg {
+      display: none;
+    }
+    .practice-hero > .practice-intro {
+      grid-column: 1 / -1;
+    }
+    .practice-start > * {
+      width: 100%;
+    }
+    .practice-start .segmented button {
+      flex: 1;
+    }
+    .practice-missed ul,
     .practice-group .practice-tiles,
     .practice-group:nth-child(2) .practice-tiles {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .practice-group .practice-tile > span {
+    .practice-tiles button {
       flex-direction: row;
       align-items: center;
       justify-content: flex-start;
       min-height: 56px;
       padding: 8px 10px;
     }
-    .practice-tile svg {
+    .practice-tiles svg {
       flex-shrink: 0;
     }
-    .practice-start {
-      bottom: var(--mobile-nav-clearance, 0);
-    }
-    .practice-count {
-      gap: 6px;
-      font-size: 14px;
-    }
-    .practice-count .segmented button {
-      padding-inline: 10px;
-    }
   }
-}
-@layer identity {
   .missed-word {
     display: grid;
     gap: 4px;

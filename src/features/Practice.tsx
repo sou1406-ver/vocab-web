@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useWord } from "../app/context";
 import { SceneArt } from "../components/SceneArt";
 import { practiceGroups, practiceTitles, type PracticeChoice } from "../data/practice";
 import { Icon, type IconName } from "../shared/ui";
@@ -9,8 +10,7 @@ import { usePracticeRound } from "./practice-round";
 import "./practice.css";
 
 const counts = [10, 20, 30];
-const formatIcons: Record<PracticeChoice, IconName> = {
-  mix: "target",
+const formatIcons: Record<Exclude<PracticeChoice, "mix">, IconName> = {
   recognition: "circle-check",
   typing: "keyboard",
   match: "match",
@@ -26,50 +26,38 @@ const formatIcons: Record<PracticeChoice, IconName> = {
   "listen-cloze": "headphones",
   "listen-type": "keyboard",
 };
+const memory = [
+  ["known", "Thuộc"],
+  ["met", "Đang nhớ"],
+  ["missed", "Chưa thuộc"],
+  ["new", "Chưa gặp"],
+] as const;
+const MISSED_SHOWN = 8;
+
 export function Practice() {
   const { data, busy, ready } = useApp();
   const router = useRouter();
+  const inspect = useWord();
   const round = usePracticeRound();
-  const { catalog, scopes, scope, lessonId, topicId, format, usable, change, canListen, loading, error } = round;
+  const { catalog, scopes, scope, lessonId, topicId, levels, missed, usable, change, begin, loading } = round;
   const active = data.session && data.session.phase !== "complete";
-
-  const formatOption = (id: PracticeChoice) => (
-    <label className="practice-option practice-tile" key={id}>
-      <input
-        type="radio"
-        name="format"
-        checked={format === id}
-        disabled={!usable(id)}
-        onChange={() => change({ format: id })}
-      />
-      <span>
-        <Icon name={formatIcons[id]} size={24} />
-        {practiceTitles.get(id)}
-        {id === "mix" && (
-          <small>Nghe, điền câu, gõ từ, chia từ, xếp câu. Sai mới hiện lại từ; lượt sau ưu tiên từ chưa thuộc.</small>
-        )}
-      </span>
-    </label>
-  );
+  const disabled = !ready || busy || loading;
+  const tally = new Map<string, number>();
+  for (const { id } of scope.words) {
+    const level = levels.get(id) ?? "new";
+    tally.set(level, (tally.get(level) ?? 0) + 1);
+  }
 
   return (
     <div className="page practice-page">
-      <header className="practice-heading">
-        <div>
+      <section className="practice-hero">
+        <div className="practice-intro">
           <h1 tabIndex={-1}>Luyện tập</h1>
-          <p className="muted">Bấm Bắt đầu là làm luôn, chưa học từ cũng được. Lịch ôn của bạn không đổi.</p>
+          <p>Mỗi câu một dạng khác nhau. Đúng thì qua luôn, sai thì xem lại từ rồi làm lại.</p>
         </div>
         <SceneArt scene="study" />
-      </header>
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (active) router.push("/study");
-          else void round.begin();
-        }}
-      >
-        <fieldset className="practice-field">
-          <legend>Luyện từ nào</legend>
+        <fieldset className="practice-source" disabled={Boolean(active)}>
+          <legend>Lấy từ ở đâu</legend>
           <div className="practice-options">
             {scopes
               .filter(({ words }) => words.length)
@@ -87,7 +75,7 @@ export function Practice() {
               className="practice-select"
               aria-label="Chọn bài"
               value={lessonId}
-              onChange={(event) => change({ scope: "lesson", lessonId: Number(event.target.value) })}
+              onChange={(event) => change({ lessonId: Number(event.target.value) })}
             >
               {catalog.lessons.map(({ id, title, translation }) => (
                 <option key={id} value={id}>
@@ -101,7 +89,7 @@ export function Practice() {
               className="practice-select"
               aria-label="Chọn chủ đề"
               value={topicId}
-              onChange={(event) => change({ scope: "topic", topicId: event.target.value })}
+              onChange={(event) => change({ topicId: event.target.value })}
             >
               {catalog.topics.map(({ id, title }) => (
                 <option key={id} value={id}>
@@ -111,33 +99,30 @@ export function Practice() {
             </select>
           )}
         </fieldset>
-        <fieldset className="practice-field">
-          <legend>Dạng bài</legend>
-          <div className="practice-mix">{formatOption("mix")}</div>
-          <details className="practice-single" open={format !== "mix" || undefined}>
-            <summary>Chỉ luyện một dạng</summary>
-            <div className="practice-groups">
-              {practiceGroups.map(({ title, formats }) => (
-                <div className="practice-group" key={title} role="group" aria-label={title}>
-                  <p className="practice-group-title">{title}</p>
-                  <div className="practice-tiles">{formats.map(([id]) => formatOption(id))}</div>
-                </div>
-              ))}
-            </div>
-          </details>
-          {!canListen && (
-            <p className="muted">
-              Bài nghe cần giọng đọc tiếng Anh trên máy.{" "}
-              <Link className="text-link" href="/settings">
-                Cài đặt phát âm
-              </Link>
-            </p>
-          )}
-        </fieldset>
+        <div className="practice-memory">
+          <div className="practice-memory-bar" aria-hidden="true">
+            {memory.map(([id]) => (
+              <i key={id} data-level={id} style={{ flexGrow: tally.get(id) ?? 0 }} />
+            ))}
+          </div>
+          <ul aria-label="Trí nhớ của bạn với nhóm từ này">
+            {memory.map(([id, title]) => (
+              <li key={id} data-level={id}>
+                <b>{tally.get(id) ?? 0}</b> {title}
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className="practice-start">
-          <div className="practice-count">
-            <span id="practice-count">Số câu</span>
-            <div className="segmented" role="group" aria-labelledby="practice-count">
+          <button
+            className="button primary"
+            disabled={disabled}
+            onClick={() => (active ? router.push("/study") : void begin("mix"))}
+          >
+            {active ? "Tiếp tục lượt đang học" : loading ? "Đang mở…" : "Bắt đầu"} <Icon name="arrow" size={20} />
+          </button>
+          {!active && (
+            <div className="segmented" role="group" aria-label="Số câu">
               {counts.map((count) => (
                 <button
                   key={count}
@@ -145,17 +130,68 @@ export function Practice() {
                   aria-pressed={round.count === count}
                   onClick={() => change({ count })}
                 >
-                  {count}
+                  {count} câu
                 </button>
               ))}
             </div>
-          </div>
-          <button className="button primary" type="submit" disabled={!ready || busy || loading}>
-            {active ? "Tiếp tục lượt đang học" : loading ? "Đang mở…" : "Bắt đầu"} <Icon name="arrow" size={18} />
-          </button>
+          )}
         </div>
-        {error && <p role="alert">{error}</p>}
-      </form>
+        {round.error && <p role="alert">{round.error}</p>}
+      </section>
+
+      {missed.length > 0 && (
+        <section className="practice-missed" aria-labelledby="missed-title">
+          <div className="practice-title">
+            <h2 id="missed-title">Từ chưa thuộc</h2>
+            {!active && (
+              <button className="button secondary" disabled={disabled} onClick={() => void begin("mix", "missed")}>
+                Luyện {missed.length} từ này
+              </button>
+            )}
+          </div>
+          <ul>
+            {missed.slice(0, MISSED_SHOWN).map((word) => (
+              <li key={word.id}>
+                <button onClick={() => inspect(word)}>
+                  <b lang="en">{word.text}</b>
+                  <span>{word.meaning}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {!active && (
+        <section aria-labelledby="kinds-title">
+          <div className="practice-title">
+            <h2 id="kinds-title">Hoặc chỉ một dạng</h2>
+          </div>
+          <div className="practice-groups">
+            {practiceGroups.map(({ title, formats }) => (
+              <div className="practice-group" key={title} role="group" aria-label={title}>
+                <h3>{title}</h3>
+                <div className="practice-tiles">
+                  {formats.map(([id]) => (
+                    <button key={id} disabled={disabled || !usable(id)} onClick={() => void begin(id)}>
+                      <Icon name={formatIcons[id]} size={24} />
+                      {practiceTitles.get(id)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          {!round.canListen && (
+            <p className="muted">
+              Bài nghe cần giọng đọc tiếng Anh trên máy.{" "}
+              <Link className="text-link" href="/settings">
+                Cài đặt phát âm
+              </Link>
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 }

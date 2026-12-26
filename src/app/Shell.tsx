@@ -47,6 +47,8 @@ export function Shell({ children }: { children: ReactNode }) {
   const [online, setOnline] = useState(true);
   const [resolvedTheme, setResolvedTheme] = useState("light");
   const studying = pathname === "/study";
+  // While a round is running nothing but the question is on screen; the result page gets the menu back.
+  const focused = studying && data.session !== null && data.session.phase !== "complete";
   const sectionPath = /^\/books\/[^/]+\/lessons\/[^/]+(?:\/|$)/.test(pathname) ? "/lessons" : pathname;
   const isCurrent = (to: string) => sectionPath === to || (to !== "/" && sectionPath.startsWith(to + "/"));
   const visibleLinks = links.filter((link) => !link.deep || data.settings.deepRoots === true);
@@ -117,7 +119,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <a className="skip-link" href="#main">
         Đến nội dung chính
       </a>
-      <div className={`app-shell${studying ? " is-studying" : ""}`}>
+      <div className={`app-shell${studying ? " is-studying" : ""}${focused ? " is-focused" : ""}`}>
         <aside className="sidebar">
           <Link className="brand" href="/" aria-label="Vocab Learn — Hôm nay">
             <Logo theme="dark" compact />
