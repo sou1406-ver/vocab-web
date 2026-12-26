@@ -116,7 +116,7 @@ test("a short reading: look up a word, read the translation, answer the question
   page,
 }) => {
   await page.goto("/knowledge");
-  await expect(page.getByRole("list", { name: "Bài đọc theo chủ đề" }).getByRole("listitem")).toHaveCount(10);
+  await expect(page.getByRole("list", { name: "Bài đọc theo chủ đề" }).getByRole("listitem")).toHaveCount(20);
   await page.getByRole("link", { name: /^Chuyến bay đi Osaka bị hoãn/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Chuyến bay đi Osaka bị hoãn" })).toBeVisible();
   await page.getByText("Xem bản dịch").first().click();

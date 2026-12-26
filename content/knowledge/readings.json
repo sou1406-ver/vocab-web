@@ -713,5 +713,734 @@
         "why": "“Saturday visits are often full” nên cần đặt sớm."
       }
     ]
+  },
+  {
+    "slug": "fruit-tea-launch",
+    "topicId": "business",
+    "lessonId": 2,
+    "kind": "Bài báo",
+    "title": "Trà trái cây tìm khách trẻ",
+    "description": "Một hãng nhỏ đổi cách bán để cạnh tranh với hãng lớn.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Sunny Leaf, a small tea company, entered the bottled drink [[market-2|market]] two years ago. The [[competition-2|competition]] was strong, and sales were slow at first. [[currently-2|Currently]], however, the company sells 40,000 bottles a month, four times as many as last year.",
+        "vi": "Sunny Leaf, một hãng trà nhỏ, bước vào thị trường đồ uống đóng chai hai năm trước. Cạnh tranh rất mạnh và lúc đầu bán chậm. Tuy nhiên hiện nay hãng bán 40.000 chai mỗi tháng, gấp bốn lần năm ngoái."
+      },
+      {
+        "en": "The change came from a simple idea. To [[attract-2|attract]] younger customers, Sunny Leaf gave away free samples outside universities. Students could [[compare-2|compare]] three flavors and vote for their favorite online. The [[inspiration-2|inspiration]] came from the owner's daughter, who said nobody her age read newspaper ads.",
+        "vi": "Thay đổi đến từ một ý tưởng đơn giản. Để thu hút khách trẻ, Sunny Leaf phát mẫu thử miễn phí trước cổng các trường đại học. Sinh viên so sánh ba vị rồi bình chọn trên mạng. Nguồn cảm hứng đến từ con gái của chủ hãng, người nói rằng không ai ở tuổi mình đọc quảng cáo trên báo."
+      },
+      {
+        "en": "Some experts think fruit tea is only a [[fad-2|fad]]. The owner is not worried. Customer [[satisfaction-2|satisfaction]] is high, and two supermarkets have already asked to sell the drinks.",
+        "vi": "Một số chuyên gia cho rằng trà trái cây chỉ là mốt nhất thời. Chủ hãng không lo. Mức hài lòng của khách rất cao, và hai siêu thị đã ngỏ ý muốn bán loại đồ uống này."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "enter a market",
+        "vi": "bước vào thị trường"
+      },
+      {
+        "en": "four times as many as last year",
+        "vi": "gấp bốn lần năm ngoái"
+      },
+      {
+        "en": "give away free samples",
+        "vi": "phát mẫu thử miễn phí"
+      },
+      {
+        "en": "vote for your favorite",
+        "vi": "bình chọn cho cái mình thích nhất"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What did Sunny Leaf do to reach young customers?",
+        "options": [
+          "It put ads in newspapers.",
+          "It lowered its prices.",
+          "It offered free drinks near universities.",
+          "It opened a shop on campus."
+        ],
+        "answer": "It offered free drinks near universities.",
+        "why": "Đoạn 2: hãng phát mẫu thử miễn phí trước các trường đại học."
+      },
+      {
+        "prompt": "Who gave the owner the idea?",
+        "options": ["A family member", "A supermarket manager", "A student who won a vote", "A marketing expert"],
+        "answer": "A family member",
+        "why": "“The owner's daughter” là con gái của chủ hãng, tức là người trong nhà."
+      },
+      {
+        "prompt": "What do some experts believe?",
+        "options": [
+          "The drink is bad for students.",
+          "The company should sell in supermarkets.",
+          "The company will grow quickly.",
+          "The drink will not stay popular for long."
+        ],
+        "answer": "The drink will not stay popular for long.",
+        "why": "“Only a fad” nghĩa là chỉ thịnh hành trong thời gian ngắn."
+      }
+    ]
+  },
+  {
+    "slug": "courier-letter-delay",
+    "topicId": "office",
+    "lessonId": 10,
+    "kind": "Thông báo nội bộ",
+    "title": "Cách gửi thư mới của văn phòng",
+    "description": "Quy trình gửi thư cho khách từ tháng sau.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "To all staff: from 1 June, we will use a new [[courier-10|courier]] for all client letters. The company offers [[express-10|express]] delivery to any city in the country by noon the next day. The price is the same as regular mail.",
+        "vi": "Gửi toàn thể nhân viên: từ ngày 1/6, chúng ta dùng dịch vụ chuyển phát mới cho mọi thư gửi khách. Công ty này giao nhanh tới mọi thành phố trong nước trước trưa hôm sau. Giá bằng thư thường."
+      },
+      {
+        "en": "Please follow three steps. First, [[proof-10|proof]] every letter carefully and [[revise-10|revise]] it if there are mistakes. Next, [[fold-10|fold]] it neatly so that the client's address shows in the window of the envelope. Finally, leave it in the blue box near reception before 4 p.m.",
+        "vi": "Vui lòng làm theo ba bước. Trước tiên, đọc soát từng lá thư thật kỹ và sửa nếu có lỗi. Tiếp theo, gấp thư gọn gàng sao cho địa chỉ khách hiện ra ở ô cửa sổ của phong bì. Cuối cùng, để thư vào hộp xanh gần quầy lễ tân trước 4 giờ chiều."
+      },
+      {
+        "en": "Large packages are different. If you need to send one, tell Mr. Bao at least a day [[beforehand-10|beforehand]]. He will [[assemble-10|assemble]] the boxes and book a pickup. This should help us avoid [[complication-10|complications]] during busy weeks.",
+        "vi": "Bưu kiện lớn thì khác. Nếu cần gửi, hãy báo anh Bảo trước ít nhất một ngày. Anh ấy sẽ lắp thùng và đặt lịch lấy hàng. Cách này giúp tránh rắc rối trong những tuần bận rộn."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "by noon the next day",
+        "vi": "trước trưa hôm sau"
+      },
+      {
+        "en": "follow three steps",
+        "vi": "làm theo ba bước"
+      },
+      {
+        "en": "at least a day beforehand",
+        "vi": "trước ít nhất một ngày"
+      },
+      {
+        "en": "book a pickup",
+        "vi": "đặt lịch lấy hàng"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is true about the new courier?",
+        "options": [
+          "It delivers on weekends only.",
+          "It costs the same as regular mail.",
+          "It works in one city.",
+          "It is slower than regular mail."
+        ],
+        "answer": "It costs the same as regular mail.",
+        "why": "Đoạn 1: “The price is the same as regular mail.”"
+      },
+      {
+        "prompt": "Where should staff leave finished letters?",
+        "options": ["On Mr. Bao's desk", "At the post office", "In the window", "In a box near reception"],
+        "answer": "In a box near reception",
+        "why": "Đoạn 2: để vào hộp xanh gần quầy lễ tân trước 4 giờ chiều."
+      },
+      {
+        "prompt": "When should staff speak to Mr. Bao?",
+        "options": [
+          "When they find a mistake",
+          "When they have a large package",
+          "When a letter is late",
+          "When they need more envelopes"
+        ],
+        "answer": "When they have a large package",
+        "why": "Đoạn 3 nói riêng về bưu kiện lớn: cần báo anh Bảo trước."
+      }
+    ]
+  },
+  {
+    "slug": "new-staff-benefits",
+    "topicId": "personnel",
+    "lessonId": 14,
+    "kind": "Email",
+    "title": "Phúc lợi mới cho nhân viên",
+    "description": "Phòng nhân sự giải thích ngày nghỉ và giờ làm linh hoạt.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear colleagues, I am happy to share some good news. Starting in January, every full-time employee will receive two new [[benefit-14|benefits]]: five extra days of paid leave and a yearly health check. You do not need to apply. They will be added to your account.",
+        "vi": "Các đồng nghiệp thân mến, tôi vui mừng báo một tin tốt. Từ tháng Giêng, mỗi nhân viên toàn thời gian sẽ có hai phúc lợi mới: thêm năm ngày nghỉ có lương và một lần khám sức khoẻ mỗi năm. Bạn không cần đăng ký. Chúng sẽ được cộng vào tài khoản của bạn."
+      },
+      {
+        "en": "Part-time staff are [[eligible-14|eligible]] for the health check after six months. Please [[be-aware-of-14|be aware of]] one rule: unused leave cannot be moved to the next year.",
+        "vi": "Nhân viên bán thời gian đủ điều kiện khám sức khoẻ sau sáu tháng. Xin lưu ý một quy định: ngày nghỉ chưa dùng không được chuyển sang năm sau."
+      },
+      {
+        "en": "Many of you have also asked to work more [[flexibly-14|flexibly]]. From March, teams may choose their own starting time between 7 and 10 a.m. Hourly [[wage-14|wages]] will stay the same. If you would like to discuss a [[raise-14|raise]], please talk to your manager during your yearly review.",
+        "vi": "Nhiều bạn cũng đề nghị được làm việc linh hoạt hơn. Từ tháng Ba, các nhóm có thể tự chọn giờ bắt đầu trong khoảng 7 đến 10 giờ sáng. Tiền công theo giờ giữ nguyên. Nếu muốn bàn về tăng lương, hãy nói với quản lý trong buổi đánh giá hằng năm."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "paid leave",
+        "vi": "nghỉ có lương"
+      },
+      {
+        "en": "be eligible for something",
+        "vi": "đủ điều kiện nhận điều gì"
+      },
+      {
+        "en": "stay the same",
+        "vi": "giữ nguyên"
+      },
+      {
+        "en": "a yearly review",
+        "vi": "buổi đánh giá hằng năm"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What must full-time staff do to get the new benefits?",
+        "options": ["Nothing", "Fill out a form", "Work for six months", "Ask their manager"],
+        "answer": "Nothing",
+        "why": "“You do not need to apply” nghĩa là không cần làm gì."
+      },
+      {
+        "prompt": "What happens to leave days that are not used?",
+        "options": [
+          "They are paid in cash.",
+          "They are given to part-time staff.",
+          "They are lost at the end of the year.",
+          "They are added to next year."
+        ],
+        "answer": "They are lost at the end of the year.",
+        "why": "“Cannot be moved to the next year” nên hết năm là mất."
+      },
+      {
+        "prompt": "What will change in March?",
+        "options": [
+          "The hourly pay",
+          "The number of leave days",
+          "The time people can start work",
+          "The date of the health check"
+        ],
+        "answer": "The time people can start work",
+        "why": "Đoạn 3: các nhóm tự chọn giờ bắt đầu, còn tiền công giữ nguyên."
+      }
+    ]
+  },
+  {
+    "slug": "lamp-order-shipping",
+    "topicId": "purchasing",
+    "lessonId": 18,
+    "kind": "Chuỗi tin nhắn",
+    "title": "Đơn đèn bàn cần giao gấp",
+    "description": "Hai đồng nghiệp nhắn nhau để kịp giao hàng cho khách.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Mai (9:05): Hi Tom. The Lotus Hotel needs 60 desk lamps by Friday. Do we have enough [[on-hand-18|on hand]]?",
+        "vi": "Mai (9:05): Chào Tom. Khách sạn Lotus cần 60 đèn bàn trước thứ Sáu. Mình có đủ hàng sẵn không?"
+      },
+      {
+        "en": "Tom (9:12): I just checked the [[inventory-18|inventory]]. We have 45. The factory can [[supply-18|supply]] the other 15 on Wednesday, but that is cutting it close.",
+        "vi": "Tom (9:12): Mình vừa kiểm tra kho. Có 45 cái. Nhà máy có thể cấp 15 cái còn lại vào thứ Tư, nhưng như vậy hơi sát giờ."
+      },
+      {
+        "en": "Mai (9:15): Let's [[ship-18|ship]] the 45 today and send the rest on Wednesday. Our usual [[carrier-18|carrier]] delivers in one day. [[remember-18|Remember]] to wrap each lamp twice. I want to [[minimize-18|minimize]] damage this time.",
+        "vi": "Mai (9:15): Vậy gửi 45 cái hôm nay, phần còn lại gửi thứ Tư. Hãng vận chuyển quen của mình giao trong một ngày. Nhớ bọc mỗi đèn hai lớp nhé. Lần này mình muốn giảm hư hỏng tới mức thấp nhất."
+      },
+      {
+        "en": "Tom (9:20): Got it. I'll label the boxes [[accurately-18|accurately]], too. Last time, two of them went to the wrong floor.",
+        "vi": "Tom (9:20): Rõ rồi. Mình cũng sẽ dán nhãn thùng cho chính xác. Lần trước có hai thùng bị đưa nhầm tầng."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "have enough on hand",
+        "vi": "có đủ hàng sẵn"
+      },
+      {
+        "en": "cut it close",
+        "vi": "làm sát giờ"
+      },
+      {
+        "en": "send the rest",
+        "vi": "gửi phần còn lại"
+      },
+      {
+        "en": "Got it.",
+        "vi": "Rõ rồi."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "How many lamps must come from the factory?",
+        "options": ["15", "45", "60", "30"],
+        "answer": "15",
+        "why": "Khách cần 60, trong kho có 45, nên nhà máy cấp thêm 15."
+      },
+      {
+        "prompt": "What does Tom mean by “that is cutting it close”?",
+        "options": [
+          "The lamps are too small.",
+          "The factory is nearby.",
+          "The price is too high.",
+          "There will be little extra time."
+        ],
+        "answer": "There will be little extra time.",
+        "why": "“Cut it close” là làm sát giờ, gần như không còn thời gian dự phòng."
+      },
+      {
+        "prompt": "What was a problem last time?",
+        "options": [
+          "The carrier lost an order.",
+          "Some boxes went to the wrong place.",
+          "The hotel canceled.",
+          "The factory was closed."
+        ],
+        "answer": "Some boxes went to the wrong place.",
+        "why": "Tom nói có hai thùng bị đưa nhầm tầng."
+      }
+    ]
+  },
+  {
+    "slug": "first-investment-advice",
+    "topicId": "finance",
+    "lessonId": 23,
+    "kind": "Bài tư vấn",
+    "title": "Lần đầu đầu tư nên bắt đầu thế nào?",
+    "description": "Bốn lời khuyên cho người mới có tiền tiết kiệm.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Many people want to [[invest-23|invest]] but do not know where to begin. The first step is not choosing a company. It is keeping enough cash for six months of living costs. That way, you will not have to [[pull-out-23|pull out]] your money at a bad time.",
+        "vi": "Nhiều người muốn đầu tư nhưng không biết bắt đầu từ đâu. Bước đầu tiên không phải là chọn công ty. Đó là giữ đủ tiền mặt cho sáu tháng sinh hoạt. Nhờ vậy, bạn không phải rút tiền vào lúc bất lợi."
+      },
+      {
+        "en": "Next, think about your [[attitude-23|attitude]] toward risk. If losing 10 percent would keep you awake at night, a [[conservative-23|conservative]] plan is better for you. A simple [[fund-23|fund]] that holds many companies is often easier to manage than a few single stocks.",
+        "vi": "Tiếp theo, hãy nghĩ về thái độ của bạn với rủi ro. Nếu mất 10% khiến bạn mất ngủ, một kế hoạch thận trọng sẽ hợp hơn. Một quỹ đơn giản nắm giữ nhiều công ty thường dễ quản lý hơn vài mã cổ phiếu riêng lẻ."
+      },
+      {
+        "en": "Finally, be patient. [[long-term-23|Long-term]] plans usually matter more than perfect timing. Nobody can promise a high [[return-23|return]], so be careful with anyone who does. Spend your time [[wisely-23|wisely]]: read first, ask questions, and start small.",
+        "vi": "Cuối cùng, hãy kiên nhẫn. Kế hoạch dài hạn thường quan trọng hơn việc chọn đúng thời điểm. Không ai hứa chắc được lợi tức cao, nên hãy cẩn thận với người hứa như vậy. Dùng thời gian một cách khôn ngoan: đọc trước, đặt câu hỏi, và bắt đầu với số tiền nhỏ."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "living costs",
+        "vi": "chi phí sinh hoạt"
+      },
+      {
+        "en": "at a bad time",
+        "vi": "vào lúc bất lợi"
+      },
+      {
+        "en": "keep someone awake at night",
+        "vi": "khiến ai mất ngủ"
+      },
+      {
+        "en": "start small",
+        "vi": "bắt đầu nhỏ"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What should people do first?",
+        "options": ["Choose a good company", "Buy a few stocks", "Talk to a bank", "Save money for daily expenses"],
+        "answer": "Save money for daily expenses",
+        "why": "Đoạn 1: giữ đủ tiền mặt cho sáu tháng sinh hoạt."
+      },
+      {
+        "prompt": "Who should choose a conservative plan?",
+        "options": [
+          "People who have a lot of time",
+          "People who worry about losing money",
+          "People who want quick results",
+          "People who own many companies"
+        ],
+        "answer": "People who worry about losing money",
+        "why": "Đoạn 2: nếu mất 10% làm bạn mất ngủ thì kế hoạch thận trọng hợp hơn."
+      },
+      {
+        "prompt": "What does the writer warn about?",
+        "options": [
+          "People who promise high returns",
+          "Funds with many companies",
+          "Plans that are too long",
+          "Reading too much"
+        ],
+        "answer": "People who promise high returns",
+        "why": "Đoạn 3: hãy cẩn thận với người hứa lợi tức cao."
+      }
+    ]
+  },
+  {
+    "slug": "office-lease-renewal",
+    "topicId": "management",
+    "lessonId": 30,
+    "kind": "Thư",
+    "title": "Gia hạn hợp đồng thuê văn phòng",
+    "description": "Chủ toà nhà đưa ra hai lựa chọn cho bên thuê.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear Mr. Quang, the [[lease-30|lease]] on your office at 25 River Street ends on 30 September. You have been an excellent tenant, and we hope you will continue to [[occupy-30|occupy]] the space.",
+        "vi": "Kính gửi ông Quang, hợp đồng thuê văn phòng của ông ở số 25 River Street hết hạn ngày 30/9. Ông là một khách thuê rất tốt, và chúng tôi mong ông tiếp tục sử dụng mặt bằng này."
+      },
+      {
+        "en": "We can offer two [[option-30|options]]. With a one-year lease, the rent goes up by 8 percent [[due-to-30|due to]] higher repair costs. With a three-year lease, the rent stays at today's price. Some tenants are [[apprehensive-30|apprehensive]] about long contracts, so ours allows you to leave after 18 months without a fee.",
+        "vi": "Chúng tôi có hai lựa chọn. Nếu thuê một năm, giá thuê tăng 8% do chi phí sửa chữa cao hơn. Nếu thuê ba năm, giá giữ như hiện nay. Một số khách thuê ngại hợp đồng dài, nên hợp đồng của chúng tôi cho phép ông rời đi sau 18 tháng mà không mất phí."
+      },
+      {
+        "en": "Both offers are [[subject-to-30|subject to]] a short inspection of the [[condition-30|condition]] of the office. Please let us know your choice by 31 July. After that date, we will show the space to other companies.",
+        "vi": "Cả hai đề nghị đều phụ thuộc vào một buổi kiểm tra ngắn về tình trạng văn phòng. Xin ông cho biết lựa chọn trước ngày 31/7. Sau ngày đó, chúng tôi sẽ cho các công ty khác xem mặt bằng."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "go up by 8 percent",
+        "vi": "tăng 8%"
+      },
+      {
+        "en": "without a fee",
+        "vi": "không mất phí"
+      },
+      {
+        "en": "be subject to an inspection",
+        "vi": "phụ thuộc vào việc kiểm tra"
+      },
+      {
+        "en": "let us know by 31 July",
+        "vi": "cho chúng tôi biết trước ngày 31/7"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is an advantage of the three-year lease?",
+        "options": [
+          "The office is repaired for free.",
+          "There is no inspection.",
+          "The rent does not change.",
+          "The first month is free."
+        ],
+        "answer": "The rent does not change.",
+        "why": "Đoạn 2: thuê ba năm thì giá giữ như hiện nay."
+      },
+      {
+        "prompt": "Why will the one-year rent be higher?",
+        "options": [
+          "The office is larger.",
+          "Mr. Quang paid late.",
+          "Repairs cost more now.",
+          "Other companies want the space."
+        ],
+        "answer": "Repairs cost more now.",
+        "why": "“Due to higher repair costs” nêu lý do."
+      },
+      {
+        "prompt": "What will happen after 31 July if Mr. Quang does not reply?",
+        "options": [
+          "Other companies can see the office.",
+          "The rent will go up by 18 percent.",
+          "He must leave at once.",
+          "The lease will be renewed."
+        ],
+        "answer": "Other companies can see the office.",
+        "why": "Câu cuối: sau ngày đó, bên cho thuê sẽ cho công ty khác xem mặt bằng."
+      }
+    ]
+  },
+  {
+    "slug": "company-picnic-plan",
+    "topicId": "restaurants",
+    "lessonId": 35,
+    "kind": "Email",
+    "title": "Kế hoạch dã ngoại của công ty",
+    "description": "Người tổ chức chốt địa điểm, đồ ăn và phương án khi trời mưa.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Hi team, thank you for helping me [[plan-35|plan]] the summer picnic. We looked at three places, and Lake Park is the best [[site-35|site]]. Its [[proximity-35|proximity]] to the office means everyone can walk there in 15 minutes.",
+        "vi": "Chào cả nhóm, cảm ơn mọi người đã giúp mình lên kế hoạch buổi dã ngoại mùa hè. Chúng ta đã xem ba nơi, và Lake Park là địa điểm tốt nhất. Vì công viên ở gần văn phòng nên ai cũng đi bộ tới được trong 15 phút."
+      },
+      {
+        "en": "The food company needs a [[lead-time-35|lead time]] of ten days, so I must give them the [[exact-35|exact]] number of guests by Monday. Please reply today if you are bringing family. Ideally, tell me about any food allergies, too.",
+        "vi": "Bên cung cấp đồ ăn cần mười ngày để chuẩn bị, nên thứ Hai mình phải báo con số chính xác. Ai đưa gia đình theo thì trả lời hôm nay nhé. Tốt nhất là báo luôn nếu có dị ứng thức ăn."
+      },
+      {
+        "en": "Linh will [[coordinate-35|coordinate]] the games, and she needs two people to [[assist-35|assist]] her. If it rains, we will not cancel. We will move everything to the cafeteria and [[stage-35|stage]] the talent show there.",
+        "vi": "Linh sẽ điều phối các trò chơi và cần hai người hỗ trợ. Nếu trời mưa, chúng ta không huỷ. Mọi thứ sẽ chuyển vào căng tin và cuộc thi tài năng cũng tổ chức ở đó."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "walk there in 15 minutes",
+        "vi": "đi bộ tới đó trong 15 phút"
+      },
+      {
+        "en": "the exact number of guests",
+        "vi": "con số khách chính xác"
+      },
+      {
+        "en": "food allergies",
+        "vi": "dị ứng thức ăn"
+      },
+      {
+        "en": "a talent show",
+        "vi": "cuộc thi tài năng"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why was Lake Park chosen?",
+        "options": ["It is the cheapest place.", "It has a cafeteria.", "It is quiet.", "It is close to the office."],
+        "answer": "It is close to the office.",
+        "why": "“Proximity to the office” nghĩa là ở gần văn phòng."
+      },
+      {
+        "prompt": "Who should reply today?",
+        "options": [
+          "People who can play games",
+          "People who are bringing family",
+          "People who will be late",
+          "People who want to cancel"
+        ],
+        "answer": "People who are bringing family",
+        "why": "Đoạn 2: ai đưa gia đình theo thì trả lời hôm nay."
+      },
+      {
+        "prompt": "What will happen if it rains?",
+        "options": [
+          "The event will be canceled.",
+          "The event will move to Monday.",
+          "The games will be shorter.",
+          "The event will be held indoors."
+        ],
+        "answer": "The event will be held indoors.",
+        "why": "Đoạn 3: mọi thứ chuyển vào căng tin, tức là trong nhà."
+      }
+    ]
+  },
+  {
+    "slug": "hotel-booking-change",
+    "topicId": "travel",
+    "lessonId": 39,
+    "kind": "Email",
+    "title": "Khách sạn xác nhận đổi ngày",
+    "description": "Khách đổi ngày ở và hỏi về giờ nhận phòng.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear Ms. Nga, thank you for choosing the Harbor Hotel. We are writing to [[confirm-39|confirm]] that your [[reservation-39|reservation]] has been moved to 12 to 15 August. The [[rate-39|rate]] is still 80 dollars a night, as we [[quote-39|quoted]] on the phone, and breakfast is included.",
+        "vi": "Kính gửi bà Nga, cảm ơn bà đã chọn khách sạn Harbor. Chúng tôi viết thư để xác nhận đơn đặt phòng của bà đã được chuyển sang ngày 12 đến 15/8. Giá vẫn là 80 đô một đêm như chúng tôi đã báo qua điện thoại, và đã gồm bữa sáng."
+      },
+      {
+        "en": "You can [[check-in-39|check in]] from 2 p.m. If you arrive earlier, we can keep your bags at the front desk while the [[housekeeper-39|housekeepers]] prepare your room. Please [[notify-39|notify]] us if you [[expect-39|expect]] to arrive after 10 p.m., because the main door is locked at that time.",
+        "vi": "Bà có thể nhận phòng từ 2 giờ chiều. Nếu bà tới sớm hơn, chúng tôi có thể giữ hành lý ở quầy lễ tân trong lúc nhân viên dọn phòng chuẩn bị. Xin báo cho chúng tôi nếu bà dự kiến đến sau 10 giờ tối, vì lúc đó cửa chính đã khoá."
+      },
+      {
+        "en": "You also asked about the airport. Our bus [[service-39|service]] runs every hour and is free for guests. You can cancel at no charge until 9 August. After that, we will charge you for one night.",
+        "vi": "Bà cũng hỏi về việc đi sân bay. Xe buýt của khách sạn chạy mỗi giờ một chuyến và miễn phí cho khách. Bà có thể huỷ phòng miễn phí đến hết ngày 9/8. Sau đó, chúng tôi sẽ tính tiền một đêm."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "breakfast is included",
+        "vi": "đã gồm bữa sáng"
+      },
+      {
+        "en": "the front desk",
+        "vi": "quầy lễ tân"
+      },
+      {
+        "en": "run every hour",
+        "vi": "chạy mỗi giờ một chuyến"
+      },
+      {
+        "en": "at no charge",
+        "vi": "miễn phí"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is the main purpose of the e-mail?",
+        "options": ["To offer a lower price", "To confirm new dates", "To cancel a room", "To ask for payment"],
+        "answer": "To confirm new dates",
+        "why": "Đoạn 1: “to confirm that your reservation has been moved”."
+      },
+      {
+        "prompt": "What can Ms. Nga do if she arrives at noon?",
+        "options": [
+          "Leave her bags at the front desk",
+          "Go to her room at once",
+          "Use the back door",
+          "Get a free lunch"
+        ],
+        "answer": "Leave her bags at the front desk",
+        "why": "Phòng nhận từ 2 giờ chiều, tới sớm thì gửi hành lý ở lễ tân."
+      },
+      {
+        "prompt": "What will happen if she cancels on 11 August?",
+        "options": [
+          "She will pay nothing.",
+          "She will pay for three nights.",
+          "She will pay for one night.",
+          "She will get a new date."
+        ],
+        "answer": "She will pay for one night.",
+        "why": "Chỉ huỷ miễn phí đến ngày 9/8. Sau đó bị tính tiền một đêm."
+      }
+    ]
+  },
+  {
+    "slug": "clothes-museum-exhibit",
+    "topicId": "entertainment",
+    "lessonId": 44,
+    "kind": "Bài giới thiệu",
+    "title": "Triển lãm áo quần một trăm năm",
+    "description": "Bảo tàng nhỏ kể chuyện thành phố qua quần áo.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "The City Museum has opened a new show about everyday clothes. The museum [[specialize-44|specializes]] in local history, and this is its most [[significant-44|significant]] show in ten years. It covers a wide [[spectrum-44|spectrum]] of styles, from farm shirts of the 1920s to school uniforms of today.",
+        "vi": "Bảo tàng Thành phố vừa mở một triển lãm mới về quần áo hằng ngày. Bảo tàng chuyên về lịch sử địa phương, và đây là triển lãm quan trọng nhất của họ trong mười năm. Triển lãm có rất nhiều kiểu, từ áo nông dân những năm 1920 đến đồng phục học sinh ngày nay."
+      },
+      {
+        "en": "Most of the [[collection-44|collection]] was [[acquire-44|acquired]] from families who live nearby. Visitors can [[admire-44|admire]] a wedding dress that three sisters wore, one after another. Next to each item, a short note [[express-44|expresses]] what the owner remembers about it.",
+        "vi": "Phần lớn bộ sưu tập có được từ các gia đình sống gần đó. Khách có thể ngắm một chiếc váy cưới mà ba chị em lần lượt mặc. Bên cạnh mỗi món đồ có một ghi chú ngắn kể điều người chủ còn nhớ về nó."
+      },
+      {
+        "en": "There was some [[criticism-44|criticism]] that the rooms are dark. The museum [[respond-44|responded]] that strong light damages old cloth. Tours are [[schedule-44|scheduled]] at 10 a.m. and 3 p.m. every day except Monday.",
+        "vi": "Có vài ý kiến phê bình rằng các phòng quá tối. Bảo tàng trả lời rằng ánh sáng mạnh làm hỏng vải cũ. Các buổi tham quan có hướng dẫn diễn ra lúc 10 giờ sáng và 3 giờ chiều hằng ngày, trừ thứ Hai."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "specialize in local history",
+        "vi": "chuyên về lịch sử địa phương"
+      },
+      {
+        "en": "one after another",
+        "vi": "lần lượt, người này đến người khác"
+      },
+      {
+        "en": "next to each item",
+        "vi": "bên cạnh mỗi món đồ"
+      },
+      {
+        "en": "every day except Monday",
+        "vi": "mọi ngày trừ thứ Hai"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Where did most of the clothes come from?",
+        "options": ["Other museums", "Clothing stores", "Local families", "Schools"],
+        "answer": "Local families",
+        "why": "Đoạn 2: phần lớn có được từ các gia đình sống gần đó."
+      },
+      {
+        "prompt": "Why are the rooms dark?",
+        "options": [
+          "To protect the old clothes",
+          "To save electricity",
+          "To make the dress look better",
+          "To keep visitors quiet"
+        ],
+        "answer": "To protect the old clothes",
+        "why": "Đoạn 3: ánh sáng mạnh làm hỏng vải cũ."
+      },
+      {
+        "prompt": "When is there no tour?",
+        "options": ["At 3 p.m.", "On weekends", "In the morning", "On Mondays"],
+        "answer": "On Mondays",
+        "why": "“Every day except Monday” nghĩa là thứ Hai không có."
+      }
+    ]
+  },
+  {
+    "slug": "pharmacy-medicine-advice",
+    "topicId": "health",
+    "lessonId": 50,
+    "kind": "Tờ hướng dẫn",
+    "title": "Hỏi dược sĩ trước khi uống thuốc",
+    "description": "Tờ rơi ở hiệu thuốc về việc dùng nhiều loại thuốc.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Do you take more than one medicine? Some medicines do not work well together. This is called a drug [[interaction-50|interaction]], and it can make you feel sick. Before you buy anything new, please [[consult-50|consult]] our pharmacist. It is free and takes five minutes.",
+        "vi": "Bạn có đang uống nhiều hơn một loại thuốc không? Một số thuốc không hợp khi dùng chung. Đó gọi là tương tác thuốc, và nó có thể làm bạn khó chịu. Trước khi mua thuốc mới, hãy hỏi dược sĩ của chúng tôi. Việc này miễn phí và chỉ mất năm phút."
+      },
+      {
+        "en": "Bring a list of everything you take, including vitamins. Age and weight are also important [[factor-50|factors]], so our pharmacist may ask about them. We can then [[detect-50|detect]] a [[potential-50|potential]] problem early.",
+        "vi": "Hãy mang theo danh sách mọi thứ bạn đang uống, kể cả vitamin. Tuổi và cân nặng cũng là yếu tố quan trọng, nên dược sĩ có thể hỏi. Nhờ vậy chúng tôi phát hiện sớm vấn đề có thể xảy ra."
+      },
+      {
+        "en": "At home, never take more than the [[limit-50|limit]] on the label. If you need to [[monitor-50|monitor]] your blood pressure, we have a machine you can use at any time. For a [[convenient-50|convenient]] reminder, ask us to send a text message when your medicine is running low.",
+        "vi": "Ở nhà, không bao giờ uống quá giới hạn ghi trên nhãn. Nếu bạn cần theo dõi huyết áp, chúng tôi có máy để bạn dùng bất cứ lúc nào. Để được nhắc một cách thuận tiện, hãy nhờ chúng tôi gửi tin nhắn khi thuốc của bạn sắp hết."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "take medicine",
+        "vi": "uống thuốc"
+      },
+      {
+        "en": "feel sick",
+        "vi": "thấy khó chịu, buồn nôn"
+      },
+      {
+        "en": "on the label",
+        "vi": "trên nhãn"
+      },
+      {
+        "en": "be running low",
+        "vi": "sắp hết"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What should people bring to the pharmacist?",
+        "options": [
+          "Their old labels",
+          "A list of their medicines and vitamins",
+          "A letter from a doctor",
+          "A blood pressure machine"
+        ],
+        "answer": "A list of their medicines and vitamins",
+        "why": "Đoạn 2: mang danh sách mọi thứ đang uống, kể cả vitamin."
+      },
+      {
+        "prompt": "What is said about talking to the pharmacist?",
+        "options": [
+          "It must be booked by phone.",
+          "It takes an hour.",
+          "It is only for older people.",
+          "It costs nothing."
+        ],
+        "answer": "It costs nothing.",
+        "why": "Đoạn 1: “It is free and takes five minutes.”"
+      },
+      {
+        "prompt": "Why would the pharmacy send a text message?",
+        "options": [
+          "To give test results",
+          "To say that medicine is almost finished",
+          "To advertise new vitamins",
+          "To ask about age and weight"
+        ],
+        "answer": "To say that medicine is almost finished",
+        "why": "“Running low” nghĩa là sắp hết."
+      }
+    ]
   }
 ]
