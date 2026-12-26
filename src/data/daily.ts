@@ -1,27 +1,20 @@
 import films from "../../content/books/toeic-600/dictation-films.json";
-import part5 from "../../content/books/toeic-600/part5.json";
 import reviews from "../../content/books/toeic-600/review-sentences.json";
 import { DAILY_SIZE } from "../domain/daily";
 import { firstLearnSense } from "../domain/learn-flow";
 import { normalizeAnswer } from "../domain/learning";
 import { shuffleSeeded } from "../domain/random";
-import type { ClozeChoiceQuestion, ListeningQuestion, Snapshot, Word } from "../domain/types";
+import type { ListeningQuestion, Snapshot, Word } from "../domain/types";
 import { singleWordMatch } from "../domain/word-match";
 import type { Book } from "./catalog";
 import { clipFor } from "./clips";
 import { loadClozeLesson } from "./cloze";
 import { LISTEN_PROMPTS } from "./listening";
+import { OWN_VERSION, ownPart5, type Part5Item } from "./part5";
 
-const OWN_VERSION = "daily-1";
 const FILM_LINES = 2;
 const LONGEST_LINE = 16;
 
-export interface Part5Item {
-  question: ClozeChoiceQuestion;
-  /** Our own questions explain the answer. Questions from the lesson packs show the word family instead. */
-  why?: string;
-  vi?: string;
-}
 export interface Blank {
   start: number;
   end: number;
@@ -88,22 +81,12 @@ function tiers(book: Book, snapshot: Snapshot, lessons: readonly number[]) {
 }
 
 export async function loadPart5Pool(book: Book, lessons: readonly number[]): Promise<Part5Item[]> {
-  const own = part5.map(({ id, wordId, prompt, options, answer, vi, why }) => ({
-    question: {
-      kind: "cloze-choice" as const,
-      wordId,
-      prompt,
-      options,
-      answer,
-      sourceId: `daily:part5:${id}`,
-      sourceVersion: OWN_VERSION,
-    },
-    vi,
-    why,
-  }));
   // A lesson pack that cannot be loaded only makes the choice smaller; our own questions always fill the set.
   const packs = await Promise.all(lessons.map((lesson) => loadClozeLesson(book, lesson).catch(() => [])));
-  return [...own, ...packs.flat().flatMap((question) => (question.kind === "word-form-choice" ? [{ question }] : []))];
+  return [
+    ...ownPart5,
+    ...packs.flat().flatMap((question) => (question.kind === "word-form-choice" ? [{ question }] : [])),
+  ];
 }
 
 export function pickPart5(

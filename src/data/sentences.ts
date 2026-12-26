@@ -2,14 +2,17 @@ import { shuffleSeeded } from "../domain/random";
 import type { ArrangeQuestion, Catalog, ListeningQuestion, Word } from "../domain/types";
 import { singleWordMatch } from "../domain/word-match";
 
-const MAX_TILES = 8;
+const MAX_TILES = 5;
+/** Words that lean on the next one, so "to increase" and "the list" are one piece. */
+const LEANING =
+  /^(?:the|a|an|this|that|these|those|my|your|his|her|its|our|their|to|of|in|on|at|for|with|by|from|as|into|about|was|were|is|are|be|been|has|have|had|will|would|can|could|should|must|may|might|not|very|more|all|every|each)$/i;
 const words = (text: string) => text.split(" ").length;
 const key = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, "");
 const oneSentence = (text: string) => !/[.?!]\s+\S/.test(text) && !text.includes("___");
 
 /**
- * Cuts a sentence into tiles that can only go back one way: words around "and"/"or" stay together,
- * a repeated word is joined to its neighbour, and long sentences use longer tiles.
+ * Cuts a sentence into four or five phrases that can only go back one way: small words stay with the word they lean on,
+ * "of" and the words around "and"/"or" stay together, and a repeated word is joined to its neighbour.
  */
 export function sentenceTiles(sentence: string): string[] | null {
   const tiles = sentence.trim().split(/\s+/);
@@ -20,6 +23,9 @@ export function sentenceTiles(sentence: string): string[] | null {
       join(index - 1);
       index--;
     }
+  for (let index = tiles.length - 2; index >= 0 && tiles.length > 4; index--)
+    if (LEANING.test(tiles[index])) join(index);
+  for (let index = 1; index < tiles.length && tiles.length > 4; index++) if (/^of /i.test(tiles[index])) join(--index);
   for (;;) {
     const keys = tiles.map(key);
     const repeated = keys.findIndex((item, index) => keys.indexOf(item) !== index);
@@ -29,9 +35,13 @@ export function sentenceTiles(sentence: string): string[] | null {
       continue;
     }
     if (tiles.length <= MAX_TILES) break;
+    // Join the shortest neighbours, but keep the natural breaks: after a comma and before a small word.
+    const cost = (index: number) =>
+      (tiles[index] + tiles[index + 1]).length +
+      (/[,;:]$/.test(tiles[index]) ? 40 : 0) +
+      (LEANING.test(tiles[index + 1].split(" ")[0]) ? 10 : 0);
     let best = 0;
-    for (let index = 1; index < tiles.length - 1; index++)
-      if ((tiles[index] + tiles[index + 1]).length < (tiles[best] + tiles[best + 1]).length) best = index;
+    for (let index = 1; index < tiles.length - 1; index++) if (cost(index) < cost(best)) best = index;
     join(best);
   }
   return tiles.length >= 4 ? tiles : null;
@@ -41,7 +51,7 @@ export function sentenceTiles(sentence: string): string[] | null {
 export function makeArrangeQuestions(list: readonly Word[], catalog: Catalog, seed: string): ArrangeQuestion[] {
   return list.flatMap((word): ArrangeQuestion[] => {
     for (const { text, translation } of shuffleSeeded(word.examples, `${seed}:${word.id}:example`)) {
-      if (!translation?.trim() || !oneSentence(text) || words(text) > 16) continue;
+      if (!translation?.trim() || !oneSentence(text) || words(text) > 12) continue;
       const answer = sentenceTiles(text);
       if (!answer) continue;
       let tiles = shuffleSeeded(answer, `${seed}:${word.id}:tiles`);

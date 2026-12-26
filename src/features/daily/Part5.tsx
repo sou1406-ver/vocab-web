@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { wordsById } from "../../data/catalog";
-import { loadPart5Pool, pickPart5, type Part5Item } from "../../data/daily";
+import { loadPart5Pool, pickPart5 } from "../../data/daily";
+import type { Part5Item } from "../../data/part5";
 import { DAILY_SIZE } from "../../domain/daily";
 import { normalizeAnswer } from "../../domain/learning";
 import { Icon } from "../../shared/ui";
