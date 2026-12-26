@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { markNoteRead } from "./read-notes";
 
 export function ReadingPosition({ slug, version }: { slug: string; version: string }) {
   useEffect(() => {
@@ -18,6 +19,7 @@ export function ReadingPosition({ slug, version }: { slug: string; version: stri
     const update = () => {
       if (window.location.pathname !== `/knowledge/${slug}`) return;
       position = window.scrollY;
+      if (position + window.innerHeight >= document.documentElement.scrollHeight * 0.8) markNoteRead(slug);
       clearTimeout(timer);
       timer = setTimeout(save, 150);
     };

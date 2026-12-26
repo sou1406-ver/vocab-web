@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { SceneArt } from "../../components/SceneArt";
 import { grammarNotes, guides, readings } from "../../features/knowledge/articles";
 import { DailyWordToday } from "../../features/DailyWordToday";
+import { NoteCards } from "../../features/knowledge/NoteCards";
+import { noteGroups } from "../../features/knowledge/note-groups";
 import { KnowledgeTabs } from "../../features/knowledge/KnowledgeTabs";
 import { affixes } from "../../data/affixes";
 import { coreWords, particles, roots } from "../../data/roots";
@@ -23,37 +25,6 @@ const readingLevels = [
   { id: "mat-goc", title: "Nền tảng: ngắn, dễ" },
   { id: "toeic-600", title: "TOEIC" },
 ] as const;
-const grammarLevels = [
-  { id: "co-ban", title: "Nền tảng" },
-  { id: "toeic", title: "TOEIC Part 5" },
-] as const;
-const slangLevels = [{ id: "tu-long", title: "Từ lóng và cách nói đời thường" }] as const;
-
-const NoteLists = ({ levels }: { levels: typeof grammarLevels | typeof slangLevels }) => (
-  <div className="grammar-levels">
-    {levels.map(({ id, title }, index) => (
-      <section key={id} data-tone={index + 1} aria-labelledby={`grammar-${id}`}>
-        <h3 id={`grammar-${id}`}>{title}</h3>
-        <ol>
-          {grammarNotes
-            .filter((note) => note.level === id)
-            .map(({ slug, title, description, minutes }) => (
-              <li key={slug}>
-                <Link href={`/knowledge/${slug}`}>
-                  <span>
-                    <strong>{title}</strong>
-                    <span>{description}</span>
-                  </span>
-                  <small>{minutes} phút</small>
-                </Link>
-              </li>
-            ))}
-        </ol>
-      </section>
-    ))}
-  </div>
-);
-
 export default function Knowledge() {
   const reading = (
     <div className="reading-levels">
@@ -103,9 +74,9 @@ export default function Knowledge() {
       <KnowledgeTabs
         panels={[
           { id: "reading", label: "Bài đọc", content: reading },
-          { id: "grammar", label: "Ngữ pháp", content: <NoteLists levels={grammarLevels} /> },
+          { id: "grammar", label: "Ngữ pháp", content: <NoteCards groups={noteGroups(false)} /> },
           ...(grammarNotes.some(({ level }) => level === "tu-long")
-            ? [{ id: "slang", label: "Từ lóng", content: <NoteLists levels={slangLevels} /> }]
+            ? [{ id: "slang", label: "Từ lóng", content: <NoteCards groups={noteGroups(true)} /> }]
             : []),
         ]}
       />
