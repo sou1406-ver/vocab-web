@@ -94,7 +94,7 @@ describe("Authored cloze choices", () => {
       expect(() => validateClozePack(changed, entry, catalog)).toThrow();
     }
     expect(clozeLessons).toHaveLength(50);
-    expect(part5).toBe(299);
+    expect(part5).toBe(300);
     expect(count).toBeGreaterThan(part5);
     const files = readdirSync(new URL("../../public/exercises/toeic-600/cloze/", import.meta.url)).sort();
     expect(files).toEqual(clozeLessons.map((entry) => entry.url.split("/").at(-1)).sort());

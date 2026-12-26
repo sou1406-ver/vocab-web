@@ -1,0 +1,219 @@
+[
+  {
+    "wordId": "mat-goc:live-1",
+    "form": "s",
+    "sentence": "My brother ___ in Hue now.",
+    "answer": "lives",
+    "translation": "Bây giờ anh trai tôi sống ở Huế."
+  },
+  {
+    "wordId": "mat-goc:work-1",
+    "form": "s",
+    "sentence": "She ___ in a hospital every day.",
+    "answer": "works",
+    "translation": "Cô ấy làm việc ở bệnh viện mỗi ngày."
+  },
+  {
+    "wordId": "mat-goc:like-1",
+    "form": "s",
+    "sentence": "My son ___ milk very much.",
+    "answer": "likes",
+    "translation": "Con trai tôi rất thích sữa."
+  },
+  {
+    "wordId": "mat-goc:love-2",
+    "form": "s",
+    "sentence": "My father ___ his garden. He is there every morning.",
+    "answer": "loves",
+    "translation": "Bố tôi rất yêu khu vườn của mình. Sáng nào ông cũng ở đó."
+  },
+  {
+    "wordId": "mat-goc:feel-3",
+    "form": "past",
+    "sentence": "I ___ very tired last night.",
+    "answer": "felt",
+    "translation": "Tối qua tôi thấy rất mệt."
+  },
+  {
+    "wordId": "mat-goc:hurt-3",
+    "form": "ing",
+    "sentence": "My leg is ___ right now.",
+    "answer": "hurting",
+    "translation": "Chân tôi đang đau."
+  },
+  {
+    "wordId": "mat-goc:help-3",
+    "form": "past",
+    "sentence": "Yesterday, Lan ___ me with my homework.",
+    "answer": "helped",
+    "translation": "Hôm qua Lan giúp tôi làm bài tập."
+  },
+  {
+    "wordId": "mat-goc:eat-4",
+    "form": "past",
+    "sentence": "We ___ noodles for lunch yesterday.",
+    "answer": "ate",
+    "translation": "Hôm qua chúng tôi ăn mì vào bữa trưa."
+  },
+  {
+    "wordId": "mat-goc:sleep-4",
+    "form": "ing",
+    "sentence": "The baby is ___, so please be quiet.",
+    "answer": "sleeping",
+    "translation": "Em bé đang ngủ nên bạn nói nhỏ nhé."
+  },
+  {
+    "wordId": "mat-goc:start-4",
+    "form": "past",
+    "sentence": "The film ___ ten minutes ago.",
+    "answer": "started",
+    "translation": "Bộ phim bắt đầu cách đây mười phút."
+  },
+  {
+    "wordId": "mat-goc:go-4",
+    "form": "past",
+    "sentence": "They ___ to the beach last weekend.",
+    "answer": "went",
+    "translation": "Cuối tuần trước họ đi biển."
+  },
+  {
+    "wordId": "mat-goc:drink-4",
+    "form": "pp",
+    "sentence": "I have already ___ two cups of coffee.",
+    "answer": "drunk",
+    "translation": "Tôi đã uống hai cốc cà phê rồi."
+  },
+  {
+    "wordId": "mat-goc:come-4",
+    "form": "past",
+    "sentence": "He ___ home late last night.",
+    "answer": "came",
+    "translation": "Tối qua anh ấy về nhà muộn."
+  },
+  {
+    "wordId": "mat-goc:finish-4",
+    "form": "pp",
+    "sentence": "She has just ___ her lunch.",
+    "answer": "finished",
+    "translation": "Cô ấy vừa ăn trưa xong."
+  },
+  {
+    "wordId": "mat-goc:cook-5",
+    "form": "ing",
+    "sentence": "My father is ___ dinner now.",
+    "answer": "cooking",
+    "translation": "Bố tôi đang nấu bữa tối."
+  },
+  {
+    "wordId": "mat-goc:open-6",
+    "form": "s",
+    "sentence": "The shop ___ at eight every morning.",
+    "answer": "opens",
+    "translation": "Cửa hàng mở lúc tám giờ mỗi sáng."
+  },
+  {
+    "wordId": "mat-goc:close-6",
+    "form": "s",
+    "sentence": "The bank ___ at five every afternoon.",
+    "answer": "closes",
+    "translation": "Ngân hàng đóng cửa lúc năm giờ mỗi chiều."
+  },
+  {
+    "wordId": "mat-goc:drive-7",
+    "form": "past",
+    "sentence": "He ___ to work yesterday because of the rain.",
+    "answer": "drove",
+    "translation": "Hôm qua anh ấy lái xe đi làm vì trời mưa."
+  },
+  {
+    "wordId": "mat-goc:walk-7",
+    "form": "ing",
+    "sentence": "We are ___ to school now.",
+    "answer": "walking",
+    "translation": "Chúng tôi đang đi bộ đến trường."
+  },
+  {
+    "wordId": "mat-goc:buy-8",
+    "form": "past",
+    "sentence": "I ___ this bag last month.",
+    "answer": "bought",
+    "translation": "Tôi mua chiếc túi này tháng trước."
+  },
+  {
+    "wordId": "mat-goc:want-8",
+    "form": "s",
+    "sentence": "My sister ___ a new phone. She talks about it every day.",
+    "answer": "wants",
+    "translation": "Chị tôi muốn một chiếc điện thoại mới. Ngày nào chị ấy cũng nhắc."
+  },
+  {
+    "wordId": "mat-goc:sell-8",
+    "form": "past",
+    "sentence": "They ___ their old car last week.",
+    "answer": "sold",
+    "translation": "Tuần trước họ đã bán chiếc xe cũ."
+  },
+  {
+    "wordId": "mat-goc:pay-8",
+    "form": "pp",
+    "sentence": "I have already ___ for the tickets.",
+    "answer": "paid",
+    "translation": "Tôi đã trả tiền vé rồi."
+  },
+  {
+    "wordId": "mat-goc:need-8",
+    "form": "s",
+    "sentence": "This plant ___ water every day.",
+    "answer": "needs",
+    "translation": "Cái cây này cần nước mỗi ngày."
+  },
+  {
+    "wordId": "mat-goc:learn-10",
+    "form": "ing",
+    "sentence": "We are ___ English now.",
+    "answer": "learning",
+    "translation": "Chúng tôi đang học tiếng Anh."
+  },
+  {
+    "wordId": "mat-goc:write-10",
+    "form": "pp",
+    "sentence": "She has ___ three emails this morning.",
+    "answer": "written",
+    "translation": "Sáng nay cô ấy đã viết ba email."
+  },
+  {
+    "wordId": "mat-goc:understand-10",
+    "form": "base",
+    "sentence": "I did not ___ the question.",
+    "answer": "understand",
+    "translation": "Tôi đã không hiểu câu hỏi."
+  },
+  {
+    "wordId": "mat-goc:speak-10",
+    "form": "ing",
+    "sentence": "Who is ___ to the teacher now?",
+    "answer": "speaking",
+    "translation": "Ai đang nói chuyện với giáo viên vậy?"
+  },
+  {
+    "wordId": "mat-goc:listen-10",
+    "form": "s",
+    "sentence": "He ___ to music every evening.",
+    "answer": "listens",
+    "translation": "Tối nào anh ấy cũng nghe nhạc."
+  },
+  {
+    "wordId": "mat-goc:read-10",
+    "form": "ing",
+    "sentence": "My mother is ___ a book in the garden now.",
+    "answer": "reading",
+    "translation": "Mẹ tôi đang đọc sách trong vườn."
+  },
+  {
+    "wordId": "mat-goc:ask-10",
+    "form": "past",
+    "sentence": "The student ___ a good question yesterday.",
+    "answer": "asked",
+    "translation": "Hôm qua học sinh đó hỏi một câu hay."
+  }
+]

@@ -87,7 +87,7 @@ describe("Typed word form", () => {
     expect(q.prompt).toBe(`${original.prompt} (${cue})`);
     expect(q.answer).toBe(answer);
   });
-  it("checks all 299 sources and preserves answers for every question with a usable family cue", () => {
+  it("checks all 300 sources and preserves answers for every question with a usable family cue", () => {
     let count = 0;
     const phrases: string[] = [];
     for (const entry of clozeLessons) {
@@ -97,11 +97,11 @@ describe("Typed word form", () => {
       for (const original of choices) {
         const word = catalog.words.find((item) => item.id === original.wordId)!;
         const family = [word.text, ...word.family.map((item) => item.text)].map((text) => text.trim().toLowerCase());
-        const eligible = original.options.filter(
+        const eligible = [...original.options, word.text].filter(
           (option) => option !== original.answer && family.includes(option.trim().toLowerCase()),
         );
         const q = typed.find((item) => item.sourceId === original.sourceId);
-        if (!eligible.length && word.text === original.answer) {
+        if (!eligible.length) {
           expect(q).toBeUndefined();
           continue;
         }
@@ -110,13 +110,12 @@ describe("Typed word form", () => {
         const cue = q!.prompt.slice(original.prompt.length + 2, -1);
         expect(family).toContain(cue.toLowerCase());
         expect(cue.toLowerCase()).not.toBe(q!.answer.toLowerCase());
-        if (eligible.length) expect(cue.length).toBe(Math.min(...eligible.map((option) => option.trim().length)));
-        else expect(cue).toBe(word.text);
+        expect(cue.length).toBe(Math.min(...eligible.map((option) => option.trim().length)));
         if (q!.answer.includes(" ")) phrases.push(q!.answer);
       }
       count += choices.length;
     }
-    expect(count).toBe(299);
+    expect(count).toBe(300);
     expect(phrases.sort()).toEqual(["accustomed to", "built up"]);
   });
   it("reads old schema-2 questions/events and optional source metadata without rewriting them", () => {

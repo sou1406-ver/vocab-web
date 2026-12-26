@@ -1,3 +1,4 @@
+import { shuffleSeeded } from "../domain/random";
 import pilot1 from "../../content/books/toeic-600/passages/1.json";
 import pilot19 from "../../content/books/toeic-600/passages/19.json";
 import beginnerWriting from "../../content/books/mat-goc/writing.json";
@@ -168,7 +169,12 @@ export const writingQuestions = (book: Book, words: readonly Word[]) =>
   );
 
 // Quick writing can use authored book examples while a passage is still in draft.
-export function quickWritingQuestions(book: Book, progress: Snapshot["progress"], limit: number): ContextQuestion[] {
+export function quickWritingQuestions(
+  book: Book,
+  progress: Snapshot["progress"],
+  limit: number,
+  seed = "",
+): ContextQuestion[] {
   const lessons = new Map<number, Word[]>();
   for (const word of book.catalog.words) {
     const words = lessons.get(word.lesson) ?? [];
@@ -176,7 +182,9 @@ export function quickWritingQuestions(book: Book, progress: Snapshot["progress"]
     lessons.set(word.lesson, words);
   }
   const questions: ContextQuestion[] = [];
-  for (const [lesson, words] of lessons) {
+  // A seed starts from another learned lesson each round, so the same first words do not come back.
+  const order = seed ? shuffleSeeded([...lessons], `${seed}:writing`) : [...lessons];
+  for (const [lesson, words] of order) {
     const learned = words.flatMap((word) =>
       learningItems(word).filter(({ id }, index) => progress[id]?.tested || (index === 0 && progress[word.id]?.tested)),
     );
@@ -192,7 +200,7 @@ export function quickWritingQuestions(book: Book, progress: Snapshot["progress"]
     if (questions.length >= limit) break;
 
     const covered = new Set(authored.map(({ wordId }) => wordId));
-    for (const word of learned) {
+    for (const word of seed ? shuffleSeeded(learned, `${seed}:${lesson}`) : learned) {
       if (covered.has(word.id)) continue;
       const question = writingQuestion(book, word, words);
       if (question) questions.push(question);

@@ -13,7 +13,7 @@ import { schedulesAnswer } from "./sense-check";
  */
 export type Skill = "recognition" | "recall";
 export const skillLabels: Record<Skill, string> = { recognition: "Nhận biết", recall: "Tự nhớ" };
-const RECALL: readonly Question["kind"][] = ["recall", "cloze", "word-form", "listen-type"];
+const RECALL: readonly Question["kind"][] = ["recall", "cloze", "word-form", "listen-type", "listen-cloze"];
 const RECOGNITION: readonly Question["kind"][] = [
   "meaning",
   "word-choice",
@@ -22,7 +22,9 @@ const RECOGNITION: readonly Question["kind"][] = [
   "synonym-choice",
   "synonym-context",
   "listen-choice",
+  "listen-meaning",
   "build",
+  "arrange",
   "match",
 ];
 export function skillOf(kind: AnswerEvent["questionKind"]): Skill | null {

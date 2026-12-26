@@ -5,6 +5,7 @@ import { record, validateSnapshot } from "./validation";
 import { emptySnapshot, normalizeAnswer } from "../domain/learning";
 import type { Catalog, ClozeChoiceQuestion, Word, WordFormQuestion } from "../domain/types";
 import { distractorPool, type TestedProgress } from "../domain/distractors";
+import { asUsedInExample } from "../domain/meanings";
 import { shuffleSeeded } from "../domain/random";
 import { classificationForms } from "../../scripts/lib/word-forms.mjs";
 
@@ -43,7 +44,8 @@ export function makeCatalogClozeQuestions(
     const synonyms = new Set(word.synonyms.map(normalizeAnswer));
     const seen = new Set([normalizeAnswer(q.answer)]);
     const pool: { text: string; tier: number }[] = [];
-    for (const candidate of distractorPool(word, items, progress, sessionId)) {
+    const shown = asUsedInExample(word);
+    for (const candidate of distractorPool(shown, items, progress, sessionId)) {
       const key = normalizeAnswer(candidate.text);
       const candidateForms = classificationForms(candidate);
       if (
@@ -56,8 +58,10 @@ export function makeCatalogClozeQuestions(
         continue;
       seen.add(key);
       const samePos =
-        normalizeAnswer(candidate.pos).replace(/\./g, "") === normalizeAnswer(word.pos).replace(/\./g, "");
-      const tier = (candidate.id.startsWith("family:") ? 2 : 0) + (samePos ? 0 : 1);
+        normalizeAnswer(candidate.pos).replace(/\./g, "") === normalizeAnswer(shown.pos).replace(/\./g, "");
+      // Same-lesson pairs are hand-checked against this sentence, so they come before tested words from elsewhere.
+      const tier =
+        (candidate.id.startsWith("family:") ? 4 : 0) + (samePos ? 0 : 2) + (candidate.lesson === word.lesson ? 0 : 1);
       pool.push({ text: candidate.text.trim(), tier });
     }
     if (pool.length < 3) return [];
@@ -84,7 +88,7 @@ export function makeWordFormQuestions(
       const word = byId.get(q.wordId);
       if (!word) return [];
       const family = new Set([word.text, ...word.family.map((entry) => entry.text)].map(normalizeAnswer));
-      const selected = q.options
+      const selected = [...q.options, word.text]
         .map((option) => option.trim())
         .filter(
           (option) =>
@@ -95,7 +99,7 @@ export function makeWordFormQuestions(
             !shortest || Array.from(option).length < Array.from(shortest).length ? option : shortest,
           "",
         );
-      const cue = selected || (normalizeAnswer(word.text) !== normalizeAnswer(q.answer) ? word.text.trim() : "");
+      const cue = selected;
       if (!cue) return [];
       return [
         {

@@ -1,13 +1,19 @@
 import { normalizeAnswer } from "../domain/learning";
 import { shuffleSeeded } from "../domain/random";
 import type { Catalog, ListeningQuestion, Word } from "../domain/types";
+import { meaningsOverlap, soundsSame } from "../domain/meanings";
 import { distractorPool, type TestedProgress } from "../domain/distractors";
 
-export const LISTEN_PROMPTS = { "listen-choice": "Nghe và chọn từ.", "listen-type": "Nghe và gõ từ." } as const;
+export const LISTEN_PROMPTS = {
+  "listen-choice": "Nghe và chọn từ.",
+  "listen-type": "Nghe và gõ từ.",
+  "listen-meaning": "Nghe và chọn nghĩa.",
+} as const;
+
 export function makeListeningQuestions(
   words: readonly Word[],
   catalog: Catalog,
-  kind: ListeningQuestion["kind"],
+  kind: keyof typeof LISTEN_PROMPTS,
   sessionId: string,
   progress: TestedProgress = {},
 ): ListeningQuestion[] {
@@ -20,12 +26,33 @@ export function makeListeningQuestions(
       sourceVersion: catalog.version,
     };
     if (kind === "listen-type") return [{ ...base, kind, options: [] }];
+    if (kind === "listen-meaning") {
+      const meanings = [word.meaning];
+      for (const candidate of distractorPool(word, catalog.words, progress, sessionId)) {
+        if (candidate.id.startsWith("family:") || !candidate.meaning.trim() || soundsSame(word, candidate)) continue;
+        if (meanings.some((meaning) => meaningsOverlap(meaning, candidate.meaning))) continue;
+        meanings.push(candidate.meaning);
+        if (meanings.length === 4) break;
+      }
+      return meanings.length === 4
+        ? [
+            {
+              ...base,
+              kind,
+              answer: word.meaning,
+              options: shuffleSeeded(meanings, `${sessionId}:${word.id}:options`),
+            },
+          ]
+        : [];
+    }
     const key = normalizeAnswer(word.text);
     const letters = (text: string) => Array.from(text).filter((char) => /\p{L}/u.test(char));
     const similar = (candidate: Word) =>
       normalizeAnswer(candidate.text)[0] === key[0] ||
       Math.abs(letters(candidate.text).length - letters(word.text).length) <= 2;
-    const eligible = distractorPool(word, catalog.words, progress, sessionId);
+    const eligible = distractorPool(word, catalog.words, progress, sessionId).filter(
+      (candidate) => candidate.id.startsWith("family:") || !soundsSame(word, candidate),
+    );
     // Keep the eligibility/tier order; sound similarity only breaks ties inside
     // lesson/learned roots, before considering family forms as the final fallback.
     const roots = eligible.filter((candidate) => !candidate.id.startsWith("family:"));

@@ -43,6 +43,7 @@ const pages: readonly (readonly [string, string])[] = [
   ["Hôm nay", "/"],
   ["Bài học", "/lessons"],
   ["Trang một bài", "lesson"],
+  ["Luyện tập", "/practice"],
   ["Thư viện", "/library"],
   ["Kiến thức", "/knowledge"],
   ["Gốc từ", "/roots"],

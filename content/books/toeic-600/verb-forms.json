@@ -1,0 +1,835 @@
+[
+  {
+    "wordId": "determine-1",
+    "form": "pp",
+    "sentence": "The committee has not yet ___ the winner.",
+    "answer": "determined",
+    "translation": "Hội đồng vẫn chưa xác định được người thắng."
+  },
+  {
+    "wordId": "establish-1",
+    "form": "pass",
+    "sentence": "The company was ___ in 1998.",
+    "answer": "established",
+    "translation": "Công ty được thành lập năm 1998."
+  },
+  {
+    "wordId": "resolve-1",
+    "form": "past",
+    "sentence": "The two sides ___ the dispute last Friday.",
+    "answer": "resolved",
+    "translation": "Hai bên đã giải quyết tranh chấp vào thứ Sáu tuần trước."
+  },
+  {
+    "wordId": "attract-2",
+    "form": "pp",
+    "sentence": "The new ads have ___ many young customers.",
+    "answer": "attracted",
+    "translation": "Quảng cáo mới đã thu hút nhiều khách hàng trẻ."
+  },
+  {
+    "wordId": "compare-2",
+    "form": "ger",
+    "sentence": "Before ___ the two offers, read both carefully.",
+    "answer": "comparing",
+    "translation": "Trước khi so sánh hai đề nghị, hãy đọc kỹ cả hai."
+  },
+  {
+    "wordId": "convince-2",
+    "form": "past",
+    "sentence": "The salesperson ___ us to buy the larger model last week.",
+    "answer": "convinced",
+    "translation": "Tuần trước nhân viên bán hàng đã thuyết phục chúng tôi mua mẫu lớn hơn."
+  },
+  {
+    "wordId": "imply-3",
+    "form": "s",
+    "sentence": "The notice ___ that the office will close early today.",
+    "answer": "implies",
+    "translation": "Thông báo ngụ ý rằng hôm nay văn phòng sẽ đóng cửa sớm."
+  },
+  {
+    "wordId": "protect-3",
+    "form": "pass",
+    "sentence": "All customer files are ___ by a password.",
+    "answer": "protected",
+    "translation": "Mọi hồ sơ khách hàng được bảo vệ bằng mật khẩu."
+  },
+  {
+    "wordId": "require-3",
+    "form": "s",
+    "sentence": "This position ___ at least two years of experience.",
+    "answer": "requires",
+    "translation": "Vị trí này đòi hỏi ít nhất hai năm kinh nghiệm."
+  },
+  {
+    "wordId": "avoid-4",
+    "form": "base",
+    "sentence": "We left early to ___ the heavy traffic.",
+    "answer": "avoid",
+    "translation": "Chúng tôi đi sớm để tránh kẹt xe."
+  },
+  {
+    "wordId": "develop-4",
+    "form": "ing",
+    "sentence": "The team is currently ___ a new app.",
+    "answer": "developing",
+    "translation": "Nhóm hiện đang phát triển một ứng dụng mới."
+  },
+  {
+    "wordId": "evaluate-4",
+    "form": "pass",
+    "sentence": "All proposals will be ___ by the board next week.",
+    "answer": "evaluated",
+    "translation": "Mọi đề xuất sẽ được ban giám đốc đánh giá vào tuần sau."
+  },
+  {
+    "wordId": "gather-4",
+    "form": "ger",
+    "sentence": "Before ___ the data, the team wrote a clear plan.",
+    "answer": "gathering",
+    "translation": "Trước khi thu thập dữ liệu, nhóm đã viết một kế hoạch rõ ràng."
+  },
+  {
+    "wordId": "accommodate-5",
+    "form": "base",
+    "sentence": "The main hall can ___ three hundred guests.",
+    "answer": "accommodate",
+    "translation": "Sảnh chính có thể chứa ba trăm khách."
+  },
+  {
+    "wordId": "attend-5",
+    "form": "past",
+    "sentence": "More than fifty people ___ the workshop yesterday.",
+    "answer": "attended",
+    "translation": "Hôm qua hơn năm mươi người đã tham dự hội thảo."
+  },
+  {
+    "wordId": "hold-5",
+    "form": "pass",
+    "sentence": "The annual meeting was ___ in Da Nang last year.",
+    "answer": "held",
+    "translation": "Cuộc họp thường niên năm ngoái được tổ chức ở Đà Nẵng."
+  },
+  {
+    "wordId": "select-5",
+    "form": "pass",
+    "sentence": "Three candidates have been ___ for the final interview.",
+    "answer": "selected",
+    "translation": "Ba ứng viên đã được chọn vào vòng phỏng vấn cuối."
+  },
+  {
+    "wordId": "take-part-in-5",
+    "form": "past",
+    "sentence": "Our department ___ the charity run last Sunday.",
+    "answer": "took part in",
+    "translation": "Phòng chúng tôi đã tham gia chạy từ thiện Chủ nhật tuần trước."
+  },
+  {
+    "wordId": "allocate-6",
+    "form": "pp",
+    "sentence": "The manager has already ___ the funds.",
+    "answer": "allocated",
+    "translation": "Quản lý đã phân bổ xong ngân sách."
+  },
+  {
+    "wordId": "delete-6",
+    "form": "past",
+    "sentence": "I accidentally ___ your message yesterday.",
+    "answer": "deleted",
+    "translation": "Hôm qua tôi lỡ xóa mất tin nhắn của bạn."
+  },
+  {
+    "wordId": "figure-out-6",
+    "form": "past",
+    "sentence": "She finally ___ the problem last night.",
+    "answer": "figured out",
+    "translation": "Tối qua cuối cùng cô ấy đã tìm ra vấn đề."
+  },
+  {
+    "wordId": "shut-down-6",
+    "form": "pass",
+    "sentence": "The factory was ___ for repairs last month.",
+    "answer": "shut down",
+    "translation": "Tháng trước nhà máy phải đóng cửa để sửa chữa."
+  },
+  {
+    "wordId": "recur-7",
+    "form": "base",
+    "sentence": "If the error should ___, please call us.",
+    "answer": "recur",
+    "translation": "Nếu lỗi tái diễn, hãy gọi cho chúng tôi."
+  },
+  {
+    "wordId": "replace-9",
+    "form": "pass",
+    "sentence": "The old printer was ___ last week.",
+    "answer": "replaced",
+    "translation": "Chiếc máy in cũ đã được thay vào tuần trước."
+  },
+  {
+    "wordId": "store-9",
+    "form": "pass",
+    "sentence": "These chemicals must be ___ in a cool place.",
+    "answer": "stored",
+    "translation": "Những hóa chất này phải được cất giữ ở nơi mát."
+  },
+  {
+    "wordId": "assemble-10",
+    "form": "ing",
+    "sentence": "Workers are ___ the stage right now.",
+    "answer": "assembling",
+    "translation": "Công nhân đang lắp ráp sân khấu."
+  },
+  {
+    "wordId": "revise-10",
+    "form": "pass",
+    "sentence": "The contract has been ___ twice.",
+    "answer": "revised",
+    "translation": "Hợp đồng đã được sửa hai lần."
+  },
+  {
+    "wordId": "come-up-with-11",
+    "form": "past",
+    "sentence": "Mai ___ a great idea at the meeting yesterday.",
+    "answer": "came up with",
+    "translation": "Hôm qua Mai nghĩ ra một ý tưởng rất hay trong cuộc họp."
+  },
+  {
+    "wordId": "recruit-11",
+    "form": "ing",
+    "sentence": "The firm is ___ new engineers this month.",
+    "answer": "recruiting",
+    "translation": "Tháng này công ty đang tuyển kỹ sư mới."
+  },
+  {
+    "wordId": "submit-11",
+    "form": "pass",
+    "sentence": "All forms must be ___ by Friday.",
+    "answer": "submitted",
+    "translation": "Mọi mẫu đơn phải được nộp trước thứ Sáu."
+  },
+  {
+    "wordId": "apply-12",
+    "form": "pp",
+    "sentence": "Over two hundred people have ___ for the job.",
+    "answer": "applied",
+    "translation": "Hơn hai trăm người đã nộp đơn cho công việc này."
+  },
+  {
+    "wordId": "generate-13",
+    "form": "past",
+    "sentence": "The campaign ___ a lot of interest last summer.",
+    "answer": "generated",
+    "translation": "Chiến dịch đã tạo ra nhiều sự quan tâm hồi hè năm ngoái."
+  },
+  {
+    "wordId": "negotiate-14",
+    "form": "ing",
+    "sentence": "The two companies are still ___ the price.",
+    "answer": "negotiating",
+    "translation": "Hai công ty vẫn đang thương lượng giá."
+  },
+  {
+    "wordId": "retire-14",
+    "form": "past",
+    "sentence": "Mr. Hung ___ two years ago.",
+    "answer": "retired",
+    "translation": "Ông Hùng nghỉ hưu cách đây hai năm."
+  },
+  {
+    "wordId": "contribute-15",
+    "form": "pp",
+    "sentence": "Every member has ___ to this success.",
+    "answer": "contributed",
+    "translation": "Mọi thành viên đều đã góp phần vào thành công này."
+  },
+  {
+    "wordId": "look-forward-to-15",
+    "form": "ing",
+    "sentence": "I am ___ meeting you next week.",
+    "answer": "looking forward to",
+    "translation": "Tôi đang mong được gặp bạn vào tuần sau."
+  },
+  {
+    "wordId": "promote-15",
+    "form": "pass",
+    "sentence": "She was ___ to team leader last month.",
+    "answer": "promoted",
+    "translation": "Tháng trước cô ấy được thăng chức làm trưởng nhóm."
+  },
+  {
+    "wordId": "expand-16",
+    "form": "ing",
+    "sentence": "The chain is ___ into the north this year.",
+    "answer": "expanding",
+    "translation": "Năm nay chuỗi cửa hàng đang mở rộng ra miền Bắc."
+  },
+  {
+    "wordId": "explore-16",
+    "form": "ing",
+    "sentence": "We are ___ several options at the moment.",
+    "answer": "exploring",
+    "translation": "Hiện chúng tôi đang tìm hiểu vài phương án."
+  },
+  {
+    "wordId": "maintain-17",
+    "form": "pass",
+    "sentence": "The elevators are ___ by an outside company.",
+    "answer": "maintained",
+    "translation": "Thang máy được một công ty bên ngoài bảo trì."
+  },
+  {
+    "wordId": "obtain-17",
+    "form": "base",
+    "sentence": "You must ___ a permit before you start.",
+    "answer": "obtain",
+    "translation": "Bạn phải xin được giấy phép trước khi bắt đầu."
+  },
+  {
+    "wordId": "ship-18",
+    "form": "pass",
+    "sentence": "Your order was ___ yesterday morning.",
+    "answer": "shipped",
+    "translation": "Đơn hàng của bạn đã được gửi đi sáng hôm qua."
+  },
+  {
+    "wordId": "charge-19",
+    "form": "past",
+    "sentence": "The hotel ___ us for breakfast yesterday.",
+    "answer": "charged",
+    "translation": "Hôm qua khách sạn tính tiền bữa sáng của chúng tôi."
+  },
+  {
+    "wordId": "compile-19",
+    "form": "ing",
+    "sentence": "The assistant is ___ the list now.",
+    "answer": "compiling",
+    "translation": "Trợ lý đang tổng hợp danh sách."
+  },
+  {
+    "wordId": "impose-19",
+    "form": "pass",
+    "sentence": "A new tax was ___ last year.",
+    "answer": "imposed",
+    "translation": "Năm ngoái một loại thuế mới đã được áp dụng."
+  },
+  {
+    "wordId": "run-20",
+    "form": "pp",
+    "sentence": "The store has ___ out of paper bags.",
+    "answer": "run",
+    "translation": "Cửa hàng đã hết túi giấy."
+  },
+  {
+    "wordId": "scan-20",
+    "form": "ing",
+    "sentence": "The clerk is ___ the items now.",
+    "answer": "scanning",
+    "translation": "Nhân viên đang quét mã các món hàng."
+  },
+  {
+    "wordId": "verify-20",
+    "form": "base",
+    "sentence": "Please sign in to ___ your account.",
+    "answer": "verify",
+    "translation": "Vui lòng đăng nhập để xác minh tài khoản."
+  },
+  {
+    "wordId": "accept-21",
+    "form": "past",
+    "sentence": "The bank ___ our application last Monday.",
+    "answer": "accepted",
+    "translation": "Thứ Hai tuần trước ngân hàng đã chấp nhận hồ sơ của chúng tôi."
+  },
+  {
+    "wordId": "borrow-21",
+    "form": "pp",
+    "sentence": "They have ___ money from two banks.",
+    "answer": "borrowed",
+    "translation": "Họ đã vay tiền của hai ngân hàng."
+  },
+  {
+    "wordId": "deduct-21",
+    "form": "pass",
+    "sentence": "The fee is ___ from your account every month.",
+    "answer": "deducted",
+    "translation": "Khoản phí được trừ vào tài khoản của bạn mỗi tháng."
+  },
+  {
+    "wordId": "take-out-21",
+    "form": "past",
+    "sentence": "He ___ a loan last spring.",
+    "answer": "took out",
+    "translation": "Mùa xuân năm ngoái anh ấy đã vay một khoản."
+  },
+  {
+    "wordId": "build-up-22",
+    "form": "pp",
+    "sentence": "The firm has ___ a strong reputation.",
+    "answer": "built up",
+    "translation": "Công ty đã gây dựng được danh tiếng tốt."
+  },
+  {
+    "wordId": "commit-23",
+    "form": "pp",
+    "sentence": "The city has ___ five million dollars to the project.",
+    "answer": "committed",
+    "translation": "Thành phố đã cam kết năm triệu đô la cho dự án."
+  },
+  {
+    "wordId": "invest-23",
+    "form": "past",
+    "sentence": "She ___ most of her savings last year.",
+    "answer": "invested",
+    "translation": "Năm ngoái cô ấy đã đầu tư phần lớn tiền tiết kiệm."
+  },
+  {
+    "wordId": "fill-out-24",
+    "form": "base",
+    "sentence": "Please ___ this form in black ink.",
+    "answer": "fill out",
+    "translation": "Vui lòng điền mẫu đơn này bằng mực đen."
+  },
+  {
+    "wordId": "give-up-24",
+    "form": "past",
+    "sentence": "He ___ smoking last year.",
+    "answer": "gave up",
+    "translation": "Năm ngoái anh ấy đã bỏ thuốc lá."
+  },
+  {
+    "wordId": "owe-24",
+    "form": "s",
+    "sentence": "The client still ___ us two hundred dollars.",
+    "answer": "owes",
+    "translation": "Khách hàng vẫn nợ chúng tôi hai trăm đô la."
+  },
+  {
+    "wordId": "withhold-24",
+    "form": "pass",
+    "sentence": "The tax is ___ from your salary every month.",
+    "answer": "withheld",
+    "translation": "Thuế được khấu trừ từ lương của bạn mỗi tháng."
+  },
+  {
+    "wordId": "concentrate-26",
+    "form": "base",
+    "sentence": "It is hard to ___ in a noisy office.",
+    "answer": "concentrate",
+    "translation": "Khó mà tập trung trong một văn phòng ồn ào."
+  },
+  {
+    "wordId": "move-up-26",
+    "form": "pp",
+    "sentence": "She has ___ quickly since she joined the firm.",
+    "answer": "moved up",
+    "translation": "Cô ấy đã thăng tiến nhanh kể từ khi vào công ty."
+  },
+  {
+    "wordId": "bring-up-27",
+    "form": "past",
+    "sentence": "He ___ the budget issue at yesterday's meeting.",
+    "answer": "brought up",
+    "translation": "Anh ấy đã nêu vấn đề ngân sách trong cuộc họp hôm qua."
+  },
+  {
+    "wordId": "conclude-27",
+    "form": "past",
+    "sentence": "The meeting ___ at noon yesterday.",
+    "answer": "concluded",
+    "translation": "Cuộc họp hôm qua kết thúc lúc giữa trưa."
+  },
+  {
+    "wordId": "go-ahead-27",
+    "form": "past",
+    "sentence": "We ___ with the plan last week.",
+    "answer": "went ahead",
+    "translation": "Tuần trước chúng tôi đã tiến hành kế hoạch."
+  },
+  {
+    "wordId": "waste-27",
+    "form": "ger",
+    "sentence": "Stop ___ paper. Print on both sides.",
+    "answer": "wasting",
+    "translation": "Đừng lãng phí giấy nữa. Hãy in cả hai mặt."
+  },
+  {
+    "wordId": "inspect-28",
+    "form": "pass",
+    "sentence": "Every machine is ___ before delivery.",
+    "answer": "inspected",
+    "translation": "Mỗi chiếc máy đều được kiểm tra trước khi giao."
+  },
+  {
+    "wordId": "throw-out-28",
+    "form": "past",
+    "sentence": "I ___ the old boxes yesterday.",
+    "answer": "threw out",
+    "translation": "Hôm qua tôi đã vứt mấy cái hộp cũ."
+  },
+  {
+    "wordId": "examine-29",
+    "form": "ing",
+    "sentence": "The doctor is ___ a patient now.",
+    "answer": "examining",
+    "translation": "Bác sĩ đang khám cho một bệnh nhân."
+  },
+  {
+    "wordId": "solve-29",
+    "form": "pp",
+    "sentence": "The engineers have ___ the problem.",
+    "answer": "solved",
+    "translation": "Các kỹ sư đã giải quyết được vấn đề."
+  },
+  {
+    "wordId": "fluctuate-30",
+    "form": "pp",
+    "sentence": "Oil prices have ___ a lot since March.",
+    "answer": "fluctuated",
+    "translation": "Giá dầu đã biến động nhiều kể từ tháng Ba."
+  },
+  {
+    "wordId": "occupy-30",
+    "form": "pass",
+    "sentence": "The top floor is ___ by a law firm.",
+    "answer": "occupied",
+    "translation": "Tầng trên cùng do một công ty luật sử dụng."
+  },
+  {
+    "wordId": "arrive-31",
+    "form": "past",
+    "sentence": "The guests ___ an hour ago.",
+    "answer": "arrived",
+    "translation": "Khách đến cách đây một tiếng."
+  },
+  {
+    "wordId": "mix-31",
+    "form": "ing",
+    "sentence": "The chef is ___ the sauce now.",
+    "answer": "mixing",
+    "translation": "Đầu bếp đang trộn nước sốt."
+  },
+  {
+    "wordId": "rely-31",
+    "form": "s",
+    "sentence": "The restaurant ___ on local farmers for its vegetables.",
+    "answer": "relies",
+    "translation": "Nhà hàng dựa vào nông dân địa phương để có rau."
+  },
+  {
+    "wordId": "complete-32",
+    "form": "past",
+    "sentence": "She ___ the form five minutes ago.",
+    "answer": "completed",
+    "translation": "Cô ấy điền xong mẫu đơn cách đây năm phút."
+  },
+  {
+    "wordId": "forget-32",
+    "form": "pp",
+    "sentence": "I have ___ his name again.",
+    "answer": "forgotten",
+    "translation": "Tôi lại quên tên anh ấy rồi."
+  },
+  {
+    "wordId": "remind-32",
+    "form": "past",
+    "sentence": "She ___ me about the dinner yesterday.",
+    "answer": "reminded",
+    "translation": "Hôm qua cô ấy đã nhắc tôi về bữa tối."
+  },
+  {
+    "wordId": "pick-up-33",
+    "form": "past",
+    "sentence": "I ___ the food an hour ago.",
+    "answer": "picked up",
+    "translation": "Tôi đã lấy đồ ăn cách đây một tiếng."
+  },
+  {
+    "wordId": "settle-33",
+    "form": "past",
+    "sentence": "The two partners ___ the argument last night.",
+    "answer": "settled",
+    "translation": "Tối qua hai người cộng sự đã dàn xếp xong cuộc tranh cãi."
+  },
+  {
+    "wordId": "draw-34",
+    "form": "pp",
+    "sentence": "The show has ___ large crowds since it opened.",
+    "answer": "drawn",
+    "translation": "Buổi diễn đã thu hút đông khách kể từ khi mở màn."
+  },
+  {
+    "wordId": "assist-35",
+    "form": "base",
+    "sentence": "How may I ___ you today?",
+    "answer": "assist",
+    "translation": "Hôm nay tôi có thể giúp gì cho bạn?"
+  },
+  {
+    "wordId": "plan-35",
+    "form": "ing",
+    "sentence": "We are ___ a surprise party.",
+    "answer": "planning",
+    "translation": "Chúng tôi đang lên kế hoạch cho một bữa tiệc bất ngờ."
+  },
+  {
+    "wordId": "regulate-35",
+    "form": "pass",
+    "sentence": "The use of the hall is ___ by city rules.",
+    "answer": "regulated",
+    "translation": "Việc sử dụng hội trường được điều chỉnh theo quy định của thành phố."
+  },
+  {
+    "wordId": "delay-36",
+    "form": "pass",
+    "sentence": "Our flight was ___ for three hours.",
+    "answer": "delayed",
+    "translation": "Chuyến bay của chúng tôi bị hoãn ba tiếng."
+  },
+  {
+    "wordId": "depart-36",
+    "form": "past",
+    "sentence": "The train ___ twenty minutes ago.",
+    "answer": "departed",
+    "translation": "Tàu đã khởi hành cách đây hai mươi phút."
+  },
+  {
+    "wordId": "prohibit-36",
+    "form": "pass",
+    "sentence": "Smoking is ___ on all flights.",
+    "answer": "prohibited",
+    "translation": "Hút thuốc bị cấm trên mọi chuyến bay."
+  },
+  {
+    "wordId": "deal-with-37",
+    "form": "pp",
+    "sentence": "She has ___ many difficult customers.",
+    "answer": "dealt with",
+    "translation": "Cô ấy đã xử lý nhiều khách hàng khó tính."
+  },
+  {
+    "wordId": "extend-37",
+    "form": "past",
+    "sentence": "We ___ our stay last time because of the storm.",
+    "answer": "extended",
+    "translation": "Lần trước chúng tôi ở lại lâu hơn vì cơn bão."
+  },
+  {
+    "wordId": "operate-38",
+    "form": "s",
+    "sentence": "The bus ___ every day, including holidays.",
+    "answer": "operates",
+    "translation": "Xe buýt chạy mỗi ngày, kể cả ngày lễ."
+  },
+  {
+    "wordId": "check-in-39",
+    "form": "past",
+    "sentence": "We ___ at the hotel two hours ago.",
+    "answer": "checked in",
+    "translation": "Chúng tôi nhận phòng khách sạn cách đây hai tiếng."
+  },
+  {
+    "wordId": "confirm-39",
+    "form": "base",
+    "sentence": "He called to ___ his reservation.",
+    "answer": "confirm",
+    "translation": "Anh ấy gọi để xác nhận chỗ đã đặt."
+  },
+  {
+    "wordId": "notify-39",
+    "form": "pass",
+    "sentence": "Passengers will be ___ of any changes.",
+    "answer": "notified",
+    "translation": "Hành khách sẽ được thông báo về mọi thay đổi."
+  },
+  {
+    "wordId": "contact-40",
+    "form": "base",
+    "sentence": "You can ___ us by email at any time.",
+    "answer": "contact",
+    "translation": "Bạn có thể liên hệ với chúng tôi qua email bất cứ lúc nào."
+  },
+  {
+    "wordId": "combine-41",
+    "form": "s",
+    "sentence": "The tour ___ culture and food, so everyone loves it.",
+    "answer": "combines",
+    "translation": "Chuyến tham quan kết hợp văn hóa và ẩm thực nên ai cũng thích."
+  },
+  {
+    "wordId": "continue-41",
+    "form": "pp",
+    "sentence": "The rain has ___ since Monday.",
+    "answer": "continued",
+    "translation": "Mưa đã kéo dài từ thứ Hai."
+  },
+  {
+    "wordId": "release-41",
+    "form": "past",
+    "sentence": "The band ___ a new album last month.",
+    "answer": "released",
+    "translation": "Tháng trước ban nhạc đã phát hành album mới."
+  },
+  {
+    "wordId": "occur-42",
+    "form": "past",
+    "sentence": "The accident ___ at midnight last Friday.",
+    "answer": "occurred",
+    "translation": "Tai nạn xảy ra lúc nửa đêm thứ Sáu tuần trước."
+  },
+  {
+    "wordId": "perform-42",
+    "form": "ing",
+    "sentence": "The group is ___ on the main stage now.",
+    "answer": "performing",
+    "translation": "Nhóm đang biểu diễn trên sân khấu chính."
+  },
+  {
+    "wordId": "rehearse-42",
+    "form": "pp",
+    "sentence": "The actors have ___ the scene ten times.",
+    "answer": "rehearsed",
+    "translation": "Các diễn viên đã tập cảnh đó mười lần."
+  },
+  {
+    "wordId": "sell-out-42",
+    "form": "past",
+    "sentence": "The concert tickets ___ in ten minutes yesterday.",
+    "answer": "sold out",
+    "translation": "Hôm qua vé hòa nhạc bán hết trong mười phút."
+  },
+  {
+    "wordId": "prefer-43",
+    "form": "s",
+    "sentence": "My boss ___ tea to coffee.",
+    "answer": "prefers",
+    "translation": "Sếp tôi thích trà hơn cà phê."
+  },
+  {
+    "wordId": "acquire-44",
+    "form": "past",
+    "sentence": "The museum ___ two paintings last year.",
+    "answer": "acquired",
+    "translation": "Năm ngoái bảo tàng đã mua được hai bức tranh."
+  },
+  {
+    "wordId": "express-44",
+    "form": "pp",
+    "sentence": "Several visitors have ___ interest in the show.",
+    "answer": "expressed",
+    "translation": "Một số khách tham quan đã bày tỏ sự quan tâm đến buổi triển lãm."
+  },
+  {
+    "wordId": "respond-44",
+    "form": "pp",
+    "sentence": "The editor has not ___ to my email yet.",
+    "answer": "responded",
+    "translation": "Biên tập viên vẫn chưa trả lời email của tôi."
+  },
+  {
+    "wordId": "choose-45",
+    "form": "pp",
+    "sentence": "We have ___ a blue cover for the magazine.",
+    "answer": "chosen",
+    "translation": "Chúng tôi đã chọn bìa xanh cho tạp chí."
+  },
+  {
+    "wordId": "investigate-45",
+    "form": "ing",
+    "sentence": "The reporter is ___ the story now.",
+    "answer": "investigating",
+    "translation": "Phóng viên đang điều tra câu chuyện."
+  },
+  {
+    "wordId": "subscribe-45",
+    "form": "s",
+    "sentence": "My father ___ to two newspapers.",
+    "answer": "subscribes",
+    "translation": "Bố tôi đặt mua hai tờ báo."
+  },
+  {
+    "wordId": "diagnose-46",
+    "form": "pass",
+    "sentence": "Her illness was ___ in time.",
+    "answer": "diagnosed",
+    "translation": "Bệnh của cô ấy được chẩn đoán kịp thời."
+  },
+  {
+    "wordId": "manage-46",
+    "form": "pp",
+    "sentence": "She has ___ this clinic for ten years.",
+    "answer": "managed",
+    "translation": "Cô ấy đã quản lý phòng khám này mười năm."
+  },
+  {
+    "wordId": "prevent-46",
+    "form": "base",
+    "sentence": "Washing your hands helps to ___ illness.",
+    "answer": "prevent",
+    "translation": "Rửa tay giúp ngăn ngừa bệnh."
+  },
+  {
+    "wordId": "refer-46",
+    "form": "past",
+    "sentence": "My dentist ___ me to a specialist last week.",
+    "answer": "referred",
+    "translation": "Tuần trước nha sĩ giới thiệu tôi đến một chuyên gia."
+  },
+  {
+    "wordId": "restore-47",
+    "form": "ger",
+    "sentence": "After ___ the tooth, the dentist took a photo.",
+    "answer": "restoring",
+    "translation": "Sau khi phục hồi chiếc răng, nha sĩ đã chụp ảnh."
+  },
+  {
+    "wordId": "allow-48",
+    "form": "pass",
+    "sentence": "Visitors are not ___ after nine o'clock.",
+    "answer": "allowed",
+    "translation": "Khách thăm không được phép vào sau chín giờ."
+  },
+  {
+    "wordId": "incur-48",
+    "form": "pp",
+    "sentence": "The hospital has ___ high costs this year.",
+    "answer": "incurred",
+    "translation": "Năm nay bệnh viện đã phải chịu chi phí cao."
+  },
+  {
+    "wordId": "admit-49",
+    "form": "pass",
+    "sentence": "The patient was ___ last night.",
+    "answer": "admitted",
+    "translation": "Bệnh nhân được nhập viện tối qua."
+  },
+  {
+    "wordId": "identify-49",
+    "form": "past",
+    "sentence": "The nurse ___ the problem at once yesterday.",
+    "answer": "identified",
+    "translation": "Hôm qua y tá đã nhận ra vấn đề ngay."
+  },
+  {
+    "wordId": "consult-50",
+    "form": "base",
+    "sentence": "You should ___ a doctor first.",
+    "answer": "consult",
+    "translation": "Bạn nên hỏi ý kiến bác sĩ trước."
+  },
+  {
+    "wordId": "monitor-50",
+    "form": "s",
+    "sentence": "The machine ___ his heart rate all day, every day.",
+    "answer": "monitors",
+    "translation": "Chiếc máy theo dõi nhịp tim của anh ấy cả ngày, ngày nào cũng vậy."
+  },
+  {
+    "wordId": "volunteer-50",
+    "form": "ger",
+    "sentence": "She is interested in ___ at the hospital.",
+    "answer": "volunteering",
+    "translation": "Cô ấy quan tâm đến việc làm tình nguyện ở bệnh viện."
+  }
+]

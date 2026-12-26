@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState, type RefObject } from "react";
-import type { BuildQuestion, Feedback } from "../domain/types";
+import type { ArrangeQuestion, BuildQuestion, Feedback } from "../domain/types";
 
 export function BuildAnswer({
   question,
@@ -9,7 +9,7 @@ export function BuildAnswer({
   onAnswer,
   firstTileRef,
 }: {
-  question: BuildQuestion;
+  question: BuildQuestion | ArrangeQuestion;
   feedback: Feedback | null;
   busy: boolean;
   onAnswer: (parts: string[]) => void;
@@ -44,6 +44,7 @@ export function BuildAnswer({
             <button
               key={part}
               type="button"
+              lang="en"
               className="button secondary"
               disabled={disabled}
               aria-label={`Gỡ mảnh ${index + 1}: ${part}`}

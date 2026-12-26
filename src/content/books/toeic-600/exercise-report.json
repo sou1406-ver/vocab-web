@@ -1,9 +1,9 @@
 {
   "sourceQuestions": 300,
   "catalogQuestions": 519,
-  "count": 818,
+  "count": 819,
   "byKind": {
-    "word-form-choice": 299,
+    "word-form-choice": 300,
     "cloze-choice": 519
   },
   "recovered": [
@@ -40,6 +40,12 @@
     {
       "sourceId": "v1:part5:4:12",
       "wordId": "develop-4",
+      "kind": "word-form-choice",
+      "method": "inflection"
+    },
+    {
+      "sourceId": "v1:part5:5:11",
+      "wordId": "arrangement-5",
       "kind": "word-form-choice",
       "method": "inflection"
     },
@@ -128,6 +134,18 @@
       "method": "inflection"
     },
     {
+      "sourceId": "v1:part5:14:14",
+      "wordId": "negotiate-14",
+      "kind": "word-form-choice",
+      "method": "inflection"
+    },
+    {
+      "sourceId": "v1:part5:14:15",
+      "wordId": "retire-14",
+      "kind": "word-form-choice",
+      "method": "inflection"
+    },
+    {
       "sourceId": "v1:part5:15:11",
       "wordId": "contribute-15",
       "kind": "word-form-choice",
@@ -160,12 +178,6 @@
     {
       "sourceId": "v1:part5:19:12",
       "wordId": "estimate-19",
-      "kind": "word-form-choice",
-      "method": "inflection"
-    },
-    {
-      "sourceId": "v1:part5:19:13",
-      "wordId": "impose-19",
       "kind": "word-form-choice",
       "method": "inflection"
     },
@@ -464,12 +476,7 @@
       "method": "inflection"
     }
   ],
-  "skipped": [
-    {
-      "sourceId": "v1:part5:15:12",
-      "reason": "invalid-source"
-    }
-  ],
+  "skipped": [],
   "linked": [
     {
       "sourceId": "v1:part5:1:10",
@@ -625,7 +632,7 @@
       "sourceId": "v1:part5:5:11",
       "wordId": "arrangement-5",
       "kind": "word-form-choice",
-      "method": "exact"
+      "method": "inflection"
     },
     {
       "sourceId": "v1:part5:5:12",
@@ -967,13 +974,13 @@
       "sourceId": "v1:part5:14:14",
       "wordId": "negotiate-14",
       "kind": "word-form-choice",
-      "method": "exact"
+      "method": "inflection"
     },
     {
       "sourceId": "v1:part5:14:15",
       "wordId": "retire-14",
       "kind": "word-form-choice",
-      "method": "exact"
+      "method": "inflection"
     },
     {
       "sourceId": "v1:part5:15:10",
@@ -986,6 +993,12 @@
       "wordId": "contribute-15",
       "kind": "word-form-choice",
       "method": "inflection"
+    },
+    {
+      "sourceId": "v1:part5:15:12",
+      "wordId": "dedication-15",
+      "kind": "word-form-choice",
+      "method": "exact"
     },
     {
       "sourceId": "v1:part5:15:13",
@@ -1135,7 +1148,7 @@
       "sourceId": "v1:part5:19:13",
       "wordId": "impose-19",
       "kind": "word-form-choice",
-      "method": "inflection"
+      "method": "exact"
     },
     {
       "sourceId": "v1:part5:19:14",

@@ -11,6 +11,7 @@ export const CHOICE_KINDS: readonly Question["kind"][] = [
   "synonym-choice",
   "synonym-context",
   "listen-choice",
+  "listen-meaning",
 ];
 
 // Maps a key to a study action: 1–9 or A–I pick an option, Enter moves on, R replays listening audio.

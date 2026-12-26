@@ -125,7 +125,7 @@ Kiểm tra dữ liệu nguồn hiện tại:
 
 Hướng nạp đề xuất: manifest nhỏ gồm ID bộ/bài, phiên bản/hash và đường dẫn gói; exercises tách theo lesson/review, everyday chia theo nhóm, affixes là nguồn tra riêng. Chỉ tải gói khi mở dạng bài liên quan. Catalog lõi không import tất cả gói. ID câu nguồn cần ổn định khi sửa lỗi chính tả; phiên bản nội dung thay đổi độc lập với ID.
 
-**Part 5 đã phân loại lại:** builder nhận 299 câu hợp lệ trong 50 gói. Ít nhất ba trong bốn options cùng family/gốc của từ liên kết (kể cả biến tố và biến đổi hình thái có luật) thì là dạng từ; dưới ngưỡng đó thì giữ cloze. UI có hai nút “Luyện dạng từ” và “Luyện điền chỗ trống”, chỉ mở các câu đúng nhãn, event giữ đúng questionKind.
+**Part 5 đã phân loại lại:** builder nhận 300 câu hợp lệ (từ 26/12/2026, sau các sửa ở mục 12) trong 50 gói. Ít nhất ba trong bốn options cùng family/gốc của từ liên kết (kể cả biến tố và biến đổi hình thái có luật) thì là dạng từ; dưới ngưỡng đó thì giữ cloze. UI có hai nút “Luyện dạng từ” và “Luyện điền chỗ trống”, chỉ mở các câu đúng nhãn, event giữ đúng questionKind.
 
 **Mức gõ dạng từ:** nút “Luyện dạng từ — gõ” dùng lại các câu `word-form-choice` đã tải, chuyển thành `word-form` khi bắt đầu lượt. Đề là câu khuyết kèm `(từ gợi ý)` ở cuối; từ gợi ý lấy từ option ngắn nhất khác đáp án đúng và thuộc family đã ghi trong catalog (`word.text` + `word.family`), so sánh không phân biệt hoa/thường và khoảng trắng ngoài. Nếu bằng độ dài thì giữ thứ tự options nguồn. Không dùng suy diễn hình thái để coi một distractor khác gốc là từ gợi ý. Nếu không có option phù hợp thì dùng `word.text` khi khác đáp án; nếu vẫn không có thì bỏ câu. Vì vậy số câu mức gõ hiển thị là giới hạn trên theo gói nguồn. Đáp án nguồn giữ nguyên, kể cả biến tố và cụm nhiều từ; options của câu gõ được ghi `[]` và validator cũng nhận trường bị lược bỏ. Câu hoàn chỉnh trong feedback bỏ đuôi `(từ gợi ý)`; prompt lưu trong session giữ nguyên cho reload/retry.
 
@@ -406,3 +406,11 @@ Ngày 26/12/2026. Quyển thứ hai `mat-goc`: 10 bài, 100 từ thông dụng, 
 - `clips.json`, `writing.json`, `review-sentences.json`: cùng dạng và validator với quyển TOEIC (mục 8 và 9). Mỗi bài có 3 đoạn phim, ít nhất một đoạn nằm trong 5 từ đầu.
 - Thử thách mỗi ngày (mục 10) vẫn chỉ dành cho TOEIC.
 - Nội dung do AI viết, trạng thái `draft`, chưa có người duyệt.
+
+## 12. Sửa dữ liệu bài tập, mục Luyện tập và dạng bài mới (26/12/2026)
+
+- **Sửa dữ liệu sách:** `content/books/toeic-600/corrections.json` (câu Part 5, ví dụ, đồng nghĩa/trái nghĩa) được `scripts/lib/book-corrections.mjs` áp khi chạy `data:catalog`. Không sửa trực tiếp file sinh ra. ID câu và ID từ không đổi.
+- **Cặp từ dễ lẫn:** `confusable.json` liệt kê các cặp cùng bài có thể cùng đúng trong một câu; hai từ của một cặp không bao giờ là đáp án nhiễu của nhau. `src/data/exercise-audit.test.ts` kiểm tra mọi bài, mọi dạng của cả hai sách.
+- **Ba `Question.kind` mới, chỉ ở mode `practice`:** `arrange` (`answer` và `tiles` là cùng một tập mảnh câu, `sourceId` là `arrange:<wordId>`), `listen-meaning` (4 nghĩa), `listen-cloze` (một chỗ trống; âm thanh là cả câu, lấy qua `audioText`). Nhóm kind dùng chung nằm ở `src/domain/question-kinds.ts`. Bản web cũ không đọc được snapshot có ba kind này cho tới khi tải lại trang.
+- **Chia động từ** dùng lại kind `word-form`, câu nằm ở `content/books/<sách>/verb-forms.json`, `sourceId` là `verb:<wordId>`, có thêm `note` (vì sao dùng dạng đó) và `translation`, đều không bắt buộc. Câu do Claude viết, chưa có người duyệt.
+- **Luyện tập** (`/practice`, `src/data/practice.ts`): chọn nhóm từ, dạng bài, số câu; lượt có `returnTo: "/practice"`. Không đổi `box`, `dueAt` hay tạo progress mới. Nối từ và Đặt câu không nằm trong lượt trộn.

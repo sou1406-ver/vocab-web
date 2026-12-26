@@ -76,6 +76,9 @@ export type SynonymQuestion = QuestionBase & {
 export type WordFormQuestion = QuestionBase & {
   kind: "word-form";
   options?: [];
+  // Conjugation questions explain the form and translate the sentence once answered.
+  note?: string;
+  translation?: string;
   sourceId?: string;
   sourceVersion?: string;
 };
@@ -88,6 +91,15 @@ export type BuildQuestion = Omit<QuestionBase, "answer"> & {
   sourceVersion?: string;
   options?: [];
 };
+// Sentence pieces to put back in order; the prompt is the Vietnamese meaning.
+export type ArrangeQuestion = Omit<QuestionBase, "answer"> & {
+  kind: "arrange";
+  answer: string[];
+  tiles: string[];
+  sourceId: string;
+  sourceVersion: string;
+  options?: [];
+};
 export type MatchQuestion = QuestionBase & {
   kind: "match";
   groupId?: string;
@@ -98,7 +110,11 @@ export type MatchQuestion = QuestionBase & {
 export type ListeningQuestion = QuestionBase & {
   sourceId?: string;
   sourceVersion?: string;
-} & ({ kind: "listen-choice"; options: string[] } | { kind: "listen-type"; options?: [] });
+} & (
+    | { kind: "listen-choice" | "listen-meaning"; options: string[] }
+    | { kind: "listen-type"; options?: [] }
+    | { kind: "listen-cloze"; options?: []; translation?: string }
+  );
 export type Question =
   | ContextQuestion
   | ClozeChoiceQuestion
@@ -106,6 +122,7 @@ export type Question =
   | SynonymQuestion
   | WordFormQuestion
   | BuildQuestion
+  | ArrangeQuestion
   | MatchQuestion
   | ListeningQuestion
   // Empty options are a schema-2 compatibility field, never selectable answers.

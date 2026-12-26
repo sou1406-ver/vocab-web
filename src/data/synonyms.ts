@@ -1,6 +1,7 @@
 import { studyWords } from "../domain/lexicon";
 import { distractorPool, type TestedProgress } from "../domain/distractors";
 import { catalogFor } from "./catalog";
+import { meaningsOverlap } from "../domain/meanings";
 import { normalizeAnswer } from "../domain/learning";
 import { shuffleSeeded } from "../domain/random";
 import { singleWordMatch } from "../domain/word-match";
@@ -27,6 +28,12 @@ const profile = (word: Word) => ({
   terms: terms([word.text, ...word.synonyms]),
 });
 
+// After a semicolon come synonyms of a second meaning, which the question does not show.
+const taughtTerms = (values: readonly string[]) => {
+  const cut = values.findIndex((value) => value.includes(";"));
+  return terms(cut < 0 ? values : [...values.slice(0, cut), values[cut].split(";")[0]]);
+};
+
 export function makeSynonymQuestions(
   words: readonly Word[],
   all: readonly Word[],
@@ -41,7 +48,7 @@ export function makeSynonymQuestions(
     const target = profile(word);
     const antonyms = terms(word.antonyms);
     const opposite = new Set(antonyms.map(normalizeAnswer));
-    const syn = terms(word.synonyms).filter(
+    const syn = taughtTerms(word.synonyms).filter(
       (term) => normalizeAnswer(term) !== target.text && !opposite.has(normalizeAnswer(term)),
     );
     const ant = antonyms.filter(
@@ -81,6 +88,8 @@ export function makeSynonymQuestions(
       const key = entry.text;
       if (
         candidate.id === word.id ||
+        meaningsOverlap(candidate.meaning, word.meaning) ||
+        (direction === "antonym" && terms(candidate.antonyms).map(normalizeAnswer).includes(target.text)) ||
         forbidden.has(key) ||
         unsafe.has(key) ||
         names.has(key) ||

@@ -1,3 +1,4 @@
+import { isListeningKind, isTypedKind } from "./question-kinds";
 import type {
   AnswerEvent,
   Catalog,
@@ -12,6 +13,7 @@ import type {
   RecognitionQuestion,
 } from "./types";
 import { shuffleSeeded } from "./random";
+import { meaningsOverlap } from "./meanings";
 import { distractorPool, type TestedProgress } from "./distractors";
 import { learningItems, studyWords } from "./lexicon";
 import { captureStudyBaseline } from "./study-progress";
@@ -101,7 +103,9 @@ export const normalizeAnswer = (value: string) => value.trim().toLowerCase().rep
 export const questionAnswerText = (question: Question) =>
   question.kind === "build"
     ? (question.form ?? question.answer.map((part) => part.replace(/^-|-$/g, "")).join(""))
-    : question.answer;
+    : question.kind === "arrange"
+      ? question.answer.join(" ")
+      : question.answer;
 export function applyStudyHint(
   snapshot: Snapshot,
   sessionId: string,
@@ -163,7 +167,7 @@ export function makeQuestions(
     for (const candidate of distractorPool(word, all, progress, sessionId)) {
       if (!candidate.meaning.trim()) continue;
       if (candidate.text === word.text || meanings.has(candidate.meaning)) continue;
-      if (candidate.meaning.split(/[;,]/).some((part) => word.meaning.includes(part.trim()))) continue;
+      if (meaningsOverlap(candidate.meaning, word.meaning)) continue;
       choices.push(candidate.meaning);
       meanings.add(candidate.meaning);
       if (choices.length === 4) break;
@@ -337,11 +341,6 @@ export function makeRecognitionQuestions(
   sessionId = "preview",
   progress: TestedProgress = {},
 ): RecognitionQuestion[] {
-  const glosses = (value: string) =>
-    normalizeAnswer(value)
-      .split(/[;,]/)
-      .map((part) => part.trim())
-      .filter(Boolean);
   return words.flatMap((word): RecognitionQuestion[] => {
     const related = new Set([word.text, ...word.synonyms, ...word.family.map((f) => f.text)].map(normalizeAnswer));
     const pool = distractorPool(word, all, progress, sessionId);
@@ -362,12 +361,7 @@ export function makeRecognitionQuestions(
         candidate.family.some((f) => normalizeAnswer(f.text) === normalizeAnswer(word.text))
       )
         continue;
-      if (
-        glosses(candidate.meaning).some((part) =>
-          glosses(word.meaning).some((target) => part.includes(target) || target.includes(part)),
-        )
-      )
-        continue;
+      if (chosen.some((other) => meaningsOverlap(candidate.meaning, other.meaning))) continue;
       chosen.push(candidate);
       names.add(normalizeAnswer(candidate.text));
       meanings.add(normalizeAnswer(candidate.meaning));
@@ -593,19 +587,17 @@ export function answerQuestion(
   const hintCount = session.revealed?.length ?? 0;
   const hintKinds = session.hints?.map(({ kind }) => kind) ?? [];
   if (q.kind === "match") throw new Error("Hãy trả lời trên bảng nối từ.");
-  if ((q.kind === "listen-choice" || q.kind === "listen-type") && session.mode !== "practice")
-    throw new Error("Nghe chỉ dùng trong lượt luyện thêm.");
+  if (isListeningKind(q.kind) && session.mode !== "practice") throw new Error("Nghe chỉ dùng trong lượt luyện thêm.");
   if ((q.kind === "synonym-choice" || q.kind === "synonym-context") && session.mode !== "practice")
     throw new Error("Đồng nghĩa chỉ dùng trong lượt luyện thêm.");
   if (q.kind === "build" && session.mode !== "practice") throw new Error("Ghép từ chỉ dùng trong lượt luyện thêm.");
-  const hintLimit =
-    q.kind === "recall" || q.kind === "cloze" || q.kind === "word-form" || q.kind === "listen-type"
-      ? hintAllowance(q.answer)
-      : 0;
+  if (q.kind === "arrange" && session.mode !== "practice")
+    throw new Error("Sắp xếp câu chỉ dùng trong lượt luyện thêm.");
+  const hintLimit = isTypedKind(q.kind) && typeof q.answer === "string" ? hintAllowance(q.answer) : 0;
   assisted = assisted || Boolean(session.peeked) || hintCount > hintLimit || hintsRequireAssistance(hintKinds);
   const correct =
     !assisted &&
-    (q.kind === "build"
+    (q.kind === "build" || q.kind === "arrange"
       ? Array.isArray(input) &&
         input.length === q.answer.length &&
         input.every((part, position) => part === q.answer[position])
@@ -624,16 +616,7 @@ export function answerQuestion(
     questionId: id,
     questionKind: q.kind,
     contentVersion: session.contentVersion,
-    ...((q.kind === "cloze-choice" ||
-      q.kind === "word-form-choice" ||
-      q.kind === "word-form" ||
-      q.kind === "build" ||
-      q.kind === "synonym-choice" ||
-      q.kind === "synonym-context" ||
-      q.kind === "listen-choice" ||
-      q.kind === "listen-type") &&
-    q.sourceId &&
-    q.sourceVersion
+    ...("sourceId" in q && q.sourceId && q.sourceVersion
       ? { sourceQuestionId: q.sourceId, sourceVersion: q.sourceVersion }
       : {}),
     skill: "vocabulary",
@@ -647,8 +630,8 @@ export function answerQuestion(
     correct,
     assisted,
     answer: questionAnswerText(q),
-    input: Array.isArray(input) ? input.join(" + ") : input,
-    ...(q.kind === "build" ? { selectedParts: Array.isArray(input) ? [...input] : [] } : {}),
+    input: Array.isArray(input) ? input.join(q.kind === "arrange" ? " " : " + ") : input,
+    ...(q.kind === "build" || q.kind === "arrange" ? { selectedParts: Array.isArray(input) ? [...input] : [] } : {}),
   };
   const previous = snapshot.progress[q.wordId];
   const p: WordProgress = previous ?? {

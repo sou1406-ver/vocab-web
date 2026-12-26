@@ -542,7 +542,7 @@ function DragToSentence({
         })}
       </div>
       <div className="learn-sentences">
-        {step.items.map(({ wordId, prompt }, index) => {
+        {step.items.map(({ wordId, prompt, translation }, index) => {
           const blank = prompt.match(/_{2,}/);
           const start = blank?.index ?? prompt.length;
           const placement = placed[wordId];
@@ -578,6 +578,11 @@ function DragToSentence({
                 {text ?? "Chỗ trống"}
               </button>
               {prompt.slice(start + (blank?.[0].length ?? 0))}
+              {translation && (
+                <span className="learn-sentence-meaning" lang="vi">
+                  {translation}
+                </span>
+              )}
             </p>
           );
         })}

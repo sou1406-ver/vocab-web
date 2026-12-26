@@ -13,6 +13,7 @@ import { dayKey, introducedToday, TIMEZONE } from "../domain/learning";
 import { DAILY_SIZE, dailyCount, hasDaily } from "../domain/daily";
 import { firstLearnSense } from "../domain/learn-flow";
 import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
+import { shuffleSeeded } from "../domain/random";
 import { learningStreak } from "../domain/streak";
 import { BookSwitch } from "../components/BookSwitch";
 import { CultivationCard } from "../components/CultivationCard";
@@ -85,7 +86,7 @@ export function Today() {
   const weak = words
     .filter((word) => (overview.stats.get(word.id)?.incorrect ?? 0) > 0)
     .sort((a, b) => overview.stats.get(b.id)!.incorrect - overview.stats.get(a.id)!.incorrect);
-  const learnableWriting = quickWritingQuestions(book, data.progress, 3);
+  const learnableWriting = quickWritingQuestions(book, data.progress, 3, String(data.history.length));
 
   const run = async (task: () => Promise<boolean>) => {
     if (active) return router.push("/study");
@@ -111,18 +112,20 @@ export function Today() {
     if (action === "learn") learn();
   };
   const learned = catalog.words.filter((word) => overview.stats.get(word.id)?.learned);
-  const listening = learned.length ? learned.slice(0, 6) : lessonWords.slice(0, 6);
+  // Each round picks six other learned words instead of repeating the first six of the book.
+  const listening = (id: string) =>
+    learned.length ? shuffleSeeded(learned, `${id}:listen`).slice(0, 6) : lessonWords.slice(0, 6);
   const quick = [
     {
       title: "Nghe 5 phút",
       description: "Nghe rồi chọn từ",
       Icon: Headphones,
       tone: "accent",
-      available: listening.length > 0,
+      available: learned.length + lessonWords.length > 0,
       action: () =>
         run(() =>
           startExercises(
-            (id, snapshot) => makeListeningQuestions(listening, catalog, "listen-choice", id, snapshot.progress),
+            (id, snapshot) => makeListeningQuestions(listening(id), catalog, "listen-choice", id, snapshot.progress),
             "Nghe 5 phút",
           ),
         ),

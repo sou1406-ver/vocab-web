@@ -18,6 +18,7 @@ import { Toaster } from "sonner";
 const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
   { to: "/lessons", label: "Bài học", icon: "book", group: "Học tập" },
+  { to: "/practice", label: "Luyện tập", icon: "practice" },
   { to: "/library", label: "Thư viện", icon: "shelf" },
   { to: "/knowledge", label: "Kiến thức", icon: "knowledge" },
   { to: "/roots", label: "Gốc từ", icon: "leaf", group: "Học sâu", deep: true },

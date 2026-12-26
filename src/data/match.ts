@@ -1,14 +1,9 @@
 import { normalizeAnswer } from "../domain/learning";
+import { confusableWords, glosses, meaningsOverlap } from "../domain/meanings";
 import { shuffleSeeded } from "../domain/random";
 import type { Catalog, MatchQuestion, Snapshot, Word } from "../domain/types";
 
-export const matchGlosses = (meaning: string) =>
-  normalizeAnswer(meaning)
-    .split(/[;,]/)
-    .map((part) => part.trim())
-    .filter(Boolean);
-export const matchMeaningsOverlap = (a: string, b: string) =>
-  matchGlosses(a).some((left) => matchGlosses(b).some((right) => left.includes(right) || right.includes(left)));
+export { glosses as matchGlosses, meaningsOverlap as matchMeaningsOverlap };
 
 export function makeMatchQuestions(
   catalog: Catalog,
@@ -17,9 +12,24 @@ export function makeMatchQuestions(
   sessionId: string,
 ): MatchQuestion[] {
   const lessons = new Set(catalog.lessons.filter((lesson) => lesson.topicId === topicId).map((lesson) => lesson.id));
-  const pool = catalog.words.filter(
-    (word) => lessons.has(word.lesson) && normalizeAnswer(word.text) && matchGlosses(word.meaning).length,
+  return matchGroup(
+    catalog.words.filter((word) => lessons.has(word.lesson)),
+    catalog.version,
+    topicId,
+    progress,
+    sessionId,
   );
+}
+
+/** One board of six pairs whose meanings cannot be mixed up, learned words first; empty when there are too few. */
+export function matchGroup(
+  words: readonly Word[],
+  version: string,
+  topicId: string,
+  progress: Snapshot["progress"],
+  sessionId: string,
+): MatchQuestion[] {
+  const pool = words.filter((word) => normalizeAnswer(word.text) && glosses(word.meaning).length);
   const candidates = [
     ...shuffleSeeded(
       pool.filter((word) => progress[word.id]?.tested),
@@ -37,7 +47,8 @@ export function makeMatchQuestions(
         (other) =>
           other.id === word.id ||
           normalizeAnswer(other.text) === normalizeAnswer(word.text) ||
-          matchMeaningsOverlap(other.meaning, word.meaning),
+          confusableWords(other, word) ||
+          meaningsOverlap(other.meaning, word.meaning),
       )
     )
       continue;
@@ -52,6 +63,6 @@ export function makeMatchQuestions(
     answer: word.meaning,
     groupId: `${sessionId}:match:${topicId}`,
     sourceId: `match:${topicId}:${word.id}`,
-    sourceVersion: catalog.version,
+    sourceVersion: version,
   }));
 }

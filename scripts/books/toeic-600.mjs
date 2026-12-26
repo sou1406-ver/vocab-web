@@ -1,6 +1,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import { readBookLexicon } from "../lib/book-lexicon.mjs";
 import { applyWordEdits } from "../lib/dictionary-content.mjs";
+import { correctExamples, correctPart5, correctRelations } from "../lib/book-corrections.mjs";
 
 // Reads the V1 pipeline output (tools/build_data.py → data/generated) into catalog entries.
 export async function buildToeic600(root) {
@@ -49,7 +50,11 @@ export async function buildToeic600(root) {
     if (!topics.some((t) => t.id === lesson.unit)) throw new Error(`Unknown topic: ${lesson.unit}`);
   }
   const dictionary = await read("content/books/toeic-600/dictionary.json");
-  const corrected = applyWordEdits(words, dictionary);
+  const corrections = await read("content/books/toeic-600/corrections.json");
+  const corrected = applyWordEdits(
+    correctRelations(correctExamples(words, corrections.examples), corrections.relations),
+    dictionary,
+  );
   const compiled = await readBookLexicon(read, corrected, "toeic-600");
   return {
     dictionary: { words: corrected, book: dictionary },
@@ -61,6 +66,6 @@ export async function buildToeic600(root) {
       words: compiled.words,
     },
     warnings,
-    part5: (await read("data/generated/exercises.json")).lessons,
+    part5: correctPart5((await read("data/generated/exercises.json")).lessons, corrections.part5),
   };
 }

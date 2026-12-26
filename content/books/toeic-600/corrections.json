@@ -1,0 +1,389 @@
+{
+  "note": "Sửa lỗi của dữ liệu sách: đáp án chép sai, câu bị cụt, phương án trùng hoặc cũng đúng. part5 theo khoá bài:câu; text dùng ___ cho chỗ trống. examples: câu cũ → câu đúng. relations: thay danh sách có từ sai loại hoặc sai nghĩa đang dạy.",
+  "part5": {
+    "6:12": {
+      "options": ["duplication", "duplicated", "duplicator", "duplicating"],
+      "answer": "duplicated"
+    },
+    "5:11": {
+      "options": ["arranging", "arrange", "arrangements", "arranged"],
+      "answer": "arrangements"
+    },
+    "6:14": {
+      "text": "She ___ the warning that the hard drive was full, and consequently she was unable to save the test data."
+    },
+    "7:10": {
+      "text": "___ is still a major concern for inner-city schools that want to install computers."
+    },
+    "7:11": {
+      "text": "Hoping to repeat the success of the previous year's sales ___, the vice president held a meeting of all the managers."
+    },
+    "7:12": {
+      "options": ["physique", "physical", "physics", "physically"],
+      "answer": "physique"
+    },
+    "9:13": {
+      "text": "While Fabio's ___ with computers surpasses the technicians', he is unable to communicate his personal needs to the office manager."
+    },
+    "11:11": {
+      "options": ["match", "matches", "matching", "matcher"],
+      "answer": "match"
+    },
+    "12:13": {
+      "text": "She spoke without ___, expressing self-confidence and projecting that she had a firm handle on the information."
+    },
+    "13:12": {
+      "text": "After he was ___, he continued to take classes to upgrade his skills."
+    },
+    "13:15": {
+      "text": "In all my years of ___, I have never seen such a motivated group of new hires."
+    },
+    "14:10": {
+      "answer": "basis"
+    },
+    "14:11": {
+      "answer": "benefits"
+    },
+    "14:12": {
+      "answer": "compensated"
+    },
+    "14:14": {
+      "answer": "negotiations"
+    },
+    "14:15": {
+      "answer": "retires"
+    },
+    "15:10": {
+      "text": "When he thought about his long career, he realized that his biggest ___ was in developing the new leaders of the company."
+    },
+    "15:12": {
+      "options": ["dedicate", "dedicates", "dedication", "dedicated"],
+      "answer": "dedication"
+    },
+    "15:13": {
+      "options": ["loyal", "loyally", "loyalty", "loyalist"],
+      "answer": "loyalty"
+    },
+    "17:11": {
+      "options": ["enterprise", "enterprises", "enterprising", "enterprisingly"],
+      "answer": "enterprising"
+    },
+    "17:15": {
+      "text": "She ___ changed the topic of conversation, thus preventing a disagreement from turning into an argument."
+    },
+    "19:12": {
+      "options": ["estimate", "estimator", "estimated", "estimating"],
+      "answer": "estimating"
+    },
+    "19:13": {
+      "answer": "imposition"
+    },
+    "19:14": {
+      "answer": "mistakes"
+    },
+    "19:15": {
+      "answer": "promptly"
+    },
+    "24:10": {
+      "text": "According to my ___, we owe a lot of money in taxes this year.",
+      "options": ["calculations", "calculated", "calculating", "calculate"],
+      "answer": "calculations"
+    },
+    "25:12": {
+      "options": ["projecting", "projected", "projection", "projects"],
+      "answer": "projected"
+    },
+    "25:13": {
+      "text": "The projected financial statement demonstrated to Susan that her business had a ___ chance of increasing its profit over the next two quarters."
+    },
+    "26:15": {
+      "text": "After close ___ of the options, the managers chose an advertising company to do all the publicity for the new campaign."
+    },
+    "27:11": {
+      "text": "As the chairman stood to give his ___, everyone in the room was listening."
+    },
+    "27:14": {
+      "text": "As her first ___, the committee chairwoman wanted to attract new, energetic members to the group."
+    },
+    "31:10": {
+      "text": "The colorful vegetables made the dish look ___."
+    },
+    "33:11": {
+      "text": "We ___ meet the delivery person in the lobby to pick up our orders."
+    },
+    "34:12": {
+      "text": "The patrons at this restaurant are often ___, but they usually tip well."
+    },
+    "34:13": {
+      "text": "I love this chef's cooking style, which ___ so many different tastes."
+    },
+    "40:13": {
+      "options": ["intentional", "intently", "intention", "intend"],
+      "answer": "intention"
+    },
+    "47:14": {
+      "text": "An ___ at the gum line can be nothing serious or the symptom of a larger problem."
+    },
+    "48:12": {
+      "options": ["concern", "concernedly", "concerns", "concerning"],
+      "answer": "concerns"
+    },
+    "48:14": {
+      "text": "___ health insurance as an indispensable job benefit.",
+      "options": ["Regardless", "Regardful", "Regarding", "Regard"],
+      "answer": "Regard"
+    },
+    "49:14": {
+      "options": ["permitted", "permissive", "permission", "permissible"],
+      "answer": "permission"
+    }
+  },
+  "examples": {
+    "remember-18": {
+      "from": "will remember the combination to the safe without writing it down.",
+      "text": "I will remember the combination to the safe without writing it down.",
+      "translation": "Tôi sẽ nhớ mã két sắt mà không cần ghi lại."
+    },
+    "decade-29": {
+      "from": "After a decade of trying, the company finally developed a vastly superior",
+      "text": "After a decade of trying, the company finally developed a vastly superior product."
+    },
+    "reservation-39": {
+      "from": "I know I made a reservation for tonight, but the hotel staff has no record of it in the system,",
+      "text": "I know I made a reservation for tonight, but the hotel staff has no record of it in the system."
+    },
+    "subscribe-45": {
+      "from": "It is to subscribe to the newspaper because it is delivered to your house daily.",
+      "text": "It is convenient to subscribe to the newspaper because it is delivered to your house daily."
+    }
+  },
+  "relations": {
+    "access-6": {
+      "synonyms": ["entry", "admission", "approach"]
+    },
+    "alternative-48": {
+      "synonyms": ["other", "different"]
+    },
+    "appeal-31": {
+      "synonyms": ["attraction", "charm", "allure"]
+    },
+    "approach-42": {
+      "synonyms": ["come near", "move toward"]
+    },
+    "audit-22": {
+      "synonyms": ["inspection", "examination", "review"]
+    },
+    "bargain-16": {
+      "synonyms": ["haggle", "negotiate"],
+      "antonyms": []
+    },
+    "characteristic-3": {
+      "synonyms": ["typical", "distinctive"]
+    },
+    "claim-36": {
+      "synonyms": ["demand", "retrieve", "assert"]
+    },
+    "comfort-16": {
+      "synonyms": ["console", "soothe"],
+      "antonyms": ["distress"]
+    },
+    "complete-32": {
+      "synonyms": ["finish", "conclude"],
+      "antonyms": []
+    },
+    "concern-48": {
+      "synonyms": ["worry", "anxiety", "issue"]
+    },
+    "conduct-13": {
+      "synonyms": ["behavior", "manners"]
+    },
+    "delay-36": {
+      "synonyms": ["postpone", "hold up"]
+    },
+    "demand-34": {
+      "synonyms": ["request", "call for", "require"],
+      "antonyms": []
+    },
+    "detail-25": {
+      "synonyms": ["itemize", "specify"]
+    },
+    "display-6": {
+      "synonyms": ["screen", "monitor"],
+      "antonyms": []
+    },
+    "escort-49": {
+      "synonyms": ["guide", "companion"],
+      "antonyms": []
+    },
+    "experience-42": {
+      "synonyms": ["knowledge", "skill", "practice"]
+    },
+    "experiment-29": {
+      "synonyms": ["test", "try out"]
+    },
+    "express-10": {
+      "synonyms": ["fast", "rapid", "speedy"]
+    },
+    "fashion-44": {
+      "synonyms": ["style", "trend", "vogue"]
+    },
+    "favor-43": {
+      "synonyms": ["prefer", "support", "approve"]
+    },
+    "function-17": {
+      "synonyms": ["work", "operate", "run"]
+    },
+    "fund-23": {
+      "synonyms": ["capital", "money"]
+    },
+    "go-ahead-27": {
+      "synonyms": ["proceed", "continue"]
+    },
+    "guide-31": {
+      "synonyms": ["handbook", "leader"],
+      "antonyms": []
+    },
+    "hire-13": {
+      "synonyms": ["recruit", "new employee"],
+      "antonyms": []
+    },
+    "impact-45": {
+      "synonyms": ["effect", "influence", "consequence"]
+    },
+    "individual-33": {
+      "synonyms": ["single", "separate", "particular"]
+    },
+    "influence-41": {
+      "synonyms": ["affect", "sway"]
+    },
+    "lease-30": {
+      "synonyms": ["rental agreement", "contract"]
+    },
+    "limit-50": {
+      "synonyms": ["restriction", "maximum", "cap"]
+    },
+    "link-45": {
+      "synonyms": ["connection", "relationship", "tie"],
+      "antonyms": []
+    },
+    "list-33": {
+      "synonyms": ["catalog", "register", "record"]
+    },
+    "market-2": {
+      "synonyms": ["marketplace"]
+    },
+    "match-11": {
+      "synonyms": ["fit", "pair"]
+    },
+    "matter-27": {
+      "synonyms": ["issue", "subject", "topic"]
+    },
+    "mention-10": {
+      "synonyms": ["reference", "note"]
+    },
+    "merit-15": {
+      "synonyms": ["worth", "value", "excellence"]
+    },
+    "network-9": {
+      "synonyms": ["connect", "socialize"]
+    },
+    "offer-4": {
+      "synonyms": ["proposal", "bid"],
+      "antonyms": ["refusal"]
+    },
+    "outlet-34": {
+      "synonyms": ["store", "shop", "retailer"]
+    },
+    "permit-49": {
+      "synonyms": ["allow", "authorize", "let"]
+    },
+    "plan-35": {
+      "synonyms": ["arrange", "organize"]
+    },
+    "potential-50": {
+      "synonyms": ["possible", "likely"]
+    },
+    "process-9": {
+      "synonyms": ["handle", "deal with"]
+    },
+    "project-25": {
+      "synonyms": ["forecast", "predict", "estimate"]
+    },
+    "proof-10": {
+      "synonyms": ["proofread", "check"]
+    },
+    "quote-39": {
+      "synonyms": ["estimate", "cite"]
+    },
+    "register-10": {
+      "synonyms": ["sign up", "enroll"],
+      "antonyms": []
+    },
+    "register-5": {
+      "synonyms": ["record", "list", "roll", "log"],
+      "antonyms": []
+    },
+    "reject-13": {
+      "synonyms": ["discard"],
+      "antonyms": []
+    },
+    "result-49": {
+      "synonyms": ["outcome", "consequence", "effect"]
+    },
+    "review-42": {
+      "synonyms": ["critique", "evaluation", "assessment"]
+    },
+    "sample-50": {
+      "synonyms": ["example", "specimen"]
+    },
+    "schedule-44": {
+      "synonyms": ["arrange", "plan"]
+    },
+    "search-6": {
+      "synonyms": ["hunt", "quest", "exploration"]
+    },
+    "secure-31": {
+      "synonyms": ["obtain", "acquire", "get"],
+      "antonyms": ["lose"]
+    },
+    "sense-50": {
+      "synonyms": ["feeling", "impression", "awareness"]
+    },
+    "service-39": {
+      "synonyms": ["assistance", "help"]
+    },
+    "set-up-13": {
+      "synonyms": ["arranged", "organized", "installed"]
+    },
+    "source-17": {
+      "synonyms": ["origin", "supplier", "provider"]
+    },
+    "stage-35": {
+      "synonyms": ["organize", "put on"]
+    },
+    "supply-18": {
+      "synonyms": ["stock", "provision"]
+    },
+    "target-25": {
+      "synonyms": ["aim at", "focus on"]
+    },
+    "thrill-40": {
+      "synonyms": ["excitement", "rush", "kick"]
+    },
+    "turnover-22": {
+      "synonyms": ["revenue", "sales"]
+    },
+    "urge-43": {
+      "synonyms": ["encourage", "push"]
+    },
+    "value-15": {
+      "synonyms": ["appreciate", "prize", "treasure"]
+    },
+    "waste-27": {
+      "synonyms": ["squander", "misuse"]
+    },
+    "yield-25": {
+      "synonyms": ["return", "profit"]
+    }
+  }
+}

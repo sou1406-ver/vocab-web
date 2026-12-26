@@ -1,5 +1,6 @@
 "use client";
 
+import { audioText, isListeningKind, isTilesKind, isTypedKind } from "../domain/question-kinds";
 import { SceneArt } from "../components/SceneArt";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { bookById, bookByVersion, bookOfWord, wordsForSession } from "../data/ca
 import { coreWords, roots } from "../data/roots";
 import { senseOutcome } from "../domain/sense-check";
 import { useApp, useAppStore, useSandbox } from "../state/provider";
-import { Empty, ExampleText, Icon, ProgressBar, WordContent, Speak } from "../shared/ui";
+import { Empty, ExampleText, Icon, ProgressBar, WordContent, Pos, Speak } from "../shared/ui";
 import { useWord } from "../app/context";
 import type { Word } from "../domain/types";
 import { LetterSlotsInput } from "../components/LetterSlotsInput";
@@ -134,7 +135,7 @@ export function StudySession() {
   const revealed = session?.revealed ?? [];
   const eliminated = eliminatedOptions(session);
   const currentKind = session?.questions[session.index]?.kind;
-  const listeningAvailable = voices.length > 0 && (currentKind === "listen-choice" || currentKind === "listen-type");
+  const listeningAvailable = voices.length > 0 && isListeningKind(currentKind);
   useEffect(() => {
     if (listeningAvailable && session?.phase === "question" && !document.querySelector("[data-study-hint-open]"))
       (inputRef.current ?? choiceRef.current)?.focus({ preventScroll: true });
@@ -170,7 +171,7 @@ export function StudySession() {
       }
       const current = session?.questions[session.index];
       if (!session || !current || busy) return;
-      const listening = current.kind === "listen-choice" || current.kind === "listen-type";
+      const listening = isListeningKind(current.kind);
       const options = CHOICE_KINDS.includes(current.kind) && "options" in current ? (current.options ?? []) : [];
       const action = studyShortcut(event.key, { phase: session.phase, choices: options.length, listening });
       if (!action) return;
@@ -179,14 +180,29 @@ export function StudySession() {
       event.preventDefault();
       if (action.type === "next") void advance();
       else if (action.type === "replay") {
-        if (voices.length && typeof current.answer === "string") speak(current.answer);
+        const word = wordsForSession(session, data.settings, data.customWords).find(
+          (item) => item.id === current.wordId,
+        );
+        if (voices.length) speak(audioText(current, word));
       } else if ((!listening || voices.length) && !eliminatedOptions(session).includes(options[action.index])) {
         void answer(options[action.index]);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [session, activity, busy, voices.length, advance, answer, breakthrough, router, sandbox]);
+  }, [
+    session,
+    activity,
+    busy,
+    voices.length,
+    advance,
+    answer,
+    breakthrough,
+    router,
+    sandbox,
+    data.customWords,
+    data.settings,
+  ]);
   if (!session)
     return (
       <div className="page">
@@ -367,9 +383,10 @@ export function StudySession() {
                 q.kind === "word-choice" ||
                 q.kind === "synonym-choice" ||
                 q.kind === "synonym-context" ||
-                q.kind === "listen-choice"
+                q.kind === "listen-choice" ||
+                q.kind === "listen-meaning"
                   ? { ...q, options: shuffleSeeded(q.options, `${id}:${q.wordId}:${q.kind}`) }
-                  : q.kind === "build"
+                  : q.kind === "build" || q.kind === "arrange"
                     ? { ...q, tiles: shuffleSeeded(q.tiles, `${id}:${q.sourceId ?? q.wordId}:tiles`) }
                     : q,
               ),
@@ -484,7 +501,11 @@ export function StudySession() {
         </div>
         {session.returnTo && (
           <Link className="reading-return" href={session.returnTo} scroll={false}>
-            {session.returnTo.startsWith("/books/") ? "Quay lại bài học" : "Quay lại bài đang đọc"}
+            {session.returnTo === "/practice"
+              ? "Chọn bài luyện khác"
+              : session.returnTo.startsWith("/books/")
+                ? "Quay lại bài học"
+                : "Quay lại bài đang đọc"}
           </Link>
         )}
         <p className="quiet-note">Đây là kết quả của lượt học, không phải bài kiểm tra qua bài.</p>
@@ -523,23 +544,34 @@ export function StudySession() {
   const feedback = session.feedback;
   const synonymMatch =
     question.kind === "synonym-context" ? singleWordMatch(question.prompt, question.target ?? word.text) : null;
-  const listening = question.kind === "listen-choice" || question.kind === "listen-type";
+  const listening = isListeningKind(question.kind);
   // Reviews schedule recognition and recall separately, so say which one this question trains.
   const reviewSkill = session.mode === "review" && session.phase !== "learn" ? skillOf(question.kind) : null;
   const cannotHear = listening && !voices.length;
-  const typed =
-    question.kind === "cloze" ||
-    question.kind === "recall" ||
-    question.kind === "word-form" ||
-    question.kind === "listen-type";
+  const typed = isTypedKind(question.kind);
+  const vietnameseOptions = question.kind === "meaning" || question.kind === "listen-meaning";
   const answerText = questionAnswerText(question);
+  const authored = "translation" in question ? question.translation : undefined;
+  // The blank alone can fit several words of the lesson, so the meaning narrows it to one.
+  const clozeCue =
+    question.kind === "cloze"
+      ? { label: "Nghĩa cần điền", text: word.meaning }
+      : question.kind === "cloze-choice" && bookOfWord(word.id)?.id === "mat-goc"
+        ? {
+            label: "Nghĩa cả câu",
+            text: word.examples.find(
+              ({ text }) =>
+                normalizeAnswer(text) === normalizeAnswer(question.prompt.replace(/_{3,}/g, () => question.answer)),
+            )?.translation,
+          }
+        : undefined;
   const cloze = question.kind === "cloze" || question.kind === "cloze-choice";
   const [promptWord, ...contextLines] = question.kind === "meaning" ? question.prompt.split("\n") : [question.prompt];
   const meaningContext = contextLines.join("\n").trim();
   const repeatedClozeBlank = question.kind === "cloze" && (question.prompt.match(/_{3,}/g)?.length ?? 0) > 1;
   const answeredWithHelp = feedback?.assisted && normalizeAnswer(feedback.input) === normalizeAnswer(answerText);
   const feedbackSentence =
-    cloze || question.kind === "word-form-choice" || question.kind === "word-form"
+    cloze || question.kind === "word-form-choice" || question.kind === "word-form" || question.kind === "listen-cloze"
       ? (question.kind === "word-form" ? question.prompt.replace(/\s+\([^()]*\)\s*$/, "") : question.prompt).replace(
           /_{3,}/g,
           () => answerText,
@@ -548,6 +580,7 @@ export function StudySession() {
         ? question.prompt
         : meaningContext || word.examples[0]?.text || "";
   const feedbackTranslation =
+    authored ??
     reviewTranslation(feedbackSentence) ??
     word.examples.find(({ text }) => normalizeAnswer(text) === normalizeAnswer(feedbackSentence))?.translation;
   const typedValue = projectRevealed(input, answerText, revealed);
@@ -631,29 +664,37 @@ export function StudySession() {
             ? question.senseCheck?.role === "repair"
               ? "Học lại nghĩa này"
               : "Làm quen với từ này"
-            : question.kind === "listen-choice"
-              ? "Nghe và chọn từ"
-              : question.kind === "listen-type"
-                ? "Nghe và gõ từ"
-                : question.kind === "synonym-choice"
-                  ? question.direction === "antonym"
-                    ? "Chọn từ trái nghĩa"
-                    : "Chọn từ đồng nghĩa"
-                  : question.kind === "synonym-context"
-                    ? "Từ nào gần nghĩa nhất với từ gạch chân?"
-                    : question.kind === "build"
-                      ? "Ghép gốc và phụ tố"
-                      : question.kind === "meaning"
-                        ? "Chọn nghĩa phù hợp"
-                        : question.kind === "word-choice"
-                          ? "Chọn từ phù hợp"
-                          : question.kind === "word-form-choice"
-                            ? "Chọn dạng từ phù hợp"
-                            : question.kind === "word-form"
-                              ? "Gõ dạng từ phù hợp"
-                              : question.kind === "cloze" || question.kind === "cloze-choice"
-                                ? "Điền từ còn thiếu"
-                                : "Bạn nhớ từ nào?"}
+            : question.kind === "arrange"
+              ? "Xếp thành câu đúng"
+              : question.kind === "listen-meaning"
+                ? "Nghe và chọn nghĩa"
+                : question.kind === "listen-cloze"
+                  ? "Nghe câu và điền từ còn thiếu"
+                  : question.kind === "word-form" && question.note
+                    ? "Chia động từ trong ngoặc"
+                    : question.kind === "listen-choice"
+                      ? "Nghe và chọn từ"
+                      : question.kind === "listen-type"
+                        ? "Nghe và gõ từ"
+                        : question.kind === "synonym-choice"
+                          ? question.direction === "antonym"
+                            ? "Chọn từ trái nghĩa"
+                            : "Chọn từ đồng nghĩa"
+                          : question.kind === "synonym-context"
+                            ? "Từ nào gần nghĩa nhất với từ gạch chân?"
+                            : question.kind === "build"
+                              ? "Ghép gốc và phụ tố"
+                              : question.kind === "meaning"
+                                ? "Chọn nghĩa phù hợp"
+                                : question.kind === "word-choice"
+                                  ? "Chọn từ phù hợp"
+                                  : question.kind === "word-form-choice"
+                                    ? "Chọn dạng từ phù hợp"
+                                    : question.kind === "word-form"
+                                      ? "Gõ dạng từ phù hợp"
+                                      : question.kind === "cloze" || question.kind === "cloze-choice"
+                                        ? "Điền từ còn thiếu"
+                                        : "Bạn nhớ từ nào?"}
         </h1>
       </div>
       <section
@@ -674,7 +715,7 @@ export function StudySession() {
         ) : (
           <>
             <div
-              className={`question-prompt ${question.kind === "cloze" || question.kind === "cloze-choice" || question.kind === "word-form-choice" || question.kind === "word-form" || question.kind === "synonym-context" ? "sentence-prompt" : ""}`}
+              className={`question-prompt ${question.kind === "cloze" || question.kind === "cloze-choice" || question.kind === "word-form-choice" || question.kind === "word-form" || question.kind === "synonym-context" || question.kind === "listen-cloze" || question.kind === "arrange" ? "sentence-prompt" : ""}`}
             >
               {repeatedClozeBlank && <span className="small-label">Điền cùng một từ vào các chỗ trống</span>}
               <p
@@ -682,7 +723,8 @@ export function StudySession() {
                   question.kind === "recall" ||
                   question.kind === "word-choice" ||
                   question.kind === "build" ||
-                  listening
+                  question.kind === "arrange" ||
+                  (listening && question.kind !== "listen-cloze")
                     ? "vi"
                     : "en"
                 }
@@ -708,11 +750,13 @@ export function StudySession() {
                 question.kind !== "word-form-choice" &&
                 question.kind !== "word-form" &&
                 question.kind !== "build" &&
-                !listening && (
-                  <span className="pos" data-pos={word.pos}>
-                    {word.pos}
-                  </span>
-                )}
+                question.kind !== "arrange" &&
+                !listening && <Pos pos={word.pos} />}
+              {clozeCue?.text && (
+                <p className="cloze-cue" lang="vi">
+                  <span>{clozeCue.label}:</span> {clozeCue.text}
+                </p>
+              )}
               {meaningContext && (
                 <p className="question-context" lang="en">
                   <ExampleText target={promptWord} text={meaningContext} />
@@ -726,12 +770,12 @@ export function StudySession() {
             {listening && (
               <ListenPrompt
                 key={`${session.id}:${session.index}`}
-                text={question.answer}
+                text={audioText(question, word)}
                 available={voices.length > 0}
                 active={session.phase === "question"}
               />
             )}
-            {question.kind === "build" ? (
+            {question.kind === "build" || question.kind === "arrange" ? (
               <BuildAnswer
                 key={`${session.id}:${session.index}`}
                 question={question}
@@ -746,13 +790,14 @@ export function StudySession() {
               question.kind === "synonym-choice" ||
               question.kind === "synonym-context" ||
               question.kind === "word-choice" ||
-              question.kind === "listen-choice" ? (
+              question.kind === "listen-choice" ||
+              question.kind === "listen-meaning" ? (
               <div className="answer-options">
                 {question.options.map((option, i) => (
                   <button
                     ref={option === firstAvailableOption ? choiceRef : undefined}
                     key={option}
-                    lang={question.kind === "meaning" ? "vi" : "en"}
+                    lang={vietnameseOptions ? "vi" : "en"}
                     className={`answer-option${feedback && option === question.answer ? " correct-option" : ""}${feedback && !feedback.correct && option === feedback.input && option !== question.answer ? " wrong-option" : ""}${eliminated.includes(option) ? " eliminated-option" : ""}`}
                     aria-keyshortcuts={
                       eliminated.includes(option) ? undefined : `${i + 1} ${String.fromCharCode(65 + i)}`
@@ -850,18 +895,16 @@ export function StudySession() {
                 </div>
                 {answeredWithHelp && <p>Đáp án khớp. Vì có dùng hỗ trợ, câu này chưa được tính là tự nhớ.</p>}
                 <p>
-                  Đáp án: <strong lang={question.kind === "meaning" ? "vi" : "en"}>{answerText}</strong>
-                  <Speak text={question.kind === "meaning" ? word.text : answerText} />
+                  Đáp án: <strong lang={vietnameseOptions ? "vi" : "en"}>{answerText}</strong>
+                  <Speak text={vietnameseOptions ? word.text : answerText} />
                 </p>
-                {question.kind !== "build" && feedbackSentence && (
+                {!isTilesKind(question.kind) && feedbackSentence && (
                   <p className="feedback-example" lang="en">
-                    <ExampleText
-                      target={question.kind === "meaning" ? word.text : answerText}
-                      text={feedbackSentence}
-                    />
+                    <ExampleText target={vietnameseOptions ? word.text : answerText} text={feedbackSentence} />
                   </p>
                 )}
-                {question.kind !== "build" && feedbackTranslation && <p className="muted">{feedbackTranslation}</p>}
+                {!isTilesKind(question.kind) && feedbackTranslation && <p className="muted">{feedbackTranslation}</p>}
+                {question.kind === "word-form" && question.note && <p className="verb-note">{question.note}</p>}
                 {rootFeedback && (
                   <p className="study-root-feedback">
                     {rootFeedback.label && (

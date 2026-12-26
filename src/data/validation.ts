@@ -1,3 +1,4 @@
+import { isListeningKind, isTilesKind, isTypedKind } from "../domain/question-kinds";
 import type { Question, Snapshot, StudyHint, StudyHintKind, StudySession, Word } from "../domain/types";
 import {
   hintKindFitsQuestion,
@@ -35,11 +36,14 @@ const questionKinds = [
   "word-choice",
   "word-form",
   "build",
+  "arrange",
   "synonym-choice",
   "synonym-context",
   "match",
   "listen-choice",
   "listen-type",
+  "listen-meaning",
+  "listen-cloze",
 ];
 const count = (value: unknown) => Number.isSafeInteger(value) && number(value);
 const day = (v: unknown) => string(v) && /^\d{4}-\d{2}-\d{2}$/.test(v as string);
@@ -318,7 +322,7 @@ export function validateSnapshot(value: unknown): Snapshot {
       (e.senseCheck !== undefined && ((e.scoringVersion !== 5 && e.scoringVersion !== 6) || e.mode === "practice")) ||
       (e.scoringVersion === 5 && e.senseCheck === undefined) ||
       (e.questionId !== undefined && !nonempty(e.questionId)) ||
-      ((e.questionKind === "listen-choice" || e.questionKind === "listen-type") && e.mode !== "practice") ||
+      ((isListeningKind(e.questionKind) || e.questionKind === "arrange") && e.mode !== "practice") ||
       (e.questionKind !== undefined && !questionKinds.includes(e.questionKind as string)) ||
       (e.direction !== undefined &&
         ((e.direction !== "synonym" && e.direction !== "antonym") ||
@@ -332,7 +336,7 @@ export function validateSnapshot(value: unknown): Snapshot {
       (e.scoringVersion === 4 &&
         (e.questionKind !== "match" || e.mode !== "practice" || e.hintCount !== 0 || e.hintLimit !== 0)) ||
       (e.scoringVersion === 6 &&
-        (e.questionKind === "build" || e.questionKind === "match") &&
+        (e.questionKind === "build" || e.questionKind === "arrange" || e.questionKind === "match") &&
         (e.mode !== "practice" || e.hintCount !== 0 || e.hintLimit !== 0)) ||
       (e.questionKind === "match" &&
         (e.mode !== "practice" ||
@@ -452,6 +456,23 @@ export function validateSnapshot(value: unknown): Snapshot {
           (q.options !== undefined && (!Array.isArray(q.options) || q.options.length !== 0))
         )
           fail();
+      } else if (q.kind === "arrange") {
+        if (
+          session.mode !== "practice" ||
+          !nonempty(q.prompt) ||
+          !Array.isArray(q.answer) ||
+          q.answer.length < 4 ||
+          !q.answer.every(nonempty) ||
+          !Array.isArray(q.tiles) ||
+          q.tiles.length !== q.answer.length ||
+          new Set(q.tiles).size !== q.tiles.length ||
+          !q.answer.every((part) => (q.tiles as string[]).includes(part)) ||
+          new Set(q.answer).size !== q.answer.length ||
+          q.sourceId !== `arrange:${q.wordId}` ||
+          !nonempty(q.sourceVersion) ||
+          (q.options !== undefined && (!Array.isArray(q.options) || q.options.length !== 0))
+        )
+          fail();
       } else if (!string(q.answer)) fail();
       if (
         q.kind === "match" &&
@@ -476,27 +497,32 @@ export function validateSnapshot(value: unknown): Snapshot {
           q.kind === "synonym-choice" ||
           q.kind === "synonym-context" ||
           q.kind === "word-choice" ||
-          q.kind === "listen-choice") &&
+          q.kind === "listen-choice" ||
+          q.kind === "listen-meaning") &&
         (!Array.isArray(q.options) ||
           !q.options.every(string) ||
           !(q.options as string[]).includes(q.answer as string) ||
           new Set(q.options as string[]).size !== (q.options as string[]).length)
       )
         fail();
-      if (q.kind === "listen-choice" || q.kind === "listen-type") {
+      if (isListeningKind(q.kind)) {
+        const choice = q.kind === "listen-choice" || q.kind === "listen-meaning";
         if (
           session.mode !== "practice" ||
-          q.prompt !== LISTEN_PROMPTS[q.kind] ||
+          (q.kind === "listen-cloze"
+            ? (q.prompt as string).match(/_{3,}/g)?.length !== 1
+            : q.prompt !== LISTEN_PROMPTS[q.kind]) ||
+          (q.translation !== undefined && !nonempty(q.translation)) ||
           !nonempty(q.answer) ||
           (q.sourceId !== undefined && (!nonempty(q.sourceId) || q.sourceId !== `${q.kind}:${q.wordId}`)) ||
           (q.sourceVersion !== undefined && !nonempty(q.sourceVersion)) ||
           (q.sourceId === undefined) !== (q.sourceVersion === undefined) ||
-          (q.kind === "listen-choice" &&
+          (choice &&
             ((q.options as string[]).length !== 4 ||
               (q.options as string[]).some((option) => !option.trim()) ||
               new Set((q.options as string[]).map((option) => option.trim().toLowerCase().replace(/\s+/g, " ")))
                 .size !== 4)) ||
-          (q.kind === "listen-type" && q.options !== undefined && (!Array.isArray(q.options) || q.options.length !== 0))
+          (!choice && q.options !== undefined && (!Array.isArray(q.options) || q.options.length !== 0))
         )
           fail();
       }
@@ -539,6 +565,8 @@ export function validateSnapshot(value: unknown): Snapshot {
       if (
         q.kind === "word-form" &&
         ((q.prompt as string).match(/_{3,}/g)?.length !== 1 ||
+          (q.note !== undefined && !nonempty(q.note)) ||
+          (q.translation !== undefined && !nonempty(q.translation)) ||
           (q.sourceId !== undefined && !nonempty(q.sourceId)) ||
           (q.sourceVersion !== undefined && !nonempty(q.sourceVersion)) ||
           (q.sourceId === undefined) !== (q.sourceVersion === undefined))
@@ -640,7 +668,7 @@ export function validateSnapshot(value: unknown): Snapshot {
       if (f.selectedParts !== undefined) {
         const q = record((session.questions as unknown[])[session.index as number]);
         if (
-          q.kind !== "build" ||
+          !isTilesKind(q.kind) ||
           !Array.isArray(f.selectedParts) ||
           !f.selectedParts.every((part) => string(part) && (q.tiles as string[]).includes(part)) ||
           new Set(f.selectedParts).size !== f.selectedParts.length
@@ -660,11 +688,7 @@ export function validateSnapshot(value: unknown): Snapshot {
           (position) =>
             Number.isInteger(position) && position >= 0 && position < chars.length && /\p{L}/u.test(chars[position]),
         ) ||
-        (session.revealed.length &&
-          q.kind !== "recall" &&
-          q.kind !== "cloze" &&
-          q.kind !== "word-form" &&
-          q.kind !== "listen-type")
+        (session.revealed.length && !isTypedKind(q.kind))
       )
         fail();
     }
@@ -687,7 +711,7 @@ export function validateSnapshot(value: unknown): Snapshot {
     if (
       session.returnTo !== undefined &&
       (typeof session.returnTo !== "string" ||
-        !/^(?:\/knowledge\/[a-z0-9-]+|\/books\/[a-z0-9-]+\/lessons\/[1-9]\d*)$/.test(session.returnTo))
+        !/^(?:\/practice|\/knowledge\/[a-z0-9-]+|\/books\/[a-z0-9-]+\/lessons\/[1-9]\d*)$/.test(session.returnTo))
     )
       fail();
   }

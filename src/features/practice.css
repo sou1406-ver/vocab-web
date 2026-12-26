@@ -1,0 +1,140 @@
+@layer identity {
+  .practice-page {
+    max-width: 980px;
+  }
+  .practice-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  .practice-heading svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .practice-field {
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 0;
+    border: 0;
+  }
+  .practice-field legend {
+    padding: 0;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .practice-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .practice-option {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+  }
+  .practice-option input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .practice-option span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: 14px;
+    background: var(--surface);
+    font-weight: 600;
+  }
+  .practice-option small {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .practice-option:hover span {
+    background: var(--surface-2);
+  }
+  .practice-option input:checked + span,
+  .practice-option input:checked + span small {
+    background: var(--highlight);
+    color: #351e28;
+  }
+  .practice-option input:focus-visible + span {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+  .practice-option:has(:disabled) {
+    cursor: not-allowed;
+  }
+  .practice-option input:disabled + span {
+    background: transparent;
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .practice-select {
+    width: min(100%, 460px);
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 0 12px;
+    border: 1px solid var(--muted);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--fg);
+    font: inherit;
+  }
+  .practice-groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-block: 16px;
+  }
+  .practice-group-title {
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .practice-count {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+  .practice-start {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-block: 12px;
+    background: var(--bg);
+  }
+  @media (max-width: 860px) {
+    .practice-heading {
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: 12px;
+    }
+    .practice-groups {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    .practice-start {
+      bottom: var(--mobile-nav-clearance, 0);
+    }
+    .practice-count {
+      gap: 6px;
+      font-size: 14px;
+    }
+    .practice-count .segmented button {
+      padding-inline: 10px;
+    }
+  }
+}

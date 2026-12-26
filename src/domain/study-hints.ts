@@ -1,3 +1,4 @@
+import { isListeningKind, isTypedKind } from "./question-kinds";
 import { shuffleSeeded } from "./random";
 import { CHOICE_KINDS } from "./study-shortcuts";
 import type { Question, SemanticHint, StudyHint, StudyHintKind, StudySession, Word } from "./types";
@@ -12,7 +13,6 @@ export interface StudyHintOffer {
 
 const semanticKinds = ["example", "definition", "synonym"] as const;
 const letterKinds = ["letter", "prefix", "suffix"] as const;
-const typedKinds = ["recall", "cloze", "word-form", "listen-type"] as const;
 
 const normalize = (value: string) => value.trim().toLowerCase().replace(/\s+/g, " ");
 const letterPositions = (answer: string) =>
@@ -25,9 +25,9 @@ const isLetterKind = (kind: unknown) => letterKinds.some((item) => kind === item
 
 export function hintKindFitsQuestion(kind: unknown, questionKind: unknown) {
   if (kind === "eliminate") return CHOICE_KINDS.some((item) => item === questionKind);
-  if (isLetterKind(kind)) return typedKinds.some((item) => item === questionKind);
+  if (isLetterKind(kind)) return isTypedKind(questionKind);
   if (kind === "pronunciation" || isSemanticKind(kind))
-    return typedKinds.some((item) => item !== "listen-type" && item === questionKind);
+    return isTypedKind(questionKind) && !isListeningKind(questionKind);
   return false;
 }
 
