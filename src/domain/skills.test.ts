@@ -70,7 +70,7 @@ describe("two-skill replay", () => {
     expect(word.recognition!.dueAt).toBe(nextDue(start + DAY, INTERVALS[1]));
     expect(word.recall).toMatchObject({ box: 1, correct: 0, incorrect: 2 });
   });
-  it("counts one review per day, ignores early reviews and practice, and resets on assisted answers", () => {
+  it("counts one review per day, ignores early reviews and practice, and keeps the step on assisted answers", () => {
     const events = [
       answer(start, "meaning", "learn"),
       answer(start + 1000, "meaning", "review"),
@@ -80,7 +80,7 @@ describe("two-skill replay", () => {
       answer(start + 4 * DAY, "meaning", "review", false, { assisted: true }),
     ];
     const state = replaySkills(events).w.recognition!;
-    expect(state.box).toBe(1);
+    expect(state.box).toBe(2);
     expect(state.correct).toBe(4);
     expect(state.incorrect).toBe(1);
   });

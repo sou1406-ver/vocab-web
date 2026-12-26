@@ -32,7 +32,7 @@ export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: 
             : `Luyện lại ${words.length} từ trong sách thuộc gốc này`}
       </Button>
       <span className="muted">
-        {untested.length ? "Học như một lượt bình thường, có lịch ôn." : "Đã học hết. Luyện thêm không đổi lịch ôn."}
+        {untested.length ? "Học như một lượt bình thường, có lịch ôn." : "Đã học hết. Luyện thêm vẫn tính vào lịch ôn."}
       </span>
     </div>
   );

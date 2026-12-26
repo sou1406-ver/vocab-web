@@ -1,4 +1,5 @@
-import { dayKey, emptySnapshot, INTERVALS, nextDue } from "../domain/learning";
+import { dayKey, emptySnapshot, nextDue } from "../domain/learning";
+import { countsForSchedule, missedLastDay, reschedule } from "../domain/schedule";
 import type { AnswerEvent, Snapshot, WordProgress } from "../domain/types";
 import { validateSnapshot } from "./validation";
 
@@ -197,10 +198,9 @@ function applyEvent(snapshot: Snapshot, event: AnswerEvent, at: number) {
     next.box = 1;
     next.dueAt = nextDue(at, 1, snapshot.settings.timezone);
     if (event.mode === "review") next.reviewedDay = day;
-  } else if (event.mode === "review" && p.tested && p.dueAt <= at && p.reviewedDay !== day) {
-    next.box = event.correct ? Math.min(6, p.box + 1) : 1;
-    next.dueAt = nextDue(at, INTERVALS[next.box - 1], snapshot.settings.timezone);
-    next.reviewedDay = day;
+  } else if (event.mode !== "learn" && p.tested && countsForSchedule(event)) {
+    const missedBefore = !event.correct && missedLastDay(snapshot.events, event);
+    Object.assign(next, reschedule(p, event, missedBefore, at, snapshot.settings.timezone));
   }
   snapshot.progress[event.wordId] = next;
 }

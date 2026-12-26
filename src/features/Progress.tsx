@@ -211,9 +211,7 @@ export default function Progress() {
                     );
                   })}
                 </div>
-                <p className="quiet-note">
-                  Kỹ năng yếu hơn kém kỹ năng kia từ 2 bậc trở lên. Luyện thêm không đổi lịch ôn.
-                </p>
+                <p className="quiet-note">Kỹ năng yếu hơn kém kỹ năng kia từ 2 bậc trở lên.</p>
               </div>
             )}
           </section>

@@ -19,6 +19,7 @@ import { distractorPool, type TestedProgress } from "./distractors";
 import { learningItems, studyWords } from "./lexicon";
 import { captureStudyBaseline } from "./study-progress";
 import { queueSenseRepair, schedulesAnswer } from "./sense-check";
+import { countsForSchedule, missedLastDay, reschedule } from "./schedule";
 import { planReviews, replaySkills } from "./skills";
 import { answerContext, isContextQuestion, scoredAnswer } from "./context";
 import { singleWordMatch } from "./word-match";
@@ -40,13 +41,20 @@ export const SCORING_VERSION = 6;
 
 export const INTERVALS = [1, 3, 7, 14, 30, 60];
 export const TIMEZONE = "Asia/Ho_Chi_Minh";
+// Building a formatter is slow and the answer log asks for thousands of days, so keep one per time zone.
+const dayFormats = new Map<string, Intl.DateTimeFormat>();
 export function dayKey(at = Date.now(), timezone = TIMEZONE) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
-    timeZone: timezone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).formatToParts(at);
+  let format = dayFormats.get(timezone);
+  if (!format) {
+    format = new Intl.DateTimeFormat("en-CA", {
+      timeZone: timezone,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    });
+    dayFormats.set(timezone, format);
+  }
+  const parts = format.formatToParts(at);
   return ["year", "month", "day"].map((name) => parts.find((part) => part.type === name)?.value).join("-");
 }
 export function nextDue(at: number, days: number, timezone = TIMEZONE) {
@@ -652,10 +660,9 @@ export function answerQuestion(
     nextProgress.box = 1;
     nextProgress.dueAt = nextDue(at, 1, snapshot.settings.timezone);
     if (event.mode === "review") nextProgress.reviewedDay = day;
-  } else if (event.mode === "review" && p.tested && p.dueAt <= at && p.reviewedDay !== day) {
-    nextProgress.box = correct ? Math.min(6, p.box + 1) : 1;
-    nextProgress.dueAt = nextDue(at, INTERVALS[nextProgress.box - 1], snapshot.settings.timezone);
-    nextProgress.reviewedDay = day;
+  } else if (event.mode !== "learn" && p.tested && countsForSchedule(event)) {
+    const missedBefore = !correct && missedLastDay(snapshot.events, event);
+    Object.assign(nextProgress, reschedule(p, event, missedBefore, at, snapshot.settings.timezone));
   }
   const progress =
     !schedulesAnswer(event) || (event.mode === "practice" && !previous)

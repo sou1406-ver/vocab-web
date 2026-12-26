@@ -152,18 +152,29 @@ describe("words of a practice round", () => {
   });
   const snapshot = (events: Snapshot["events"]) => ({ ...emptySnapshot(), events });
 
+  const progress = (box: number) => ({
+    startedAt: 1,
+    startedDay: "2026-12-26",
+    box,
+    dueAt: 0,
+    correct: 0,
+    incorrect: 0,
+    tested: true,
+    policyVersion: 1 as const,
+  });
+
   it("brings missed words back, leaves room for new ones and keeps known words for last", () => {
-    const state = snapshot([
-      ...words.slice(0, 10).map((_, index) => event(index, false, "meaning")),
-      ...words.slice(10, 30).map((_, index) => event(index + 10, true, "recall")),
-    ]);
+    const state = {
+      ...snapshot(words.slice(0, 10).map((_, index) => event(index, false, "meaning"))),
+      progress: Object.fromEntries(words.slice(10, 30).map(({ id }) => [id, progress(5)])),
+    };
     const picked = pickWords(words, state, 10, "seed").map(({ id }) => words.findIndex((word) => word.id === id));
     expect(picked.filter((index) => index < 10)).toHaveLength(4);
     expect(picked.filter((index) => index >= 30)).toHaveLength(6);
     expect(pickWords(words, state, 40, "seed")).toHaveLength(40);
   });
 
-  it("judges a word by its latest answer", () => {
+  it("judges a word by its latest answer and calls it known at the 30-day step", () => {
     const levels = wordLevels(
       snapshot([
         event(0, false, "recall", 1),
@@ -172,7 +183,10 @@ describe("words of a practice round", () => {
         event(2, false, "arrange"),
       ]),
     );
-    expect(words.slice(0, 4).map(({ id }) => levels.get(id))).toEqual(["known", "met", "missed", undefined]);
+    expect(words.slice(0, 4).map(({ id }) => levels.get(id))).toEqual(["met", "met", "missed", undefined]);
+    const boxes = { [words[0].id]: progress(4), [words[1].id]: progress(5) };
+    const learned = wordLevels({ ...snapshot([]), progress: boxes });
+    expect(words.slice(0, 2).map(({ id }) => learned.get(id))).toEqual(["met", "known"]);
   });
 
   it("never asks a new word from memory alone", () => {

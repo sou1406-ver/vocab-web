@@ -1,4 +1,5 @@
 "use client";
+import { INTERVALS } from "../domain/learning";
 
 import { posLabel } from "../domain/pos";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
@@ -689,7 +690,7 @@ export default function Library() {
                     <dt>{skillLabels[skill]}</dt>
                     <dd>
                       {overview.skills[word.id]?.[skill]
-                        ? `Hộp ${overview.skills[word.id][skill]?.box}`
+                        ? `Mốc ${INTERVALS[(overview.skills[word.id][skill]?.box ?? 1) - 1]} ngày`
                         : "Chưa kiểm tra"}
                     </dd>
                   </div>

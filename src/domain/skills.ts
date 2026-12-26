@@ -1,13 +1,12 @@
 import { INTERVALS, TIMEZONE, dayKey, nextDue } from "./learning";
 import type { AnswerEvent, Question, Snapshot, Word } from "./types";
-import { schedulesAnswer } from "./sense-check";
+import { countsForSchedule, reschedule } from "./schedule";
 
 /*
  * Read-only view of the two planned skills (LEARNING-CONTRACTS §3), rebuilt from the answer log.
  * - Nhận biết (recognition): picking an answer. Tự nhớ (recall): typing it.
- * - The same scheduling rules as today's single box, applied per word + skill:
- *   a learn answer starts box 1; an on-time review moves the box (wrong or assisted resets it);
- *   one counted review per word + skill + day; practice never schedules.
+ * - The rules of schedule.ts, applied per word + skill: a learn answer starts box 1, later answers move it.
+ * - Practice moves a skill that already has a schedule; it never starts one.
  * - Events without a question kind (older than scoringVersion 2) are skipped, never guessed.
  * Today's real schedule still uses WordProgress; nothing here is stored or synced.
  */
@@ -45,13 +44,23 @@ export type SkillProgress = Record<string, Partial<Record<Skill, SkillState>>>;
 
 export function replaySkills(events: readonly AnswerEvent[], timezone = TIMEZONE): SkillProgress {
   const progress: SkillProgress = {};
+  // Per word + skill: the last answered day, whether it had a miss, and whether the day before it did.
+  const days = new Map<string, { day: string; missed: boolean; before: boolean }>();
   const ordered = [...events].filter((event) => Number.isFinite(event.at)).sort((a, b) => a.at - b.at);
   for (const event of ordered) {
     const skill = skillOf(event.questionKind);
-    if (!skill || event.mode === "practice" || !schedulesAnswer(event)) continue;
+    if (!skill || !countsForSchedule(event)) continue;
+    if (event.mode === "practice" && !progress[event.wordId]?.[skill]) continue;
     const word = (progress[event.wordId] ??= {});
     const day = dayKey(event.at, timezone);
     const state = word[skill];
+    const key = `${skill}:${event.wordId}`;
+    let recent = days.get(key);
+    if (!event.assisted) {
+      if (recent?.day !== day) recent = { day, missed: false, before: recent?.missed ?? false };
+      recent.missed ||= !event.correct;
+      days.set(key, recent);
+    }
     if (!state) {
       // First scheduled answer for this skill (a learn answer, or a review of a word first tested in the other skill).
       word[skill] = {
@@ -65,10 +74,7 @@ export function replaySkills(events: readonly AnswerEvent[], timezone = TIMEZONE
     }
     state.correct += Number(event.correct);
     state.incorrect += Number(!event.correct);
-    if (event.mode !== "review" || state.dueAt > event.at || state.reviewedDay === day) continue;
-    state.box = event.correct && !event.assisted ? Math.min(INTERVALS.length, state.box + 1) : 1;
-    state.dueAt = nextDue(event.at, INTERVALS[state.box - 1], timezone);
-    state.reviewedDay = day;
+    if (event.mode !== "learn") Object.assign(state, reschedule(state, event, !!recent?.before, event.at, timezone));
   }
   return progress;
 }

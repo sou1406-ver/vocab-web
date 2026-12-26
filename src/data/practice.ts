@@ -1,3 +1,4 @@
+import { isStable, replaySkills } from "../domain/skills";
 import { makeQuestions, makeRecognitionQuestions } from "../domain/learning";
 import { questionKey } from "../domain/practice-repeat";
 import { shuffleSeeded } from "../domain/random";
@@ -71,32 +72,27 @@ const MATCH_SIZE = 6;
 const MAX_PACKS = 10;
 
 type Level = "missed" | "met" | "known";
-const producedKinds: readonly Question["kind"][] = [
-  "recall",
-  "cloze",
-  "word-form",
-  "build",
-  "arrange",
-  "listen-cloze",
-  "listen-type",
-];
 
-/** How each word went last time, in any mode: missed, only recognised, or produced from memory. */
-export function wordLevels({ events, progress }: Pick<Snapshot, "events" | "progress">) {
+/** Where each answered word stands: missed last time, still being learned, or known (30-day step in the schedule). */
+export function wordLevels({ events, progress, settings }: Pick<Snapshot, "events" | "progress" | "settings">) {
+  const skills = replaySkills(events, settings.timezone);
   const last = new Map<string, AnswerEvent>();
   for (const event of events)
     if (event.questionKind !== "write-sentence" && event.at >= (last.get(event.wordId)?.at ?? 0))
       last.set(event.wordId, event);
   const levels = new Map<string, Level>();
-  for (const [id, entry] of Object.entries(progress)) if (entry.tested) levels.set(id, "met");
-  for (const [id, { correct, questionKind }] of last)
-    levels.set(id, !correct ? "missed" : questionKind && producedKinds.includes(questionKind) ? "known" : "met");
+  for (const [id, entry] of Object.entries(progress))
+    if (entry.tested) levels.set(id, isStable(skills[id], entry.box) ? "known" : "met");
+  for (const [id, { correct }] of last) {
+    if (!correct) levels.set(id, "missed");
+    else if (!levels.has(id)) levels.set(id, "met");
+  }
   return levels;
 }
 
 /**
  * The words of one round. Words missed last time come back first, up to two in five so new words still turn up; words
- * already produced from memory are used only when nothing else is left.
+ * already known are used only when nothing else is left.
  */
 export function pickWords(words: readonly Word[], snapshot: Snapshot, count: number, seed: string) {
   const levels = wordLevels(snapshot);
