@@ -35,19 +35,26 @@ export function makeCatalogClozeQuestions(
   const used = new Set<string>();
   const items = studyWords(catalog.words);
   const byId = new Map(items.map((word) => [word.id, word]));
+  // Every question looks at the same few hundred words, so their forms are worked out once.
+  const known = new Map<string, Set<string>>();
+  const formsOf = (word: Word) => {
+    let forms = known.get(word.id);
+    if (!forms) known.set(word.id, (forms = classificationForms(word)));
+    return forms;
+  };
   return questions.flatMap((q): ClozeChoiceQuestion[] => {
     if (!q.sourceId.startsWith("catalog:example:"))
       return [{ ...q, options: shuffleSeeded(q.options, `${sessionId}:${q.sourceId}`) }];
     const word = byId.get(q.wordId);
     if (!word) return [];
-    const forms = classificationForms(word);
+    const forms = formsOf(word);
     const synonyms = new Set(word.synonyms.map(normalizeAnswer));
     const seen = new Set([normalizeAnswer(q.answer)]);
     const pool: { text: string; tier: number }[] = [];
     const shown = asUsedInExample(word);
     for (const candidate of distractorPool(shown, items, progress, sessionId)) {
       const key = normalizeAnswer(candidate.text);
-      const candidateForms = classificationForms(candidate);
+      const candidateForms = formsOf(candidate);
       if (
         !key ||
         candidate.id === word.id ||
@@ -65,6 +72,8 @@ export function makeCatalogClozeQuestions(
       pool.push({ text: candidate.text.trim(), tier });
     }
     if (pool.length < 3) return [];
+    // Tested words from other lessons arrive mixed in, and "the third best" below needs the best first.
+    pool.sort((a, b) => a.tier - b.tier);
     // Exhaust higher tiers before using a fallback; uniqueness must not lower difficulty.
     const sufficientTier = pool[2].tier;
     const fixed = pool.filter((item) => item.tier < sufficientTier).map((item) => item.text);

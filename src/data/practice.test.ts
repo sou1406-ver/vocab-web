@@ -8,7 +8,7 @@ import {
   normalizeAnswer,
 } from "../domain/learning";
 import { audioText, isTypedKind } from "../domain/question-kinds";
-import type { Question } from "../domain/types";
+import type { Question, Snapshot } from "../domain/types";
 import { singleWordMatch } from "../domain/word-match";
 import { books, type Book } from "./catalog";
 import { validateClozePack } from "./cloze";
@@ -66,6 +66,41 @@ describe.each(books.map((book) => [book.id, book] as const))("practice rounds of
     const few = round(book, "mix", book.catalog.words.slice(0, 3));
     expect(few).toHaveLength(10);
     expect(new Set(few.map(identity)).size).toBe(10);
+  });
+
+  it.each(["mix", "cloze-choice"] as const)("%s keeps four options once many words are learned", (format) => {
+    const learned = {
+      startedAt: 1,
+      startedDay: "2026-12-01",
+      tested: true,
+      box: 2,
+      dueAt: 1,
+      correct: 2,
+      incorrect: 0,
+    };
+    const progress = Object.fromEntries(
+      book.catalog.words.slice(0, 90).map(({ id }) => [id, learned as Snapshot["progress"][string]]),
+    );
+    for (const { id: topicId } of book.catalog.topics.slice(0, 4)) {
+      const lessons = new Set(book.catalog.lessons.filter((l) => l.topicId === topicId).map(({ id }) => id));
+      const words = book.catalog.words.filter(({ lesson }) => lessons.has(lesson));
+      if (!hasPractice(format, words, book)) continue;
+      const packs = [...lessons].flatMap((lesson) => packFor(book, lesson));
+      const questions = makePractice({
+        format,
+        words,
+        book,
+        packs,
+        count: 30,
+        seed: topicId,
+        progress,
+        canListen: true,
+      });
+      for (const question of questions.filter(({ kind }) => kind === "cloze-choice")) {
+        expect(question.options, question.prompt).toHaveLength(4);
+        expect(question.options).toContain(question.answer);
+      }
+    }
   });
 
   it("asks verb forms that keep the verb and never print the answer", () => {

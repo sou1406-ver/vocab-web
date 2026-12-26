@@ -131,7 +131,8 @@ function questionsFor(
         `${seed}:synonyms`,
       );
     case "cloze-choice":
-      return makeCatalogClozeQuestions(authored("cloze-choice"), catalog, seed, progress);
+      // Working out wrong choices is the slow part, and a round never needs more than this many to pick from.
+      return makeCatalogClozeQuestions(authored("cloze-choice").slice(0, count * 2), catalog, seed, progress);
     case "word-form": {
       const source = authored("word-form-choice");
       const half = Math.ceil(source.length / 2);
