@@ -32,16 +32,9 @@ it("starts every lesson that has film moments with their lines", () => {
   expect([...new Set(clips.map(({ wordId }) => lessons.get(wordId)))].sort()).toEqual([24, 27, 29, 31, 32, 40, 42, 49]);
   for (const id of [24, 27, 29, 31, 40, 42, 49]) {
     const words = book.catalog.words.filter((word) => word.lesson === id);
-    const snapshot = beginGroupedLearn(
-      emptySnapshot(),
-      book.catalog,
-      words,
-      `Bài ${id}`,
-      "clips",
-      1,
-      true,
-      clipLines(words),
-    );
+    const snapshot = beginGroupedLearn(emptySnapshot(), book.catalog, words, `Bài ${id}`, "clips", 1, {
+      lines: clipLines(words),
+    });
     validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
     for (const word of words) {
       const clip = clipFor(word);
@@ -55,7 +48,7 @@ it("starts every lesson that has film moments with their lines", () => {
 
 it("guesses from the film line when a word has one and from the book sentence otherwise", () => {
   const begin = (lines?: ReturnType<typeof clipLines>) =>
-    beginGroupedLearn(emptySnapshot(), book.catalog, lesson, "Bài 32", "clips", 1, true, lines);
+    beginGroupedLearn(emptySnapshot(), book.catalog, lesson, "Bài 32", "clips", 1, { lines });
   const guesses = (snapshot: ReturnType<typeof begin>) =>
     snapshot.session!.learnFlow!.steps.filter((step) => step.kind === "guess");
   const snapshot = begin(clipLines(lesson));
@@ -66,9 +59,8 @@ it("guesses from the film line when a word has one and from the book sentence ot
     if (clip) expect(step).toMatchObject({ prompt: clip.line.en, target: clip.form, answer: word.meaning });
     else if (step) expect(word.examples.map(({ text }) => text)).toContain(step.prompt);
   }
-  // The book has no sentence with the bare word "ingredient", so the film adds a guess that was missing.
-  expect(guesses(begin()).some(({ wordId }) => wordId === "ingredient-32")).toBe(false);
-  expect(guesses(snapshot).some(({ wordId }) => wordId === "ingredient-32")).toBe(true);
+  // Without the film the guess uses the book sentence, here with the plural.
+  expect(guesses(begin()).find(({ wordId }) => wordId === "ingredient-32")?.target).toBe("ingredients");
 });
 
 it("offers a sentence to write for every word in the book without touching progress", () => {

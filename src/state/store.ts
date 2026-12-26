@@ -2,9 +2,9 @@ import { createStore, type StoreApi } from "zustand/vanilla";
 import { readSnapshot, changeSnapshot } from "../data/repository";
 import { validateSnapshot } from "../data/validation";
 import { addSessionContext } from "../data/passages";
-import { clipLines } from "../data/clips";
+import { lessonMaterial } from "../data/lesson-material";
 import { withReviewSentences } from "../data/review-sentences";
-import { activeBook, bookOfWord } from "../data/catalog";
+import { activeBook, bookById, bookOfWord } from "../data/catalog";
 import {
   emptySnapshot,
   beginSession,
@@ -24,7 +24,8 @@ import { acknowledgeCultivation, crossedCultivation } from "../domain/study-prog
 import type { StudyHintOffer } from "../domain/study-hints";
 import type { SessionMode, Snapshot, StudySession, Word, Question } from "../domain/types";
 import { limitTodayReview, todayLearnPlan, withTodayRecap } from "../domain/today-session";
-import { supportsSpeechRecognition } from "../lib/speech";
+import { answerStory, type StoryAnswer } from "../domain/story";
+import { getEnglishVoices } from "../lib/speech";
 
 export interface AppState {
   breakthrough: number | null;
@@ -40,8 +41,8 @@ export interface AppState {
   change: (reduce: (data: Snapshot) => Snapshot) => Promise<boolean>;
   start: (words: Word[], mode: SessionMode, title: string, returnTo?: string) => Promise<boolean>;
   startTodayLearn: () => Promise<boolean>;
-  startGroupedLearn: (words: Word[], title: string, returnTo: string) => Promise<boolean>;
-  advanceLearnActivity: (missedIds?: string[], guess?: string) => Promise<boolean>;
+  startGroupedLearn: (words: Word[], title: string, returnTo?: string) => Promise<boolean>;
+  advanceLearnActivity: (missedIds?: string[], guess?: string, known?: boolean) => Promise<boolean>;
   /** Review session with one question per word in its planned skill (recognition or recall). */
   startReview: (items: { word: Word; skill: Skill }[], title: string, fromToday?: boolean) => Promise<boolean>;
   startExercises: (
@@ -50,6 +51,8 @@ export interface AppState {
     returnTo?: string,
   ) => Promise<boolean>;
   answer: (input: string | string[], assisted?: boolean) => Promise<boolean>;
+  /** Saves answers of a "Thử thách ngày" passage; an open lesson is left alone. */
+  answerStory: (day: string, answers: readonly StoryAnswer[]) => Promise<boolean>;
   saveHint: (sessionId: string, index: number, offer: StudyHintOffer) => Promise<StudySession | null>;
   advance: () => Promise<boolean>;
   finish: () => Promise<boolean>;
@@ -59,9 +62,20 @@ export interface AppState {
 }
 // A session draws distractors and its content version from the book its words belong to.
 // Custom words belong to no book, so an all-custom session uses the active book.
-function sessionCatalog(data: Snapshot, wordIds: readonly string[]) {
+function sessionBook(data: Snapshot, wordIds: readonly string[]) {
   const owned = wordIds.map((id) => bookOfWord(id)).find((book) => book !== undefined);
-  return (owned ?? activeBook(data.settings)).catalog;
+  return owned ?? activeBook(data.settings);
+}
+const sessionCatalog = (data: Snapshot, wordIds: readonly string[]) => sessionBook(data, wordIds).catalog;
+/** Every way of learning new words opens this one flow. */
+function learnRound(data: Snapshot, words: Word[], title: string, at = Date.now()) {
+  const id = crypto.randomUUID();
+  const book = sessionBook(
+    data,
+    words.map((word) => word.id),
+  );
+  const material = lessonMaterial(words, book, id, getEnglishVoices().length > 0);
+  return beginGroupedLearn(data, book.catalog, words, title, id, at, material);
 }
 export interface SnapshotPersistence {
   read: (profile: string) => Promise<Snapshot>;
@@ -158,37 +172,23 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
           at,
           words,
         );
-        const first = catalog.lessons.find(({ id }) => id === newWords[0]?.lesson);
+        // One round is one group of five; the rest of today's words wait for the next round.
+        const batch = newWords.slice(0, 5);
+        const first = catalog.lessons.find(({ id }) => id === batch[0]?.lesson);
         const title =
-          first && newWords.every((word) => word.lesson === first.id)
-            ? `Bài ${first.id} · ${first.title}`
-            : "Học từ mới";
-        const next = beginSession(data, catalog, newWords, "learn", title, crypto.randomUUID(), at);
-        return withTodayRecap(addSessionContext(next, data, newWords), newWords, recap);
+          first && batch.every((word) => word.lesson === first.id) ? `Bài ${first.id} · ${first.title}` : "Học từ mới";
+        return withTodayRecap(learnRound(data, batch, title, at), batch, recap);
       }),
     startGroupedLearn: (words, title, returnTo) =>
       get().change((data) => {
-        const catalog = sessionCatalog(
-          data,
-          words.map(({ id }) => id),
-        );
-        const next = beginGroupedLearn(
-          data,
-          catalog,
-          words,
-          title,
-          crypto.randomUUID(),
-          Date.now(),
-          supportsSpeechRecognition(),
-          clipLines(words),
-        );
-        return { ...next, session: { ...next.session!, returnTo } };
+        const next = learnRound(data, words, title);
+        return returnTo ? { ...next, session: { ...next.session!, returnTo } } : next;
       }),
-    advanceLearnActivity: (missedIds, guess) => {
+    advanceLearnActivity: (missedIds, guess, known) => {
       const session = get().data.session;
       const flow = session?.learnFlow;
       return session && flow
-        ? get().change((data) => advanceLearnFlow(data, session.id, flow.index, missedIds, guess))
+        ? get().change((data) => advanceLearnFlow(data, session.id, flow.index, missedIds, guess, Date.now(), known))
         : Promise.resolve(false);
     },
     startReview: (items, title, fromToday) =>
@@ -213,6 +213,8 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
         const next = beginExerciseSession(data, catalog, list, title, id);
         return returnTo && next.session ? { ...next, session: { ...next.session, returnTo } } : next;
       }),
+    answerStory: (day, answers) =>
+      get().change((data) => answerStory(data, bookById("toeic-600")!.catalog, day, answers)),
     saveHint: async (sessionId, index, { hint, price }) => {
       let position = -1;
       const saved = await get().change((data) => {

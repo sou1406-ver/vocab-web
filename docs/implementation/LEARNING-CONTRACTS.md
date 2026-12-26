@@ -441,3 +441,23 @@ Mục này thay các câu nói khác đi ở mục 4 (đồng nghĩa, gợi ý) 
 - **Đồng nghĩa:** đề là một từ hoặc cụm dễ, đáp án là từ của bài. Cặp nằm ở `content/books/toeic-600/easy-synonyms.json` (404 cặp do Claude viết, chưa có người duyệt); từ không có cặp thì không có câu. Không tạo mới `synonym-context` và hướng trái nghĩa; lượt cũ vẫn đọc được.
 - **Xếp câu:** 4 đến 5 mảnh theo cụm từ, câu tối đa 12 từ. Không còn trong lượt học từ mới; ở lượt trộn chỉ dùng cho từ trả lời đúng lần gần nhất.
 - **Kiến thức:** nhóm chủ đề và câu mẫu trên thẻ nằm ở `src/features/knowledge/note-groups.ts`; bài mới chưa xếp nhóm rơi vào "Bài khác". Dấu "Đã đọc" lưu ở localStorage, không đồng bộ.
+
+## 15. Hai cách học: theo bài và Thử thách ngày (27/12/2026)
+
+Chủ dự án duyệt bản mẫu ngày 27/12/2026. Mục này thay phần mô tả các bước của lượt học ở mục 7 và 9, và cách vào `/daily` ở mục 10. Schema snapshot vẫn là 2, ID từ và ID event không đổi.
+
+**Học theo bài.** Mọi nút học từ mới (Hôm nay, Bài học, Thư viện, Gốc từ, chặng từ vựng) mở cùng một lượt qua `beginGroupedLearn`. Riêng trang mẫu Hành trình còn dùng kiểu cũ.
+
+- Ba chặng: đoán và gặp từ, flashcard, gõ lại. `learnFlow.steps` có thêm `choose` (chọn từ hợp với câu), `hear` (nghe rồi chọn nghĩa) và `flash` (lật thẻ). Lượt mới không tạo `listen`, `match`, `tiles`, `drag`, `arrange`, `speak`, nhưng validator và giao diện vẫn đọc được để lượt lưu trước đó học nốt.
+- Hai chặng đầu không ghi event. Nút "Đã biết từ này, bỏ qua" bỏ các bước còn lại của từ, từ đó vẫn được gõ một lần.
+- Chặng gõ: mỗi từ một câu điền chỗ trống, thêm tối đa hai câu chia động từ và một câu nghe điền. Câu sai được hỏi lại một lần ở cuối. Câu nghe trong lượt học ghi event mode `practice`; các câu khác ghi `learn`.
+- Từ nhiều nghĩa học mỗi lượt một nghĩa (`nextLearnSense`): nghĩa chính trước, rồi nghĩa chưa kiểm tra, rồi nghĩa sai gần nhất. Kết quả `unintroduced` của một lượt không còn làm từ bị coi là chưa học khi mọi nghĩa đã kiểm tra.
+- Đoạn đọc mở đầu (`contextPrelude`) không gắn vào lượt mới. Lượt cũ có đoạn này vẫn mở được, và "Luyện trong ngữ cảnh" giữ nguyên.
+
+**Thử thách ngày** (`/daily`, `/daily/story/<ngày>`), chỉ cho sách `toeic-600`.
+
+- `content/books/toeic-600/stories.json`: mỗi mục có `title`, `scene`, `text`, `translation`, ba `words` (`wordId`, `why`) và `status`. Trong `text`, từ được đánh dấu `{wordId|dạng trong câu}`. Validator `validateStories` chặn từ trùng giữa các đoạn, từ tách theo nghĩa và đoạn quá 70 từ. 30 đoạn đầu do Claude viết, là bản nháp, chưa có người duyệt.
+- Đoạn của một ngày là `storyIndex(ngày)`, tính từ `FIRST_STORY_DAY` (01/12/2026) và quay vòng. Thêm đoạn mới làm đổi thứ tự vòng, nên chỉ thêm vào cuối tệp.
+- Mỗi câu trả lời là một event riêng, `sessionId` là `story-<ngày>-<số thứ tự>`. Từ chưa học ghi mode `learn` và có lịch ôn từ ngày mai; từ đã học ghi `practice`, theo luật ở mục 13. Bài đang học dở không bị động tới.
+- Lịch tháng đọc từ event: trả lời đúng trong ngày đó là đúng ngày, trả lời sau là làm bù. Làm bù chỉ lấp lịch, không nối lại chuỗi ngày.
+- Part 5 và Nghe chép ở mục 10 giữ nguyên, nằm dưới lịch.

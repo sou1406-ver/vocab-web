@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState, useSyncExternalStore, type DragEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type DragEvent, type ReactNode } from "react";
 import type { LearnFlowStep } from "../domain/learn-flow";
 import { shuffleSeeded } from "../domain/random";
 import { singleWordMatch } from "../domain/word-match";
 import { cancelSpeech, speak } from "../lib/speech";
 import type { Clip } from "../data/clips";
 import { Icon } from "../shared/ui";
+import type { Word } from "../domain/types";
 import { ClipPlayer } from "./ClipPlayer";
+import { FlashCards } from "./FlashCards";
 import "./learn-flow-activity.css";
 
 type ActivityStep = Exclude<LearnFlowStep, { kind: "card" }>;
@@ -19,6 +21,7 @@ type ActivityProps = {
   example?: string;
   clip?: Clip;
   examplesById?: Readonly<Record<string, string>>;
+  words?: readonly Word[];
 };
 type FeedbackAnswer = { text: string; example?: string; lang?: string; target?: string };
 
@@ -29,9 +32,20 @@ function shuffleForActivity<T>(items: T[], seed: string) {
 }
 
 export function LearnFlowActivity(props: ActivityProps) {
-  const { step, busy, onDone, onGuess, canSpeakEnglish, example, examplesById, clip } = props;
+  const { step, busy, onDone, onGuess, canSpeakEnglish, example, examplesById, clip, words = [] } = props;
   switch (step.kind) {
+    case "flash":
+      return (
+        <FlashCards
+          words={step.items.flatMap(({ wordId }) => words.find(({ id }) => id === wordId) ?? [])}
+          busy={busy}
+          canSpeakEnglish={canSpeakEnglish}
+          onDone={onDone}
+        />
+      );
     case "guess":
+    case "choose":
+    case "hear":
     case "listen":
       return <Choices {...{ step, busy, onDone, onGuess, canSpeakEnglish, example, clip }} />;
     case "tiles":
@@ -46,7 +60,7 @@ export function LearnFlowActivity(props: ActivityProps) {
   }
 }
 
-function Highlight({ text, target }: { text: string; target: string }) {
+export function Highlight({ text, target }: { text: string; target: string }) {
   const match = singleWordMatch(text, target);
   if (!match) return text;
   return (
@@ -58,13 +72,17 @@ function Highlight({ text, target }: { text: string; target: string }) {
   );
 }
 
-function Feedback({
+export function Feedback({
   correct,
   answers = [],
   busy,
   onNext,
+  title = correct ? "Chính xác!" : "Xem lại đáp án",
+  children,
 }: {
   correct: boolean;
+  title?: string;
+  children?: ReactNode;
   answers?: FeedbackAnswer[];
   busy: boolean;
   onNext: () => void;
@@ -100,7 +118,7 @@ function Feedback({
       <div role="status">
         <p className="learn-feedback-title">
           <Icon name={correct ? "check" : "close"} size={18} />
-          {correct ? "Chính xác!" : "Xem lại đáp án"}
+          {title}
         </p>
         {answers.map(({ text, example, lang, target }, index) => (
           <div key={index}>
@@ -112,6 +130,7 @@ function Feedback({
             )}
           </div>
         ))}
+        {children}
       </div>
       <button
         ref={next}
@@ -173,10 +192,11 @@ function Choices({
   onDone,
   onGuess,
 }: Pick<ActivityProps, "busy" | "canSpeakEnglish" | "example" | "clip" | "onDone" | "onGuess"> & {
-  step: Step<"guess" | "listen">;
+  step: Step<"guess" | "choose" | "hear" | "listen">;
 }) {
   const [chosen, setChosen] = useState<string>();
   const guess = step.kind === "guess";
+  const vietnamese = guess || step.kind === "hear";
   const correct = chosen === step.answer;
   const choose = (choice: string) => {
     if (!busy && chosen === undefined) setChosen(choice);
@@ -212,8 +232,24 @@ function Choices({
         <p className="learn-prompt" lang="en">
           <Highlight text={step.prompt} target={step.target} />
         </p>
+      ) : step.kind === "choose" ? (
+        <p className="learn-prompt" lang="en">
+          {step.prompt.split("___")[0]}
+          {chosen === undefined ? (
+            <span className="learn-gap">
+              <span className="sr-only">chỗ trống</span>
+            </span>
+          ) : (
+            <strong className="learn-target">{step.answer}</strong>
+          )}
+          {step.prompt.split("___")[1]}
+        </p>
       ) : (
-        <ListenPrompt answer={step.answer} busy={busy} canSpeakEnglish={canSpeakEnglish} />
+        <ListenPrompt
+          answer={step.kind === "hear" ? step.text : step.answer}
+          busy={busy}
+          canSpeakEnglish={canSpeakEnglish}
+        />
       )}
       <div className="answer-options">
         {step.choices.map((choice, index) => {
@@ -224,7 +260,7 @@ function Choices({
               key={choice}
               className={`answer-option${revealed ? " correct-option" : wrong ? " wrong-option" : ""}`}
               type="button"
-              lang={guess ? "vi" : "en"}
+              lang={vietnamese ? "vi" : "en"}
               disabled={busy || chosen !== undefined}
               aria-keyshortcuts={index < 4 ? String(index + 1) : undefined}
               onClick={() => choose(choice)}
@@ -250,19 +286,30 @@ function Choices({
           busy={busy}
           correct={correct}
           answers={
-            correct
+            correct && !(step.kind === "hear")
               ? []
               : [
                   {
-                    text: step.answer,
-                    lang: guess ? "vi" : "en",
-                    example: guess && step.prompt === example ? undefined : example,
-                    target: guess ? step.target : undefined,
+                    text: step.kind === "hear" ? `${step.text}: ${step.answer}` : step.answer,
+                    lang: vietnamese ? "vi" : "en",
+                    example: correct || (guess && step.prompt === example) ? undefined : example,
+                    target: guess ? step.target : step.kind === "hear" ? step.text : undefined,
                   },
                 ]
           }
+          title={
+            guess
+              ? correct
+                ? "Đoán đúng rồi!"
+                : "Chưa đúng, không sao. Đây mới là lần gặp đầu."
+              : correct
+                ? undefined
+                : "Chưa đúng, từ này sẽ còn quay lại."
+          }
           onNext={() => (guess ? onGuess(chosen) : onDone(correct ? [] : [step.wordId]))}
-        />
+        >
+          {step.kind === "choose" && step.translation && <p>{step.translation}</p>}
+        </Feedback>
       )}
       {!guess && !canSpeakEnglish && chosen === undefined && (
         <button className="text-link learn-skip" type="button" disabled={busy} onClick={() => onDone()}>

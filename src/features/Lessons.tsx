@@ -16,7 +16,6 @@ import { makeSynonymQuestions } from "../data/synonyms";
 import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
-import { clipFor } from "../data/clips";
 import { contextQuestions, passageFor, writingQuestions } from "../data/passages";
 import { posLabel } from "../domain/pos";
 import { shuffleSeeded } from "../domain/random";
@@ -158,11 +157,9 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     const begin = async () => {
       if (active) return goOn();
       const title = `Bài ${lesson.id} · ${lesson.title}`;
-      // Lessons with film moments open with guessing from the film, then the memorising steps.
-      const started =
-        untested.length && words.some((word) => clipFor(word))
-          ? await startGroupedLearn(batch, title, `/books/${book.id}/lessons/${lesson.id}`)
-          : await start(batch, untested.length ? "learn" : "practice", title);
+      const started = untested.length
+        ? await startGroupedLearn(batch, title, `/books/${book.id}/lessons/${lesson.id}`)
+        : await start(batch, "practice", title);
       if (started) router.push("/study");
     };
     const practiceWriting = async () => {

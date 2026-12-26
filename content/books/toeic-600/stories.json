@@ -1,0 +1,632 @@
+[
+  {
+    "title": "Đêm diễn kín chỗ",
+    "scene": "entertainment",
+    "text": "The actors {rehearse-42|rehearsed} every night for a month. On Saturday, all the tickets were {sell-out-42|sold out}. At the end, the {audience-42|audience} stood up and clapped for five minutes. One old man said it was his best night of the year.",
+    "translation": "Các diễn viên diễn tập mỗi tối suốt một tháng. Đến thứ Bảy, vé đã bán hết sạch. Cuối buổi, khán giả đứng dậy vỗ tay suốt năm phút. Một cụ ông nói đó là đêm vui nhất trong năm của mình.",
+    "words": [
+      {
+        "wordId": "rehearse-42",
+        "why": "Tối nào cũng làm, suốt một tháng trước buổi diễn, vậy đây là việc tập trước."
+      },
+      {
+        "wordId": "sell-out-42",
+        "why": "Chủ ngữ là tất cả vé, và buổi diễn đông người, vậy vé không còn cái nào."
+      },
+      {
+        "wordId": "audience-42",
+        "why": "Những người đứng dậy vỗ tay cuối buổi diễn là người đến xem."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Chuyến bay ngày tuyết",
+    "scene": "travel",
+    "text": "Minh arrived at the airport at six. An {announcement-36|announcement} said that snow had {delay-36|delayed} his flight by three hours. He ate dinner, read a book and slept on a chair. At nine o'clock, the passengers finally {board-36|boarded} the plane.",
+    "translation": "Minh đến sân bay lúc sáu giờ. Loa thông báo tuyết đã làm chuyến bay trễ ba tiếng. Minh ăn tối, đọc sách rồi ngủ trên ghế. Chín giờ, hành khách cuối cùng cũng lên máy bay.",
+    "words": [
+      {
+        "wordId": "announcement-36",
+        "why": "Nó nói cho mọi người ở sân bay biết tin về chuyến bay."
+      },
+      {
+        "wordId": "delay-36",
+        "why": "Vì tuyết, chuyến bay đi muộn hơn ba tiếng."
+      },
+      {
+        "wordId": "board-36",
+        "why": "Đợi mãi rồi hành khách mới làm việc này với chiếc máy bay: bước lên."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Nộp muộn ba ngày",
+    "scene": "study",
+    "text": "The {deadline-24|deadline} for the tax form was Friday. Hoa sent hers on Monday, so she had to pay a {penalty-24|penalty} of ten dollars. Next year she will {fill-out-24|fill out} the form in January. She wrote that on a note and put it on the fridge.",
+    "translation": "Hạn chót nộp tờ khai thuế là thứ Sáu. Hoa gửi vào thứ Hai nên phải nộp phạt mười đô la. Sang năm Hoa sẽ điền tờ khai từ tháng Một. Hoa ghi điều đó vào giấy và dán lên tủ lạnh.",
+    "words": [
+      {
+        "wordId": "deadline-24",
+        "why": "Gửi sau thứ Sáu là bị phạt, vậy thứ Sáu là ngày cuối cùng."
+      },
+      {
+        "wordId": "penalty-24",
+        "why": "Mười đô la phải trả vì gửi muộn, vậy đây là tiền phạt."
+      },
+      {
+        "wordId": "fill-out-24",
+        "why": "Việc cần làm với một tờ mẫu trước khi gửi là viết thông tin vào."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Chiếc áo hai tay lệch",
+    "scene": "purchasing",
+    "text": "Nam bought a white shirt. At home he found a {defect-28|defect}: one sleeve was longer than the other. The next day he {take-back-28|took back} the shirt to the shop. The clerk was kind and gave him a full {refund-24|refund}.",
+    "translation": "Nam mua một chiếc áo trắng. Về nhà Nam thấy một lỗi: một tay áo dài hơn tay kia. Hôm sau Nam mang áo trả lại cửa hàng. Người bán tử tế và hoàn lại đủ tiền.",
+    "words": [
+      {
+        "wordId": "defect-28",
+        "why": "Sau dấu hai chấm là một chỗ sai của chiếc áo."
+      },
+      {
+        "wordId": "take-back-28",
+        "why": "Áo mua ở cửa hàng, nay mang ngược về đó."
+      },
+      {
+        "wordId": "refund-24",
+        "why": "Đã trả áo thì cửa hàng đưa lại đủ tiền."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Người được chọn",
+    "scene": "office",
+    "text": "Three {candidate-11|candidates} came for the job. The first one was {hesitant-12|hesitant} and looked at the floor. The last one spoke clearly and smiled. She answered every question with {confidence-12|confidence}, and she got the job.",
+    "translation": "Ba ứng viên đến xin việc. Người đầu tiên do dự và cứ nhìn xuống sàn. Người cuối cùng nói rõ ràng và mỉm cười. Người đó trả lời câu nào cũng tự tin và được nhận.",
+    "words": [
+      {
+        "wordId": "candidate-11",
+        "why": "Họ đến vì công việc này, và chỉ một người được nhận."
+      },
+      {
+        "wordId": "hesitant-12",
+        "why": "Nhìn xuống sàn khi được hỏi là dáng vẻ ngập ngừng."
+      },
+      {
+        "wordId": "confidence-12",
+        "why": "Nói rõ, mỉm cười, câu nào cũng trả lời được."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Một cơn ho",
+    "scene": "health",
+    "text": "Mr. Ba had a cough, so he made an {appointment-46|appointment} with a doctor for Tuesday morning. The doctor listened to his chest and {diagnose-46|diagnosed} a cold. She told him to wash his hands often to {prevent-46|prevent} another one.",
+    "translation": "Ông Ba bị ho nên đặt hẹn khám vào sáng thứ Ba. Bác sĩ nghe phổi và chẩn đoán ông bị cảm. Bác sĩ dặn ông rửa tay thường xuyên để ngừa lần sau.",
+    "words": [
+      {
+        "wordId": "appointment-46",
+        "why": "Có bác sĩ, có ngày giờ cụ thể, vậy đây là lịch hẹn."
+      },
+      {
+        "wordId": "diagnose-46",
+        "why": "Nghe phổi xong, bác sĩ nói ra tên bệnh."
+      },
+      {
+        "wordId": "prevent-46",
+        "why": "Rửa tay thường xuyên là để không bị cảm lần nữa."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Đến khách sạn sớm",
+    "scene": "travel",
+    "text": "Thu called the hotel to make a {reservation-39|reservation} for two nights. The next day, the hotel sent an email to {confirm-39|confirm} her room. When she arrived, the {housekeeper-39|housekeeper} was still cleaning the bathroom. Thu waited downstairs and drank some tea.",
+    "translation": "Thu gọi cho khách sạn để đặt phòng hai đêm. Hôm sau khách sạn gửi email xác nhận phòng. Khi Thu đến, nhân viên dọn phòng vẫn đang lau phòng tắm. Thu ngồi đợi dưới nhà và uống trà.",
+    "words": [
+      {
+        "wordId": "reservation-39",
+        "why": "Gọi trước cho khách sạn để giữ phòng hai đêm."
+      },
+      {
+        "wordId": "confirm-39",
+        "why": "Phòng đã đặt hôm trước, email này báo lại là chắc chắn có."
+      },
+      {
+        "wordId": "housekeeper-39",
+        "why": "Người đang lau dọn phòng tắm của khách sạn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Quên bằng lái",
+    "scene": "travel",
+    "text": "Duc wanted to rent a car for the weekend. The clerk asked for his driver's {license-40|license}, but it was at home. Duc was {disappoint-40|disappointed}. Then he {contact-40|contacted} his brother, and his brother brought it in twenty minutes.",
+    "translation": "Đức muốn thuê xe cuối tuần. Nhân viên hỏi bằng lái, nhưng Đức để quên ở nhà. Đức thất vọng. Rồi Đức liên lạc với anh trai, và hai mươi phút sau anh mang tới.",
+    "words": [
+      {
+        "wordId": "license-40",
+        "why": "Muốn thuê xe thì phải đưa giấy tờ của người lái xe."
+      },
+      {
+        "wordId": "disappoint-40",
+        "why": "Không có giấy tờ thì không thuê được xe, nên Đức buồn."
+      },
+      {
+        "wordId": "contact-40",
+        "why": "Nhờ việc này mà anh trai biết để mang tới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Cuộc họp ba mục",
+    "scene": "office",
+    "text": "The {agenda-27|agenda} had only three points, but the meeting was {lengthy-27|lengthy}. Everybody talked, and nobody looked at the clock. It started at nine and {conclude-27|concluded} at half past one. After that, the whole team went out for lunch.",
+    "translation": "Chương trình họp chỉ có ba mục, nhưng cuộc họp rất dài. Ai cũng nói, chẳng ai nhìn đồng hồ. Họp bắt đầu lúc chín giờ và kết thúc lúc một rưỡi. Sau đó cả nhóm đi ăn trưa.",
+    "words": [
+      {
+        "wordId": "agenda-27",
+        "why": "Nó gồm ba điểm sẽ bàn trong cuộc họp."
+      },
+      {
+        "wordId": "lengthy-27",
+        "why": "Từ chín giờ đến một rưỡi là hơn bốn tiếng."
+      },
+      {
+        "wordId": "conclude-27",
+        "why": "Đi cùng started at nine, đây là lúc cuộc họp xong."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Máy tính đầy",
+    "scene": "business",
+    "text": "A {warning-6|warning} appeared on Linh's screen: the computer was almost full. She {delete-6|deleted} two hundred old photos. Then she {shut-down-6|shut down} the computer and turned it on again. Now it runs fast.",
+    "translation": "Màn hình của Linh hiện một lời cảnh báo: máy sắp đầy. Linh xoá hai trăm tấm ảnh cũ. Rồi Linh tắt máy và bật lại. Giờ máy chạy nhanh.",
+    "words": [
+      {
+        "wordId": "warning-6",
+        "why": "Dòng chữ báo trước một chuyện không hay: máy sắp hết chỗ."
+      },
+      {
+        "wordId": "delete-6",
+        "why": "Máy đầy, nên ảnh cũ phải bỏ đi."
+      },
+      {
+        "wordId": "shut-down-6",
+        "why": "Sau đó máy được bật lại, vậy trước đó máy đã tắt."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Chiếc xe trả góp",
+    "scene": "finance",
+    "text": "The car cost twenty thousand dollars. Hung gave five thousand as a {down-payment-21|down payment} and {borrow-21|borrowed} the rest from the bank. He still {owe-24|owes} the bank a lot, so he pays a little every month. His old bicycle now sits in the garden.",
+    "translation": "Chiếc xe giá hai mươi nghìn đô la. Hùng trả trước năm nghìn và vay ngân hàng phần còn lại. Hùng vẫn nợ ngân hàng nhiều nên mỗi tháng trả một ít. Chiếc xe đạp cũ giờ nằm trong vườn.",
+    "words": [
+      {
+        "wordId": "down-payment-21",
+        "why": "Đây là phần tiền đưa ngay, phần còn lại trả sau."
+      },
+      {
+        "wordId": "borrow-21",
+        "why": "Tiền của ngân hàng, và sau này phải trả lại."
+      },
+      {
+        "wordId": "owe-24",
+        "why": "Còn phải trả mỗi tháng, vậy tiền ngân hàng chưa trả hết."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Áo khoác dài",
+    "scene": "purchasing",
+    "text": "This year the {trend-16|trend} was short jackets, so the shop still had fifty long coats. The owner cut the price in half to {attract-2|attract} more people. By Sunday, all the {merchandise-16|merchandise} was gone. The shelves were empty, and the owner was happy.",
+    "translation": "Năm nay mốt là áo khoác ngắn, nên cửa hàng còn năm mươi chiếc áo khoác dài. Chủ tiệm giảm nửa giá để thu hút thêm người. Đến Chủ nhật, hàng đã bán hết. Kệ trống trơn và chủ tiệm rất vui.",
+    "words": [
+      {
+        "wordId": "trend-16",
+        "why": "Năm nay nhiều người mặc áo ngắn, nên áo dài khó bán."
+      },
+      {
+        "wordId": "attract-2",
+        "why": "Giá rẻ làm cho nhiều người tìm đến hơn."
+      },
+      {
+        "wordId": "merchandise-16",
+        "why": "Thứ từng nằm trên kệ, giờ bán hết."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Cậu bé rửa rau",
+    "scene": "restaurants",
+    "text": "Tom was an {apprentice-34|apprentice} in a big kitchen. For a year, he washed vegetables and watched the chef. The chef showed him a good {method-34|method} for cutting onions without crying. Today Tom has his own restaurant and loves his {profession-34|profession}.",
+    "translation": "Tom là người học việc trong một căn bếp lớn. Suốt một năm Tom rửa rau và quan sát bếp trưởng. Bếp trưởng chỉ cho Tom một cách hay để cắt hành mà không chảy nước mắt. Giờ Tom có nhà hàng riêng và yêu nghề của mình.",
+    "words": [
+      {
+        "wordId": "apprentice-34",
+        "why": "Một năm rửa rau và nhìn bếp trưởng làm, vậy Tom đến để học nghề."
+      },
+      {
+        "wordId": "method-34",
+        "why": "Đây là cách làm để cắt hành mà không khóc."
+      },
+      {
+        "wordId": "profession-34",
+        "why": "Nấu ăn là công việc cả đời của Tom."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Lá thư đi trong đêm",
+    "scene": "business",
+    "text": "Mai {fold-10|folded} the letter twice and put it in an envelope. It had to reach Hanoi by morning, so she paid for {express-10|express} mail. A {courier-10|courier} came on a motorbike and took the letter away. She got an answer the next day.",
+    "translation": "Mai gấp lá thư làm đôi hai lần rồi cho vào phong bì. Thư phải tới Hà Nội trước buổi sáng nên Mai trả tiền gửi chuyển phát nhanh. Một người đưa thư đi xe máy đến lấy thư. Hôm sau Mai nhận được trả lời.",
+    "words": [
+      {
+        "wordId": "fold-10",
+        "why": "Tờ giấy phải nhỏ lại mới vừa phong bì."
+      },
+      {
+        "wordId": "express-10",
+        "why": "Thư cần tới nơi ngay trong đêm."
+      },
+      {
+        "wordId": "courier-10",
+        "why": "Người đi xe máy đến nhận và mang thư đi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Ba trăm chiếc đồng hồ",
+    "scene": "out",
+    "text": "On Sundays Quang has a lot of {leisure-44|leisure} time. Last week he went to a small museum. It has a {collection-44|collection} of three hundred old clocks. He {admire-44|admired} them for two hours and did not think about lunch.",
+    "translation": "Chủ nhật Quang có nhiều thời gian rảnh. Tuần trước Quang đến một bảo tàng nhỏ. Ở đó có bộ sưu tập ba trăm chiếc đồng hồ cổ. Quang ngắm mãi suốt hai tiếng, chẳng nghĩ đến bữa trưa.",
+    "words": [
+      {
+        "wordId": "leisure-44",
+        "why": "Chủ nhật không phải làm việc."
+      },
+      {
+        "wordId": "collection-44",
+        "why": "Ba trăm chiếc đồng hồ cùng loại được gom ở một chỗ."
+      },
+      {
+        "wordId": "admire-44",
+        "why": "Nhìn hai tiếng mà quên cả đói, vậy là rất thích."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Bốn năm làm việc",
+    "scene": "business",
+    "text": "Workers here are {eligible-14|eligible} for a longer holiday after three years. Kim started four years ago. She talked to her boss and {negotiate-14|negotiated} for two extra days. She also asked for a {raise-14|raise}, and now her pay is ten percent higher.",
+    "translation": "Nhân viên ở đây đủ điều kiện nghỉ phép dài hơn sau ba năm. Kim vào làm từ bốn năm trước. Kim nói chuyện với sếp và thương lượng thêm được hai ngày. Kim cũng xin tăng lương, và giờ lương cao hơn mười phần trăm.",
+    "words": [
+      {
+        "wordId": "eligible-14",
+        "why": "Phải làm đủ ba năm thì mới được nghỉ dài hơn."
+      },
+      {
+        "wordId": "negotiate-14",
+        "why": "Kim và sếp nói chuyện qua lại để có thêm hai ngày."
+      },
+      {
+        "wordId": "raise-14",
+        "why": "Sau đó lương cao hơn mười phần trăm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Tiếng ồn ngoài đường",
+    "scene": "office",
+    "text": "Workers are building a new road outside the office. The noise makes it hard to {concentrate-26|concentrate}. Yesterday there was another {disruption-26|disruption}: the lights went out for an hour. Today everyone moved to the {adjacent-26|adjacent} building, just next door.",
+    "translation": "Công nhân đang làm con đường mới bên ngoài văn phòng. Tiếng ồn khiến mọi người khó tập trung. Hôm qua lại có thêm một lần gián đoạn: mất điện cả tiếng. Hôm nay mọi người chuyển sang toà nhà liền kề, ngay bên cạnh.",
+    "words": [
+      {
+        "wordId": "concentrate-26",
+        "why": "Ồn quá thì khó làm việc này trong văn phòng."
+      },
+      {
+        "wordId": "disruption-26",
+        "why": "Mất điện một tiếng làm công việc phải dừng lại."
+      },
+      {
+        "wordId": "adjacent-26",
+        "why": "Just next door nói rõ toà nhà ở ngay bên cạnh."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Tuần làm việc đầu tiên",
+    "scene": "office",
+    "text": "The new {hire-13|hire} started on Monday. The company gave her two weeks of {training-13|training}. An older worker became her {mentor-13|mentor} and answered all her questions. By Friday she knew everyone's name.",
+    "translation": "Nhân viên mới bắt đầu làm từ thứ Hai. Công ty đào tạo cô trong hai tuần. Một nhân viên lâu năm trở thành người hướng dẫn và trả lời mọi câu hỏi của cô. Đến thứ Sáu cô đã nhớ tên tất cả mọi người.",
+    "words": [
+      {
+        "wordId": "hire-13",
+        "why": "Người mới đi làm ngày đầu vào thứ Hai."
+      },
+      {
+        "wordId": "training-13",
+        "why": "Hai tuần này dành cho người mới, để học cách làm việc."
+      },
+      {
+        "wordId": "mentor-13",
+        "why": "Người đi trước, trả lời câu hỏi và chỉ dẫn cho người mới."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Tám mươi chiếc ghế",
+    "scene": "study",
+    "text": "Two hundred people wanted to {attend-5|attend} the talk. The room had only eighty chairs, so it was {overcrowded-5|overcrowded} and hot. The speaker asked for a new {location-5|location}. Everyone walked to the big hall across the street.",
+    "translation": "Hai trăm người muốn dự buổi nói chuyện. Phòng chỉ có tám mươi ghế nên quá đông và nóng. Diễn giả xin đổi địa điểm. Mọi người đi bộ sang hội trường lớn bên kia đường.",
+    "words": [
+      {
+        "wordId": "attend-5",
+        "why": "Hai trăm người đến để có mặt ở buổi nói chuyện."
+      },
+      {
+        "wordId": "overcrowded-5",
+        "why": "Tám mươi ghế cho hai trăm người."
+      },
+      {
+        "wordId": "location-5",
+        "why": "Sau đó mọi người sang một hội trường khác."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Món súp nhạt",
+    "scene": "restaurants",
+    "text": "The soup at the café had no {flavor-32|flavor}. The cook added more salt and more pepper, but nothing helped. Then a waiter made a {suggestion-31|suggestion}: add some lemon. With just one new {ingredient-32|ingredient}, the soup became the best dish on the menu.",
+    "translation": "Món súp của quán chẳng có vị gì. Đầu bếp cho thêm muối, thêm tiêu mà không ăn thua. Rồi một người phục vụ góp ý: cho chút chanh vào. Chỉ thêm một nguyên liệu mới, món súp thành món ngon nhất thực đơn.",
+    "words": [
+      {
+        "wordId": "flavor-32",
+        "why": "Súp nhạt nên đầu bếp mới cho thêm muối và tiêu."
+      },
+      {
+        "wordId": "suggestion-31",
+        "why": "Người phục vụ nói ra một ý để thử: cho chanh vào."
+      },
+      {
+        "wordId": "ingredient-32",
+        "why": "Chanh là thứ mới được cho vào món súp."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Đếm từng chiếc thùng",
+    "scene": "business",
+    "text": "In the old days, workers counted every box by hand. Now they {scan-20|scan} each box with a small machine. The number on the computer changes {automatically-20|automatically}. At night one person still counts some boxes to {verify-20|verify} that the number is right.",
+    "translation": "Ngày trước công nhân đếm từng thùng bằng tay. Bây giờ họ quét mỗi thùng bằng một chiếc máy nhỏ. Con số trên máy tính tự động thay đổi. Buổi tối vẫn có một người đếm vài thùng để kiểm tra con số có đúng không.",
+    "words": [
+      {
+        "wordId": "scan-20",
+        "why": "Dùng một chiếc máy nhỏ đưa qua từng thùng."
+      },
+      {
+        "wordId": "automatically-20",
+        "why": "Con số tự đổi, không ai phải gõ."
+      },
+      {
+        "wordId": "verify-20",
+        "why": "Đếm lại một lần nữa để chắc là đúng."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Hai chiếc tai nghe",
+    "scene": "out",
+    "text": "After work, Nga listens to music for {relaxation-43|relaxation}. She and her husband have different {taste-43|tastes}. He likes loud rock, but she {prefer-43|prefers} slow piano songs. So they bought two pairs of headphones.",
+    "translation": "Sau giờ làm, Nga nghe nhạc để thư giãn. Hai vợ chồng Nga có gu khác nhau. Chồng thích rock ồn ào, còn Nga thích nhạc piano chậm hơn. Thế là họ mua hai chiếc tai nghe.",
+    "words": [
+      {
+        "wordId": "relaxation-43",
+        "why": "Hết giờ làm rồi, nghe nhạc để nghỉ ngơi."
+      },
+      {
+        "wordId": "taste-43",
+        "why": "Mỗi người thích một loại nhạc khác nhau."
+      },
+      {
+        "wordId": "prefer-43",
+        "why": "Có hai loại nhạc, Nga nghiêng về nhạc piano."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Kẹo trước giờ ngủ",
+    "scene": "health",
+    "text": "Binh had a bad {habit-47|habit}: he ate candy in bed every night. His dentist was not angry. With her {encouragement-47|encouragement}, he stopped in two weeks. Now he visits her {regularly-47|regularly}, every six months.",
+    "translation": "Bình có một thói quen xấu: tối nào cũng ăn kẹo trên giường. Nha sĩ của Bình không giận. Nhờ sự động viên của nha sĩ, Bình bỏ được sau hai tuần. Giờ Bình đi khám đều đặn, sáu tháng một lần.",
+    "words": [
+      {
+        "wordId": "habit-47",
+        "why": "Every night cho biết việc này lặp đi lặp lại mỗi tối."
+      },
+      {
+        "wordId": "encouragement-47",
+        "why": "Nha sĩ không giận mà giúp Bình có thêm quyết tâm."
+      },
+      {
+        "wordId": "regularly-47",
+        "why": "Sáu tháng một lần là đều đặn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Thẻ tập gym",
+    "scene": "study",
+    "text": "Mai signed an {agreement-1|agreement} with a gym. Two months later, she moved to another city. She read the paper again and found a {provision-1|provision} about moving. It said that {cancellation-1|cancellation} was free, so she paid nothing.",
+    "translation": "Mai ký một bản hợp đồng với phòng gym. Hai tháng sau, Mai chuyển sang thành phố khác. Mai đọc lại giấy tờ và tìm thấy một điều khoản về việc chuyển nhà. Trong đó ghi việc huỷ là miễn phí, nên Mai không phải trả gì.",
+    "words": [
+      {
+        "wordId": "agreement-1",
+        "why": "Thứ người ta ký với phòng gym là bản hợp đồng."
+      },
+      {
+        "wordId": "provision-1",
+        "why": "Đây là phần nằm trong giấy tờ và nói về việc chuyển nhà."
+      },
+      {
+        "wordId": "cancellation-1",
+        "why": "Mai không tập nữa và không phải trả gì, vậy đây là việc huỷ."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Chuyến tàu bảy giờ",
+    "scene": "travel",
+    "text": "My grandmother lives in a {remote-38|remote} village in the mountains. Only one train goes there each day, and the {fare-38|fare} is five dollars. The train always leaves {punctually-38|punctually}, at 7:00. Once I came at 7:02, and I had to wait until the next day.",
+    "translation": "Bà mình sống ở một ngôi làng xa xôi trên núi. Mỗi ngày chỉ có một chuyến tàu tới đó, giá vé năm đô la. Tàu luôn chạy đúng giờ, lúc 7 giờ. Có lần mình đến lúc 7 giờ 2 phút và phải đợi tới hôm sau.",
+    "words": [
+      {
+        "wordId": "remote-38",
+        "why": "Làng ở trên núi, mỗi ngày chỉ có một chuyến tàu."
+      },
+      {
+        "wordId": "fare-38",
+        "why": "Năm đô la là tiền trả để đi tàu."
+      },
+      {
+        "wordId": "punctually-38",
+        "why": "Luôn là 7 giờ, trễ hai phút là lỡ tàu."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Tấm áp phích",
+    "scene": "out",
+    "text": "The studio {release-41|released} a new film on Friday. The {description-41|description} on the poster said it was funny, so Bao took his children. It was very sad, and the children cried. Bao had to find some other {entertainment-41|entertainment}, so they went bowling and laughed all evening.",
+    "translation": "Hãng phim phát hành một bộ phim mới vào thứ Sáu. Lời giới thiệu trên áp phích nói phim hài, nên Bảo dẫn các con đi xem. Phim rất buồn và bọn trẻ khóc. Bảo phải tìm trò giải trí khác, thế là họ đi chơi bowling và cười suốt buổi tối.",
+    "words": [
+      {
+        "wordId": "release-41",
+        "why": "Từ thứ Sáu, mọi người có thể xem bộ phim này."
+      },
+      {
+        "wordId": "description-41",
+        "why": "Dòng chữ trên áp phích nói bộ phim như thế nào."
+      },
+      {
+        "wordId": "entertainment-41",
+        "why": "Bowling là một trò để cả nhà vui chơi."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Quán cà phê mới",
+    "scene": "restaurants",
+    "text": "The new café on Main Street opened last night. The owner had {predict-32|predicted} forty guests, but more than a hundred {patron-32|patrons} came. There was a {mix-up-32|mix-up} in the kitchen, and two tables got the wrong soup. Nobody was angry. The owner gave them free dessert.",
+    "translation": "Quán cà phê mới trên phố Main khai trương tối qua. Chủ quán đã dự đoán bốn mươi khách, nhưng hơn một trăm khách đã đến. Trong bếp có sự nhầm lẫn nên hai bàn nhận nhầm món súp. Không ai giận cả. Chủ quán tặng họ món tráng miệng.",
+    "words": [
+      {
+        "wordId": "predict-32",
+        "why": "Forty guests là con số nghĩ trước khi khách đến, còn thực tế là hơn một trăm."
+      },
+      {
+        "wordId": "patron-32",
+        "why": "Hơn một trăm người này đến quán, vậy họ là khách."
+      },
+      {
+        "wordId": "mix-up-32",
+        "why": "Hai bàn nhận nhầm món súp, vậy trong bếp đã có nhầm lẫn."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Bữa trưa đến muộn",
+    "scene": "restaurants",
+    "text": "The team ordered lunch from {multiple-33|multiple} restaurants: one for rice, one for noodles and one for salad. The {delivery-33|delivery} was an hour late, and everybody was hungry. Next time, An will go out and {pick-up-33|pick up} the food herself.",
+    "translation": "Cả nhóm đặt bữa trưa từ nhiều nhà hàng: một nơi bán cơm, một nơi bán mì và một nơi bán salad. Đồ ăn giao muộn một tiếng và ai cũng đói. Lần sau An sẽ tự ra ngoài lấy đồ ăn.",
+    "words": [
+      {
+        "wordId": "multiple-33",
+        "why": "Cơm, mì, salad, mỗi món một nhà hàng."
+      },
+      {
+        "wordId": "delivery-33",
+        "why": "Đồ ăn được mang tới văn phòng, nhưng tới muộn."
+      },
+      {
+        "wordId": "pick-up-33",
+        "why": "Không đợi người mang tới nữa, An tự đi lấy."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Căn hộ tầng ba",
+    "scene": "home",
+    "text": "Vy found an apartment in good {condition-30|condition}: the walls were clean and the lights worked. Another family still {occupy-30|occupied} it, so she waited a month. When they moved out, she signed a {lease-30|lease} for one year. Her cat likes the big window.",
+    "translation": "Vy tìm được một căn hộ còn tốt: tường sạch và đèn đều sáng. Một gia đình khác vẫn đang ở nên Vy đợi một tháng. Khi họ dọn đi, Vy ký hợp đồng thuê một năm. Con mèo của Vy thích ô cửa sổ lớn.",
+    "words": [
+      {
+        "wordId": "condition-30",
+        "why": "Tường sạch, đèn sáng cho biết căn hộ còn tốt."
+      },
+      {
+        "wordId": "occupy-30",
+        "why": "Gia đình đó chưa dọn đi, vậy họ vẫn đang ở."
+      },
+      {
+        "wordId": "lease-30",
+        "why": "Tờ giấy ký để được ở căn hộ trong một năm."
+      }
+    ],
+    "status": "draft"
+  },
+  {
+    "title": "Bánh quy quá cứng",
+    "scene": "restaurants",
+    "text": "The cookies were always too hard. Hana {experiment-29|experimented} with more butter, then with less sugar. She also did some {research-29|research} and read ten recipes. In the end she {solve-29|solved} the problem: the oven was too hot.",
+    "translation": "Bánh quy lúc nào cũng quá cứng. Hana thử cho thêm bơ, rồi thử bớt đường. Hana cũng tìm hiểu thêm và đọc mười công thức. Cuối cùng Hana giải quyết được vấn đề: lò nướng quá nóng.",
+    "words": [
+      {
+        "wordId": "experiment-29",
+        "why": "Thay đổi từng thứ một để xem kết quả ra sao."
+      },
+      {
+        "wordId": "research-29",
+        "why": "Đọc mười công thức để tìm hiểu."
+      },
+      {
+        "wordId": "solve-29",
+        "why": "Tìm ra lò quá nóng thì vấn đề đã xong."
+      }
+    ],
+    "status": "draft"
+  }
+]

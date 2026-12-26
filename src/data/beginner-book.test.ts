@@ -26,7 +26,7 @@ it("gives every lesson film moments, sentences to write and new sentences for re
     expect(own.slice(0, 5).some((word) => clipFor(word))).toBe(true);
     expect(writingQuestions(book, own)).toHaveLength(10);
     for (const word of own) expect(reviewed.get(word.id)?.every(({ en }) => reviewTranslation(en))).toBe(true);
-    const snapshot = beginGroupedLearn(emptySnapshot(), book.catalog, own, "Bài", "s", 1, true, clipLines(own));
+    const snapshot = beginGroupedLearn(emptySnapshot(), book.catalog, own, "Bài", "s", 1, { lines: clipLines(own) });
     validateSnapshot(JSON.parse(JSON.stringify(snapshot)));
     const guesses = snapshot.session!.learnFlow!.steps.filter((step) => step.kind === "guess");
     expect(guesses).toHaveLength(10);

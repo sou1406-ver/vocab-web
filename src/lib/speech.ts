@@ -11,11 +11,6 @@ export interface SpeakOptions {
 }
 const SETTINGS_KEY = "vocab-speech-settings";
 const DEFAULT_SETTINGS: SpeechSettings = { voiceId: "", rate: 0.8, auto: true };
-export function supportsSpeechRecognition() {
-  if (typeof window === "undefined") return false;
-  const browser = window as Window & { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
-  return typeof (browser.SpeechRecognition ?? browser.webkitSpeechRecognition) === "function";
-}
 let memorySettings = DEFAULT_SETTINGS;
 let memoryOnly = false;
 let previousText = "";

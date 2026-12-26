@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { defaultBook } from "../data/catalog";
-import { makeLearnFlow } from "./learn-flow";
+import { makeLearnFlow, typedQuestions } from "./learn-flow";
 import { validateSnapshot } from "../data/validation";
 import { createChange, INITIAL_GENERATION, importChange, materialize } from "../data/sync";
 import {
@@ -17,22 +17,80 @@ import { planReviews, replaySkills } from "./skills";
 
 const words = defaultBook.catalog.words.slice(0, 10);
 
-it("plans alternating five-word activities with a shorter option", () => {
-  const full = makeLearnFlow(words, defaultBook.catalog.words, "grouped");
-  expect(full.steps.filter(({ kind }) => kind === "card")).toHaveLength(10);
-  expect(full.steps.flatMap((step) => (step.kind === "match" ? [step.items.length] : []))).toEqual([5, 5]);
+it("guesses every word before its card, checks earlier words in between and ends each group with flashcards", () => {
+  const { steps } = makeLearnFlow(words, defaultBook.catalog.words, "grouped");
+  expect(steps.filter(({ kind }) => kind === "card")).toHaveLength(10);
   for (const group of [0, 1]) {
-    const steps = full.steps.filter((step) => step.group === group);
-    expect(new Set(steps.map(({ kind }) => kind))).toEqual(
-      new Set(["guess", "card", "listen", "match", "tiles", "drag", "speak"]),
-    );
-    for (const [index, step] of steps.entries()) {
-      if (step.kind === "guess") expect(steps[index + 1]).toMatchObject({ kind: "card", wordId: step.wordId });
+    const own = steps.filter((step) => step.group === group);
+    const batch = words.slice(group * 5, group * 5 + 5).map(({ id }) => id);
+    for (const kind of ["guess", "card", "hear", "flash"]) expect(own.map((step) => step.kind)).toContain(kind);
+    expect(own.at(-1)).toEqual({ kind: "flash", group, items: batch.map((wordId) => ({ wordId })) });
+    for (const [index, step] of own.entries()) {
+      if (step.kind === "guess") expect(own[index + 1]).toMatchObject({ kind: "card", wordId: step.wordId });
+      if (step.kind !== "choose" && step.kind !== "hear") continue;
+      expect(own[index - 1]).not.toMatchObject({ wordId: step.wordId });
+      expect(own.slice(0, index)).toContainEqual({ kind: "card", group, wordId: step.wordId });
+      expect(step.choices).toContain(step.answer);
+    }
+    const checked = own.flatMap((step) => (step.kind === "choose" || step.kind === "hear" ? [step.wordId] : []));
+    expect(new Set(checked)).toEqual(new Set(batch));
+  }
+});
+
+it("never shows the answer in a sentence to complete, for every word of the book", () => {
+  const all = defaultBook.catalog.words;
+  for (let start = 0; start < all.length; start += 5)
+    for (const step of makeLearnFlow(all.slice(start, start + 5), all, "audit").steps)
+      if (step.kind === "choose") {
+        expect(step.prompt.split("___")).toHaveLength(2);
+        expect(step.choices).toHaveLength(4);
+        expect(new Set(step.choices).size).toBe(4);
+      } else if (step.kind === "hear") expect(new Set(step.choices).size).toBe(step.choices.length);
+});
+
+it("does not ask for a word in the same sentence twice when the book has another", () => {
+  const all = defaultBook.catalog.words;
+  let repeated = 0;
+  let guesses = 0;
+  for (let start = 0; start < all.length; start += 5) {
+    const batch = all.slice(start, start + 5);
+    const { steps } = makeLearnFlow(batch, all, "audit");
+    guesses += steps.filter(({ kind }) => kind === "guess").length;
+    for (const question of typedQuestions(batch)) {
+      const chosen = steps.find((step) => step.kind === "choose" && step.wordId === question.wordId);
+      if (chosen?.kind === "choose" && chosen.prompt.replace("___", "________") === question.prompt) repeated++;
     }
   }
-  const short = makeLearnFlow(words, defaultBook.catalog.words, "grouped", true);
-  expect(short.steps.some(({ kind }) => kind === "drag" || kind === "speak")).toBe(false);
-  expect(short.steps.filter(({ kind }) => kind === "card")).toHaveLength(10);
+  expect(repeated).toBe(0);
+  expect(guesses).toBeGreaterThan(560);
+});
+
+it("drops a known word from the rest of the flow but still asks it once at the end", () => {
+  let snapshot = beginGroupedLearn(emptySnapshot(), defaultBook.catalog, words.slice(0, 5), "Bài 1", "round");
+  const known = words[0].id;
+  snapshot = validateSnapshot(advanceLearnFlow(snapshot, "round", 0, [], undefined, Date.now(), true));
+  const { steps, index } = snapshot.session!.learnFlow!;
+  expect(index).toBe(1);
+  expect(
+    steps.slice(1).some((step) => ("items" in step ? step.items : [step]).some(({ wordId }) => wordId === known)),
+  ).toBe(false);
+  expect(snapshot.progress[known]).toMatchObject({ tested: false });
+  expect(snapshot.session!.questions[0]).toMatchObject({ kind: "cloze", wordId: known });
+});
+
+it("brings a mistyped word back once at the end of the round", () => {
+  let snapshot = beginGroupedLearn(emptySnapshot(), defaultBook.catalog, words.slice(0, 5), "Bài 1", "round");
+  while (snapshot.session!.phase === "learn")
+    snapshot = advanceLearnFlow(snapshot, "round", snapshot.session!.learnFlow!.index);
+  for (let index = 0; snapshot.session!.phase !== "complete"; index++) {
+    const { answer, wordId } = snapshot.session!.questions[index];
+    snapshot = answerQuestion(snapshot, "round", index, wordId === words[1].id ? "nope" : (answer as string), false);
+    snapshot = validateSnapshot(advanceSession(snapshot, "round", index));
+  }
+  expect(snapshot.session!.questions.map(({ wordId }) => wordId)).toEqual([
+    ...words.slice(0, 5).map(({ id }) => id),
+    words[1].id,
+  ]);
 });
 
 it("restores the guess and records only the final recall as evidence", () => {
@@ -52,13 +110,13 @@ it("restores the guess and records only the final recall as evidence", () => {
       snapshot,
       "round",
       index,
-      activity.kind === "listen" && activity.wordId === words[0].id ? [activity.wordId] : [],
+      activity.kind === "choose" && activity.wordId === words[0].id ? [activity.wordId] : [],
     );
   }
   expect(snapshot.events).toEqual([]);
   expect(Object.values(snapshot.progress).every(({ tested }) => !tested)).toBe(true);
   const questions = snapshot.session!.questions;
-  expect(questions.map(({ wordId }) => wordId)).toEqual([...words.slice(0, 5).map(({ id }) => id), words[0].id]);
+  expect(questions.map(({ wordId }) => wordId)).toEqual(words.slice(0, 5).map(({ id }) => id));
   for (const [index, question] of questions.entries()) {
     snapshot = answerQuestion(snapshot, "round", index, question.answer, false);
     snapshot = advanceSession(snapshot, "round", index);

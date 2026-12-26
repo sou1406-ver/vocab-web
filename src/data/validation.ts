@@ -127,6 +127,7 @@ function learnFlowValid(session: Record<string, unknown>) {
       (position > 0 && ![steps[position - 1].group, steps[position - 1].group + 1].includes(step.group))
     )
       return false;
+    if (step.kind === "flash") return list(step.items, 5, (raw) => word(record(raw).wordId));
     if (step.kind === "match" || step.kind === "drag")
       return list(step.items, step.kind === "match" ? 5 : 3, (raw) => {
         const item = record(raw);
@@ -141,6 +142,21 @@ function learnFlowValid(session: Record<string, unknown>) {
     switch (step.kind) {
       case "card":
         return true;
+      case "choose":
+        return (
+          nonempty(step.prompt) &&
+          (step.translation === undefined || nonempty(step.translation)) &&
+          nonempty(step.answer) &&
+          list(step.choices, 4) &&
+          (step.choices as string[]).includes(step.answer as string)
+        );
+      case "hear":
+        return (
+          nonempty(step.text) &&
+          nonempty(step.answer) &&
+          list(step.choices, 4) &&
+          (step.choices as string[]).includes(step.answer as string)
+        );
       case "guess":
         return (
           nonempty(step.target) &&
@@ -508,7 +524,7 @@ export function validateSnapshot(value: unknown): Snapshot {
       if (isListeningKind(q.kind)) {
         const choice = q.kind === "listen-choice" || q.kind === "listen-meaning";
         if (
-          session.mode !== "practice" ||
+          (session.mode !== "practice" && session.learnFlow === undefined) ||
           (q.kind === "listen-cloze"
             ? (q.prompt as string).match(/_{3,}/g)?.length !== 1
             : q.prompt !== LISTEN_PROMPTS[q.kind]) ||

@@ -1,13 +1,17 @@
 import { shuffleSeeded } from "./random";
-import type { Word } from "./types";
-import { singleWordMatch } from "./word-match";
+import type { Question, Snapshot, Word } from "./types";
+import { inflectedWordMatch, singleWordMatch } from "./word-match";
 import { learningItems } from "./lexicon";
 import { distractorPool } from "./distractors";
-import { confusableWords, meaningsOverlap, soundsSame } from "./meanings";
+import { confusableWords, meaningsOverlap } from "./meanings";
 
 export type LearnFlowStep = { group: number } & (
   | { kind: "guess"; wordId: string; prompt: string; target: string; choices: string[]; answer: string }
   | { kind: "card"; wordId: string }
+  | { kind: "choose"; wordId: string; prompt: string; choices: string[]; answer: string; translation?: string }
+  | { kind: "hear"; wordId: string; text: string; choices: string[]; answer: string }
+  | { kind: "flash"; items: { wordId: string }[] }
+  // Steps of the flow used until 27/12/2026. No new round has them; a round saved before that can still be finished.
   | { kind: "listen"; wordId: string; choices: string[]; answer: string }
   | { kind: "match"; items: { wordId: string; term: string; meaning: string }[] }
   | { kind: "tiles"; wordId: string; answer: string; tiles: string[] }
@@ -25,6 +29,17 @@ export interface LearnFlow {
 
 /** Lines that replace the book sentence in the guess step, keyed by catalog word ID. */
 export type GuessLines = Readonly<Record<string, { text: string; target: string }>>;
+export interface Sentence {
+  text: string;
+  translation?: string;
+}
+/** What a lesson round can use besides the words themselves, all keyed by catalog word ID. */
+export interface LearnMaterial {
+  lines?: GuessLines;
+  sentences?: Readonly<Record<string, readonly Sentence[]>>;
+  /** Typed questions asked after every word has been typed once: verb forms, a sentence to listen to. */
+  extras?: readonly Question[];
+}
 
 export function firstLearnSense(word: Word): Word {
   const items = learningItems(word);
@@ -35,15 +50,25 @@ export function firstLearnSense(word: Word): Word {
   );
 }
 
-function exampleFor(word: Word) {
-  for (const { text, translation } of word.examples) {
+/** A word with several meanings is learned one meaning per round: the main one, then those still untested. */
+export function nextLearnSense(word: Word, { progress, events }: Pick<Snapshot, "progress" | "events">): Word {
+  if (!word.learningItems) return word;
+  const first = firstLearnSense(word);
+  const items = [first, ...learningItems(word).filter(({ id }) => id !== first.id)];
+  const missed = events.findLast((event) => !event.correct && items.some(({ id }) => id === event.wordId))?.wordId;
+  return items.find(({ id }) => !progress[id]?.tested) ?? items.find(({ id }) => id === missed) ?? first;
+}
+
+/** Sentences that hold the word exactly once: the book's own first, then the ones written for later meetings. */
+function sentencesFor(word: Word, extra: readonly Sentence[] = []) {
+  return [...word.examples, ...extra].flatMap(({ text, translation }) => {
     const match = singleWordMatch(text, word.text);
-    if (match && !/_{3,}/.test(text)) return { text, translation, ...match };
-  }
+    return match && !/_{3,}/.test(text) ? [{ text, translation, ...match }] : [];
+  });
 }
 
 /** Up to `count` lesson words, in seeded order, whose meanings differ from the word and from each other. */
-function otherMeanings(word: Word, all: readonly Word[], seed: string, count: number) {
+export function otherMeanings(word: Word, all: readonly Word[], seed: string, count: number) {
   const chosen = [word];
   for (const candidate of distractorPool(word, all, {}, seed)) {
     if (chosen.length > count) break;
@@ -53,32 +78,76 @@ function otherMeanings(word: Word, all: readonly Word[], seed: string, count: nu
   return chosen.map(({ meaning }) => meaning);
 }
 
-/** Spoken forms that sound the same cannot be told apart, so they are never offered together. */
-function otherSounds(word: Word, batch: readonly Word[], all: readonly Word[], seed: string, count: number) {
+/** The guess may show "abided by", which keeps the sentence with the plain word for the questions that ask for it. */
+function guessLine(word: Word) {
+  for (const { text } of word.examples) {
+    const match = singleWordMatch(text, word.text) ? null : inflectedWordMatch(text, word.text, word.pos);
+    if (match) return { text, target: text.slice(match.start, match.end) };
+  }
+  const [first] = sentencesFor(word);
+  return first && { text: first.text, target: word.text };
+}
+
+/** Sentence choices: words of the same round first, never two that could both fill the blank. */
+function otherWords(word: Word, batch: readonly Word[], all: readonly Word[], seed: string, count: number) {
   const chosen = [word];
   const near = shuffleSeeded([...batch], `${seed}:${word.id}:near`);
   for (const candidate of [...near, ...distractorPool(word, all, {}, seed)]) {
     if (chosen.length > count) break;
-    if (!chosen.some((other) => soundsSame(other, candidate))) chosen.push(candidate);
+    if (!chosen.some((other) => other.text === candidate.text || confusableWords(other, candidate)))
+      chosen.push(candidate);
   }
   return chosen.map(({ text }) => text);
 }
 
+/**
+ * Two stages for every five words. "Đoán và gặp từ": each word is guessed in a sentence before its card opens, and
+ * checks on earlier words come in between, never right after a word's own card. "Flashcard": turn over all five.
+ * The third stage, "Gõ lại", is the round's typed questions.
+ */
 export function makeLearnFlow(
   words: readonly Word[],
   all: readonly Word[],
   seed: string,
   short = false,
-  speaking = true,
-  lines: GuessLines = {},
+  { lines = {}, sentences = {} }: LearnMaterial = {},
 ): LearnFlow {
   const steps: LearnFlowStep[] = [];
   for (let offset = 0; offset < words.length; offset += 5) {
     const group = offset / 5;
     const batch = words.slice(offset, offset + 5);
-    for (const word of batch) {
-      const example = exampleFor(word);
-      const line = lines[word.groupWordId ?? word.id] ?? (example && { text: example.text, target: word.text });
+    const check = (word: Word, byEar = false) => {
+      const line = lines[word.id] ?? guessLine(word);
+      const found = sentencesFor(word, sentences[word.id]);
+      const fresh = found.filter(({ text }) => text !== line?.text);
+      // A word with one plain sentence keeps it for typing, so its check is by ear.
+      const second = found.length > 1 ? fresh[0] : undefined;
+      const options = second && !byEar ? otherWords(word, batch, all, seed, 3) : [];
+      if (second && options.length === 4) {
+        steps.push({
+          kind: "choose",
+          group,
+          wordId: word.id,
+          prompt: `${second.text.slice(0, second.start)}___${second.text.slice(second.end)}`,
+          choices: shuffleSeeded(options, `${seed}:${word.id}:choose`),
+          answer: word.text,
+          ...(second.translation ? { translation: second.translation } : {}),
+        });
+        return;
+      }
+      const choices = otherMeanings(word, all, seed, 3);
+      if (choices.length > 1)
+        steps.push({
+          kind: "hear",
+          group,
+          wordId: word.id,
+          text: word.text,
+          choices: shuffleSeeded(choices, `${seed}:${word.id}:hear`),
+          answer: word.meaning,
+        });
+    };
+    for (const [index, word] of batch.entries()) {
+      const line = lines[word.id] ?? guessLine(word);
       const choices = otherMeanings(word, all, seed, 3);
       if (line && choices.length === 4)
         steps.push({
@@ -91,57 +160,41 @@ export function makeLearnFlow(
           answer: word.meaning,
         });
       steps.push({ kind: "card", group, wordId: word.id });
+      if (index) check(batch[index - 1]);
     }
-    for (const word of batch) {
-      const choices = otherSounds(word, batch, all, seed, 2);
-      if (choices.length === 3)
-        steps.push({
-          kind: "listen",
-          group,
-          wordId: word.id,
-          choices: shuffleSeeded(choices, `${seed}:${word.id}:listen`),
-          answer: word.text,
-        });
+    if (batch.length > 2) {
+      // The first word was checked long ago by now, so it also keeps the last word away from its own card.
+      if (!short) check(batch[0], true);
+      check(batch[batch.length - 1]);
     }
-    const distinct = batch.filter(
-      (word, index) => !batch.slice(0, index).some((other) => meaningsOverlap(other.meaning, word.meaning)),
-    );
-    if (distinct.length > 1)
-      steps.push({
-        kind: "match",
-        group,
-        items: distinct.map(({ id, text, meaning }) => ({ wordId: id, term: text, meaning })),
-      });
-    const first = batch[0];
-    steps.push({
-      kind: "tiles",
-      group,
-      wordId: first.id,
-      answer: first.text,
-      tiles: shuffleSeeded(Array.from(first.text), `${seed}:${group}:tiles`),
-    });
-    const drag = batch
-      .slice(1)
-      .filter((word, index, rest) => !rest.slice(0, index).some((other) => confusableWords(other, word)))
-      .flatMap((word) => {
-        const example = exampleFor(word);
-        return example
-          ? [
-              {
-                wordId: word.id,
-                answer: word.text,
-                prompt: `${example.text.slice(0, example.start)}___${example.text.slice(example.end)}`,
-                ...(example.translation ? { translation: example.translation } : {}),
-              },
-            ]
-          : [];
-      })
-      .slice(0, 3);
-    if (!short && drag.length >= 2) steps.push({ kind: "drag", group, items: drag });
-    if (!short && speaking) {
-      const word = batch[1] ?? first;
-      steps.push({ kind: "speak", group, wordId: word.id, answer: word.text });
-    }
+    steps.push({ kind: "flash", group, items: batch.map(({ id }) => ({ wordId: id })) });
   }
   return { steps, index: 0, missedIds: [] };
+}
+
+/** One typed question per word, in a sentence other than the one just used to choose a word. */
+export function typedQuestions(words: readonly Word[], { sentences = {} }: LearnMaterial = {}): Question[] {
+  return words.map((word): Question => {
+    const found = sentencesFor(word, sentences[word.id]);
+    const sentence = found[2] ?? found[0];
+    const base = { wordId: word.id, answer: word.text, options: [] as [] };
+    return sentence
+      ? {
+          ...base,
+          kind: "cloze",
+          prompt: `${sentence.text.slice(0, sentence.start)}________${sentence.text.slice(sentence.end)}`,
+        }
+      : { ...base, kind: "recall", prompt: word.meaning };
+  });
+}
+
+/** The learner already knows this word: the rest of its steps go away and only its typed question stays. */
+export function withoutWord(flow: LearnFlow, wordId: string): LearnFlow {
+  const next = flow.index + 1;
+  const rest = flow.steps.slice(next).flatMap((step): LearnFlowStep[] => {
+    if (step.kind !== "flash") return "wordId" in step && step.wordId === wordId ? [] : [step];
+    const items = step.items.filter((item) => item.wordId !== wordId);
+    return items.length ? [{ ...step, items }] : [];
+  });
+  return { steps: [...flow.steps.slice(0, next), ...rest], index: next, missedIds: flow.missedIds };
 }

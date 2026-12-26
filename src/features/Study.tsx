@@ -52,7 +52,22 @@ import { LearnFlowActivity } from "../components/LearnFlowActivity";
 import { lessonPilotFor } from "../data/lesson-pilot";
 import { withLessonWord } from "../domain/lesson-pilot";
 
+const learnStages = ["Đoán và gặp từ", "Flashcard", "Gõ lại"];
 const isCatalogWord = (id: string) => Boolean(bookOfWord(id));
+
+function KnownWord({ busy, onKnown }: { busy: boolean; onKnown: () => void }) {
+  return (
+    <button
+      type="button"
+      className="text-button"
+      title="Từ này chỉ còn một câu gõ lại ở cuối lượt."
+      disabled={busy}
+      onClick={onKnown}
+    >
+      Đã biết từ này, bỏ qua
+    </button>
+  );
+}
 
 function LearnFlowCard({
   word,
@@ -60,12 +75,14 @@ function LearnFlowCard({
   busy,
   audio,
   onContinue,
+  onKnown,
 }: {
   word: Word;
   guess?: string;
   busy: boolean;
   audio: boolean;
   onContinue: () => void;
+  onKnown: () => void;
 }) {
   const next = useRef<HTMLButtonElement>(null);
   const spoken = useRef(false);
@@ -90,6 +107,7 @@ function LearnFlowCard({
         <button ref={next} className="button primary" disabled={busy} onClick={onContinue}>
           Tiếp tục <Icon name="arrow" size={18} />
         </button>
+        <KnownWord busy={busy} onKnown={onKnown} />
       </div>
     </>
   );
@@ -245,15 +263,13 @@ export function StudySession() {
     // A saved step keeps its own sentence, so the film is shown only while both still say the same line.
     const guessClip = activity.kind === "guess" ? clipFor(word) : undefined;
     const clip = activity.kind === "guess" && guessClip?.line.en === activity.prompt ? guessClip : undefined;
-    const stage = ["guess", "card", "listen"].includes(activity.kind)
-      ? 0
-      : ["match", "tiles", "drag"].includes(activity.kind)
-        ? 1
-        : 2;
-    const stages = ["Làm quen", "Luyện", "Chốt"];
+    const stage = ["guess", "card", "choose", "hear", "listen"].includes(activity.kind) ? 0 : 1;
     const headings = {
       guess: "Đoán nghĩa trong câu",
       card: "Làm quen với từ này",
+      choose: "Chọn từ hợp với câu",
+      hear: "Nghe rồi chọn nghĩa",
+      flash: "Lật thẻ, tự nhớ nghĩa trước",
       listen: "Nghe và chọn từ",
       match: "Nối từ với nghĩa",
       tiles: "Ghép chữ",
@@ -269,14 +285,19 @@ export function StudySession() {
             ← Tạm dừng
           </Link>
           <span>{session.title}</span>
-          <span>
-            Nhóm {activity.group + 1}/{groups}
-          </span>
+          {groups > 1 && (
+            <span>
+              Nhóm {activity.group + 1}/{groups}
+            </span>
+          )}
         </div>
-        <ProgressBar label="Tiến độ làm quen theo nhóm" value={((activity.group * 3 + stage) / (groups * 3)) * 100} />
+        <ProgressBar
+          label="Tiến độ lượt học"
+          value={(100 * flow.index) / (flow.steps.length + session.questions.length)}
+        />
         <div className="study-heading learn-flow-heading">
           <p className="muted">
-            {stages
+            {learnStages
               .map((item, index) =>
                 index === stage ? (
                   <strong key={item} aria-current="step">
@@ -298,6 +319,7 @@ export function StudySession() {
               busy={busy}
               audio={voices.length > 0}
               onContinue={() => void advanceLearnActivity()}
+              onKnown={() => void advanceLearnActivity([], undefined, true)}
             />
           ) : activity.kind !== "card" ? (
             <LearnFlowActivity
@@ -308,6 +330,7 @@ export function StudySession() {
               canSpeakEnglish={voices.length > 0}
               example={word?.examples[0]?.text}
               clip={clip}
+              words={all}
               examplesById={
                 "items" in activity
                   ? Object.fromEntries(
@@ -326,6 +349,9 @@ export function StudySession() {
           )}
         </section>
         <div className="study-card-actions">
+          {activity.kind === "guess" && (
+            <KnownWord busy={busy} onKnown={() => void advanceLearnActivity([], undefined, true)} />
+          )}
           <button className="text-button" disabled={busy} onClick={() => void finish()}>
             Kết thúc tại đây
           </button>
@@ -692,7 +718,7 @@ export function StudySession() {
       <div className="study-heading">
         <p className="study-mode">
           {session.learnFlow
-            ? "Chốt lượt học"
+            ? learnStages[2]
             : session.mode === "learn"
               ? "Học từ mới"
               : session.mode === "review"

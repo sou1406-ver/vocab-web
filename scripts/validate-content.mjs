@@ -5,7 +5,7 @@ import { validateRootsContent } from "./lib/roots-content.mjs";
 import { validateLexicon } from "./lib/lexicon-content.mjs";
 import { validatePassage } from "./lib/passage-content.mjs";
 import { validateClips, validateReviewSentences, validateWriting } from "./lib/clip-content.mjs";
-import { validateDictationFilms, validatePart5 } from "./lib/daily-content.mjs";
+import { validateDictationFilms, validatePart5, validateStories } from "./lib/daily-content.mjs";
 import { validateGrammar, validateReadings } from "./lib/knowledge-content.mjs";
 import { familyForms } from "./lib/word-forms.mjs";
 import { validateLessonContent } from "./lib/lesson-content.mjs";
@@ -38,6 +38,7 @@ for (const id of bookIds) {
     for (const lesson of [1, 19])
       validatePassage(await json(`content/books/${id}/passages/${lesson}.json`), catalog.words);
     validatePart5(await json(`content/books/${id}/part5.json`), catalog.words);
+    validateStories(await json(`content/books/${id}/stories.json`), catalog.words);
     validateDictationFilms(await json(`content/books/${id}/dictation-films.json`), clips);
     for (const lesson of [1, 2])
       validateLessonContent(await json(`content/books/${id}/lessons/${lesson}.json`), catalog.words);

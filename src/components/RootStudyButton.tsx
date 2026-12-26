@@ -12,7 +12,7 @@ import type { Word } from "../domain/types";
  * and once all are learned the button offers a practice round, which never changes the review schedule.
  */
 export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: string }) {
-  const { data, start, busy } = useApp();
+  const { data, start, startGroupedLearn, busy } = useApp();
   const router = useRouter();
   const { lesson: active, goOn } = useOpenLesson();
   const words: Word[] = wordIds.flatMap((id) => bookOfWord(id)?.catalog.words.find((word) => word.id === id) ?? []);
@@ -20,7 +20,7 @@ export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: 
   const untested = words.filter((word) => !data.progress[word.id]?.tested);
   const go = async () => {
     if (active && untested.length) return goOn();
-    if (await start(untested.length ? untested : words, untested.length ? "learn" : "practice", label))
+    if (await (untested.length ? startGroupedLearn(untested.slice(0, 5), label) : start(words, "practice", label)))
       router.push("/study");
   };
   return (
@@ -29,7 +29,7 @@ export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: 
         {active && untested.length
           ? "Tiếp tục lượt đang học"
           : untested.length
-            ? `Học ${untested.length} từ trong sách thuộc gốc này`
+            ? `Học ${Math.min(5, untested.length)} từ trong sách thuộc gốc này`
             : `Luyện lại ${words.length} từ trong sách thuộc gốc này`}
       </Button>
       <span className="muted">

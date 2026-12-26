@@ -15,7 +15,7 @@ import { learningItems, studyWords } from "../domain/lexicon";
 import { simulateSnapshot, type SimulatedProgress } from "../domain/simulate";
 import type { AnswerEvent, Catalog, Snapshot, Word } from "../domain/types";
 import { bookOfWord, books, type Book } from "./catalog";
-import { clipLines } from "./clips";
+import { lessonMaterial } from "./lesson-material";
 
 /*
  * Made-up snapshots for test mode (admin). They live in one browser tab and never reach IndexedDB or the cloud.
@@ -110,12 +110,10 @@ export type LessonStage = LearnFlowStep["kind"] | "question" | "complete";
 export const lessonStages: readonly (readonly [LessonStage, string])[] = [
   ["guess", "Đoán nghĩa (phim hoặc câu)"],
   ["card", "Thẻ từ"],
-  ["listen", "Nghe chọn từ"],
-  ["match", "Nối từ với nghĩa"],
-  ["tiles", "Xếp chữ cái"],
-  ["drag", "Kéo từ vào câu"],
-  ["speak", "Đọc to"],
-  ["question", "Chốt: gõ từ"],
+  ["choose", "Chọn từ hợp với câu"],
+  ["hear", "Nghe chọn nghĩa"],
+  ["flash", "Flashcard"],
+  ["question", "Gõ lại"],
   ["complete", "Kết quả lượt học"],
 ];
 
@@ -142,7 +140,7 @@ export function atLessonStage(
   const lesson = book.catalog.lessons.find((item) => item.id === lessonId)!;
   const words = book.catalog.words.filter((word) => word.lesson === lessonId).slice(0, 5);
   const title = `Bài ${lesson.id} · ${lesson.title}`;
-  let next = beginGroupedLearn(snapshot, book.catalog, words, title, id, at, true, clipLines(words));
+  let next = beginGroupedLearn(snapshot, book.catalog, words, title, id, at, lessonMaterial(words, book, id, true));
   next = { ...next, session: { ...next.session!, returnTo: `/books/${book.id}/lessons/${lesson.id}` } };
   while (next.session!.phase === "learn") {
     const flow = next.session!.learnFlow!;

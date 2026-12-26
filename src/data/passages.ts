@@ -1,4 +1,3 @@
-import { shuffleSeeded } from "../domain/random";
 import pilot1 from "../../content/books/toeic-600/passages/1.json";
 import pilot19 from "../../content/books/toeic-600/passages/19.json";
 import beginnerWriting from "../../content/books/mat-goc/writing.json";
@@ -168,48 +167,6 @@ export const writingQuestions = (book: Book, words: readonly Word[]) =>
       ) ?? [],
   );
 
-// Quick writing can use authored book examples while a passage is still in draft.
-export function quickWritingQuestions(
-  book: Book,
-  progress: Snapshot["progress"],
-  limit: number,
-  seed = "",
-): ContextQuestion[] {
-  const lessons = new Map<number, Word[]>();
-  for (const word of book.catalog.words) {
-    const words = lessons.get(word.lesson) ?? [];
-    words.push(word);
-    lessons.set(word.lesson, words);
-  }
-  const questions: ContextQuestion[] = [];
-  // A seed starts from another learned lesson each round, so the same first words do not come back.
-  const order = seed ? shuffleSeeded([...lessons], `${seed}:writing`) : [...lessons];
-  for (const [lesson, words] of order) {
-    const learned = words.flatMap((word) =>
-      learningItems(word).filter(({ id }, index) => progress[id]?.tested || (index === 0 && progress[word.id]?.tested)),
-    );
-    if (!learned.length) continue;
-    const learnedIds = new Set(learned.map(({ id }) => id));
-    const passage = passageFor(book, lesson);
-    const authored = passage
-      ? contextQuestions(passage, book).filter(
-          (question) => question.kind === "write-sentence" && learnedIds.has(question.wordId),
-        )
-      : [];
-    questions.push(...authored);
-    if (questions.length >= limit) break;
-
-    const covered = new Set(authored.map(({ wordId }) => wordId));
-    for (const word of seed ? shuffleSeeded(learned, `${seed}:${lesson}`) : learned) {
-      if (covered.has(word.id)) continue;
-      const question = writingQuestion(book, word, words);
-      if (question) questions.push(question);
-      if (questions.length >= limit) break;
-    }
-    if (questions.length >= limit) break;
-  }
-  return questions.slice(0, limit);
-}
 // Adds encounters after mandatory questions; their existing indexes never move.
 export function addSessionContext(next: Snapshot, before: Snapshot, words: readonly Word[]): Snapshot {
   const session = next.session;

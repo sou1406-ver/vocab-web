@@ -24,7 +24,14 @@ import { countsForSchedule, missedLastDay, reschedule } from "./schedule";
 import { planReviews, replaySkills } from "./skills";
 import { answerContext, isContextQuestion, scoredAnswer } from "./context";
 import { singleWordMatch } from "./word-match";
-import { firstLearnSense, makeLearnFlow, type GuessLines } from "./learn-flow";
+import {
+  firstLearnSense,
+  makeLearnFlow,
+  nextLearnSense,
+  typedQuestions,
+  withoutWord,
+  type LearnMaterial,
+} from "./learn-flow";
 
 import {
   eliminatedOptions,
@@ -254,18 +261,14 @@ export function beginGroupedLearn(
   title: string,
   id: string,
   at = Date.now(),
-  speaking = true,
-  lines: GuessLines = {},
+  material: LearnMaterial = {},
 ): Snapshot {
   snapshot = makeRoom(snapshot, "learn", at);
   if (!words.length) throw new Error("Chưa có từ phù hợp cho lượt này.");
-  const selected = words.map((word) => (word.groupWordId ? word : firstLearnSense(word)));
-  const questions: Question[] = selected.map((word) => ({
-    kind: "recall",
-    wordId: word.id,
-    prompt: word.meaning,
-    answer: word.text,
-    options: [],
+  const selected = words.map((word) => nextLearnSense(word, snapshot));
+  const typed = typedQuestions(selected, material);
+  const questions: Question[] = selected.map((word, index) => ({
+    ...typed[index],
     ...(word.lexeme && word.senseId
       ? {
           senseCheck: {
@@ -279,6 +282,7 @@ export function beginGroupedLearn(
         }
       : {}),
   }));
+  if (!snapshot.settings.shortLearn) questions.push(...(material.extras ?? []));
   return {
     ...snapshot,
     session: {
@@ -297,8 +301,7 @@ export function beginGroupedLearn(
         catalog.words.map(firstLearnSense),
         id,
         snapshot.settings.shortLearn,
-        speaking,
-        lines,
+        material,
       ),
     },
   };
@@ -311,6 +314,7 @@ export function advanceLearnFlow(
   missedIds: readonly string[] = [],
   guess?: string,
   at = Date.now(),
+  known = false,
 ): Snapshot {
   const session = snapshot.session;
   const flow = session?.learnFlow;
@@ -321,39 +325,29 @@ export function advanceLearnFlow(
   const allowed = "items" in step ? step.items.map(({ wordId }) => wordId) : [step.wordId];
   const missed = [...new Set([...flow.missedIds, ...missedIds.filter((wordId) => allowed.includes(wordId))])];
   const nextIndex = index + 1;
-  const finished = nextIndex === flow.steps.length;
+  const skipping = known && (step.kind === "guess" || step.kind === "card");
+  const steps = skipping ? withoutWord(flow, step.wordId).steps : flow.steps;
+  const finished = nextIndex === steps.length;
   const next =
-    step.kind === "card"
+    step.kind === "card" || skipping
       ? introduce(
           snapshot,
-          step.wordId,
+          (step as { wordId: string }).wordId,
           at,
-          session.questions.find((question) => question.wordId === step.wordId)?.senseCheck?.wordId,
+          session.questions.find((question) => question.wordId === (step as { wordId: string }).wordId)?.senseCheck
+            ?.wordId,
         )
       : snapshot;
-  const questions = [...session.questions];
-  if (finished) {
-    const pending = session.questions.filter(
-      (question) => !("todayRecap" in question && question.todayRecap) && missed.includes(question.wordId),
-    );
-    while (pending.length) {
-      const recent = questions.slice(-2);
-      const index = pending.findIndex((question) => recent.every((item) => item.wordId !== question.wordId));
-      if (index < 0) break;
-      questions.push(...pending.splice(index, 1));
-    }
-  }
   return {
     ...next,
     session: {
       ...session,
-      questions,
       phase: finished ? "question" : "learn",
       learnFlow: {
-        steps: flow.steps,
+        steps,
         index: nextIndex,
         missedIds: missed,
-        ...(step.kind === "guess" && guess && step.choices.includes(guess) ? { guess } : {}),
+        ...(!skipping && step.kind === "guess" && guess && step.choices.includes(guess) ? { guess } : {}),
       },
     },
   };
@@ -610,7 +604,8 @@ export function answerQuestion(
   const hintCount = session.revealed?.length ?? 0;
   const hintKinds = session.hints?.map(({ kind }) => kind) ?? [];
   if (q.kind === "match") throw new Error("Hãy trả lời trên bảng nối từ.");
-  if (isListeningKind(q.kind) && session.mode !== "practice") throw new Error("Nghe chỉ dùng trong lượt luyện thêm.");
+  if (isListeningKind(q.kind) && session.mode !== "practice" && !session.learnFlow)
+    throw new Error("Nghe chỉ dùng trong lượt luyện thêm.");
   if ((q.kind === "synonym-choice" || q.kind === "synonym-context") && session.mode !== "practice")
     throw new Error("Đồng nghĩa chỉ dùng trong lượt luyện thêm.");
   if (q.kind === "build" && session.mode !== "practice") throw new Error("Ghép từ chỉ dùng trong lượt luyện thêm.");
@@ -635,7 +630,8 @@ export function answerQuestion(
     day,
     correct,
     assisted,
-    mode: q.todayRecap ? "practice" : session.mode,
+    // Listening closes a lesson as extra practice: the word was already typed once in the same round.
+    mode: q.todayRecap || isListeningKind(q.kind) ? "practice" : session.mode,
     questionId: id,
     questionKind: q.kind,
     contentVersion: session.contentVersion,
@@ -688,7 +684,7 @@ export function answerQuestion(
     progress,
     events,
     session: session.learnFlow
-      ? { ...session, phase: "feedback", feedback }
+      ? repeatMissed({ ...session, phase: "feedback", feedback })
       : repeatMissed(queueSenseRepair({ ...session, phase: "feedback", feedback }, events)),
   };
 }
@@ -717,7 +713,7 @@ export function advanceSession(
     session: {
       ...session,
       index: nextIndex,
-      phase: newCard || nextQuestion.senseCheck?.role === "repair" ? "learn" : "question",
+      phase: newCard || (nextQuestion.senseCheck?.role === "repair" && !session.learnFlow) ? "learn" : "question",
       feedback: null,
       peeked: false,
       revealed: [],

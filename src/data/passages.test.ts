@@ -1,14 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { bookById } from "./catalog";
 import { applyContentEdits, readEdit } from "./content-edits";
-import {
-  addSessionContext,
-  bundledPassages,
-  contextQuestions,
-  passageFor,
-  quickWritingQuestions,
-  validPassage,
-} from "./passages";
+import { addSessionContext, bundledPassages, contextQuestions, passageFor, validPassage } from "./passages";
 import {
   advanceSession,
   answerQuestion,
@@ -19,7 +12,7 @@ import {
   finishSession,
 } from "../domain/learning";
 import { learningItems } from "../domain/lexicon";
-import { isContextQuestion, validContextQuestion } from "../domain/context";
+import { isContextQuestion } from "../domain/context";
 import { replaySkills } from "../domain/skills";
 import { validateSnapshot } from "./validation";
 import { createChange, importChange, materialize } from "./sync";
@@ -28,32 +21,6 @@ const book = bookById("toeic-600")!;
 const at = Date.parse("2026-12-03T04:00:00Z");
 afterEach(() => applyContentEdits([]));
 
-it("opens quick writing for learned words even when the lesson passage is a draft", () => {
-  const snapshot = emptySnapshot();
-  const words = book.catalog.words.filter(({ lesson }) => lesson === 19);
-  expect(quickWritingQuestions(book, snapshot.progress, 3)).toEqual([]);
-  for (const word of words) {
-    snapshot.progress[word.id] = {
-      startedAt: at,
-      startedDay: "2026-12-03",
-      tested: true,
-      box: 2,
-      dueAt: at + 86400000,
-      correct: 1,
-      incorrect: 0,
-      policyVersion: 1,
-    };
-  }
-  const questions = quickWritingQuestions(book, snapshot.progress, 3);
-  expect(questions).toHaveLength(3);
-  const primaryIds = words.map((word) => learningItems(word)[0].id);
-  expect(questions.every((question) => validContextQuestion(question) && primaryIds.includes(question.wordId))).toBe(
-    true,
-  );
-  const next = beginExerciseSession(snapshot, book.catalog, questions, "Đặt câu", "quick-writing", at);
-  expect(next.session?.mode).toBe("practice");
-  expect(next.progress).toEqual(snapshot.progress);
-});
 function approved(lesson: number) {
   const passage = {
     ...structuredClone(bundledPassages.find((p) => p.lessonId === lesson)!),

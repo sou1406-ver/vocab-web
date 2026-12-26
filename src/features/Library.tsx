@@ -55,7 +55,7 @@ function changeLibraryUrl(changes: Record<string, string>, replace = false, word
 }
 
 export default function Library() {
-  const { data, clock, start, busy, change } = useApp();
+  const { data, clock, start, startGroupedLearn, busy, change } = useApp();
   const router = useRouter();
   const params = useSearchParams();
   const book = activeBook(data.settings);
@@ -271,12 +271,9 @@ export default function Library() {
     const untested = batch.filter((item) => needsLearning(item, data));
     if (openedLesson && untested.length) return goOn();
     if (
-      await start(
-        (untested.length ? untested : batch).slice(0, 5),
-        untested.length ? "learn" : "practice",
-        "Từ đã lưu của bạn",
-        from,
-      )
+      await (untested.length
+        ? startGroupedLearn(untested.slice(0, 5), "Từ đã lưu của bạn", from)
+        : start(batch.slice(0, 5), "practice", "Từ đã lưu của bạn", from))
     )
       router.push("/study");
   };

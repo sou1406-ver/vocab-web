@@ -19,15 +19,10 @@ export function useStatusBadge() {
     const progress = data.progress[wordId];
     const word = bookOfWord(wordId)?.catalog.words.find((item) => item.id === (progress?.groupWordId ?? wordId));
     const outcome = latestSenseOutcome(data.events, progress?.groupWordId ?? wordId);
-    if (outcome && outcome !== "passed")
+    // "unintroduced" is about one round; whether a meaning is still missing is checked below.
+    if (outcome === "unlearned" || outcome === "pending")
       return (
-        <span className="status-badge started">
-          {outcome === "unlearned"
-            ? "Chưa thuộc"
-            : outcome === "unintroduced"
-              ? "Còn nghĩa chưa học"
-              : "Đang kiểm tra nghĩa"}
-        </span>
+        <span className="status-badge started">{outcome === "unlearned" ? "Chưa thuộc" : "Đang kiểm tra nghĩa"}</span>
       );
     if (progress?.tested && word?.learningItems?.some((item) => !data.progress[item.id]?.tested))
       return <span className="status-badge started">Còn nghĩa chưa học</span>;

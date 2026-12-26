@@ -7,6 +7,7 @@ const list = [...toeicList, ...beginnerList];
 const byWord = new Map(list.map((item) => [item.wordId, item.sentences]));
 const translations = new Map(list.flatMap(({ sentences }) => sentences.map(({ en, vi }) => [en, vi] as const)));
 
+export const reviewSentences = (wordId: string) => byWord.get(wordId) ?? [];
 export const reviewTranslation = (sentence: string) => translations.get(sentence);
 
 /**

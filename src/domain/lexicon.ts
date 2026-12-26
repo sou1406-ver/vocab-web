@@ -59,8 +59,11 @@ export const sameLexeme = (a: Word, b: Word) =>
   a.text.trim().toLowerCase() === b.text.trim().toLowerCase();
 export function needsLearning(word: Word, snapshot: Snapshot) {
   const result = latestSenseOutcome(snapshot.events, word.groupWordId ?? word.id);
+  // "unintroduced" only says that round left some meanings out; the first check already covers those.
   return (
-    learningItems(word).some((item) => !snapshot.progress[item.id]?.tested) || (result !== null && result !== "passed")
+    learningItems(word).some((item) => !snapshot.progress[item.id]?.tested) ||
+    result === "pending" ||
+    result === "unlearned"
   );
 }
 
