@@ -1,3 +1,4 @@
+import { posLabel } from "../domain/pos";
 import { ChevronDown } from "@/shared/icons";
 import { useEffect, useState } from "react";
 import { Chip, ExampleText, Speak } from "../shared/ui";
@@ -55,7 +56,7 @@ export function DailyWord({
         <p className="daily-word-details muted">
           <span>{word.ipa}</span>
           <Chip>
-            {word.pos.toLowerCase()}
+            {posLabel(word.pos)}
             {word.lesson > 0 && ` · Bài ${word.lesson}`}
           </Chip>
         </p>

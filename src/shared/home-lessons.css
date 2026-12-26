@@ -272,7 +272,7 @@
     flex-basis: 100%;
   }
   .library-page .library-row-open {
-    grid-template-columns: minmax(130px, 220px) minmax(0, 1fr) 10px 92px;
+    grid-template-columns: minmax(130px, 200px) minmax(120px, 230px) minmax(0, 1fr) 10px 92px;
   }
 
   .progress-page .empty-state .scene-art,

@@ -12,7 +12,8 @@ import { setWordSaved } from "../domain/personal";
 import { speak } from "../lib/speech";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { WordAnalysis } from "../components/WordAnalysis";
-import { WordDictionary } from "../components/WordDictionary";
+import { useWordDictionary, WordDictionary } from "../components/WordDictionary";
+import { posLabel } from "../domain/pos";
 
 const iconAliases = {
   book: "lessons",
@@ -41,6 +42,14 @@ export function Logo({ theme = "light", compact = false }: { theme?: string; com
   );
 }
 // Five calm tones that cycle by topic so neighbouring lessons are easy to tell apart.
+/** Part of speech in Vietnamese; the colour still follows the short code. */
+export function Pos({ pos }: { pos: string }) {
+  return (
+    <span className="pos" data-pos={pos}>
+      {posLabel(pos)}
+    </span>
+  );
+}
 export const toneClass = (index: number) => `tone-${(((index % 5) + 5) % 5).toString()}`;
 // Colours a status badge by learning stage: new, learning, reviewing, stable.
 export function statusTone(progress?: WordProgress, stable?: boolean) {
@@ -199,6 +208,26 @@ export function Speak({ text }: { text: string }) {
     </button>
   );
 }
+function WordRelations({ word }: { word: Word }) {
+  const groups = [
+    ["Đồng nghĩa", word.synonyms],
+    ["Trái nghĩa", word.antonyms],
+  ] as const;
+  if (!groups.some(([, items]) => items.length)) return null;
+  return (
+    <dl className="word-relations">
+      {groups.map(
+        ([label, items]) =>
+          items.length > 0 && (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd lang="en">{items.join(", ")}</dd>
+            </div>
+          ),
+      )}
+    </dl>
+  );
+}
 export function WordContent({
   word,
   study = false,
@@ -212,6 +241,8 @@ export function WordContent({
 }) {
   const senses = word.lexeme?.senses.filter((sense) => sense.status === "reviewed") ?? [];
   const current = senses.find((sense) => sense.id === word.senseId);
+  const dictionary = useWordDictionary(word);
+  const uk = dictionary?.entry.ipa?.uk;
   const required = new Set(word.learningItems?.map((item) => item.senseId));
   const others = senses
     .filter((sense) => sense.id !== current?.id)
@@ -226,15 +257,23 @@ export function WordContent({
         <div className="word-meta">
           {library ? (
             <Chip>
-              {word.pos.toLowerCase()}
+              {posLabel(word.pos)}
               {word.lesson > 0 && ` · Bài ${word.lesson}`}
             </Chip>
           ) : (
-            <span className="pos" data-pos={word.pos}>
-              {word.pos}
+            <Pos pos={word.pos} />
+          )}
+          {word.ipa && (
+            <span>
+              {uk && "Mỹ "}
+              <span lang="en">{word.ipa}</span>
             </span>
           )}
-          <span lang="en">{word.ipa}</span>
+          {uk && (
+            <span>
+              Anh <span lang="en">{uk}</span>
+            </span>
+          )}
         </div>
       </header>
       <div className="word-reading" aria-label="Nghĩa và ví dụ">
@@ -253,14 +292,13 @@ export function WordContent({
           <ul className="word-also" aria-label="Từ này còn dùng như">
             {word.also.map((item) => (
               <li key={`${item.pos}:${item.meaning}`}>
-                <span className="pos" data-pos={item.pos}>
-                  {item.pos}
-                </span>
+                <Pos pos={item.pos} />
                 <span>{item.meaning}</span>
               </li>
             ))}
           </ul>
         )}
+        <WordRelations word={word} />
         {word.examples.slice(0, 2).map((example, i) => (
           <blockquote key={i}>
             <p lang="en">
@@ -275,9 +313,7 @@ export function WordContent({
             {others.map((sense) => (
               <section className="lookup-sense" key={sense.id}>
                 <div className="sense-label">
-                  <span className="pos" data-pos={sense.pos}>
-                    {sense.pos}
-                  </span>
+                  <Pos pos={sense.pos} />
                   <span>{required.has(sense.id) ? "Cần học trong bài" : "Đọc thêm"}</span>
                 </div>
                 <h3>{sense.meaning}</h3>
@@ -314,7 +350,7 @@ export function WordContent({
             </ul>
           </section>
         )}
-        <WordDictionary word={word} showOthers={!study} />
+        <WordDictionary word={word} found={dictionary} showOthers={!study} />
         <WordAnalysis word={word} />
         {library && (
           <Link className="text-link" href="/roots">
@@ -328,9 +364,7 @@ export function WordContent({
               {word.family.map((f, i) => (
                 <div className="family-row" key={i}>
                   <b lang="en">{f.text}</b>
-                  <span className="pos" data-pos={f.pos}>
-                    {f.pos}
-                  </span>
+                  <Pos pos={f.pos} />
                   <span>{f.meaning}</span>
                 </div>
               ))}
@@ -377,25 +411,7 @@ export function WordDialog({
   const content = word && (
     <>
       <WordContent word={word} library={Boolean(library)} />
-      {library && (
-        <>
-          {(word.synonyms.length > 0 || word.antonyms.length > 0) && (
-            <section className="library-word-history" aria-label="Đồng nghĩa và trái nghĩa">
-              {word.synonyms.length > 0 && (
-                <p>
-                  Đồng nghĩa <span lang="en">{word.synonyms.join(", ")}</span>
-                </p>
-              )}
-              {word.antonyms.length > 0 && (
-                <p>
-                  Trái nghĩa <span lang="en">{word.antonyms.join(", ")}</span>
-                </p>
-              )}
-            </section>
-          )}
-          {library.history}
-        </>
-      )}
+      {library?.history}
     </>
   );
   const actions = word && (

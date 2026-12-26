@@ -17,6 +17,7 @@ import { useEnglishVoices } from "../lib/use-english-voices";
 import { needsLearning } from "../domain/lexicon";
 import { clipFor } from "../data/clips";
 import { contextQuestions, passageFor, writingQuestions } from "../data/passages";
+import { posLabel } from "../domain/pos";
 import { shuffleSeeded } from "../domain/random";
 
 interface LessonPractice {
@@ -293,7 +294,12 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
               {words.map((word) => (
                 <button className="word-row" key={word.id} onClick={() => inspect(word)}>
                   <span className="word-row-main">
-                    <b lang="en">{word.text}</b>
+                    <span className="word-row-head">
+                      <b lang="en">{word.text}</b>
+                      <small>
+                        {posLabel(word.pos)} <span lang="en">{word.ipa}</span>
+                      </small>
+                    </span>
                     <span>{word.meaning}</span>
                   </span>
                   {statusBadge(word.id)}

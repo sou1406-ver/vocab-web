@@ -1,5 +1,6 @@
 "use client";
 
+import { posLabel } from "../domain/pos";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -523,6 +524,10 @@ export default function Library() {
                               onClick={(event) => openWord(item.id, event.currentTarget)}
                             >
                               <strong lang="en">{item.text}</strong>
+                              <span className="library-meta">
+                                <span lang="en">{item.ipa}</span>
+                                <span>{posLabel(item.pos)}</span>
+                              </span>
                               <span className="library-meaning">{item.meaning}</span>
                               <span
                                 className="library-dot"

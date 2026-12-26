@@ -11,6 +11,8 @@ import {
   type DictionarySense,
 } from "../data/dictionary";
 import type { Word } from "../domain/types";
+import { posLabel } from "../domain/pos";
+import { singleWordMatch } from "../domain/word-match";
 
 const pairKey = ({ text }: { text: string }) => text.toLowerCase();
 
@@ -19,7 +21,7 @@ export function Sense({ sense }: { sense: DictionarySense }) {
     <section className="lookup-sense">
       <div className="sense-label">
         <span className="pos" data-pos={sense.pos}>
-          {sense.pos}
+          {posLabel(sense.pos)}
         </span>
       </div>
       <h3>{sense.meaning}</h3>
@@ -43,12 +45,23 @@ export function Sense({ sense }: { sense: DictionarySense }) {
   );
 }
 
+function Target({ text, target }: { text: string; target: string }) {
+  const match = singleWordMatch(text, target);
+  if (!match) return text;
+  return (
+    <>
+      {text.slice(0, match.start)}
+      <strong>{text.slice(match.start, match.end)}</strong>
+      {text.slice(match.end)}
+    </>
+  );
+}
+
 function DraftNote() {
   return <p className="muted dictionary-note">Từ điển tham khảo, ví dụ do AI viết và chưa có người duyệt.</p>;
 }
 
-/** Common phrases and other meanings from the shared dictionary. Reading them never changes progress. */
-export function WordDictionary({ word, showOthers }: { word: Word; showOthers: boolean }) {
+export function useWordDictionary(word: Word) {
   const [found, setFound] = useState<{ id: string; item?: BookDictionaryWord }>();
   useEffect(() => {
     let current = true;
@@ -61,23 +74,30 @@ export function WordDictionary({ word, showOthers }: { word: Word; showOthers: b
       current = false;
     };
   }, [word]);
-  if (found?.id !== word.id || !found.item) return null;
-  const { taught, others } = splitSenses(found.item);
+  return found?.id === word.id ? found.item : undefined;
+}
+
+/** Common phrases and other meanings from the shared dictionary. Reading them never changes progress. */
+export function WordDictionary({
+  word,
+  found,
+  showOthers,
+}: {
+  word: Word;
+  found: BookDictionaryWord | undefined;
+  showOthers: boolean;
+}) {
+  if (!found) return null;
+  const { taught, others } = splitSenses(found);
   const collocations = [
     ...new Map(taught.flatMap((sense) => sense.collocations ?? []).map((item) => [pairKey(item), item])).values(),
   ];
   const known = new Set(word.examples.map(pairKey));
   const examples = taught.flatMap((sense) => sense.examples ?? []).filter((item) => !known.has(pairKey(item)));
-  const uk = found.item.entry.ipa?.uk;
   const extra = showOthers && !word.lexeme ? others : [];
-  if (!collocations.length && !uk && !extra.length) return null;
+  if (!collocations.length && !extra.length && !(showOthers && examples.length)) return null;
   return (
     <section className="word-dictionary" aria-label="Từ điển">
-      {uk && (
-        <p className="muted">
-          Giọng Anh <span lang="en">{uk}</span>
-        </p>
-      )}
       {collocations.length > 0 && (
         <>
           <h3>Cụm hay gặp</h3>
@@ -95,7 +115,9 @@ export function WordDictionary({ word, showOthers }: { word: Word; showOthers: b
           <h3>Ví dụ ngắn</h3>
           {examples.map((example) => (
             <blockquote key={example.text}>
-              <p lang="en">{example.text}</p>
+              <p lang="en">
+                <Target text={example.text} target={word.text} />
+              </p>
               <footer>{example.translation}</footer>
             </blockquote>
           ))}
@@ -141,7 +163,7 @@ function DictionaryResult({ text, pos, meaning }: { text: string; pos: string; m
       <summary>
         <strong lang="en">{text}</strong>
         <span className="pos" data-pos={pos}>
-          {pos}
+          {posLabel(pos)}
         </span>
         <span>{meaning}</span>
       </summary>

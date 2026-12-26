@@ -898,6 +898,17 @@ html.theme-switching *::after {
     font-size: 14px;
     color: var(--muted);
   }
+  .word-row-main > .word-row-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+    color: inherit;
+  }
+  .word-row-head small {
+    font-size: 14px;
+    color: var(--muted);
+  }
   .word-row .status-badge {
     flex-shrink: 0;
   }
@@ -1084,12 +1095,19 @@ html.theme-switching *::after {
     margin: 16px 0 8px;
   }
   .word-dictionary ul {
-    padding-left: 20px;
+    list-style: none;
+    padding: 0;
     margin: 0;
   }
   .word-dictionary li {
-    margin: 8px 0;
-    line-height: 1.6;
+    padding: 8px 0;
+    line-height: 1.5;
+  }
+  .word-dictionary li + li {
+    border-top: 1px solid var(--line);
+  }
+  .word-dictionary li > .muted {
+    display: block;
   }
   .dictionary-note {
     font-size: 14px;
@@ -1184,19 +1202,53 @@ html.theme-switching *::after {
   }
   .word-meta {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 13px;
+    gap: 6px 13px;
     margin: 10px 0 24px;
     color: var(--muted);
     font-size: 15px;
   }
   .word-meaning {
-    font-size: 19px;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.35;
     margin-bottom: 8px;
   }
+  .word-relations {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0 0;
+    font-size: 15px;
+  }
+  .word-relations > div {
+    display: flex;
+    gap: 10px;
+  }
+  .word-relations dt {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  .word-relations dd {
+    margin: 0;
+    font-weight: 500;
+  }
+  .cloze-cue {
+    margin-top: 12px;
+    font-size: 17px;
+  }
+  .cloze-cue span {
+    color: var(--muted);
+  }
+  .learn-sentence-meaning {
+    display: block;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
   .word-content blockquote {
-    margin: 26px 0 0;
-    padding: 16px 20px;
+    margin: 16px 0 0;
+    padding: 14px 18px;
     background: var(--surface-soft);
     border-left: 2px solid var(--green);
     border-radius: 0 8px 8px 0;
@@ -2958,10 +3010,15 @@ html.theme-switching *::after {
       gap: 4px;
       font-size: 14px;
       color: var(--muted);
-      min-width: 65px;
+      flex: 1 1 0;
+      min-width: 0;
       min-height: 44px;
-      padding: 4px;
+      padding: 4px 0;
+      white-space: nowrap;
       border-radius: 8px;
+    }
+    .mobile-nav:has(a:nth-child(6)) a {
+      font-size: 12px;
     }
     .mobile-nav a.active {
       color: var(--fg);
@@ -3086,7 +3143,7 @@ html.theme-switching *::after {
       padding: 44px 23px 25px;
     }
     .word-meaning {
-      font-size: 18px;
+      font-size: 21px;
     }
     .word-meta {
       font-size: 14px;

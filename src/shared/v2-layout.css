@@ -313,6 +313,12 @@
       padding: 6px 12px 3px;
     }
   }
+  /* Very short windows drop the group names so every link still fits. */
+  @media (max-height: 660px) {
+    .sidebar .main-nav .nav-section-label {
+      display: none;
+    }
+  }
   @media (max-width: 1190px) {
     .back-vocab-card {
       right: 10px;

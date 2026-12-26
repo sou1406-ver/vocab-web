@@ -253,7 +253,7 @@
     flex: 1;
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(80px, 1.35fr) minmax(65px, 0.85fr) 42px minmax(80px, 1.8fr) 8px 79px;
+    grid-template-columns: minmax(80px, 1.1fr) minmax(120px, 1.1fr) minmax(80px, 1.8fr) 8px 79px;
     align-items: center;
     gap: 8px;
     min-height: 52px;
@@ -272,8 +272,16 @@
     overflow-wrap: anywhere;
   }
 
-  .library-meaning {
+  .library-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
     color: var(--muted);
+    font-size: 14px;
+  }
+
+  .library-meaning {
+    color: var(--fg);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -488,6 +496,9 @@
 
     .library-row-open strong {
       grid-area: word;
+    }
+    .library-meta {
+      grid-area: meta;
     }
     .library-dot {
       grid-area: dot;
