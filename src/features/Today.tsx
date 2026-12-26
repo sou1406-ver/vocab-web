@@ -14,11 +14,13 @@ import { DAILY_SIZE, dailyCount, hasDaily } from "../domain/daily";
 import { firstLearnSense } from "../domain/learn-flow";
 import { todayAction, todayLearnPlan, todayReviewLimit } from "../domain/today-session";
 import { learningStreak } from "../domain/streak";
+import { BookSwitch } from "../components/BookSwitch";
 import { CultivationCard } from "../components/CultivationCard";
 import { SceneArt } from "../components/SceneArt";
+import { StreakFire } from "../components/StreakFire";
 import { Button } from "../components/ui/button";
 import { wordOverview } from "./word-overview";
-import { IconTile, type UiTone } from "../shared/ui";
+import { Icon, IconTile, type UiTone } from "../shared/ui";
 import { twelveWeekActivity, weekComparison } from "./learning-highlights";
 
 const vietnamDate = new Intl.DateTimeFormat("vi-VN", { weekday: "long", timeZone: TIMEZONE });
@@ -200,7 +202,7 @@ export function Today() {
       : "Thêm một bước tiến";
 
   return (
-    <div className="page today-page today-dashboard ui-styled-page">
+    <div className="page one-screen today-page today-dashboard ui-styled-page">
       <header className="today-heading">
         <h1 tabIndex={-1}>Hôm nay, học một chút</h1>
         <p className="muted">
@@ -210,6 +212,7 @@ export function Today() {
           {" · "}
           {greeting}
         </p>
+        <BookSwitch />
       </header>
 
       <section className="today-session" aria-labelledby="hero-title">
@@ -296,22 +299,28 @@ export function Today() {
       <aside className="today-side" aria-label="Cảnh giới và chuỗi ngày">
         <CultivationCard variant="today" />
         <section className="panel today-streak" aria-labelledby="streak-title">
-          <div className="today-streak-heading">
+          <StreakFire streak={streak} />
+          <div className="today-streak-copy">
             <h2 id="streak-title">Chuỗi ngày</h2>
+            <p className="today-streak-total">
+              <strong className="today-streak-value">{streak}</strong> ngày liên tiếp
+            </p>
+            <p className="today-streak-note">
+              {studied.has(today)
+                ? "Hôm nay đã giữ lửa."
+                : streak
+                  ? "Trả lời một câu để giữ lửa hôm nay."
+                  : "Trả lời một câu để nhóm lửa."}
+            </p>
           </div>
-          <p className="today-streak-total">
-            <strong className="today-streak-value">{streak}</strong> ngày liên tiếp
-          </p>
           <ol className="today-week" aria-label="Chuỗi học tuần này">
             {week.current.map(({ day, future }, index) => (
-              <li key={day}>
-                <span
-                  className="today-week-dot"
-                  data-studied={studied.has(day) || undefined}
-                  data-future={future || undefined}
-                  data-today={day === today || undefined}
-                  aria-hidden="true"
-                />
+              <li
+                key={day}
+                data-studied={studied.has(day) || undefined}
+                data-future={future || undefined}
+                data-today={day === today || undefined}
+              >
                 <span>
                   {labels[index]}
                   <span className="sr-only">
@@ -319,6 +328,9 @@ export function Today() {
                     {future ? "chưa tới" : studied.has(day) ? "đã học" : "chưa học"}
                     {day === today ? ", hôm nay" : ""}
                   </span>
+                </span>
+                <span className="today-week-mark" aria-hidden="true">
+                  {studied.has(day) ? <Icon name="check" size={16} /> : Number(day.slice(8))}
                 </span>
               </li>
             ))}

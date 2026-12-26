@@ -84,7 +84,7 @@ export default function Leaderboard() {
   const ownRealm = cultivationOf(ownWords).index;
   const ownSeed = data.settings.avatarSeed ?? (data.settings.name.trim() || "Vocab guest");
   return (
-    <div className="page leaderboard-page">
+    <div className="page one-screen leaderboard-page">
       <div className="page-heading">
         <div>
           <h1 tabIndex={-1}>Bảng tu luyện</h1>

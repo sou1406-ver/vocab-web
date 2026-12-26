@@ -1,0 +1,717 @@
+[
+  {
+    "slug": "conference-new-location",
+    "topicId": "business",
+    "lessonId": 5,
+    "kind": "Email",
+    "title": "Hội thảo đổi địa điểm",
+    "description": "Email báo hội viên chỗ họp mới và cách đăng ký.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear members, our spring conference is on 14 April. More than 300 people plan to [[attend-5|attend]] this year, and last year's hall was already [[overcrowded-5|overcrowded]]. We will therefore [[hold-5|hold]] the event at the Riverside Center, which can [[accommodate-5|accommodate]] up to 500 guests. The new [[location-5|location]] is a ten-minute walk from Central Station.",
+        "vi": "Kính gửi các hội viên, hội thảo mùa xuân của chúng ta diễn ra ngày 14/4. Năm nay hơn 300 người dự định tham dự, trong khi hội trường năm ngoái đã quá đông. Vì vậy chúng tôi sẽ tổ chức ở Riverside Center, nơi chứa được tới 500 khách. Địa điểm mới cách ga Central mười phút đi bộ."
+      },
+      {
+        "en": "The morning talks are open to everyone. For the afternoon, please [[select-5|select]] one small-group [[session-5|session]]. Each group is limited to 25 people, so [[register-5|register]] online by 1 April if you want to [[take-part-in-5|take part in]] one.",
+        "vi": "Các bài nói buổi sáng mở cho tất cả mọi người. Buổi chiều, bạn chọn một phiên theo nhóm nhỏ. Mỗi nhóm chỉ nhận 25 người, nên hãy đăng ký trên mạng trước ngày 1/4 nếu muốn tham gia."
+      },
+      {
+        "en": "If you have already booked a hotel near the old hall, [[get-in-touch-5|get in touch]] with Dana Lee. She can help you change your travel [[arrangement-5|arrangements]] at no cost.",
+        "vi": "Nếu bạn đã đặt khách sạn gần hội trường cũ, hãy liên hệ Dana Lee. Cô ấy có thể giúp bạn đổi kế hoạch đi lại mà không mất phí."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "hold a conference",
+        "vi": "tổ chức hội thảo"
+      },
+      {
+        "en": "up to 500 guests",
+        "vi": "tối đa 500 khách"
+      },
+      {
+        "en": "register by 1 April",
+        "vi": "đăng ký chậm nhất ngày 1/4"
+      },
+      {
+        "en": "get in touch with someone",
+        "vi": "liên hệ với ai"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why was the location changed?",
+        "options": [
+          "The old hall was closed.",
+          "The old hall was too full.",
+          "The old hall was too expensive.",
+          "The old hall was far from the station."
+        ],
+        "answer": "The old hall was too full.",
+        "why": "Đoạn 1: hội trường năm ngoái đã “overcrowded”, tức là quá đông."
+      },
+      {
+        "prompt": "What must members do by 1 April?",
+        "options": [
+          "Pay for a hotel room",
+          "Buy a train ticket",
+          "Send a talk to Dana Lee",
+          "Sign up for an afternoon group"
+        ],
+        "answer": "Sign up for an afternoon group",
+        "why": "“Register online by 1 April” là để vào một nhóm buổi chiều. “Sign up for” nghĩa là đăng ký."
+      },
+      {
+        "prompt": "Who should contact Dana Lee?",
+        "options": [
+          "People who booked a hotel near the old hall",
+          "People who cannot find the station",
+          "People who want to give a talk",
+          "People who arrive in the morning"
+        ],
+        "answer": "People who booked a hotel near the old hall",
+        "why": "Đoạn 3 nói rõ: ai đã đặt khách sạn gần hội trường cũ thì liên hệ Dana Lee."
+      }
+    ]
+  },
+  {
+    "slug": "weekend-system-update",
+    "topicId": "office",
+    "lessonId": 6,
+    "kind": "Thông báo nội bộ",
+    "title": "Nâng cấp hệ thống cuối tuần",
+    "description": "Phòng IT nhắc mọi người việc cần làm trước thứ Bảy.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "The IT team will update the company network this Saturday from 8 a.m. to 2 p.m. You will not be able to [[access-6|access]] shared files during this time. Please [[shut-down-6|shut down]] your computer before you leave on Friday. Computers that are left on may lose unsaved work.",
+        "vi": "Phòng IT sẽ nâng cấp mạng công ty vào thứ Bảy này, từ 8 giờ sáng đến 2 giờ chiều. Trong thời gian đó bạn không truy cập được các tệp dùng chung. Hãy tắt máy tính trước khi về vào thứ Sáu. Máy còn bật có thể mất phần việc chưa lưu."
+      },
+      {
+        "en": "On Monday, you may see a [[warning-6|warning]] about old software. Do not [[ignore-6|ignore]] it. It means that a program is not [[compatible-6|compatible]] with the new system. Write down the name of the program and send it to the help desk.",
+        "vi": "Thứ Hai, bạn có thể thấy một cảnh báo về phần mềm cũ. Đừng bỏ qua nó. Nó có nghĩa là một chương trình không tương thích với hệ thống mới. Hãy ghi lại tên chương trình rồi gửi cho bộ phận hỗ trợ."
+      },
+      {
+        "en": "We will also [[allocate-6|allocate]] more storage to each team. To prepare, please open your team folder and [[delete-6|delete]] any copies you do not need. If you cannot [[figure-out-6|figure out]] which copy is newer, call extension 204.",
+        "vi": "Chúng tôi cũng sẽ cấp thêm dung lượng cho từng nhóm. Để chuẩn bị, bạn hãy mở thư mục của nhóm và xoá những bản sao không cần. Nếu không biết bản nào mới hơn, hãy gọi số nội bộ 204."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "shut down a computer",
+        "vi": "tắt máy tính"
+      },
+      {
+        "en": "unsaved work",
+        "vi": "phần việc chưa lưu"
+      },
+      {
+        "en": "be compatible with something",
+        "vi": "tương thích với cái gì"
+      },
+      {
+        "en": "figure out which one is newer",
+        "vi": "tìm ra cái nào mới hơn"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What should employees do on Friday?",
+        "options": [
+          "Save files to the shared folder",
+          "Call extension 204",
+          "Turn off their computers",
+          "Install a new program"
+        ],
+        "answer": "Turn off their computers",
+        "why": "“Shut down your computer” được diễn đạt lại thành “turn off”. TOEIC rất hay đổi từ như vậy."
+      },
+      {
+        "prompt": "What does the warning on Monday mean?",
+        "options": [
+          "A program does not work with the new system.",
+          "A computer has no storage left.",
+          "A password is too old.",
+          "A file was deleted by mistake."
+        ],
+        "answer": "A program does not work with the new system.",
+        "why": "“Not compatible with the new system” nghĩa là chương trình không chạy hợp với hệ thống mới."
+      },
+      {
+        "prompt": "Why would someone call extension 204?",
+        "options": [
+          "To ask for a new computer",
+          "To report a lost file",
+          "To get into the building on Saturday",
+          "To find out which copy of a file is newer"
+        ],
+        "answer": "To find out which copy of a file is newer",
+        "why": "Câu cuối: không “figure out” được bản nào mới hơn thì gọi 204."
+      }
+    ]
+  },
+  {
+    "slug": "front-desk-supervisor",
+    "topicId": "personnel",
+    "lessonId": 11,
+    "kind": "Tin tuyển dụng",
+    "title": "Tuyển giám sát lễ tân",
+    "description": "Đọc nhanh yêu cầu, quyền lợi và cách nộp hồ sơ.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Brightline Hotels is looking to [[recruit-11|recruit]] a front desk supervisor for its Da Nang branch. The right [[candidate-11|candidate]] has a [[background-12|background]] in customer service and the [[ability-12|ability]] to stay calm during busy hours. Two years of hotel work is required. A second foreign language is helpful but not necessary.",
+        "vi": "Brightline Hotels đang tuyển giám sát lễ tân cho chi nhánh Đà Nẵng. Ứng viên phù hợp có nền tảng về chăm sóc khách hàng và khả năng giữ bình tĩnh vào giờ cao điểm. Bắt buộc có hai năm làm khách sạn. Biết thêm một ngoại ngữ thứ hai là lợi thế nhưng không bắt buộc."
+      },
+      {
+        "en": "We offer a salary [[commensurate-11|commensurate]] with experience and four weeks of paid [[training-13|training]]. Other [[benefit-14|benefits]] include health insurance and free meals on working days.",
+        "vi": "Chúng tôi trả lương tương xứng với kinh nghiệm và có bốn tuần đào tạo được trả lương. Các phúc lợi khác gồm bảo hiểm sức khoẻ và bữa ăn miễn phí trong ngày làm việc."
+      },
+      {
+        "en": "To [[apply-12|apply]], [[submit-11|submit]] your CV and a short letter that explains how your [[qualifications-11|qualifications]] fit the position. Send both to jobs@brightline.example by 30 June. We will call the selected applicants in the first week of July.",
+        "vi": "Để ứng tuyển, bạn nộp CV và một lá thư ngắn nói rõ năng lực của mình hợp với vị trí này ra sao. Gửi cả hai tới jobs@brightline.example trước ngày 30/6. Chúng tôi sẽ gọi cho những người được chọn trong tuần đầu tháng 7."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "a background in customer service",
+        "vi": "có nền tảng về chăm sóc khách hàng"
+      },
+      {
+        "en": "commensurate with experience",
+        "vi": "tương xứng với kinh nghiệm"
+      },
+      {
+        "en": "submit a CV",
+        "vi": "nộp CV"
+      },
+      {
+        "en": "fit the position",
+        "vi": "hợp với vị trí"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What is required for the job?",
+        "options": [
+          "A second foreign language",
+          "Two years of hotel work",
+          "A house in Da Nang",
+          "A letter from a former manager"
+        ],
+        "answer": "Two years of hotel work",
+        "why": "“Is required” đi với hai năm làm khách sạn. Ngoại ngữ thứ hai chỉ “helpful but not necessary”."
+      },
+      {
+        "prompt": "What is offered to employees?",
+        "options": ["Free meals on working days", "A company car", "Four weeks of holiday", "A room at the hotel"],
+        "answer": "Free meals on working days",
+        "why": "Bốn tuần trong bài là “training”, không phải nghỉ phép. Đây là bẫy hay gặp."
+      },
+      {
+        "prompt": "When will selected applicants be contacted?",
+        "options": ["On 30 June", "Four weeks after they apply", "In early July", "At the end of July"],
+        "answer": "In early July",
+        "why": "“The first week of July” được nói lại thành “early July”."
+      }
+    ]
+  },
+  {
+    "slug": "forty-office-chairs",
+    "topicId": "purchasing",
+    "lessonId": 19,
+    "kind": "Email",
+    "title": "Đơn hàng thiếu 12 chiếc ghế",
+    "description": "Người bán báo thiếu hàng và đưa ra hai cách xử lý.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear Mr. Pham, thank you for your [[order-19|order]] of 40 office chairs. When we packed it this morning, we found a [[mistake-19|mistake]] in our [[inventory-18|inventory]] records. We have only 28 chairs [[on-hand-18|on hand]], not 40.",
+        "vi": "Kính gửi ông Phạm, cảm ơn ông đã đặt 40 chiếc ghế văn phòng. Khi đóng hàng sáng nay, chúng tôi phát hiện sổ kho ghi sai. Chúng tôi chỉ có sẵn 28 chiếc, không phải 40."
+      },
+      {
+        "en": "We can [[ship-18|ship]] the 28 chairs today, and the other 12 will reach you by 9 May. We will not [[charge-19|charge]] you for the second delivery. To [[rectify-19|rectify]] our mistake, we will also take a 10 percent [[discount-19|discount]] off your invoice.",
+        "vi": "Chúng tôi có thể gửi 28 chiếc ngay hôm nay, 12 chiếc còn lại sẽ tới chậm nhất ngày 9/5. Chúng tôi không thu phí cho lần giao thứ hai. Để khắc phục sai sót, chúng tôi cũng giảm 10% trên hoá đơn."
+      },
+      {
+        "en": "If you would rather have all the chairs at once, model C2 in our [[catalog-18|catalog]] is the same size, and we have 60 of them. Please reply [[promptly-19|promptly]], before 3 p.m. if possible, so that the truck can leave today.",
+        "vi": "Nếu ông muốn nhận đủ ghế một lần, mẫu C2 trong danh mục có cùng kích thước và chúng tôi còn 60 chiếc. Mong ông trả lời sớm, trước 3 giờ chiều nếu được, để xe kịp đi trong hôm nay."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "have something on hand",
+        "vi": "có sẵn thứ gì"
+      },
+      {
+        "en": "take 10 percent off the invoice",
+        "vi": "giảm 10% trên hoá đơn"
+      },
+      {
+        "en": "would rather have",
+        "vi": "muốn có hơn"
+      },
+      {
+        "en": "reply promptly",
+        "vi": "trả lời ngay"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why did the seller write to Mr. Pham?",
+        "options": [
+          "To ask for a late payment",
+          "To introduce a new catalog",
+          "To explain that some chairs are missing",
+          "To change the delivery address"
+        ],
+        "answer": "To explain that some chairs are missing",
+        "why": "Mục đích nằm ở đoạn 1: đặt 40 nhưng kho chỉ có 28 chiếc."
+      },
+      {
+        "prompt": "What will Mr. Pham receive because of the mistake?",
+        "options": ["Two free chairs", "A lower price", "A new catalog", "A faster truck"],
+        "answer": "A lower price",
+        "why": "“A 10 percent discount” chính là “a lower price”."
+      },
+      {
+        "prompt": "What is stated about model C2?",
+        "options": [
+          "It is cheaper than the first chair.",
+          "It will arrive on 9 May.",
+          "It is larger than the first chair.",
+          "There are enough of them for the whole order."
+        ],
+        "answer": "There are enough of them for the whole order.",
+        "why": "Kho còn 60 chiếc C2, đủ cho đơn 40 chiếc. Bài không nói gì về giá của C2."
+      }
+    ]
+  },
+  {
+    "slug": "unusual-transactions",
+    "topicId": "finance",
+    "lessonId": 21,
+    "kind": "Thư ngân hàng",
+    "title": "Hai giao dịch lạ",
+    "description": "Ngân hàng tạm khoá thanh toán và hướng dẫn khách.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear Ms. Hoa, on 3 March our system found two unusual [[transaction-21|transactions]] on your account. Both were made abroad within ten minutes. For your safety, the account is now [[restricted-21|restricted]]. You can still check your [[balance-21|balance]] and receive money, but you cannot make payments.",
+        "vi": "Kính gửi bà Hoa, ngày 3/3 hệ thống của chúng tôi phát hiện hai giao dịch bất thường trên tài khoản của bà. Cả hai đều thực hiện ở nước ngoài trong vòng mười phút. Để an toàn, tài khoản hiện bị hạn chế. Bà vẫn xem được số dư và nhận tiền, nhưng không thể thanh toán."
+      },
+      {
+        "en": "If you made these payments, reply YES to our text message, and the account will open again at once. If you did not, please [[fill-out-24|fill out]] the attached form and return it with your [[signature-21|signature]]. The [[deadline-24|deadline]] is 17 March. We will then return any money that was wrongly [[deduct-21|deducted]]. Most [[refund-24|refunds]] arrive within five working days.",
+        "vi": "Nếu chính bà đã thanh toán, hãy trả lời YES cho tin nhắn của chúng tôi, tài khoản sẽ mở lại ngay. Nếu không, bà điền mẫu đính kèm và gửi lại kèm chữ ký. Hạn chót là 17/3. Sau đó chúng tôi sẽ trả lại số tiền bị trừ sai. Phần lớn khoản hoàn tiền về trong vòng năm ngày làm việc."
+      },
+      {
+        "en": "Please act [[cautiously-21|cautiously]] if anyone calls you about this letter. Our staff will never ask for your password.",
+        "vi": "Xin bà thận trọng nếu có ai gọi điện nói về lá thư này. Nhân viên của chúng tôi không bao giờ hỏi mật khẩu."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "make a payment",
+        "vi": "thanh toán"
+      },
+      {
+        "en": "fill out a form",
+        "vi": "điền mẫu đơn"
+      },
+      {
+        "en": "within five working days",
+        "vi": "trong vòng năm ngày làm việc"
+      },
+      {
+        "en": "act cautiously",
+        "vi": "hành động thận trọng"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What can Ms. Hoa still do with her account?",
+        "options": ["Receive money", "Pay by card", "Send money abroad", "Change her signature"],
+        "answer": "Receive money",
+        "why": "“You can still check your balance and receive money”, nhưng không thanh toán được."
+      },
+      {
+        "prompt": "What should she do if she did not make the payments?",
+        "options": ["Reply YES to a message", "Open a new account", "Call the shop abroad", "Return a signed form"],
+        "answer": "Return a signed form",
+        "why": "Trả lời YES dành cho trường hợp chính bà đã thanh toán. Trường hợp còn lại là điền mẫu và ký."
+      },
+      {
+        "prompt": "What does the letter say about bank staff?",
+        "options": [
+          "They will call on 17 March.",
+          "They do not ask for passwords.",
+          "They work five days a week.",
+          "They will visit Ms. Hoa."
+        ],
+        "answer": "They do not ask for passwords.",
+        "why": "Câu cuối: “will never ask for your password”."
+      }
+    ]
+  },
+  {
+    "slug": "shorter-monday-meetings",
+    "topicId": "management",
+    "lessonId": 27,
+    "kind": "Thư nội bộ",
+    "title": "Họp thứ Hai ngắn lại",
+    "description": "Giám đốc đổi cách họp để đỡ mất thời gian.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "To all department heads: our last Monday meeting ran for three hours. Many of you told me that it was too [[lengthy-27|lengthy]], and I agree. From next week, each meeting will [[conclude-27|conclude]] after 60 minutes. Our [[goal-27|goal]] is to make decisions, not to read reports aloud.",
+        "vi": "Gửi các trưởng phòng: cuộc họp thứ Hai vừa rồi kéo dài ba tiếng. Nhiều người nói với tôi là quá dài, và tôi đồng ý. Từ tuần sau, mỗi cuộc họp sẽ kết thúc sau 60 phút. Mục tiêu là ra quyết định, không phải đọc to báo cáo."
+      },
+      {
+        "en": "I will send the [[agenda-27|agenda]] every Thursday. If you want to [[bring-up-27|bring up]] a [[matter-27|matter]], tell me by Wednesday noon. Items that need a decision will have [[priority-27|priority]]. Please send your [[progress-27|progress]] reports by email instead, so that we do not [[waste-27|waste]] time in the room.",
+        "vi": "Tôi sẽ gửi chương trình họp vào mỗi thứ Năm. Nếu muốn nêu vấn đề gì, hãy báo tôi trước trưa thứ Tư. Những mục cần quyết định sẽ được ưu tiên. Còn báo cáo tiến độ thì gửi qua email, để chúng ta không lãng phí thời gian trong phòng họp."
+      },
+      {
+        "en": "We will try this plan for two months and then review it together. If it works, other teams can [[go-ahead-27|go ahead]] and do the same.",
+        "vi": "Chúng ta sẽ thử cách này trong hai tháng rồi cùng xem lại. Nếu hiệu quả, các nhóm khác có thể tiến hành tương tự."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "bring up a matter",
+        "vi": "nêu ra một vấn đề"
+      },
+      {
+        "en": "have priority",
+        "vi": "được ưu tiên"
+      },
+      {
+        "en": "waste time",
+        "vi": "lãng phí thời gian"
+      },
+      {
+        "en": "go ahead and do something",
+        "vi": "cứ tiến hành làm gì"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What was the problem with the last meeting?",
+        "options": ["Nobody made a report.", "Few people came.", "It took too much time.", "It started late."],
+        "answer": "It took too much time.",
+        "why": "“Lengthy” nghĩa là dài dòng, kéo dài. “Took too much time” là cách nói khác."
+      },
+      {
+        "prompt": "When must a new topic be sent to the writer?",
+        "options": ["By Monday morning", "By Wednesday noon", "By Thursday evening", "By Friday noon"],
+        "answer": "By Wednesday noon",
+        "why": "Thứ Năm là ngày gửi chương trình họp. Hạn báo vấn đề là trưa thứ Tư."
+      },
+      {
+        "prompt": "How should progress reports be shared?",
+        "options": ["By email", "At the meeting", "By phone", "On paper"],
+        "answer": "By email",
+        "why": "“Please send your progress reports by email instead”."
+      }
+    ]
+  },
+  {
+    "slug": "green-table-review",
+    "topicId": "restaurants",
+    "lessonId": 32,
+    "kind": "Bài đánh giá",
+    "title": "Nhà hàng Green Table chuyển chỗ",
+    "description": "Người viết khen món nào, chê điều gì?",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "The Green Table has moved to Hill Street, and the new dining room is full every night. The short menu may look [[familiar-31|familiar]], but chef Linh Vo gives simple dishes a fresh [[flavor-32|flavor]]. She buys every [[ingredient-32|ingredient]] from farms within 50 kilometers. The grilled fish was the best dish we tried.",
+        "vi": "Green Table đã chuyển đến phố Hill và phòng ăn mới tối nào cũng kín chỗ. Thực đơn ngắn trông có vẻ quen, nhưng bếp trưởng Linh Vo cho những món giản dị một hương vị mới. Cô mua mọi nguyên liệu từ các trang trại trong vòng 50 km. Cá nướng là món ngon nhất chúng tôi đã thử."
+      },
+      {
+        "en": "The service still needs work. There was a [[mix-up-32|mix-up]] with our drinks, and we had to [[remind-32|remind]] the waiter about our dessert twice. He was friendly, however, and took the dessert off our bill.",
+        "vi": "Khâu phục vụ vẫn cần cải thiện. Đồ uống của chúng tôi bị nhầm, và chúng tôi phải nhắc món tráng miệng hai lần. Tuy vậy, anh phục vụ thân thiện và không tính tiền món tráng miệng."
+      },
+      {
+        "en": "My [[suggestion-31|suggestion]] is to [[arrive-31|arrive]] before 6:30. Regular [[patron-32|patrons]] know that the tables by the window go first. Do not [[judge-32|judge]] the place by its plain entrance. Its real [[appeal-31|appeal]] is honest cooking.",
+        "vi": "Gợi ý của tôi là đến trước 6 giờ 30. Khách quen biết rằng bàn cạnh cửa sổ luôn hết trước. Đừng đánh giá nơi này qua lối vào đơn sơ. Sức hấp dẫn thật sự của nó là đồ ăn nấu thật lòng."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "a mix-up with the drinks",
+        "vi": "sự nhầm lẫn đồ uống"
+      },
+      {
+        "en": "remind someone about something",
+        "vi": "nhắc ai về việc gì"
+      },
+      {
+        "en": "take something off the bill",
+        "vi": "không tính món gì vào hoá đơn"
+      },
+      {
+        "en": "judge a place by its entrance",
+        "vi": "đánh giá một nơi qua lối vào"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "What did the writer like most?",
+        "options": ["The dessert", "The drinks", "The view from the window", "The grilled fish"],
+        "answer": "The grilled fish",
+        "why": "“The best dish we tried” nói về món cá nướng."
+      },
+      {
+        "prompt": "What went wrong during the visit?",
+        "options": [
+          "The fish was cold.",
+          "The drinks were not correct.",
+          "The table was not ready.",
+          "The bill was too high."
+        ],
+        "answer": "The drinks were not correct.",
+        "why": "“A mix-up with our drinks” nghĩa là đồ uống bị nhầm."
+      },
+      {
+        "prompt": "What does the writer advise people to do?",
+        "options": ["Come early", "Order the short menu", "Use the back entrance", "Bring cash"],
+        "answer": "Come early",
+        "why": "“Arrive before 6:30” tương đương với đến sớm."
+      }
+    ]
+  },
+  {
+    "slug": "osaka-flight-delay",
+    "topicId": "travel",
+    "lessonId": 36,
+    "kind": "Thông báo sân bay",
+    "title": "Chuyến bay đi Osaka bị hoãn",
+    "description": "Tìm giờ mới, cửa mới và ai cần đến bàn số 5.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Flight SA 318 to Osaka will not [[depart-36|depart]] at 9:40 a.m. as planned. Heavy fog has [[delay-36|delayed]] the flight by about three hours. We now [[expect-39|expect]] to leave at 12:45 p.m. from Gate 22, not Gate 14.",
+        "vi": "Chuyến bay SA 318 đi Osaka sẽ không khởi hành lúc 9 giờ 40 sáng như dự kiến. Sương mù dày khiến chuyến bay chậm khoảng ba tiếng. Hiện chúng tôi dự kiến bay lúc 12 giờ 45 từ cửa 22, không phải cửa 14."
+      },
+      {
+        "en": "Passengers may collect a free meal and a [[beverage-36|beverage]] at the Sky Café. Please show a [[valid-36|valid]] ticket for today's flight. We will begin to [[board-36|board]] at 12:05 p.m. Listen for each [[announcement-36|announcement]], as the time may change again.",
+        "vi": "Hành khách có thể nhận một suất ăn và một đồ uống miễn phí tại Sky Café. Vui lòng xuất trình vé hợp lệ của chuyến hôm nay. Chúng tôi bắt đầu cho lên máy bay lúc 12 giờ 05. Hãy chú ý nghe từng thông báo, vì giờ bay có thể thay đổi tiếp."
+      },
+      {
+        "en": "If Osaka is not your final [[destination-37|destination]], speak to a ticket [[agent-36|agent]] at Desk 5. We will [[notify-39|notify]] your next airline and change your [[itinerary-36|itinerary]] without raising the [[fare-38|fare]].",
+        "vi": "Nếu Osaka không phải điểm đến cuối cùng, bạn hãy gặp nhân viên vé ở bàn số 5. Chúng tôi sẽ báo cho hãng bay tiếp theo và đổi lịch trình cho bạn mà không tăng giá vé."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "as planned",
+        "vi": "như dự kiến"
+      },
+      {
+        "en": "a valid ticket",
+        "vi": "vé hợp lệ"
+      },
+      {
+        "en": "final destination",
+        "vi": "điểm đến cuối cùng"
+      },
+      {
+        "en": "raise the fare",
+        "vi": "tăng giá vé"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why will the flight leave late?",
+        "options": [
+          "A gate is closed.",
+          "The weather is bad.",
+          "A ticket agent is missing.",
+          "The plane needs repairs."
+        ],
+        "answer": "The weather is bad.",
+        "why": "“Heavy fog” là sương mù dày, tức là thời tiết xấu."
+      },
+      {
+        "prompt": "What do passengers need to get a free meal?",
+        "options": [
+          "A new gate number",
+          "A seat near the window",
+          "A ticket for today's flight",
+          "A letter from Desk 5"
+        ],
+        "answer": "A ticket for today's flight",
+        "why": "“Please show a valid ticket for today's flight”."
+      },
+      {
+        "prompt": "Who should go to Desk 5?",
+        "options": [
+          "People who will fly on from Osaka",
+          "People who lost a bag",
+          "People who want a drink",
+          "People who arrived after 12:05"
+        ],
+        "answer": "People who will fly on from Osaka",
+        "why": "“If Osaka is not your final destination” là những người còn bay tiếp."
+      }
+    ]
+  },
+  {
+    "slug": "last-lighthouse-play",
+    "topicId": "entertainment",
+    "lessonId": 42,
+    "kind": "Bản tin",
+    "title": "Vở kịch mới ở nhà hát thành phố",
+    "description": "Chọn được buổi còn vé và biết xem thêm gì ở tầng trên.",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "City Theater news: The Last Lighthouse opens on 5 October. The actors have [[rehearse-42|rehearsed]] for three months and will [[perform-42|perform]] the play 20 times before the end of the month. An early [[review-42|review]] in the City Post praised its quick, funny [[dialogue-42|dialogue]].",
+        "vi": "Tin từ City Theater: vở The Last Lighthouse công diễn từ ngày 5/10. Các diễn viên đã tập ba tháng và sẽ diễn 20 buổi từ nay đến cuối tháng. Một bài đánh giá sớm trên City Post khen lời thoại nhanh và hài hước."
+      },
+      {
+        "en": "Weekend shows usually [[sell-out-42|sell out]] in a few days, but tickets for Tuesday and Wednesday are still [[available-43|available]]. After each Wednesday show, the director will stay to answer questions from the [[audience-42|audience]].",
+        "vi": "Các buổi cuối tuần thường bán hết vé trong vài ngày, nhưng vé thứ Ba và thứ Tư vẫn còn. Sau mỗi buổi thứ Tư, đạo diễn sẽ ở lại trả lời câu hỏi của khán giả."
+      },
+      {
+        "en": "Come early and visit the small museum upstairs. Its [[collection-44|collection]] includes stage clothes from the 1920s, which you can [[admire-44|admire]] free of charge with a theater ticket. The full [[schedule-44|schedule]] is on our website.",
+        "vi": "Hãy đến sớm và thăm bảo tàng nhỏ trên lầu. Bộ sưu tập có cả trang phục sân khấu từ những năm 1920, bạn được ngắm miễn phí khi có vé xem kịch. Lịch diễn đầy đủ có trên trang web của chúng tôi."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "sell out in a few days",
+        "vi": "bán hết vé trong vài ngày"
+      },
+      {
+        "en": "still available",
+        "vi": "vẫn còn"
+      },
+      {
+        "en": "answer questions from the audience",
+        "vi": "trả lời câu hỏi của khán giả"
+      },
+      {
+        "en": "free of charge",
+        "vi": "miễn phí"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Which show is easiest to get tickets for?",
+        "options": ["Friday", "Saturday", "Sunday", "Tuesday"],
+        "answer": "Tuesday",
+        "why": "Cuối tuần “sell out” nhanh, còn vé thứ Ba và thứ Tư “still available”."
+      },
+      {
+        "prompt": "What happens after Wednesday shows?",
+        "options": [
+          "The museum closes.",
+          "The actors rehearse again.",
+          "The director talks with the audience.",
+          "Tickets become cheaper."
+        ],
+        "answer": "The director talks with the audience.",
+        "why": "“The director will stay to answer questions from the audience”."
+      },
+      {
+        "prompt": "What is stated about the museum?",
+        "options": [
+          "It opened in the 1920s.",
+          "It is free for people with a theater ticket.",
+          "It is next to the City Post.",
+          "It sells stage clothes."
+        ],
+        "answer": "It is free for people with a theater ticket.",
+        "why": "Những năm 1920 là tuổi của trang phục, không phải của bảo tàng. Có vé kịch thì xem miễn phí."
+      }
+    ]
+  },
+  {
+    "slug": "yearly-health-check",
+    "topicId": "health",
+    "lessonId": 46,
+    "kind": "Thư phòng khám",
+    "title": "Nhắc lịch khám hằng năm",
+    "description": "Cần chuẩn bị gì trước khi đi khám?",
+    "minutes": 3,
+    "status": "draft",
+    "paragraphs": [
+      {
+        "en": "Dear Mr. Tan, our [[record-46|records]] show that your last health check was 14 months ago. We advise adults over 40 to have one [[annually-46|annually]]. A short visit can help a doctor find a problem before it becomes [[serious-46|serious]].",
+        "vi": "Kính gửi ông Tân, hồ sơ của chúng tôi cho thấy lần khám gần nhất của ông là 14 tháng trước. Chúng tôi khuyên người trên 40 tuổi nên khám mỗi năm một lần. Một buổi khám ngắn có thể giúp bác sĩ phát hiện vấn đề trước khi nó trở nên nghiêm trọng."
+      },
+      {
+        "en": "At your [[appointment-46|appointment]], a nurse will check your weight and blood pressure. Dr. Mai will then [[assess-46|assess]] your results and talk about any [[habit-47|habits]] you want to change. If needed, she will [[refer-46|refer]] you to a specialist. The visit takes about 40 minutes.",
+        "vi": "Trong buổi hẹn, y tá sẽ kiểm tra cân nặng và huyết áp. Sau đó bác sĩ Mai đánh giá kết quả và trao đổi về những thói quen ông muốn thay đổi. Nếu cần, bác sĩ sẽ giới thiệu ông tới chuyên gia. Buổi khám mất khoảng 40 phút."
+      },
+      {
+        "en": "Please do not eat for eight hours before the visit. If you take medicine [[regularly-47|regularly]], [[consult-50|consult]] your pharmacist first and bring a list of your medicines. Please be [[aware-47|aware]] that Saturday visits are often full, so book at least two weeks ahead.",
+        "vi": "Xin đừng ăn trong tám tiếng trước khi khám. Nếu ông uống thuốc đều đặn, hãy hỏi dược sĩ trước và mang theo danh sách thuốc. Xin lưu ý các buổi thứ Bảy thường kín lịch, nên hãy đặt trước ít nhất hai tuần."
+      }
+    ],
+    "phrases": [
+      {
+        "en": "have a health check",
+        "vi": "đi khám sức khoẻ"
+      },
+      {
+        "en": "refer someone to a specialist",
+        "vi": "giới thiệu ai tới chuyên gia"
+      },
+      {
+        "en": "be aware that",
+        "vi": "lưu ý rằng"
+      },
+      {
+        "en": "at least two weeks ahead",
+        "vi": "trước ít nhất hai tuần"
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Why did the clinic write to Mr. Tan?",
+        "options": [
+          "His results have arrived.",
+          "He missed an appointment.",
+          "It is time for another health check.",
+          "His doctor has changed."
+        ],
+        "answer": "It is time for another health check.",
+        "why": "Lần khám trước đã 14 tháng, mà nên khám “annually”, tức là mỗi năm một lần."
+      },
+      {
+        "prompt": "What should Mr. Tan do before the visit?",
+        "options": [
+          "Avoid food for eight hours",
+          "Stop taking his medicine",
+          "Check his own weight",
+          "See a specialist"
+        ],
+        "answer": "Avoid food for eight hours",
+        "why": "Bài dặn không ăn tám tiếng. Về thuốc, bài chỉ bảo hỏi dược sĩ, không bảo ngừng."
+      },
+      {
+        "prompt": "What is stated about Saturdays?",
+        "options": [
+          "The clinic is closed.",
+          "Visits are shorter.",
+          "Dr. Mai is not there.",
+          "Appointments fill up quickly."
+        ],
+        "answer": "Appointments fill up quickly.",
+        "why": "“Saturday visits are often full” nên cần đặt sớm."
+      }
+    ]
+  }
+]

@@ -67,15 +67,6 @@
   }
 
   /* Knowledge */
-  .knowledge-cover {
-    --muted: var(--on-streak);
-    background: var(--streak);
-    color: var(--on-streak);
-  }
-  .knowledge-cover p,
-  .knowledge-cover [data-slot="card-description"] {
-    color: inherit;
-  }
 
   /* Study: quiet page, large targets. */
   .study-page .progress-track {

@@ -4461,6 +4461,9 @@ html.theme-switching *::after {
   .realm-ornament .rf-c {
     fill: var(--sidebar-bg);
   }
+  .realm-ornament .rf-d {
+    fill: color-mix(in srgb, var(--realm-color) 55%, var(--sidebar-bg));
+  }
   .realm-ornament .rf-gold {
     fill: var(--highlight);
   }

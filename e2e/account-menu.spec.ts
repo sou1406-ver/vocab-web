@@ -23,14 +23,14 @@ test("avatar opens account links by hover, touch and keyboard, and dismisses saf
   await expect(page).toHaveURL(/\/settings$/);
   await expect(menu).toHaveCount(0);
   const account = page.getByRole("region", { name: "Tài khoản & đồng bộ", exact: true });
-  const preferences = page.locator(".settings-preferences");
+  const preferences = page.locator(".settings-main:not([hidden])");
   const accountBox = (await account.boundingBox())!;
   const preferencesBox = (await preferences.boundingBox())!;
   if (testInfo.project.name === "desktop") {
     expect(accountBox.x).toBeGreaterThanOrEqual(preferencesBox.x + preferencesBox.width);
     expect(Math.abs(accountBox.y - preferencesBox.y)).toBeLessThan(2);
   } else {
-    expect(preferencesBox.y).toBeGreaterThanOrEqual(accountBox.y + accountBox.height);
+    expect(accountBox.y).toBeGreaterThanOrEqual(preferencesBox.y + preferencesBox.height);
   }
   await page.screenshot({ path: testInfo.outputPath("settings-columns.png"), fullPage: true });
   await trigger.click();

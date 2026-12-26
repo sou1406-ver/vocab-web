@@ -48,8 +48,8 @@ test("search, keyboard dialog, theme and no horizontal overflow", async ({ page 
   await expect(page.getByRole("dialog")).not.toBeVisible();
   await page.getByRole("button", { name: "Mở hồ sơ" }).click();
   await page.getByRole("link", { name: "Tài khoản & cài đặt", exact: true }).click();
+  await page.getByRole("button", { name: "Hiển thị & âm thanh", exact: true }).click();
   await page.getByLabel("Giao diện", { exact: true }).selectOption("dark");
-  await page.getByRole("button", { name: "Lưu tuỳ chọn" }).click();
   await waitForSaved(page);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await waitForSaved(page);
@@ -165,8 +165,8 @@ test("overdue backlog stays visible after ending a short review batch", async ({
 
 test("dark mode and compact sidebar remain accessible", async ({ page }) => {
   await page.goto("/settings");
+  await page.getByRole("button", { name: "Hiển thị & âm thanh", exact: true }).click();
   await page.getByLabel("Giao diện", { exact: true }).selectOption("dark");
-  await page.getByRole("button", { name: "Lưu tuỳ chọn" }).click();
   await waitForSaved(page);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   for (const path of ["/", "/library", "/progress", "/settings"]) {

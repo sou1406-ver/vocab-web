@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { articles } from "../../features/knowledge/articles";
+import { SceneArt } from "../../components/SceneArt";
+import { grammarNotes, guides, readings } from "../../features/knowledge/articles";
 import { DailyWordToday } from "../../features/DailyWordToday";
+import { KnowledgeTabs } from "../../features/knowledge/KnowledgeTabs";
+import { affixes } from "../../data/affixes";
+import { coreWords, particles, roots } from "../../data/roots";
 import { LocalReady } from "../LocalReady";
 import { siteOrigin } from "../../lib/site";
 export const metadata: Metadata = {
@@ -11,36 +13,87 @@ export const metadata: Metadata = {
   description: "Đọc tiếng Anh trong ngữ cảnh, hiểu cách dùng và lưu từ để ôn lại.",
   ...(siteOrigin() ? { alternates: { canonical: siteOrigin() + "/knowledge" } } : {}),
 };
+const shelves = [
+  { href: "/roots", title: "Gốc từ", count: roots.length },
+  { href: "/affixes", title: "Tiền tố & hậu tố", count: affixes().length },
+  { href: "/particles", title: "Giới từ", count: particles.length },
+  { href: "/core-words", title: "Từ đa nghĩa", count: coreWords.length },
+];
+const levels = [
+  { id: "co-ban", title: "Nền tảng" },
+  { id: "toeic", title: "TOEIC Part 5" },
+] as const;
+
 export default function Knowledge() {
+  const reading = (
+    <ul className="topic-tiles reading-tiles" aria-label="Bài đọc theo chủ đề">
+      {readings.map(({ slug, topicId, kind, title }, index) => (
+        <li key={slug}>
+          <Link className="topic-tile" data-tone={index % 5} href={`/knowledge/${slug}`}>
+            <SceneArt scene={topicId} />
+            <strong>{title}</strong>
+            <span>{kind}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+  const grammar = (
+    <div className="grammar-levels">
+      {levels.map(({ id, title }, index) => (
+        <section key={id} data-tone={index + 1} aria-labelledby={`grammar-${id}`}>
+          <h2 id={`grammar-${id}`}>{title}</h2>
+          <ol>
+            {grammarNotes
+              .filter((note) => note.level === id)
+              .map(({ slug, title, description, minutes }) => (
+                <li key={slug}>
+                  <Link href={`/knowledge/${slug}`}>
+                    <span>
+                      <strong>{title}</strong>
+                      <span>{description}</span>
+                    </span>
+                    <small>{minutes} phút</small>
+                  </Link>
+                </li>
+              ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  );
   return (
-    <div className="page">
-      <div className="page-heading">
-        <div>
-          <h1 tabIndex={-1}>Đọc để hiểu thêm</h1>
-        </div>
+    <div className="page one-screen knowledge-page">
+      <div className="knowledge-main">
+        <KnowledgeTabs
+          panels={[
+            { id: "reading", label: "Bài đọc", content: reading },
+            ...(grammarNotes.length ? [{ id: "grammar", label: "Ngữ pháp", content: grammar }] : []),
+          ]}
+        />
       </div>
-      <div className="knowledge-grid">
-        {articles
-          .filter((a) => a.published)
-          .map((a) => (
-            <Card key={a.slug} className="overflow-hidden rounded-[20px] border-border shadow-none">
-              <CardHeader className="knowledge-cover gap-3 p-7">
-                <span className="text-sm">{a.minutes} phút đọc</span>
-                <CardTitle className="text-3xl font-bold leading-tight">{a.title}</CardTitle>
-                <CardDescription>{a.description}</CardDescription>
-              </CardHeader>
-              <CardContent className="flex flex-wrap items-center justify-between gap-4 p-7">
-                <span className="text-sm text-muted-foreground">{a.itemIds.length} từ & cụm có thể tra</span>
-                <Button asChild className="min-h-11">
-                  <Link href={`/knowledge/${a.slug}`}>Đọc bài →</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
+      <aside className="knowledge-side">
         <LocalReady>
           <DailyWordToday />
         </LocalReady>
-      </div>
+        {guides.map(({ slug, title, minutes }) => (
+          <Link className="knowledge-guide" href={`/knowledge/${slug}`} key={slug}>
+            <span>
+              <strong>{title}</strong>
+              <span>Hướng dẫn cách đọc · {minutes} phút</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        ))}
+      </aside>
+      <nav className="knowledge-shelves" aria-label="Kho mở rộng">
+        {shelves.map(({ href, title, count }) => (
+          <Link href={href} key={href}>
+            <strong>{title}</strong>
+            <span>{count}</span>
+          </Link>
+        ))}
+      </nav>
     </div>
   );
 }

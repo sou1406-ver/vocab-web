@@ -1,5 +1,5 @@
-import { Lightbulb } from "@/shared/icons";
 import type { Particle } from "../domain/roots";
+import { CoreImageCard } from "./CoreImageCard";
 
 /** A word explained by one core image, then each everyday use traced back to it. */
 export function SenseMap({ item }: { item: Particle }) {
@@ -9,10 +9,7 @@ export function SenseMap({ item }: { item: Particle }) {
         {item.word}
       </h2>
       <p className="particle-core">{item.core}</p>
-      <div className="root-core-image">
-        <Lightbulb aria-hidden="true" size={28} />
-        <p>{item.image}</p>
-      </div>
+      <CoreImageCard id={item.word} text={item.image} />
       {item.note && <p className="quiet-note">{item.note}</p>}
       {item.pair && (
         <a className="text-link sense-pair" href={`#${item.pair}`}>

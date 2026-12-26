@@ -13,6 +13,7 @@ import { useCloud } from "../state/cloud-provider";
 import { syncLabels } from "../components/AccountPanel";
 import { LeaderboardSync } from "../components/LeaderboardSync";
 import { WordLookup } from "../components/WordLookup";
+import { applyDisplayPrefs, getDisplayPrefs } from "../lib/display-prefs";
 import { Toaster } from "sonner";
 const links: { to: string; label: string; icon: IconName; end?: boolean; group?: string; deep?: boolean }[] = [
   { to: "/", label: "Hôm nay", icon: "home", end: true },
@@ -48,6 +49,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const sectionPath = /^\/books\/[^/]+\/lessons\/[^/]+(?:\/|$)/.test(pathname) ? "/lessons" : pathname;
   const isCurrent = (to: string) => sectionPath === to || (to !== "/" && sectionPath.startsWith(to + "/"));
   const visibleLinks = links.filter((link) => !link.deep || data.settings.deepRoots === true);
+  useEffect(() => applyDisplayPrefs(getDisplayPrefs()), []);
   useEffect(() => {
     const sync = () => setOnline(navigator.onLine);
     sync();

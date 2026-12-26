@@ -111,3 +111,46 @@ test("lookup/save do not count as learning, accessible dialog and blocked local 
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole("button", { name: "Lưu vào bộ cá nhân", exact: true })).toBeDisabled();
 });
+
+test("a short reading: look up a word, read the translation, answer the questions, learn its lesson", async ({
+  page,
+}) => {
+  await page.goto("/knowledge");
+  await expect(page.getByRole("list", { name: "Bài đọc theo chủ đề" }).getByRole("listitem")).toHaveCount(10);
+  await page.getByRole("link", { name: /^Chuyến bay đi Osaka bị hoãn/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Chuyến bay đi Osaka bị hoãn" })).toBeVisible();
+  await page.getByText("Xem bản dịch").first().click();
+  await expect(page.locator(".article-paragraph details[open] p")).toBeVisible();
+  await page.getByRole("button", { name: "Tra delayed", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Chi tiết từ" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  const quiz = page.getByRole("region", { name: "Thử hiểu bài" });
+  await expect(quiz).toContainText("Câu 1/3");
+  for (const next of ["Câu tiếp", "Câu tiếp", "Xem kết quả"]) {
+    await quiz.locator(".answer-option").first().click();
+    await expect(quiz.locator(".correct-option")).toHaveCount(1);
+    await expect(quiz.getByRole("status")).not.toBeEmpty();
+    await quiz.getByRole("button", { name: next, exact: true }).click();
+  }
+  await expect(quiz).toContainText(/Bạn đúng \d\/3 câu/);
+  expect((await scanAccessibility(page)).violations.map((v) => v.id)).toEqual([]);
+  await page.getByRole("link", { name: /^Học Bài \d+$/ }).click();
+  await expect(page).toHaveURL(/\/books\/toeic-600\/lessons\/\d+$/);
+});
+
+test("grammar notes: two levels, tables and mistakes fit the page", async ({ page }) => {
+  await page.goto("/knowledge");
+  await page.getByRole("button", { name: "Ngữ pháp", exact: true }).click();
+  await expect(page.getByRole("region", { name: "Nền tảng" }).getByRole("link")).toHaveCount(7);
+  await page
+    .getByRole("region", { name: "TOEIC Part 5" })
+    .getByRole("link", { name: /^Đại từ/ })
+    .click();
+  await expect(page.getByRole("heading", { level: 1, name: /^Đại từ/ })).toBeVisible();
+  await expect(page.locator(".grammar-table").first()).toBeVisible();
+  await expect(page.locator("article")).not.toContainText("**");
+  await expect(page.locator("article")).not.toContainText("[[");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect((await scanAccessibility(page)).violations.map((v) => v.id)).toEqual([]);
+});

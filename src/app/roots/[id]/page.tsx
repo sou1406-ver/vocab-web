@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Lightbulb } from "@/shared/icons";
+import { CoreImageCard } from "../../../components/CoreImageCard";
 import { roots, rootById } from "../../../data/roots";
 import { RootWordCard } from "../../../components/RootWordCard";
 import { RootQuiz } from "../../../components/RootQuiz";
@@ -32,13 +32,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
           <p className="page-subtitle">{root.meaning}</p>
         </div>
       </div>
-      <section className="panel root-core-image" aria-labelledby="root-core-title">
-        <Lightbulb aria-hidden="true" size={32} />
-        <div>
-          <h2 id="root-core-title">Hình ảnh cốt lõi</h2>
-          <p>{root.image}</p>
-        </div>
-      </section>
+      <CoreImageCard id={root.id} text={root.image} headingId="root-core-title" />
       <p className="root-origin">
         <strong>Nguồn gốc:</strong> <span lang="en">{root.origin}</span>
       </p>

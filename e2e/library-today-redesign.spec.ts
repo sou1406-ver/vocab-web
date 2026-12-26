@@ -283,7 +283,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
     "aria-valuenow",
     String(completed.settings.dailyNew),
   );
-  await expect(page.locator(".today-week-dot[data-studied]")).toHaveCount(1);
+  await expect(page.locator(".today-week li[data-studied]")).toHaveCount(1);
   await shoot("done");
 });
 

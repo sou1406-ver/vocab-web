@@ -170,7 +170,6 @@ const icon = (name: GlyphName) => {
   Component.displayName = `Icon(${name})`;
   return Component;
 };
-export const Lightbulb = icon("bulb");
 export const Search = icon("search");
 export const X = icon("close");
 export const Pause = icon("pause");

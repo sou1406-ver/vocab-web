@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Lightbulb } from "@/shared/icons";
+import { CoreImageCard } from "../../../components/CoreImageCard";
 import { affixBySlug, affixes } from "../../../data/affixes";
 import { RootWordCard } from "../../../components/RootWordCard";
 
@@ -35,13 +35,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       </div>
       {entry.family && (
         <section className="affix-family" aria-labelledby="affix-family-title">
-          <div className="panel root-core-image">
-            <Lightbulb aria-hidden="true" size={32} />
-            <div>
-              <h2 id="affix-family-title">Hình ảnh cốt lõi</h2>
-              <p>{entry.family.image}</p>
-            </div>
-          </div>
+          <CoreImageCard id={entry.family.affix} text={entry.family.image} headingId="affix-family-title" />
           <p className="affix-family-meaning">
             <strong lang="en">{entry.text}</strong> = {entry.family.meaning}
           </p>

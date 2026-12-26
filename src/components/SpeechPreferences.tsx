@@ -14,7 +14,7 @@ import { Icon } from "../shared/ui";
 
 export function SpeechPreferences() {
   const voices = useEnglishVoices();
-  const [settings, setSettings] = useState<SpeechSettings>({ voiceId: "", rate: 0.8 });
+  const [settings, setSettings] = useState<SpeechSettings>({ voiceId: "", rate: 0.8, auto: true });
   useEffect(() => setSettings(getSpeechSettings()), []);
   const update = (next: SpeechSettings) => {
     setSettings(next);
@@ -23,7 +23,7 @@ export function SpeechPreferences() {
   const selected = chooseEnglishVoice(voices, settings.voiceId);
   return (
     <section className="speech-preferences settings-form" aria-label="Phát âm">
-      <h3>Phát âm</h3>
+      <h2>Phát âm</h2>
       {!voices.length ? (
         <p className="field-hint" role="status">
           Máy này chưa có giọng tiếng Anh khả dụng. Hãy kiểm tra giọng đọc của Edge/Chrome.
@@ -51,7 +51,19 @@ export function SpeechPreferences() {
             <option value={0.6}>Chậm · 0.6×</option>
             <option value={0.8}>Vừa · 0.8×</option>
             <option value={1}>Bình thường · 1×</option>
+            <option value={1.2}>Nhanh · 1.2×</option>
           </select>
+          <label className="setting-switch">
+            <input
+              type="checkbox"
+              checked={settings.auto}
+              onChange={(event) => update({ ...settings, auto: event.target.checked })}
+            />
+            <span>
+              <strong>Tự đọc từ khi hiện đáp án</strong>
+              <small>Tắt nếu bạn học ở nơi cần yên lặng.</small>
+            </span>
+          </label>
           <button
             className="button secondary"
             type="button"
@@ -60,7 +72,7 @@ export function SpeechPreferences() {
             <Icon name="sound" size={18} />
             Nghe thử
           </button>
-          <p className="field-hint">Tự lưu trên máy này. Bấm lại cùng từ trong 3 giây để nghe chậm.</p>
+          <p className="field-hint">Bấm lại cùng từ trong 3 giây để nghe chậm.</p>
         </>
       )}
     </section>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Search, X } from "@/shared/icons";
+import { CoreImage } from "./CoreImage";
 import { filterRootsCards, type RootsCard, type RootsKind } from "../data/roots-search";
 
 const sections: { kind: RootsKind; title: string }[] = [
@@ -92,6 +93,7 @@ export function RootsExplorer({ cards }: { cards: RootsCard[] }) {
             <div className="roots-grid">
               {items.map((card) => (
                 <Link className="panel root-card" href={card.href} key={card.key}>
+                  <CoreImage id={card.key} />
                   <h3 lang="en">{card.title}</h3>
                   <p>{card.meaning}</p>
                   <span className="muted">{card.count} · Khám phá →</span>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useApp } from "../state/provider";
-import { activeBook, bookOfWord } from "../data/catalog";
+import { bookOfWord, books } from "../data/catalog";
 import { cultivationOf, countLearnedWords } from "../domain/cultivation";
 import { CultivationAvatar } from "./CultivationAvatar";
 import { ProgressBar } from "../shared/ui";
@@ -17,7 +17,7 @@ export function CultivationCard({
   const { data } = useApp();
   const count = countLearnedWords(data.progress, (id) => Boolean(bookOfWord(id)));
   const realm = cultivationOf(count);
-  const total = activeBook(data.settings).catalog.words.length;
+  const total = books.reduce((sum, { catalog }) => sum + catalog.words.length, 0);
   const nextRealm =
     realm.next === null
       ? "Đã đạt cảnh giới cao nhất. Tiếp tục ôn để nhớ vững hơn."

@@ -49,7 +49,7 @@ describe("Desktop speech", () => {
   it("is safe without browser APIs or English voices", () => {
     expect(speech.getEnglishVoices()).toEqual([]);
     expect(() => speech.speak("hello")).not.toThrow();
-    expect(speech.getSpeechSettings()).toEqual({ voiceId: "", rate: 0.8 });
+    expect(speech.getSpeechSettings()).toEqual({ voiceId: "", rate: 0.8, auto: true });
     const mock = browser([voice("Vietnamese", "vi-VN")]);
     speech.speak("hello");
     expect(mock.spoken).toEqual([]);
@@ -67,7 +67,7 @@ describe("Desktop speech", () => {
   });
   it("cancels before speaking, uses saved rate/voice, and slows every repeat within three seconds", () => {
     const mock = browser();
-    speech.saveSpeechSettings({ voiceId: "English", rate: 1 });
+    speech.saveSpeechSettings({ voiceId: "English", rate: 1, auto: true });
     const now = vi.spyOn(Date, "now").mockReturnValue(10000);
     speech.speak("agreement");
     now.mockReturnValue(12000);
@@ -85,7 +85,7 @@ describe("Desktop speech", () => {
   it("validates local preferences and stays usable when storage is blocked", () => {
     const mock = browser();
     mock.storage.set("vocab-speech-settings", '{"voiceId":12,"rate":42}');
-    expect(speech.getSpeechSettings()).toEqual({ voiceId: "", rate: 0.8 });
+    expect(speech.getSpeechSettings()).toEqual({ voiceId: "", rate: 0.8, auto: true });
     mock.storage.set("vocab-speech-settings", "broken-json");
     expect(() => speech.getSpeechSettings()).not.toThrow();
     Object.defineProperty(window, "localStorage", {
@@ -93,7 +93,7 @@ describe("Desktop speech", () => {
         throw new Error("blocked");
       },
     });
-    expect(() => speech.saveSpeechSettings({ voiceId: "English", rate: 0.6 })).not.toThrow();
+    expect(() => speech.saveSpeechSettings({ voiceId: "English", rate: 0.6, auto: true })).not.toThrow();
     speech.speak("inspect");
     expect(mock.spoken[0].rate).toBe(0.6);
   });
@@ -113,7 +113,7 @@ describe("Desktop speech", () => {
     window.localStorage.setItem = () => {
       throw new Error("quota");
     };
-    speech.saveSpeechSettings({ voiceId: "English", rate: 0.6 });
+    speech.saveSpeechSettings({ voiceId: "English", rate: 0.6, auto: true });
     speech.speak("delivery");
     expect(mock.spoken[0].rate).toBe(0.6);
   });

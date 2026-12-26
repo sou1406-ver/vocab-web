@@ -32,7 +32,7 @@ import { useEnglishVoices } from "../lib/use-english-voices";
 import StatusMark from "../components/react-bits/StatusMark";
 import { GuestStudyNotice } from "../components/GuestStudyNotice";
 import { CHOICE_KINDS, studyShortcut } from "../domain/study-shortcuts";
-import { getEnglishVoices, speak } from "../lib/speech";
+import { getEnglishVoices, speak, getSpeechSettings } from "../lib/speech";
 import { skillLabels, skillOf } from "../domain/skills";
 import { countLearnedWords } from "../domain/cultivation";
 import { studySummary } from "../domain/study-progress";
@@ -70,7 +70,7 @@ function LearnFlowCard({
   useEffect(() => {
     if (audio && !spoken.current) {
       spoken.current = true;
-      speak(word.text);
+      if (getSpeechSettings().auto) speak(word.text);
     }
   }, [audio, word.text]);
   return (

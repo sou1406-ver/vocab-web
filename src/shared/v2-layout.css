@@ -283,11 +283,6 @@
     color: var(--muted);
     letter-spacing: -0.5px;
   }
-  .knowledge-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.6fr) minmax(220px, 1fr);
-    gap: 24px;
-  }
   .result-symbol {
     width: 72px;
     height: 72px;
@@ -351,9 +346,6 @@
     }
   }
   @media (max-width: 760px) {
-    .knowledge-grid {
-      grid-template-columns: 1fr;
-    }
   }
   @media (max-width: 680px) {
     .mobile-brand {

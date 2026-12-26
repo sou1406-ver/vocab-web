@@ -16,6 +16,7 @@ import { Chip, Empty, Icon, KbdHint, Speak, WordDialog } from "../shared/ui";
 import { DictionaryResults } from "../components/WordDictionary";
 import { DictionaryBrowse } from "./DictionaryBrowse";
 import { useApp } from "../state/provider";
+import { BookSwitch } from "../components/BookSwitch";
 import { findArticle } from "./knowledge/articles";
 import { wordOverview } from "./word-overview";
 
@@ -375,6 +376,7 @@ export default function Library() {
               : `${words.length} từ · ${covered} đã học · ${savedCount} đã lưu`}
           </p>
         </div>
+        {!browsing && <BookSwitch onSwitch={() => update({ topic: "", lesson: "" })} />}
         {!browsing && filter === "saved" && found.length > 0 && (
           <button className="button secondary" disabled={busy} onClick={() => void learn(found)}>
             {data.session && data.session.phase !== "complete" ? "Tiếp tục lượt đang học" : "Học từ đã lưu"}
@@ -386,7 +388,7 @@ export default function Library() {
           ← Quay lại bài đang đọc
         </Link>
       )}
-      <div className="library-views" role="group" aria-label="Kiểu xem thư viện">
+      <div className="segmented" role="group" aria-label="Kiểu xem thư viện">
         {(
           [
             ["", "Từ trong sách"],

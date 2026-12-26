@@ -64,11 +64,6 @@
     border-radius: 24px;
     padding: 24px 28px;
   }
-  .today-side .today-streak {
-    display: grid;
-    align-content: center;
-    gap: 10px;
-  }
   .today-streak #streak-title {
     font-size: 16px;
     font-weight: 600;
@@ -523,9 +518,6 @@
 
 /* Word of the day, on the Knowledge page */
 @layer identity {
-  .knowledge-grid {
-    gap: 16px;
-  }
   .daily-word {
     display: flex;
     flex-direction: column;

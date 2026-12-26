@@ -3,22 +3,29 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
-import { activeBook, books } from "../data/catalog";
+import { activeBook } from "../data/catalog";
 import { makeMatchQuestions } from "../data/match";
+import { BookSwitch } from "../components/BookSwitch";
 import { LessonEntry } from "../components/LessonEntry";
 import { SceneArt } from "../components/SceneArt";
 import { needsLearning } from "../domain/lexicon";
 import { Icon } from "../shared/ui";
 import { useApp } from "../state/provider";
-import { getLessonOverview } from "./lessons-overview";
+import { getLessonOverview, type LessonOverview } from "./lessons-overview";
 
 const lessonNumber = (id: number) => String(id).padStart(2, "0");
 
+const lessonRange = (items: LessonOverview[]) =>
+  items.length > 1
+    ? `Bài ${items[0].lesson.id}–${items[items.length - 1].lesson.id}`
+    : `Bài ${items[0]?.lesson.id ?? ""}`;
+
 export default function LessonsIndex() {
-  const { data, busy, change, clock, startExercises } = useApp();
+  const { data, busy, clock, startExercises } = useApp();
   const router = useRouter();
   const panel = useRef<HTMLElement>(null);
   const [picked, setPicked] = useState<string>();
+  const [showAll, setShowAll] = useState(false);
   const [matchError, setMatchError] = useState("");
   const book = activeBook(data.settings);
   const { catalog } = book;
@@ -75,30 +82,25 @@ export default function LessonsIndex() {
   };
 
   return (
-    <div className="page lessons-index ui-styled-page">
+    <div className="page one-screen lessons-index ui-styled-page">
       <header className="lessons-index-heading">
         <h1 tabIndex={-1}>Bài học</h1>
-        {books.length > 1 && (
-          <label className="lessons-select">
-            <span>Bộ sách</span>
-            <select
-              value={book.id}
-              disabled={busy}
-              onChange={(event) => {
-                const bookId = event.target.value;
-                setPicked(undefined);
-                void change((current) => ({ ...current, settings: { ...current.settings, bookId } }));
-              }}
+        <div className="segmented" role="group" aria-label="Cách xem bài học">
+          {[
+            { all: false, label: "Theo chủ đề" },
+            { all: true, label: `Cả ${overview.length} bài` },
+          ].map((view) => (
+            <button
+              key={view.label}
+              type="button"
+              aria-pressed={showAll === view.all}
+              onClick={() => setShowAll(view.all)}
             >
-              {books.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.title}
-                </option>
-              ))}
-            </select>
-            <Icon name="chevron" size={14} />
-          </label>
-        )}
+              {view.label}
+            </button>
+          ))}
+        </div>
+        <BookSwitch onSwitch={() => setPicked(undefined)} />
       </header>
       {next ? (
         <section className="lessons-resume" aria-labelledby="lessons-resume-title">
@@ -123,43 +125,81 @@ export default function LessonsIndex() {
           <h2>Đã học xong {done} bài</h2>
         </section>
       )}
-      <ul className="topic-tiles" aria-label="Chủ đề">
-        {topics.map(({ topic, learned, total }, index) => (
-          <li key={topic.id}>
-            <button
-              type="button"
-              className="topic-tile"
-              data-tone={index % 5}
-              aria-pressed={topic === current.topic}
-              onClick={() => pick(topic.id)}
-            >
-              <SceneArt scene={topic.id} />
-              <strong>{topic.title}</strong>
-              <span>
-                {learned}/{total} từ
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <section className="topic-lessons" data-tone={tone} ref={panel} aria-labelledby="topic-lessons-title">
-        <header>
-          <h2 id="topic-lessons-title">{current.topic.title}</h2>
-          <button type="button" className="button secondary" disabled={busy} onClick={() => void practiceMatch()}>
-            Nối từ
-          </button>
-        </header>
-        {matchError && (
-          <p role="alert" className="inline-error">
-            {matchError}
-          </p>
-        )}
-        <ul className="lessons-entries">
-          {current.items.map((item) => (
-            <LessonEntry key={item.lesson.id} item={item} bookId={book.id} next={item.lesson.id === next?.lesson.id} />
+      {showAll ? (
+        <div className="all-lessons">
+          {topics.map(({ topic, items }, index) => (
+            <section key={topic.id} data-tone={index % 5} aria-labelledby={`all-${topic.id}`}>
+              <h2 id={`all-${topic.id}`}>{topic.title}</h2>
+              <ul>
+                {items.map(({ lesson, learned, total, status }) => (
+                  <li key={lesson.id}>
+                    <Link
+                      href={`/books/${book.id}/lessons/${lesson.id}`}
+                      aria-current={lesson.id === next?.lesson.id ? "step" : undefined}
+                    >
+                      <span>{lessonNumber(lesson.id)}</span>
+                      <strong lang="en">{lesson.title}</strong>
+                      {status === "done" ? (
+                        <Icon name="check" size={16} />
+                      ) : learned > 0 ? (
+                        <small>
+                          {learned}/{total}
+                        </small>
+                      ) : null}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
-      </section>
+        </div>
+      ) : (
+        <div className="topic-browser">
+          <ul className="topic-tiles" aria-label="Chủ đề">
+            {topics.map(({ topic, items, learned, total }, index) => (
+              <li key={topic.id}>
+                <button
+                  type="button"
+                  className="topic-tile"
+                  data-tone={index % 5}
+                  aria-pressed={topic === current.topic}
+                  onClick={() => pick(topic.id)}
+                >
+                  <SceneArt scene={topic.id} />
+                  <strong>{topic.title}</strong>
+                  <span>
+                    {learned}/{total} từ
+                  </span>
+                  <span className="topic-range">{lessonRange(items)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <section className="topic-lessons" data-tone={tone} ref={panel} aria-labelledby="topic-lessons-title">
+            <header>
+              <h2 id="topic-lessons-title">{current.topic.title}</h2>
+              <button type="button" className="button secondary" disabled={busy} onClick={() => void practiceMatch()}>
+                Nối từ
+              </button>
+            </header>
+            {matchError && (
+              <p role="alert" className="inline-error">
+                {matchError}
+              </p>
+            )}
+            <ul className="lessons-entries">
+              {current.items.map((item) => (
+                <LessonEntry
+                  key={item.lesson.id}
+                  item={item}
+                  bookId={book.id}
+                  next={item.lesson.id === next?.lesson.id}
+                />
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { validateLexicon } from "./lib/lexicon-content.mjs";
 import { validatePassage } from "./lib/passage-content.mjs";
 import { validateClips, validateReviewSentences, validateWriting } from "./lib/clip-content.mjs";
 import { validateDictationFilms, validatePart5 } from "./lib/daily-content.mjs";
+import { validateGrammar, validateReadings } from "./lib/knowledge-content.mjs";
 import { familyForms } from "./lib/word-forms.mjs";
 import { validateLessonContent } from "./lib/lesson-content.mjs";
 const root = new URL("../", import.meta.url);
@@ -78,6 +79,11 @@ for (const article of articles) {
   assert.deepEqual([...linked].sort(), [...new Set(article.itemIds)].sort(), "Article manifest links differ from MDX");
   for (const id of linked) assert(ids.has(id), `Unknown vocabulary ID: ${id}`);
 }
+const readings = await json("content/knowledge/readings.json");
+validateReadings(readings, await json("src/content/books/toeic-600/catalog.json"), slugs);
+const grammar = await json("content/knowledge/grammar.json");
+validateGrammar(grammar, slugs);
+console.log(`Validated ${readings.length} readings, ${grammar.length} grammar notes`);
 console.log(
   `Validated ${articles.length} article(s), ${summaries.join("; ")}; no duplicate IDs or broken vocabulary links.`,
 );

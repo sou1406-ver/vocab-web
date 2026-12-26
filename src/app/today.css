@@ -126,28 +126,51 @@
     content: "";
   }
 
-  .today-streak-heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 8px;
-  }
-
-  .today-streak-heading .ui-icon-tile {
-    border-radius: 50%;
-  }
-
-  .today-streak-heading .ui-chip {
-    margin-inline-start: auto;
-  }
-
   .today-dashboard :is(.today-practice, .today-streak, .today-journey) h2 {
     font-size: var(--ui-section-size);
     font-weight: var(--ui-heading-weight);
   }
 
+  .today-streak {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 18px;
+  }
+
+  .streak-fire {
+    width: 112px;
+    fill: none;
+    stroke-linecap: round;
+  }
+  .fire-ground {
+    fill: color-mix(in srgb, currentColor 14%, transparent);
+  }
+  .fire-outer {
+    fill: #ff5c34;
+  }
+  .fire-inner {
+    fill: #ffb35c;
+  }
+  .fire-core {
+    fill: #e9f056;
+  }
+  .fire-log {
+    stroke: #6b3346;
+    stroke-width: 15;
+  }
+  .fire-end {
+    stroke: #ffd9bd;
+    stroke-width: 9;
+  }
+  .fire-smoke {
+    stroke: currentColor;
+    stroke-width: 5;
+    opacity: 0.45;
+  }
+
   .today-streak-total {
-    margin-block: 5px;
+    margin-block: 2px;
   }
 
   .today-streak-value {
@@ -157,41 +180,48 @@
     line-height: 1.1;
   }
 
+  .today-streak-note {
+    font-size: 14px;
+  }
+
   .today-week {
     display: grid;
+    grid-column: 1 / -1;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
+    gap: 6px;
     list-style: none;
     padding: 0;
-    margin: 10px 0 8px;
+    margin: 0;
   }
 
   .today-week li {
     display: grid;
     justify-items: center;
-    gap: 3px;
-    color: var(--muted);
-    font-size: var(--ui-meta-size);
+    gap: 2px;
+    border-radius: 12px;
+    padding: 7px 2px 8px;
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
   }
-
-  .today-week-dot {
-    width: 14px;
-    height: 14px;
-    border: 1px solid var(--muted);
-    border-radius: 50%;
+  .today-week-mark {
+    display: grid;
+    place-items: center;
+    height: 20px;
+    font-size: 15px;
+    font-weight: 700;
   }
-
-  .today-week-dot[data-future] {
-    border-style: dashed;
-  }
-  .today-week-dot[data-studied] {
-    border-color: var(--due);
+  .today-week li[data-studied] {
     background: var(--due);
+    color: var(--week-done);
   }
-  .today-week-dot[data-today] {
-    outline: 1px solid var(--due);
+  .today-week li[data-future] {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+  }
+  .today-week li[data-today] {
+    outline: 2px solid var(--due-text);
     outline-offset: 2px;
-    border-color: var(--due);
   }
 
   .today-practice-grid {
@@ -241,7 +271,7 @@
     --muted: var(--on-streak);
     --due: var(--on-streak);
     --due-text: var(--on-streak);
-    --due-soft: var(--surface);
+    --week-done: var(--streak);
     color: var(--on-streak);
     background: var(--streak);
     border-color: transparent;
@@ -249,7 +279,9 @@
   :root[data-theme="dark"] .today-side > .today-streak {
     --due: var(--streak);
     --due-text: var(--streak);
-    --due-soft: color-mix(in srgb, var(--streak) 18%, var(--surface));
+    --week-done: var(--on-streak);
+    background: color-mix(in srgb, var(--streak) 20%, var(--surface));
+    border-color: transparent;
   }
 }
 

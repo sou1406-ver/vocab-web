@@ -1,14 +1,16 @@
-export type SpeechRate = 0.6 | 0.8 | 1;
+export type SpeechRate = 0.6 | 0.8 | 1 | 1.2;
 export interface SpeechSettings {
   voiceId: string;
   rate: SpeechRate;
+  /** Say each new word aloud when its answer opens. */
+  auto: boolean;
 }
 export interface SpeakOptions {
   voiceId?: string;
   rate?: SpeechRate;
 }
 const SETTINGS_KEY = "vocab-speech-settings";
-const DEFAULT_SETTINGS: SpeechSettings = { voiceId: "", rate: 0.8 };
+const DEFAULT_SETTINGS: SpeechSettings = { voiceId: "", rate: 0.8, auto: true };
 export function supportsSpeechRecognition() {
   if (typeof window === "undefined") return false;
   const browser = window as Window & { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
@@ -26,7 +28,8 @@ export function getSpeechSettings(): SpeechSettings {
     const saved = JSON.parse(window.localStorage.getItem(SETTINGS_KEY) ?? "null") as Partial<SpeechSettings> | null;
     return {
       voiceId: typeof saved?.voiceId === "string" ? saved.voiceId : "",
-      rate: saved?.rate === 0.6 || saved?.rate === 0.8 || saved?.rate === 1 ? saved.rate : 0.8,
+      rate: saved?.rate === 0.6 || saved?.rate === 0.8 || saved?.rate === 1 || saved?.rate === 1.2 ? saved.rate : 0.8,
+      auto: saved?.auto !== false,
     };
   } catch {
     return { ...memorySettings };

@@ -59,39 +59,6 @@
     flex-shrink: 0;
     white-space: nowrap;
   }
-
-  .lessons-select {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: center;
-    column-gap: 8px;
-    position: relative;
-    min-width: 0;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
-  .lessons-select select {
-    appearance: none;
-    min-width: 0;
-    min-height: 44px;
-    border-color: var(--muted);
-    padding-inline: 12px 32px;
-    background: var(--surface);
-    color: var(--ink);
-  }
-
-  .lessons-select option {
-    background: var(--surface);
-    color: var(--ink);
-  }
-
-  .lessons-select > svg {
-    position: absolute;
-    inset-inline-end: 12px;
-    rotate: 90deg;
-    pointer-events: none;
-  }
 }
 
 @layer responsive {
@@ -119,10 +86,6 @@
     .lessons-resume .button {
       margin-inline-start: auto;
       font-size: 14px;
-    }
-
-    .lessons-select {
-      width: 100%;
     }
   }
 }

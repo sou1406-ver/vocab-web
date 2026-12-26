@@ -107,7 +107,7 @@ test("React Bits save indicator follows actual save, failure and recovery withou
     "main h2",
     "main label",
     "main legend",
-    "main .deep-roots-toggle strong",
+    "main .setting-switch strong",
     "main .secondary",
   ]) {
     await expect(page.locator(selector).first(), selector).toHaveCSS("color", "rgb(249, 240, 236)");

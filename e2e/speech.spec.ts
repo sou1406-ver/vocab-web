@@ -5,10 +5,11 @@ import { mockSpeech, readSnapshot, speechLog } from "./speech-mock";
 test("delayed voices, device preferences, repeat slowdown and word/feedback speakers", async ({ page }, testInfo) => {
   await mockSpeech(page, "delayed");
   await page.goto("/settings");
-  await expect(page.getByText("Máy này chưa có giọng tiếng Anh khả dụng.", { exact: false })).toBeVisible();
   await page.getByRole("button", { name: "Lưu tuỳ chọn", exact: false }).click();
   await waitForSaved(page);
   await expect(page.getByRole("status").filter({ hasText: "Đã lưu tuỳ chọn" })).toBeVisible();
+  await page.getByRole("button", { name: "Hiển thị & âm thanh", exact: true }).click();
+  await expect(page.getByText("Máy này chưa có giọng tiếng Anh khả dụng.", { exact: false })).toBeVisible();
   const before = await readSnapshot(page);
   await page.evaluate(() => (window as unknown as { __speech: { load: () => void } }).__speech.load());
   await page.getByLabel("Giọng tiếng Anh", { exact: true }).selectOption("british");
@@ -21,6 +22,7 @@ test("delayed voices, device preferences, repeat slowdown and word/feedback spea
   expect(await readSnapshot(page)).toEqual(before);
   await waitForSaved(page);
   await page.reload();
+  await page.getByRole("button", { name: "Hiển thị & âm thanh", exact: true }).click();
   await page.evaluate(() => (window as unknown as { __speech: { load: () => void } }).__speech.load());
   await expect(page.getByLabel("Giọng tiếng Anh", { exact: true })).toHaveValue("british");
   await expect(page.getByLabel("Tốc độ đọc", { exact: true })).toHaveValue("1");
@@ -55,6 +57,7 @@ for (const mode of ["none", "unsupported"] as const) {
   test(`no English speech (${mode}) hides speakers and explains availability`, async ({ page }) => {
     await mockSpeech(page, mode);
     await page.goto("/settings");
+    await page.getByRole("button", { name: "Hiển thị & âm thanh", exact: true }).click();
     await expect(page.getByText("Máy này chưa có giọng tiếng Anh khả dụng.", { exact: false })).toBeVisible();
     await expect(page.getByRole("button", { name: "Nghe thử", exact: true })).toHaveCount(0);
     await page.goto("/library?q=agreement");

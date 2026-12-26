@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Article from "../../../../content/knowledge/reading-at-work.mdx";
-import { findArticle, articles } from "../../../features/knowledge/articles";
+import { articles, findArticle, grammarNotes, guides, readings } from "../../../features/knowledge/articles";
+import { GrammarView } from "../../../features/knowledge/GrammarView";
+import { ReadingView } from "../../../features/knowledge/ReadingView";
 import { ReadingPosition } from "../../../features/knowledge/ReadingPosition";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,7 +25,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : {};
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  const article = findArticle((await params).slug);
+  const { slug } = await params;
+  const reading = readings.find((item) => item.slug === slug);
+  if (reading) return <ReadingView reading={reading} />;
+  const note = grammarNotes.find((item) => item.slug === slug);
+  if (note) return <GrammarView note={note} />;
+  const article = guides.find((item) => item.slug === slug);
   if (!article) notFound();
   return (
     <div className="page">
