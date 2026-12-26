@@ -1611,5 +1611,2326 @@
         "why": "“By herself” nghĩa là một mình, tự làm."
       }
     ]
+  },
+  {
+    "slug": "cau-hoi-voi-tu-de-hoi",
+    "title": "Đặt câu hỏi với what, where, when, why, how",
+    "description": "Ghép từ để hỏi với trợ động từ theo một khung duy nhất.",
+    "level": "co-ban",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Từ để hỏi đứng đầu câu",
+        "text": [
+          "Tiếng Việt nói “Bạn sống **ở đâu**?”, từ để hỏi nằm cuối. Tiếng Anh đưa nó lên **đầu câu**: [[Where do you live?]]"
+        ],
+        "table": {
+          "head": ["Từ để hỏi", "Hỏi về", "Ví dụ"],
+          "rows": [
+            ["what", "cái gì", "What do you need?"],
+            ["who", "ai", "Who is that man?"],
+            ["where", "ở đâu", "Where is the bank?"],
+            ["when", "khi nào", "When does it start?"],
+            ["why", "tại sao", "Why are you late?"],
+            ["which", "cái nào", "Which bus goes there?"],
+            ["how", "như thế nào", "How do you spell it?"]
+          ]
+        }
+      },
+      {
+        "heading": "Khung câu hỏi",
+        "text": [
+          "Sau từ để hỏi là **trợ động từ**, rồi mới tới chủ ngữ và động từ. Trợ động từ là [[do]], [[does]], [[did]], [[will]], [[can]]. Nếu câu có to be thì đưa [[am]], [[is]], [[are]], [[was]], [[were]] lên trước chủ ngữ."
+        ],
+        "table": {
+          "head": ["Từ để hỏi", "Trợ động từ / to be", "Chủ ngữ", "Phần còn lại"],
+          "rows": [
+            ["Where", "do", "you", "work?"],
+            ["When", "did", "they", "arrive?"],
+            ["How", "can", "I", "help you?"],
+            ["Why", "is", "she", "sad?"]
+          ]
+        }
+      },
+      {
+        "heading": "How đi với từ khác",
+        "text": ["[[How]] ghép với một từ khác để hỏi mức độ và số lượng. Đây là những cụm nên thuộc lòng."],
+        "table": {
+          "head": ["Cụm", "Hỏi về"],
+          "rows": [
+            ["how much", "giá tiền, lượng không đếm được"],
+            ["how many", "số lượng đếm được"],
+            ["how old", "tuổi"],
+            ["how long", "kéo dài bao lâu, dài bao nhiêu"],
+            ["how often", "bao lâu một lần"],
+            ["how far", "khoảng cách"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "How long is the flight?",
+            "vi": "Chuyến bay kéo dài bao lâu?"
+          },
+          {
+            "en": "How often do you exercise?",
+            "vi": "Bao lâu bạn tập thể dục một lần?"
+          }
+        ]
+      },
+      {
+        "heading": "Khi hỏi về chính chủ ngữ",
+        "text": [
+          "Khi [[who]] hoặc [[what]] **là người, vật làm hành động**, ta không mượn [[do]], [[does]], [[did]]. Động từ đi ngay sau từ để hỏi."
+        ],
+        "examples": [
+          {
+            "en": "Who called me this morning?",
+            "vi": "Ai gọi tôi sáng nay?"
+          },
+          {
+            "en": "Who did you call this morning?",
+            "vi": "Sáng nay bạn gọi cho ai?"
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Where you live?",
+        "right": "Where do you live?",
+        "why": "Thiếu trợ động từ “do”."
+      },
+      {
+        "wrong": "What time the train leaves?",
+        "right": "What time does the train leave?",
+        "why": "Cần “does” trước chủ ngữ, và động từ về nguyên dạng."
+      },
+      {
+        "wrong": "Who did break the window?",
+        "right": "Who broke the window?",
+        "why": "“Who” là người làm vỡ, nên bình thường không mượn “did”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "________ do you go to work? By bus.",
+        "options": ["What", "How", "Where", "Who"],
+        "answer": "How",
+        "why": "Câu trả lời “by bus” nói về cách đi, nên hỏi bằng “how”."
+      },
+      {
+        "prompt": "When ________ the shop close on Sundays?",
+        "options": ["do", "does", "is", "are"],
+        "answer": "does",
+        "why": "“The shop” là số ít và “close” là động từ thường, nên mượn “does”."
+      },
+      {
+        "prompt": "How ________ people are in the room?",
+        "options": ["much", "old", "often", "many"],
+        "answer": "many",
+        "why": "“People” đếm được và là số nhiều, nên dùng “how many”."
+      },
+      {
+        "prompt": "Who ________ this cake? It's delicious.",
+        "options": ["made", "did make", "does make", "making"],
+        "answer": "made",
+        "why": "“Who” là người làm bánh nên không mượn “did”, động từ chia thẳng ở quá khứ."
+      }
+    ]
+  },
+  {
+    "slug": "noi-ve-tuong-lai",
+    "title": "Nói về tương lai: will và be going to",
+    "description": "Quyết định ngay lúc nói hay đã tính từ trước?",
+    "level": "co-ban",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Will: vừa quyết định, hứa, đoán",
+        "text": [
+          "Dùng [[will]] + động từ nguyên dạng khi bạn **quyết định ngay lúc nói**, khi **hứa**, **đề nghị giúp**, hoặc **đoán** theo ý mình. Mọi chủ ngữ đều dùng [[will]], không thêm s. Viết tắt là [[I'll]], [[she'll]], phủ định là [[won't]]."
+        ],
+        "examples": [
+          {
+            "en": "The phone is ringing. I'll answer it.",
+            "vi": "Điện thoại reo. Để tôi nghe."
+          },
+          {
+            "en": "I won't be late again.",
+            "vi": "Tôi sẽ không đến muộn nữa."
+          }
+        ]
+      },
+      {
+        "heading": "Be going to: đã có dự định",
+        "text": [
+          "Dùng [[am / is / are going to]] + động từ nguyên dạng khi việc đó **đã được tính trước**, hoặc khi **có dấu hiệu rõ** là sắp xảy ra."
+        ],
+        "examples": [
+          {
+            "en": "We are going to paint the kitchen this weekend.",
+            "vi": "Cuối tuần này chúng tôi định sơn bếp."
+          },
+          {
+            "en": "Look at those clouds. It's going to rain.",
+            "vi": "Nhìn mây kìa. Sắp mưa rồi."
+          }
+        ]
+      },
+      {
+        "heading": "Lịch hẹn đã chốt",
+        "text": [
+          "Với việc **đã hẹn, đã đặt chỗ**, người ta hay dùng hiện tại tiếp diễn. Với **giờ tàu xe, lịch học, giờ mở cửa**, người ta dùng hiện tại đơn."
+        ],
+        "table": {
+          "head": ["Ý", "Dạng", "Ví dụ"],
+          "rows": [
+            ["quyết định ngay", "will", "I'll have the soup."],
+            ["đã dự định", "be going to", "I'm going to learn to drive."],
+            ["đã hẹn với người khác", "hiện tại tiếp diễn", "I'm meeting Linh at six."],
+            ["lịch cố định", "hiện tại đơn", "The train leaves at 8:15."]
+          ]
+        }
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She will goes home soon.",
+        "right": "She will go home soon.",
+        "why": "Sau “will” là nguyên dạng, không thêm s."
+      },
+      {
+        "wrong": "I going to buy a car.",
+        "right": "I am going to buy a car.",
+        "why": "Thiếu to be trước “going to”."
+      },
+      {
+        "wrong": "I will can help you.",
+        "right": "I will be able to help you.",
+        "why": "“Will” và “can” không đứng cạnh nhau. Dùng “be able to”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Your bag looks heavy. I ________ you carry it.",
+        "options": ["help", "am help", "will help", "helped"],
+        "answer": "will help",
+        "why": "Đây là lời đề nghị giúp ngay lúc nói, nên dùng “will”."
+      },
+      {
+        "prompt": "They are going to ________ a new house next year.",
+        "options": ["buying", "bought", "buy", "buys"],
+        "answer": "buy",
+        "why": "Sau “be going to” là động từ nguyên dạng."
+      },
+      {
+        "prompt": "Don't worry. I ________ tell anyone.",
+        "options": ["won't", "don't", "didn't", "am not"],
+        "answer": "won't",
+        "why": "Đây là lời hứa về tương lai, nên dùng “won't”."
+      },
+      {
+        "prompt": "He ________ going to change jobs in March.",
+        "options": ["will", "does", "has", "is"],
+        "answer": "is",
+        "why": "Cấu trúc là to be + going to. Chủ ngữ “he” đi với “is”."
+      }
+    ]
+  },
+  {
+    "slug": "can-could-should-must",
+    "title": "Can, could, should, must, have to",
+    "description": "Nói khả năng, xin phép, khuyên bảo và bắt buộc.",
+    "level": "co-ban",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Chung một công thức",
+        "text": [
+          "Các từ này gọi là **động từ khuyết thiếu**. Chúng đứng trước **động từ nguyên dạng**, không thêm s, không cần [[do]] khi hỏi hay phủ định."
+        ],
+        "table": {
+          "head": ["Từ", "Dùng để", "Ví dụ"],
+          "rows": [
+            ["can", "nói khả năng, xin phép", "She can swim."],
+            ["could", "nói khả năng trong quá khứ, nhờ lịch sự", "Could you help me?"],
+            ["should", "khuyên", "You should rest."],
+            ["must", "bắt buộc", "You must stop here."],
+            ["may / might", "nói điều có thể xảy ra", "It might rain."]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Can I sit here?",
+            "vi": "Tôi ngồi đây được không?"
+          },
+          {
+            "en": "You should see a doctor.",
+            "vi": "Bạn nên đi khám."
+          }
+        ]
+      },
+      {
+        "heading": "Have to thì khác",
+        "text": [
+          "[[Have to]] cũng nghĩa là “phải” nhưng nó được chia như động từ thường: [[he has to]], [[do you have to]], [[we had to]]. Khi nói “đã phải” trong quá khứ, dùng [[had to]]."
+        ],
+        "examples": [
+          {
+            "en": "She has to get up at five.",
+            "vi": "Cô ấy phải dậy lúc năm giờ."
+          },
+          {
+            "en": "We had to wait for two hours.",
+            "vi": "Chúng tôi đã phải đợi hai tiếng."
+          }
+        ]
+      },
+      {
+        "heading": "Mustn't khác don't have to",
+        "text": [
+          "Hai cụm này rất dễ nhầm. [[Mustn't]] là **cấm**. [[Don't have to]] là **không cần**, làm cũng được, không làm cũng được."
+        ],
+        "examples": [
+          {
+            "en": "You mustn't smoke here.",
+            "vi": "Bạn không được hút thuốc ở đây."
+          },
+          {
+            "en": "You don't have to wear a tie.",
+            "vi": "Bạn không cần đeo cà vạt."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "He can speaks French.",
+        "right": "He can speak French.",
+        "why": "Sau “can” là nguyên dạng."
+      },
+      {
+        "wrong": "You should to rest.",
+        "right": "You should rest.",
+        "why": "Sau “should” không có “to”."
+      },
+      {
+        "wrong": "Do you can drive?",
+        "right": "Can you drive?",
+        "why": "Câu hỏi chỉ cần đưa “can” lên trước chủ ngữ."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "My son ________ ride a bike. He learned last week.",
+        "options": ["cans", "can", "is", "does"],
+        "answer": "can",
+        "why": "Nói về khả năng thì dùng “can”, và “can” không thêm s."
+      },
+      {
+        "prompt": "You look tired. You ________ go to bed early.",
+        "options": ["have", "should", "would to", "should to"],
+        "answer": "should",
+        "why": "Đây là lời khuyên: should + động từ nguyên dạng."
+      },
+      {
+        "prompt": "Tomorrow is a holiday, so we ________ work.",
+        "options": ["haven't", "must", "mustn't to", "don't have to"],
+        "answer": "don't have to",
+        "why": "Ngày nghỉ thì không cần làm việc, nên dùng “don't have to”."
+      },
+      {
+        "prompt": "Yesterday I ________ stay late to finish the report.",
+        "options": ["had to", "must to", "have to", "has to"],
+        "answer": "had to",
+        "why": "“Yesterday” là quá khứ, và “đã phải” là “had to”."
+      }
+    ]
+  },
+  {
+    "slug": "so-sanh-hon-nhat",
+    "title": "So sánh hơn và so sánh nhất",
+    "description": "Khi nào thêm -er, khi nào dùng more.",
+    "level": "co-ban",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Từ ngắn thêm -er, từ dài dùng more",
+        "text": [
+          "Tính từ **một âm tiết** thêm [[-er]] và [[the ... -est]]. Tính từ **dài** dùng [[more]] và [[the most]]. Tính từ hai âm tiết kết thúc bằng [[y]] thì đổi [[y]] thành [[i]] rồi thêm [[-er]], [[-est]]."
+        ],
+        "table": {
+          "head": ["Tính từ", "So sánh hơn", "So sánh nhất"],
+          "rows": [
+            ["cheap", "cheaper", "the cheapest"],
+            ["big", "bigger", "the biggest"],
+            ["easy", "easier", "the easiest"],
+            ["expensive", "more expensive", "the most expensive"],
+            ["good", "better", "the best"],
+            ["bad", "worse", "the worst"]
+          ]
+        }
+      },
+      {
+        "heading": "So sánh hai: thêm than",
+        "text": [
+          "So sánh **hai** người hoặc vật thì dùng dạng hơn và [[than]]. Muốn nói “hơn nhiều” thì thêm [[much]] hoặc [[a lot]], không dùng [[very]]."
+        ],
+        "examples": [
+          {
+            "en": "This room is bigger than mine.",
+            "vi": "Phòng này to hơn phòng tôi."
+          },
+          {
+            "en": "The train is much faster than the bus.",
+            "vi": "Tàu nhanh hơn xe buýt nhiều."
+          }
+        ]
+      },
+      {
+        "heading": "So sánh từ ba trở lên: the + nhất",
+        "text": [
+          "Dạng nhất gần như luôn có [[the]] hoặc một từ sở hữu như [[my]] phía trước. Sau đó thường là [[in]] + nơi chốn hoặc [[of]] + nhóm."
+        ],
+        "examples": [
+          {
+            "en": "It is the oldest building in the city.",
+            "vi": "Đó là tòa nhà cổ nhất thành phố."
+          },
+          {
+            "en": "She is my best friend.",
+            "vi": "Cô ấy là bạn thân nhất của tôi."
+          }
+        ]
+      },
+      {
+        "heading": "Bằng nhau: as ... as",
+        "text": ["Dùng [[as]] + tính từ gốc + [[as]] để nói “bằng”. Phủ định [[not as ... as]] nghĩa là “không bằng”."],
+        "examples": [
+          {
+            "en": "My phone is as old as yours.",
+            "vi": "Điện thoại của tôi cũ bằng của bạn."
+          },
+          {
+            "en": "Today is not as cold as yesterday.",
+            "vi": "Hôm nay không lạnh bằng hôm qua."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This one is more cheaper.",
+        "right": "This one is cheaper.",
+        "why": "Đã thêm -er thì không dùng “more”."
+      },
+      {
+        "wrong": "He is taller me.",
+        "right": "He is taller than me.",
+        "why": "So sánh hai người thì cần “than”."
+      },
+      {
+        "wrong": "It is most expensive hotel here.",
+        "right": "It is the most expensive hotel here.",
+        "why": "So sánh nhất cần “the”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Your English is ________ than last year.",
+        "options": ["good", "best", "better", "more good"],
+        "answer": "better",
+        "why": "Có “than” nên cần so sánh hơn. “Good” đổi thành “better”."
+      },
+      {
+        "prompt": "This is ________ restaurant in town.",
+        "options": ["better", "good", "the best", "best than"],
+        "answer": "the best",
+        "why": "So sánh với cả thị trấn nên dùng dạng nhất: “the best”."
+      },
+      {
+        "prompt": "The second exam was ________ than the first one.",
+        "options": ["more difficult", "difficulter", "most difficult", "difficult"],
+        "answer": "more difficult",
+        "why": "“Difficult” là tính từ dài, dùng “more ... than”."
+      },
+      {
+        "prompt": "The blue shirt is as ________ as the white one.",
+        "options": ["cheaper", "cheapest", "more cheap", "cheap"],
+        "answer": "cheap",
+        "why": "Giữa “as ... as” là tính từ ở dạng gốc."
+      }
+    ]
+  },
+  {
+    "slug": "some-any-much-many",
+    "title": "Some, any, much, many, a few, a little",
+    "description": "Nói số lượng mà không cần con số.",
+    "level": "co-ban",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Trước hết: đếm được không?",
+        "text": [
+          "Gần như mọi lựa chọn trong bài này bắt đầu từ câu hỏi: danh từ phía sau **đếm được** hay **không đếm được**?"
+        ],
+        "table": {
+          "head": ["Ý", "Đếm được, số nhiều", "Không đếm được"],
+          "rows": [
+            ["nhiều", "many books", "much time"],
+            ["một vài, một ít", "a few books", "a little time"],
+            ["rất ít, gần như không", "few books", "little time"],
+            ["nhiều (dùng cho cả hai)", "a lot of books", "a lot of time"]
+          ]
+        }
+      },
+      {
+        "heading": "Some và any",
+        "text": [
+          "[[Some]] thường dùng trong câu **khẳng định**. [[Any]] thường dùng trong câu **phủ định** và **câu hỏi**. Ngoại lệ hay gặp: khi **mời** hoặc **xin** thì câu hỏi vẫn dùng [[some]]."
+        ],
+        "examples": [
+          {
+            "en": "There are some eggs in the fridge.",
+            "vi": "Trong tủ lạnh có vài quả trứng."
+          },
+          {
+            "en": "We don't have any milk.",
+            "vi": "Chúng ta không có sữa."
+          },
+          {
+            "en": "Would you like some tea?",
+            "vi": "Bạn uống chút trà nhé?"
+          }
+        ]
+      },
+      {
+        "heading": "Much thường nằm trong câu hỏi, phủ định",
+        "text": [
+          "Trong câu khẳng định hằng ngày, người ta hay nói [[a lot of]] hơn là [[much]]. [[Many]] thì dùng được trong cả ba kiểu câu."
+        ],
+        "examples": [
+          {
+            "en": "I have a lot of work today.",
+            "vi": "Hôm nay tôi có nhiều việc."
+          },
+          {
+            "en": "I don't have much money.",
+            "vi": "Tôi không có nhiều tiền."
+          }
+        ]
+      },
+      {
+        "heading": "A few khác few",
+        "text": [
+          "Chữ [[a]] làm đổi ý. [[A few friends]] là “có vài người bạn”, nghe tích cực. [[Few friends]] là “ít bạn quá”, nghe tiêu cực. [[A little]] và [[little]] cũng vậy."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have much friends.",
+        "right": "I have many friends.",
+        "why": "“Friends” đếm được nên dùng “many” hoặc “a lot of”."
+      },
+      {
+        "wrong": "I don't have some money.",
+        "right": "I don't have any money.",
+        "why": "Câu phủ định thì dùng “any”."
+      },
+      {
+        "wrong": "Can I have a few water?",
+        "right": "Can I have a little water?",
+        "why": "“Water” không đếm được. Trong thực tế hay nói “some water”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "How ________ sugar do you want?",
+        "options": ["many", "much", "few", "any"],
+        "answer": "much",
+        "why": "“Sugar” không đếm được, nên dùng “how much”."
+      },
+      {
+        "prompt": "There aren't ________ chairs in this room.",
+        "options": ["some", "any", "much", "a little"],
+        "answer": "any",
+        "why": "Câu phủ định với danh từ đếm được số nhiều thì dùng “any”."
+      },
+      {
+        "prompt": "I have ________ minutes before the meeting. Let's talk.",
+        "options": ["a little", "much", "any", "a few"],
+        "answer": "a few",
+        "why": "“Minutes” đếm được, và ý là vẫn còn vài phút, nên dùng “a few”."
+      },
+      {
+        "prompt": "She drinks ________ coffee every day.",
+        "options": ["a lot of", "many", "a few", "any of"],
+        "answer": "a lot of",
+        "why": "“Coffee” ở đây không đếm được, câu khẳng định thì dùng “a lot of”."
+      }
+    ]
+  },
+  {
+    "slug": "so-huu-va-this-that",
+    "title": "Của ai? My, mine, 's và this, that",
+    "description": "Nói đồ vật thuộc về ai và chỉ đồ vật gần, xa.",
+    "level": "co-ban",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "My hay mine?",
+        "text": [
+          "Từ như [[my]], [[your]], [[her]] **phải có danh từ đi sau**. Từ như [[mine]], [[yours]], [[hers]] **đứng một mình**, thay cho cả cụm."
+        ],
+        "table": {
+          "head": ["Chủ ngữ", "Đi với danh từ", "Đứng một mình"],
+          "rows": [
+            ["I", "my bag", "mine"],
+            ["you", "your bag", "yours"],
+            ["he", "his bag", "his"],
+            ["she", "her bag", "hers"],
+            ["we", "our bag", "ours"],
+            ["they", "their bag", "theirs"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "This is my bag. That one is yours.",
+            "vi": "Đây là túi của tôi. Cái kia là của bạn."
+          }
+        ]
+      },
+      {
+        "heading": "Thêm 's vào tên người",
+        "text": [
+          "Tiếng Việt nói “xe **của** Nam”, vật trước, người sau. Tiếng Anh đảo lại: [[Nam's car]]. Danh từ số nhiều đã có s thì chỉ thêm dấu phẩy trên: [[my parents' house]].",
+          "Với đồ vật, người ta thường dùng [[of]]: [[the name of the street]]."
+        ],
+        "examples": [
+          {
+            "en": "Lan's brother is a nurse.",
+            "vi": "Anh trai của Lan là y tá."
+          },
+          {
+            "en": "My parents' house is near the beach.",
+            "vi": "Nhà bố mẹ tôi ở gần biển."
+          }
+        ]
+      },
+      {
+        "heading": "This, that, these, those",
+        "text": ["Nhìn **gần hay xa** và **một hay nhiều**."],
+        "table": {
+          "head": ["", "Một", "Nhiều"],
+          "rows": [
+            ["Gần", "this key", "these keys"],
+            ["Xa", "that key", "those keys"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "These shoes are too small.",
+            "vi": "Đôi giày này chật quá."
+          },
+          {
+            "en": "Who are those people?",
+            "vi": "Những người kia là ai?"
+          }
+        ]
+      },
+      {
+        "heading": "Its và it's",
+        "text": [
+          "[[Its]] nghĩa là “của nó”. [[It's]] là viết tắt của [[it is]] hoặc [[it has]]. Muốn kiểm tra, hãy thử đọc thành [[it is]]: nếu câu vẫn đúng thì viết [[it's]]."
+        ],
+        "examples": [
+          {
+            "en": "The dog is eating its food.",
+            "vi": "Con chó đang ăn thức ăn của nó."
+          },
+          {
+            "en": "It's a beautiful day.",
+            "vi": "Hôm nay là một ngày đẹp trời."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "This is the car of Nam.",
+        "right": "This is Nam's car.",
+        "why": "Vật thuộc về người thì dùng ’s tự nhiên hơn."
+      },
+      {
+        "wrong": "This pen is my.",
+        "right": "This pen is mine.",
+        "why": "Không có danh từ phía sau thì dùng “mine”."
+      },
+      {
+        "wrong": "This books are new.",
+        "right": "These books are new.",
+        "why": "“Books” là số nhiều nên dùng “these”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Is this umbrella ________?",
+        "options": ["your", "you", "yours", "you're"],
+        "answer": "yours",
+        "why": "Không có danh từ phía sau, nên dùng “yours”."
+      },
+      {
+        "prompt": "________ keys on the table over there are Tom's.",
+        "options": ["This", "That", "Those", "These's"],
+        "answer": "Those",
+        "why": "Chìa khóa số nhiều và ở xa (over there), nên dùng “those”."
+      },
+      {
+        "prompt": "My ________ name is Hoa.",
+        "options": ["sister's", "sister", "sisters", "sister is"],
+        "answer": "sister's",
+        "why": "“Tên của chị tôi” là “my sister's name”."
+      },
+      {
+        "prompt": "The company changed ________ name last year.",
+        "options": ["it's", "it", "they're", "its"],
+        "answer": "its",
+        "why": "“Tên của nó” là “its name”. “It's” nghĩa là “it is”."
+      }
+    ]
+  },
+  {
+    "slug": "hien-tai-hoan-thanh",
+    "title": "Hiện tại hoàn thành: đã từng, đã xong, đã được bao lâu",
+    "description": "Làm quen với have + V3 qua ba cách dùng hay gặp nhất.",
+    "level": "co-ban",
+    "minutes": 7,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Công thức: have / has + V3",
+        "text": [
+          "V3 là dạng thứ ba của động từ. Với động từ thường, V3 giống quá khứ: [[worked]], [[opened]]. Với động từ bất quy tắc thì phải học: [[go]], [[went]], [[gone]]. [[He]], [[she]], [[it]] dùng [[has]], còn lại dùng [[have]]."
+        ],
+        "table": {
+          "head": ["Nguyên dạng", "Quá khứ", "V3"],
+          "rows": [
+            ["be", "was / were", "been"],
+            ["see", "saw", "seen"],
+            ["do", "did", "done"],
+            ["eat", "ate", "eaten"],
+            ["write", "wrote", "written"],
+            ["buy", "bought", "bought"]
+          ]
+        }
+      },
+      {
+        "heading": "Cách dùng 1: đã từng",
+        "text": [
+          "Nói về **trải nghiệm**, không nói rõ khi nào. Hay đi với [[ever]] (đã từng) và [[never]] (chưa từng)."
+        ],
+        "examples": [
+          {
+            "en": "Have you ever eaten sushi?",
+            "vi": "Bạn đã từng ăn sushi chưa?"
+          },
+          {
+            "en": "I have never been to Japan.",
+            "vi": "Tôi chưa từng đến Nhật."
+          }
+        ]
+      },
+      {
+        "heading": "Cách dùng 2: đã xong hoặc chưa",
+        "text": [
+          "Nói về **kết quả bây giờ**. Hay đi với [[just]] (vừa mới), [[already]] (đã rồi), [[yet]] (chưa). [[Yet]] đứng cuối câu hỏi và câu phủ định."
+        ],
+        "examples": [
+          {
+            "en": "I have just finished lunch.",
+            "vi": "Tôi vừa ăn trưa xong."
+          },
+          {
+            "en": "She hasn't replied yet.",
+            "vi": "Cô ấy vẫn chưa trả lời."
+          }
+        ]
+      },
+      {
+        "heading": "Cách dùng 3: từ đó đến giờ",
+        "text": [
+          "Việc bắt đầu trong quá khứ và **vẫn tiếp tục**. [[For]] đi với khoảng thời gian: [[for two years]]. [[Since]] đi với mốc: [[since 2022]]."
+        ],
+        "examples": [
+          {
+            "en": "We have lived here for ten years.",
+            "vi": "Chúng tôi sống ở đây mười năm rồi."
+          },
+          {
+            "en": "He has been sick since Monday.",
+            "vi": "Anh ấy ốm từ thứ Hai."
+          }
+        ]
+      },
+      {
+        "heading": "Phân biệt với quá khứ đơn",
+        "text": [
+          "Nếu nói **rõ khi nào** ([[yesterday]], [[last year]], [[in 2019]]), hãy dùng quá khứ đơn. Nếu không nói rõ hoặc việc vẫn tiếp tục, dùng hiện tại hoàn thành."
+        ],
+        "examples": [
+          {
+            "en": "I saw that film last night.",
+            "vi": "Tôi xem phim đó tối qua."
+          },
+          {
+            "en": "I have seen that film.",
+            "vi": "Tôi xem phim đó rồi."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I have saw him.",
+        "right": "I have seen him.",
+        "why": "Sau “have” phải là V3: seen."
+      },
+      {
+        "wrong": "I live here since 2020.",
+        "right": "I have lived here since 2020.",
+        "why": "Việc kéo dài từ 2020 tới giờ nên dùng hiện tại hoàn thành."
+      },
+      {
+        "wrong": "I have met her yesterday.",
+        "right": "I met her yesterday.",
+        "why": "Có “yesterday” thì dùng quá khứ đơn."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "She has never ________ on a plane.",
+        "options": ["be", "been", "was", "being"],
+        "answer": "been",
+        "why": "Sau “has never” là V3 của “be”: been."
+      },
+      {
+        "prompt": "They have worked here ________ five years.",
+        "options": ["since", "for", "ago", "from"],
+        "answer": "for",
+        "why": "“Five years” là một khoảng thời gian, nên dùng “for”."
+      },
+      {
+        "prompt": "Have you finished your homework ________?",
+        "options": ["never", "ago", "since", "yet"],
+        "answer": "yet",
+        "why": "Hỏi việc đã xong chưa thì đặt “yet” ở cuối câu."
+      },
+      {
+        "prompt": "I ________ my keys. I can't open the door now.",
+        "options": ["have lost", "am losing", "lose", "has lost"],
+        "answer": "have lost",
+        "why": "Mất chìa khóa và bây giờ vẫn chưa có, nên dùng “have lost”. “I” đi với “have”."
+      }
+    ]
+  },
+  {
+    "slug": "so-sanh-trong-part-5",
+    "title": "So sánh trong Part 5",
+    "description": "Than, the, as và những từ nhấn mạnh đứng trước dạng so sánh.",
+    "level": "toeic",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Tìm tín hiệu trước",
+        "text": [
+          "Với câu so sánh, đáp án thường lộ ra nhờ một từ ở gần. Đọc lướt cả câu để tìm tín hiệu rồi hãy nhìn đáp án."
+        ],
+        "table": {
+          "head": ["Tín hiệu", "Dạng cần chọn", "Ví dụ"],
+          "rows": [
+            ["than", "so sánh hơn", "faster than expected"],
+            ["the ... in, of, ever", "so sánh nhất", "the largest in the region"],
+            ["as ... as", "dạng gốc", "as efficient as before"],
+            ["of the two", "the + so sánh hơn", "the cheaper of the two"]
+          ]
+        }
+      },
+      {
+        "heading": "Từ nhấn mạnh",
+        "text": [
+          "Trước **so sánh hơn** có thể thêm [[much]], [[far]], [[even]], [[still]], [[considerably]], [[significantly]]. Không dùng [[very]]. Trước **so sánh nhất** hay gặp [[by far]]."
+        ],
+        "examples": [
+          {
+            "en": "This model is far more reliable than the old one.",
+            "vi": "Mẫu này đáng tin hơn mẫu cũ nhiều."
+          },
+          {
+            "en": "It is by far the busiest airport in the country.",
+            "vi": "Đây là sân bay đông nhất cả nước, bỏ xa các nơi khác."
+          }
+        ]
+      },
+      {
+        "heading": "Tính từ hay trạng từ trong as ... as?",
+        "text": [
+          "Che [[as ... as]] đi rồi đọc lại câu. Nếu từ cần điền tả **động từ**, chọn trạng từ. Nếu đứng sau **to be**, chọn tính từ."
+        ],
+        "examples": [
+          {
+            "en": "Please reply as quickly as possible.",
+            "vi": "Vui lòng trả lời nhanh nhất có thể."
+          },
+          {
+            "en": "The new office is as spacious as the old one.",
+            "vi": "Văn phòng mới rộng bằng văn phòng cũ."
+          }
+        ]
+      },
+      {
+        "heading": "The more ..., the more ...",
+        "text": ["Cấu trúc “càng ... càng ...” có hai vế, **mỗi vế** bắt đầu bằng [[the]] + so sánh hơn."],
+        "examples": [
+          {
+            "en": "The earlier you book, the less you pay.",
+            "vi": "Bạn đặt càng sớm thì trả càng ít."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Sales were very higher than last year.",
+        "right": "Sales were much higher than last year.",
+        "why": "Trước so sánh hơn dùng “much”, không dùng “very”."
+      },
+      {
+        "wrong": "She works as careful as her colleagues.",
+        "right": "She works as carefully as her colleagues.",
+        "why": "Từ này tả động từ “works”, nên là trạng từ."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "The renovation took ________ than the contractor had estimated.",
+        "options": ["long", "longest", "longer", "as long"],
+        "answer": "longer",
+        "why": "Có “than” nên cần so sánh hơn."
+      },
+      {
+        "prompt": "The Hanoi branch is the ________ of our five locations.",
+        "options": ["larger", "large", "largest", "largely"],
+        "answer": "largest",
+        "why": "“The” cùng “of our five locations” báo hiệu so sánh nhất."
+      },
+      {
+        "prompt": "Our new packaging line runs as ________ as the previous one.",
+        "options": ["smoothly", "smooth", "smoother", "smoothest"],
+        "answer": "smoothly",
+        "why": "Từ này tả động từ “runs” và nằm giữa “as ... as”, nên là trạng từ dạng gốc."
+      },
+      {
+        "prompt": "The updated software is ________ more secure than the earlier version.",
+        "options": ["significant", "very", "significance", "significantly"],
+        "answer": "significantly",
+        "why": "Trước “more secure” cần trạng từ nhấn mạnh. “Very” không đứng trước so sánh hơn."
+      },
+      {
+        "prompt": "The more feedback we receive, the ________ our service becomes.",
+        "options": ["good", "better", "best", "well"],
+        "answer": "better",
+        "why": "Cấu trúc “the more ..., the ...”: vế sau cũng cần so sánh hơn."
+      }
+    ]
+  },
+  {
+    "slug": "cau-dieu-kien",
+    "title": "Câu điều kiện: if, unless, provided that",
+    "description": "Nhìn động từ ở vế này để suy ra động từ ở vế kia.",
+    "level": "toeic",
+    "minutes": 7,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Ba khung chính",
+        "text": ["Đề thường cho sẵn một vế và hỏi động từ ở vế còn lại. Thuộc bảng này là giải được đa số câu."],
+        "table": {
+          "head": ["Loại", "Vế if", "Vế chính"],
+          "rows": [
+            ["Có thể xảy ra", "hiện tại đơn", "will, can, may + V, hoặc câu mệnh lệnh"],
+            ["Khó xảy ra, không thật ở hiện tại", "quá khứ đơn", "would, could + V"],
+            ["Không thật trong quá khứ", "had + V3", "would have, could have + V3"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "If you order today, you will receive a gift.",
+            "vi": "Nếu đặt hàng hôm nay, bạn sẽ nhận quà."
+          },
+          {
+            "en": "If we had more staff, we would open on Sundays.",
+            "vi": "Nếu có thêm nhân viên, chúng tôi sẽ mở cửa Chủ nhật."
+          },
+          {
+            "en": "If he had checked the address, the parcel would have arrived.",
+            "vi": "Nếu anh ấy kiểm tra địa chỉ thì gói hàng đã đến nơi."
+          }
+        ]
+      },
+      {
+        "heading": "Unless và các từ thay cho if",
+        "text": [
+          "[[Unless]] nghĩa là **trừ khi**, bằng [[if ... not]], nên trong vế đó thường không thêm [[not]] nữa. [[Provided that]] và [[as long as]] nghĩa là “miễn là”. [[In case]] nghĩa là “phòng khi”."
+        ],
+        "examples": [
+          {
+            "en": "The event will be held outdoors unless it rains.",
+            "vi": "Sự kiện sẽ tổ chức ngoài trời trừ khi trời mưa."
+          },
+          {
+            "en": "You can park here as long as you have a permit.",
+            "vi": "Bạn đỗ xe ở đây được, miễn là có giấy phép."
+          }
+        ]
+      },
+      {
+        "heading": "Đảo ngữ: khi câu không có if",
+        "text": [
+          "Trong thư từ công việc, [[if]] có thể biến mất và trợ động từ được đưa lên đầu. [[Should you need]] nghĩa là [[if you need]]. [[Had we known]] nghĩa là [[if we had known]]."
+        ],
+        "examples": [
+          {
+            "en": "Should you have any questions, please contact us.",
+            "vi": "Nếu có câu hỏi nào, vui lòng liên hệ chúng tôi."
+          },
+          {
+            "en": "Had we known about the delay, we would have called you.",
+            "vi": "Nếu biết trước việc chậm trễ, chúng tôi đã gọi cho bạn."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "If you will need help, call me.",
+        "right": "If you need help, call me.",
+        "why": "Vế “if” nói về tương lai thường dùng hiện tại đơn."
+      },
+      {
+        "wrong": "Unless you don't pay, we will cancel the order.",
+        "right": "Unless you pay, we will cancel the order.",
+        "why": "“Unless” đã có nghĩa phủ định."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "If the shipment ________ tomorrow, we will notify you by e-mail.",
+        "options": ["will arrive", "arrives", "arrived", "arrive"],
+        "answer": "arrives",
+        "why": "Vế chính có “will”, nên vế “if” dùng hiện tại đơn. “The shipment” là số ít."
+      },
+      {
+        "prompt": "If the hotel had more rooms, it ________ larger conferences.",
+        "options": ["can host", "hosts", "will host", "could host"],
+        "answer": "could host",
+        "why": "Vế “if” ở quá khứ đơn (had), nên vế chính dùng “could” + nguyên dạng."
+      },
+      {
+        "prompt": "If Ms. Diaz had received the message, she ________ the meeting.",
+        "options": ["would have attended", "will attend", "attends", "had attended"],
+        "answer": "would have attended",
+        "why": "Vế “if” là “had received”, nên vế chính là “would have” + V3."
+      },
+      {
+        "prompt": "________ you need further assistance, please call our help desk.",
+        "options": ["Unless", "Had", "Should", "Would"],
+        "answer": "Should",
+        "why": "Đây là đảo ngữ: “should you need” bằng “if you need”."
+      },
+      {
+        "prompt": "Orders cannot be changed ________ a request is made within one hour.",
+        "options": ["if not", "without", "unless", "despite"],
+        "answer": "unless",
+        "why": "Ý là “trừ khi có yêu cầu trong vòng một giờ”. “Without” và “despite” không đi với mệnh đề."
+      }
+    ]
+  },
+  {
+    "slug": "gioi-tu-hay-gap-trong-toeic",
+    "title": "Giới từ hay bị hỏi: by, until, within, throughout",
+    "description": "Phân biệt những giới từ dịch ra tiếng Việt thì gần giống nhau.",
+    "level": "toeic",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "By hay until?",
+        "text": [
+          "Cả hai đều dịch là “đến”. [[By]] là **hạn chót**: việc xong trước hoặc đúng lúc đó, chỉ cần xảy ra một lần. [[Until]] là **kéo dài liên tục** đến lúc đó."
+        ],
+        "examples": [
+          {
+            "en": "Submit the form by Friday.",
+            "vi": "Nộp đơn trước hoặc trong thứ Sáu."
+          },
+          {
+            "en": "The store is open until 10 p.m.",
+            "vi": "Cửa hàng mở đến 10 giờ tối."
+          }
+        ]
+      },
+      {
+        "heading": "Within, during, for, throughout",
+        "text": ["Bốn từ này đều nói về khoảng thời gian nhưng khác nhau ở **danh từ đi sau** và **ý nghĩa**."],
+        "table": {
+          "head": ["Giới từ", "Nghĩa", "Ví dụ"],
+          "rows": [
+            ["within", "trong vòng, không quá", "within 30 days"],
+            ["for", "suốt một khoảng có con số", "for three weeks"],
+            ["during", "trong lúc một sự việc diễn ra", "during the interview"],
+            ["throughout", "suốt từ đầu đến cuối, khắp nơi", "throughout the year"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Refunds are issued within five days.",
+            "vi": "Tiền được hoàn trong vòng năm ngày."
+          },
+          {
+            "en": "The brand is known throughout Asia.",
+            "vi": "Thương hiệu này nổi tiếng khắp châu Á."
+          }
+        ]
+      },
+      {
+        "heading": "Giới từ chỉ nơi chốn và quan hệ",
+        "text": [
+          "[[Between]] thường dùng cho **hai** bên, [[among]] cho **nhóm** từ ba trở lên. [[Beside]] là “bên cạnh”, còn [[besides]] là “ngoài ra”."
+        ],
+        "examples": [
+          {
+            "en": "The agreement between the two firms ends in May.",
+            "vi": "Thỏa thuận giữa hai công ty kết thúc vào tháng Năm."
+          },
+          {
+            "en": "The app is popular among students.",
+            "vi": "Ứng dụng này được sinh viên ưa chuộng."
+          }
+        ]
+      },
+      {
+        "heading": "Những cụm giới từ dài",
+        "text": ["Đề rất hay dùng các cụm này. Sau chúng là danh từ, không phải mệnh đề."],
+        "table": {
+          "head": ["Cụm", "Nghĩa"],
+          "rows": [
+            ["prior to", "trước"],
+            ["according to", "theo"],
+            ["regardless of", "bất kể"],
+            ["in addition to", "ngoài ra, bên cạnh"],
+            ["on behalf of", "thay mặt"],
+            ["instead of", "thay vì"],
+            ["as of", "kể từ"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "All staff may apply regardless of experience.",
+            "vi": "Mọi nhân viên đều có thể ứng tuyển bất kể kinh nghiệm."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Please finish the report until Monday.",
+        "right": "Please finish the report by Monday.",
+        "why": "Đây là hạn chót nên dùng “by”."
+      },
+      {
+        "wrong": "During three weeks, we trained new staff.",
+        "right": "For three weeks, we trained new staff.",
+        "why": "Khoảng có con số thì dùng “for”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Applications must be received ________ March 31.",
+        "options": ["by", "until", "within", "during"],
+        "answer": "by",
+        "why": "Ngày 31 tháng 3 là hạn chót, nên dùng “by”."
+      },
+      {
+        "prompt": "Customers may return items ________ 14 days of purchase.",
+        "options": ["by", "until", "since", "within"],
+        "answer": "within",
+        "why": "“Trong vòng 14 ngày” là “within 14 days”."
+      },
+      {
+        "prompt": "The cafeteria will stay closed ________ next Monday.",
+        "options": ["by", "until", "within", "among"],
+        "answer": "until",
+        "why": "“Stay closed” là trạng thái kéo dài, nên dùng “until”."
+      },
+      {
+        "prompt": "________ the survey, most customers prefer online support.",
+        "options": ["Regardless", "According to", "Instead", "On behalf"],
+        "answer": "According to",
+        "why": "“Theo khảo sát” là “according to the survey”. Các đáp án còn lại thiếu “of”."
+      },
+      {
+        "prompt": "Mr. Kim accepted the award ________ behalf of the design team.",
+        "options": ["in", "at", "by", "on"],
+        "answer": "on",
+        "why": "Cụm cố định là “on behalf of”."
+      }
+    ]
+  },
+  {
+    "slug": "luong-tu-trong-part-5",
+    "title": "Each, every, all, most, few, little",
+    "description": "Danh từ và động từ phía sau cho biết phải chọn từ chỉ lượng nào.",
+    "level": "toeic",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Nhìn danh từ phía sau",
+        "text": [
+          "Đáp án là một loạt từ chỉ lượng thì hãy nhìn danh từ ngay sau chỗ trống: số ít, số nhiều hay không đếm được?"
+        ],
+        "table": {
+          "head": ["Danh từ phía sau", "Từ dùng được"],
+          "rows": [
+            ["đếm được, số ít", "each, every, another, either, neither"],
+            ["đếm được, số nhiều", "many, several, few, a few, both, various"],
+            ["không đếm được", "much, little, a little"],
+            ["số nhiều hoặc không đếm được", "all, most, some, other, a lot of"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Every employee has a locker.",
+            "vi": "Mỗi nhân viên có một tủ đồ."
+          },
+          {
+            "en": "Several employees have asked for a locker.",
+            "vi": "Vài nhân viên đã xin tủ đồ."
+          }
+        ]
+      },
+      {
+        "heading": "Most hay most of?",
+        "text": [
+          "[[Most]] đi thẳng với danh từ nói chung. [[Most of]] cần thêm [[the]], [[our]], [[these]] hoặc đại từ. Quy tắc này cũng dùng cho [[some]], [[many]], [[several]], [[few]]."
+        ],
+        "table": {
+          "head": ["Đúng", "Sai"],
+          "rows": [
+            ["most customers", "most of customers"],
+            ["most of the customers", "most the customers"],
+            ["most of them", "most them"]
+          ]
+        }
+      },
+      {
+        "heading": "Another, other, others",
+        "text": [
+          "[[Another]] + danh từ **số ít**. [[Other]] + danh từ **số nhiều** hoặc không đếm được. [[Others]] đứng **một mình**, không có danh từ phía sau. [[The other]] là cái còn lại."
+        ],
+        "examples": [
+          {
+            "en": "Would you like another copy?",
+            "vi": "Bạn cần thêm một bản nữa không?"
+          },
+          {
+            "en": "Some agreed, but others did not.",
+            "vi": "Một số người đồng ý, những người khác thì không."
+          }
+        ]
+      },
+      {
+        "heading": "Few và little mang nghĩa phủ định",
+        "text": [
+          "[[Few]] và [[little]] không có [[a]] nghĩa là **hầu như không có**. Hãy xem ý cả câu là tích cực hay tiêu cực."
+        ],
+        "examples": [
+          {
+            "en": "Few people attended, so the session was canceled.",
+            "vi": "Rất ít người dự nên buổi đó bị hủy."
+          },
+          {
+            "en": "We still have a little time.",
+            "vi": "Chúng ta vẫn còn chút thời gian."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Every employees must sign in.",
+        "right": "Every employee must sign in.",
+        "why": "Sau “every” là danh từ số ít."
+      },
+      {
+        "wrong": "Most of customers paid online.",
+        "right": "Most customers paid online.",
+        "why": "“Most of” phải đi với “the” hoặc từ tương tự."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "________ participant will receive a certificate at the end of the course.",
+        "options": ["Each", "All", "Several", "Most"],
+        "answer": "Each",
+        "why": "“Participant” là số ít, nên dùng “each”."
+      },
+      {
+        "prompt": "________ of the rooms on the third floor are already booked.",
+        "options": ["Every", "Much", "Most", "Almost"],
+        "answer": "Most",
+        "why": "“Most of the” + danh từ số nhiều. “Almost” là trạng từ, “every” không đi thẳng với “of”."
+      },
+      {
+        "prompt": "There is very ________ information about the new product on the website.",
+        "options": ["few", "many", "little", "several"],
+        "answer": "little",
+        "why": "“Information” không đếm được, nên dùng “little”."
+      },
+      {
+        "prompt": "The Tokyo office will hire ________ engineer next month.",
+        "options": ["another", "other", "others", "several"],
+        "answer": "another",
+        "why": "“Engineer” là danh từ đếm được số ít, nên dùng “another”."
+      },
+      {
+        "prompt": "Some employees prefer to work from home, while ________ like the office.",
+        "options": ["other", "another", "the other", "others"],
+        "answer": "others",
+        "why": "Không có danh từ phía sau và động từ “like” ở số nhiều, nên dùng “others”."
+      }
+    ]
+  },
+  {
+    "slug": "cum-tu-di-voi-gioi-tu",
+    "title": "Từ nào đi với giới từ nào?",
+    "description": "Responsible for, comply with, interested in và những cụm phải thuộc.",
+    "level": "toeic",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Vì sao phải nhớ cả cụm?",
+        "text": [
+          "Giới từ đi sau động từ, tính từ và danh từ thường **không dịch từng chữ được**. Cách nhanh nhất là học cả cụm, đặt một câu của riêng mình cho mỗi cụm."
+        ]
+      },
+      {
+        "heading": "Động từ + giới từ",
+        "text": ["Khi đọc câu, tìm động từ trước rồi hỏi “động từ này kéo theo giới từ gì?”."],
+        "table": {
+          "head": ["Cụm", "Nghĩa"],
+          "rows": [
+            ["comply with", "tuân theo"],
+            ["apply for", "nộp đơn xin"],
+            ["depend on", "phụ thuộc vào"],
+            ["consist of", "gồm có"],
+            ["participate in", "tham gia"],
+            ["respond to", "trả lời, phản hồi"],
+            ["specialize in", "chuyên về"],
+            ["benefit from", "được lợi từ"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "All suppliers must comply with our safety rules.",
+            "vi": "Mọi nhà cung cấp phải tuân theo quy định an toàn của chúng tôi."
+          }
+        ]
+      },
+      {
+        "heading": "Tính từ + giới từ",
+        "text": ["Những cụm này thường đi sau to be."],
+        "table": {
+          "head": ["Cụm", "Nghĩa"],
+          "rows": [
+            ["responsible for", "chịu trách nhiệm về"],
+            ["eligible for", "đủ điều kiện nhận"],
+            ["aware of", "biết về"],
+            ["capable of", "có khả năng"],
+            ["familiar with", "quen với, rành về"],
+            ["interested in", "quan tâm đến"],
+            ["similar to", "giống với"],
+            ["satisfied with", "hài lòng với"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Ms. Ngo is responsible for staff training.",
+            "vi": "Cô Ngô phụ trách đào tạo nhân viên."
+          },
+          {
+            "en": "Part-time workers are eligible for a discount.",
+            "vi": "Nhân viên bán thời gian đủ điều kiện được giảm giá."
+          }
+        ]
+      },
+      {
+        "heading": "Danh từ + giới từ",
+        "text": [
+          "Danh từ chỉ sự thay đổi hay đi với [[in]]: [[an increase in sales]]. Con số thay đổi thì đi với [[of]]: [[an increase of 5 percent]]."
+        ],
+        "table": {
+          "head": ["Cụm", "Nghĩa"],
+          "rows": [
+            ["an increase in", "sự tăng về"],
+            ["a demand for", "nhu cầu về"],
+            ["a reason for", "lý do của"],
+            ["access to", "quyền vào, quyền dùng"],
+            ["a solution to", "giải pháp cho"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "There is a strong demand for organic food.",
+            "vi": "Nhu cầu về thực phẩm hữu cơ đang rất cao."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "She applied to a loan.",
+        "right": "She applied for a loan.",
+        "why": "Xin cái gì thì dùng “apply for”. “Apply to” dùng với nơi nhận đơn."
+      },
+      {
+        "wrong": "We discussed about the budget.",
+        "right": "We discussed the budget.",
+        "why": "“Discuss” đi thẳng với tân ngữ, không có “about”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "All contractors must comply ________ local building regulations.",
+        "options": ["to", "with", "for", "on"],
+        "answer": "with",
+        "why": "Cụm cố định là “comply with”."
+      },
+      {
+        "prompt": "Full-time employees are eligible ________ paid leave after six months.",
+        "options": ["with", "for", "of", "in"],
+        "answer": "for",
+        "why": "“Eligible for” + danh từ nghĩa là đủ điều kiện nhận."
+      },
+      {
+        "prompt": "The company reported a sharp increase ________ online sales.",
+        "options": ["at", "for", "to", "in"],
+        "answer": "in",
+        "why": "“An increase in” + lĩnh vực tăng."
+      },
+      {
+        "prompt": "Only managers have access ________ the payroll records.",
+        "options": ["to", "of", "for", "at"],
+        "answer": "to",
+        "why": "Cụm cố định là “have access to”."
+      },
+      {
+        "prompt": "The firm specializes ________ commercial interior design.",
+        "options": ["on", "with", "in", "of"],
+        "answer": "in",
+        "why": "Cụm cố định là “specialize in”."
+      }
+    ]
+  },
+  {
+    "slug": "tu-noi-cau-part-6",
+    "title": "However, therefore, in addition: từ nối câu ở Part 6",
+    "description": "Đọc câu trước và câu sau rồi gọi tên quan hệ giữa chúng.",
+    "level": "toeic",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Part 6 hỏi quan hệ giữa hai câu",
+        "text": [
+          "Chỗ trống đầu câu, theo sau là dấu phẩy, thường cần một **trạng từ nối**. Ngữ pháp của cả bốn đáp án đều đúng, nên bạn phải dựa vào **nghĩa**.",
+          "Hãy đọc câu trước, đọc câu sau, rồi tự nói bằng tiếng Việt: “nhưng”, “vì vậy”, “ngoài ra” hay “ví dụ”?"
+        ]
+      },
+      {
+        "heading": "Năm nhóm cần nhớ",
+        "text": ["Học theo nhóm nghĩa sẽ nhanh hơn học từng từ."],
+        "table": {
+          "head": ["Quan hệ", "Từ nối", "Tiếng Việt"],
+          "rows": [
+            ["trái ngược", "however, nevertheless, on the other hand", "tuy nhiên, mặt khác"],
+            ["kết quả", "therefore, as a result, consequently", "vì vậy, kết quả là"],
+            ["bổ sung", "in addition, moreover, furthermore", "ngoài ra, hơn nữa"],
+            ["ví dụ", "for example, for instance", "ví dụ"],
+            ["điều kiện, thay thế", "otherwise, instead", "nếu không, thay vào đó"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "The hall is being repaired. Therefore, the concert will be held outdoors.",
+            "vi": "Hội trường đang sửa. Vì vậy, buổi hòa nhạc sẽ tổ chức ngoài trời."
+          },
+          {
+            "en": "Members get free delivery. In addition, they receive a birthday gift.",
+            "vi": "Hội viên được giao hàng miễn phí. Ngoài ra, họ còn nhận quà sinh nhật."
+          }
+        ]
+      },
+      {
+        "heading": "Otherwise và instead",
+        "text": [
+          "[[Otherwise]] nói hậu quả **nếu không làm** việc ở câu trước. [[Instead]] nói việc **làm thay** cho việc ở câu trước."
+        ],
+        "examples": [
+          {
+            "en": "Please confirm by noon. Otherwise, your booking will be canceled.",
+            "vi": "Vui lòng xác nhận trước trưa. Nếu không, chỗ đặt của bạn sẽ bị hủy."
+          },
+          {
+            "en": "We will not meet in person. Instead, we will have a video call.",
+            "vi": "Chúng ta sẽ không gặp trực tiếp. Thay vào đó, chúng ta sẽ gọi video."
+          }
+        ]
+      },
+      {
+        "heading": "Đừng nhầm với liên từ",
+        "text": [
+          "[[Although]], [[because]], [[while]] nối hai vế trong **cùng một câu**. Nếu sau chỗ trống là dấu phẩy ngay, đáp án không phải là các từ này."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The price is high, however, many people buy it.",
+        "right": "The price is high. However, many people buy it.",
+        "why": "“However” không nối hai câu chỉ bằng dấu phẩy. Hãy tách câu hoặc dùng dấu chấm phẩy."
+      },
+      {
+        "wrong": "Although, the test was hard, I passed.",
+        "right": "Although the test was hard, I passed.",
+        "why": "“Although” đi thẳng với mệnh đề, không có dấu phẩy ngay sau."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "The elevator is out of service. ________, please use the stairs.",
+        "options": ["However", "For example", "Therefore", "Nevertheless"],
+        "answer": "Therefore",
+        "why": "Thang máy hỏng dẫn đến việc dùng cầu thang, đó là quan hệ kết quả."
+      },
+      {
+        "prompt": "The apartment is small. ________, it is close to the station and very bright.",
+        "options": ["However", "As a result", "For instance", "Therefore"],
+        "answer": "However",
+        "why": "Câu trước nêu điểm yếu, câu sau nêu điểm mạnh, nên là quan hệ trái ngược."
+      },
+      {
+        "prompt": "Our gym offers yoga classes. ________, members can use the pool at no extra cost.",
+        "options": ["Otherwise", "Therefore", "Nevertheless", "In addition"],
+        "answer": "In addition",
+        "why": "Câu sau thêm một lợi ích nữa, nên là quan hệ bổ sung."
+      },
+      {
+        "prompt": "Please return the signed form by May 2. ________, your application cannot be processed.",
+        "options": ["For example", "Otherwise", "Moreover", "Instead"],
+        "answer": "Otherwise",
+        "why": "Câu sau nói hậu quả nếu không nộp đơn, nên dùng “otherwise”."
+      },
+      {
+        "prompt": "The museum will not extend its hours this summer. ________, it will open an hour earlier.",
+        "options": ["As a result", "Instead", "For example", "Otherwise"],
+        "answer": "Instead",
+        "why": "Việc mở sớm hơn thay cho việc kéo dài giờ, nên dùng “instead”."
+      }
+    ]
+  },
+  {
+    "slug": "de-nghi-va-cau-gia-dinh-trang-trong",
+    "title": "Recommend that he be: động từ nguyên dạng sau that",
+    "description": "Một điểm nhỏ nhưng dễ lấy điểm nếu nhận ra động từ báo hiệu.",
+    "level": "toeic",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Khi nào động từ không chia?",
+        "text": [
+          "Sau một số động từ mang nghĩa **đề nghị, yêu cầu**, mệnh đề [[that]] dùng **động từ nguyên dạng** cho mọi chủ ngữ. Không thêm s, không chia quá khứ. Đôi khi bạn sẽ gặp [[should]] trước động từ, nghĩa không đổi."
+        ],
+        "table": {
+          "head": ["Từ báo hiệu", "Nghĩa"],
+          "rows": [
+            ["recommend, suggest", "đề nghị, gợi ý"],
+            ["request, ask", "yêu cầu"],
+            ["require, demand", "đòi hỏi"],
+            ["insist", "khăng khăng yêu cầu"],
+            ["propose", "đề xuất"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "The doctor recommended that he rest for a week.",
+            "vi": "Bác sĩ khuyên anh ấy nghỉ một tuần."
+          },
+          {
+            "en": "The client requested that the logo be changed.",
+            "vi": "Khách yêu cầu đổi logo."
+          }
+        ]
+      },
+      {
+        "heading": "Tính từ cũng báo hiệu",
+        "text": [
+          "Khung [[it is]] + tính từ + [[that]] cũng dùng nguyên dạng khi tính từ chỉ sự **cần thiết**: [[essential]], [[important]], [[necessary]], [[vital]], [[imperative]]."
+        ],
+        "examples": [
+          {
+            "en": "It is essential that every guest sign the book.",
+            "vi": "Mỗi vị khách cần phải ký vào sổ."
+          }
+        ]
+      },
+      {
+        "heading": "Bị động và phủ định",
+        "text": [
+          "Bị động là [[be]] + V3. Phủ định là [[not]] đặt trước động từ, không dùng [[don't]] hay [[doesn't]]."
+        ],
+        "examples": [
+          {
+            "en": "We ask that phones be turned off.",
+            "vi": "Chúng tôi đề nghị tắt điện thoại."
+          },
+          {
+            "en": "She suggested that he not wait.",
+            "vi": "Cô ấy gợi ý anh ấy đừng đợi."
+          }
+        ]
+      },
+      {
+        "heading": "Cẩn thận: khi suggest nghĩa là cho thấy",
+        "text": [
+          "Khi [[suggest]] nghĩa là **cho thấy** và [[insist]] nghĩa là **khẳng định**, động từ phía sau vẫn chia bình thường, vì đó không phải lời đề nghị."
+        ],
+        "examples": [
+          {
+            "en": "The data suggests that demand is rising.",
+            "vi": "Dữ liệu cho thấy nhu cầu đang tăng."
+          }
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "They requested that she comes early.",
+        "right": "They requested that she come early.",
+        "why": "Sau “requested that” dùng nguyên dạng."
+      },
+      {
+        "wrong": "I suggest that he doesn't sign it.",
+        "right": "I suggest that he not sign it.",
+        "why": "Phủ định trong cấu trúc này là “not” + nguyên dạng."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "The manager recommended that Mr. Ross ________ the training course.",
+        "options": ["takes", "taking", "taken", "take"],
+        "answer": "take",
+        "why": "Sau “recommended that” là động từ nguyên dạng, dù chủ ngữ là một người."
+      },
+      {
+        "prompt": "The customer requested that the order ________ by Friday.",
+        "options": ["be delivered", "is delivered", "delivers", "been delivered"],
+        "answer": "be delivered",
+        "why": "Đơn hàng được giao nên dùng bị động nguyên dạng: “be delivered”."
+      },
+      {
+        "prompt": "It is essential that every visitor ________ a safety helmet.",
+        "options": ["wears", "wearing", "wear", "is worn"],
+        "answer": "wear",
+        "why": "Sau “it is essential that” dùng động từ nguyên dạng."
+      },
+      {
+        "prompt": "Recent sales figures suggest that the campaign ________ successful last month.",
+        "options": ["be", "being", "was", "to be"],
+        "answer": "was",
+        "why": "“Suggest” ở đây nghĩa là “cho thấy”, nên động từ chia bình thường. “Last month” là quá khứ."
+      }
+    ]
+  },
+  {
+    "slug": "gonna-wanna-gotta",
+    "title": "Gonna, wanna, gotta: vì sao phim nói khác sách?",
+    "description": "Nghe ra những từ nói gộp, và biết khi nào không nên viết như vậy.",
+    "level": "tu-long",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Đây là cách phát âm, không phải từ mới",
+        "text": [
+          "Khi nói nhanh, người bản xứ gộp vài từ lại. Người ta viết lại âm đó thành [[gonna]], [[wanna]], [[gotta]]. Bạn nghe thấy chúng ở khắp phim, bài hát và hội thoại hằng ngày."
+        ],
+        "table": {
+          "head": ["Nói gộp", "Dạng đầy đủ", "Nghĩa"],
+          "rows": [
+            ["gonna", "going to", "sắp, định"],
+            ["wanna", "want to / want a", "muốn"],
+            ["gotta", "have got to", "phải"],
+            ["gimme", "give me", "đưa tôi"],
+            ["lemme", "let me", "để tôi"],
+            ["dunno", "don't know", "không biết"],
+            ["kinda", "kind of", "hơi, kiểu như"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "I'm gonna be late.",
+            "vi": "Tôi sắp muộn rồi."
+          },
+          {
+            "en": "Do you wanna come?",
+            "vi": "Bạn muốn đi cùng không?"
+          },
+          {
+            "en": "I gotta go.",
+            "vi": "Tôi phải đi đây."
+          }
+        ]
+      },
+      {
+        "heading": "Dùng lúc nào thì ổn?",
+        "text": [
+          "**Ổn:** nói chuyện hằng ngày, nhắn tin với bạn bè.",
+          "**Không ổn:** email công việc, đơn xin việc, bài thi viết. Ở đó hãy viết đủ [[going to]], [[want to]], [[have to]].",
+          "**Với TOEIC:** không dùng khi viết hay chọn đáp án ngữ pháp. Nhưng tập nghe quen thì có lợi, vì người nói vẫn hay nối âm."
+        ]
+      },
+      {
+        "heading": "Hai chỗ dễ sai",
+        "text": [
+          "[[Gonna]] chỉ thay cho [[going to]] + **động từ**. Khi đi tới một nơi thì không dùng: nói [[I'm going to Hue]], không nói “gonna Hue”.",
+          "[[Wanna]] không đi với [[he]], [[she]], [[it]] trong câu khẳng định: nói [[She wants to go]]."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I'm gonna the bank.",
+        "right": "I'm going to the bank.",
+        "why": "“Gonna” chỉ đứng trước động từ, không đứng trước nơi chốn."
+      },
+      {
+        "wrong": "She wanna sleep.",
+        "right": "She wants to sleep.",
+        "why": "Chủ ngữ “she” cần “wants to”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "“I gotta go” nghĩa là gì?",
+        "options": ["Tôi phải đi.", "Tôi đã đi.", "Tôi muốn đi.", "Tôi không đi."],
+        "answer": "Tôi phải đi.",
+        "why": "“Gotta” là cách nói gộp của “have got to”, nghĩa là phải."
+      },
+      {
+        "prompt": "Câu nào hợp với email gửi khách hàng?",
+        "options": [
+          "We're gonna send the file today.",
+          "We gotta send the file today.",
+          "We wanna send the file today.",
+          "We are going to send the file today."
+        ],
+        "answer": "We are going to send the file today.",
+        "why": "Email công việc nên viết đủ chữ. Ba câu còn lại dùng dạng nói gộp."
+      },
+      {
+        "prompt": "I'm ________ call you tonight.",
+        "options": ["wanna", "gonna", "gotta", "gimme"],
+        "answer": "gonna",
+        "why": "“I'm gonna call” là “I'm going to call”. “Wanna” và “gotta” không đi sau “I'm”."
+      }
+    ]
+  },
+  {
+    "slug": "cau-noi-voi-ban-be",
+    "title": "Nói chuyện với bạn bè cho tự nhiên",
+    "description": "Rủ đi chơi, than mệt, than hết tiền bằng câu người ta hay dùng.",
+    "level": "tu-long",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Rủ rê và trả lời",
+        "text": ["Những câu này thân mật nhưng không thô, dùng với bạn bè và đồng nghiệp thân đều được."],
+        "table": {
+          "head": ["Từ", "Nghĩa", "Dùng ở đâu"],
+          "rows": [
+            ["hang out", "đi chơi, tụ tập", "bạn bè"],
+            ["grab a bite", "ăn chút gì đó", "bạn bè, đồng nghiệp"],
+            ["I'm down", "tôi tham gia, đồng ý", "chỉ bạn bè"],
+            ["count me in", "cho tôi tham gia với", "bạn bè, đồng nghiệp"],
+            ["bail", "rút lui, bỏ hẹn phút chót", "chỉ bạn bè"],
+            ["rain check", "hẹn dịp khác", "bạn bè, đồng nghiệp"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Do you want to hang out this weekend?",
+            "vi": "Cuối tuần này đi chơi không?"
+          },
+          {
+            "en": "I'm busy tonight. Can I take a rain check?",
+            "vi": "Tối nay tôi bận. Hẹn dịp khác nhé?"
+          }
+        ]
+      },
+      {
+        "heading": "Nói về bản thân",
+        "text": ["Chú ý [[broke]] ở đây là tính từ “hết tiền”, khác với [[broke]] là quá khứ của [[break]]."],
+        "table": {
+          "head": ["Từ", "Nghĩa", "Dùng ở đâu"],
+          "rows": [
+            ["broke", "hết tiền, cháy túi", "bạn bè"],
+            ["beat", "mệt lử", "bạn bè, đồng nghiệp thân"],
+            ["swamped", "ngập việc", "dùng được ở chỗ làm"],
+            ["under the weather", "hơi ốm", "dùng được ở chỗ làm"],
+            ["starving", "đói lắm", "nói chuyện hằng ngày"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "I can't go. I'm broke until Friday.",
+            "vi": "Tôi không đi được. Tôi cháy túi tới thứ Sáu."
+          },
+          {
+            "en": "I'm beat. Let's go home.",
+            "vi": "Tôi mệt lử rồi. Về thôi."
+          }
+        ]
+      },
+      {
+        "heading": "Khen chê đồ vật, giá cả",
+        "text": ["[[A steal]] và [[a rip-off]] trái nghĩa nhau và đều nói về giá."],
+        "table": {
+          "head": ["Từ", "Nghĩa", "Dùng ở đâu"],
+          "rows": [
+            ["a steal", "món hời", "nói chuyện hằng ngày"],
+            ["a rip-off", "giá cắt cổ, bị chặt chém", "nói chuyện hằng ngày, đừng nói trước mặt người bán"],
+            ["a piece of cake", "dễ ợt", "dùng rộng rãi"],
+            ["a pain", "chuyện phiền phức", "bạn bè, đồng nghiệp thân"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Ten dollars for this jacket? That's a steal!",
+            "vi": "Áo khoác này mười đô à? Hời quá!"
+          },
+          {
+            "en": "The test was a piece of cake.",
+            "vi": "Bài kiểm tra dễ ợt."
+          }
+        ]
+      },
+      {
+        "heading": "Với TOEIC và công việc",
+        "text": [
+          "Bài đọc và email trang trọng gần như không dùng các từ này. Khi viết, hãy đổi sang cách nói thường: [[I'm broke]] thành [[I don't have enough money]], [[I'm beat]] thành [[I'm very tired]]."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "I am very broke my money.",
+        "right": "I'm broke.",
+        "why": "“Broke” đã đủ nghĩa là hết tiền, không thêm “money”."
+      },
+      {
+        "wrong": "Let's hang out to the café.",
+        "right": "Let's hang out at the café.",
+        "why": "“Hang out” đi với “at” + nơi chốn."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Bạn của bạn nói “I'm beat.” Bạn ấy đang cảm thấy thế nào?",
+        "options": ["Rất vui", "Rất mệt", "Bị đánh", "Rất đói"],
+        "answer": "Rất mệt",
+        "why": "“Beat” ở đây là tính từ, nghĩa là mệt lử."
+      },
+      {
+        "prompt": "$20 for a bottle of water? What a ________!",
+        "options": ["steal", "piece of cake", "rain check", "rip-off"],
+        "answer": "rip-off",
+        "why": "Giá quá đắt là “a rip-off”. “A steal” thì ngược lại, là món hời."
+      },
+      {
+        "prompt": "Câu nào lịch sự để từ chối lời mời ăn trưa của đồng nghiệp?",
+        "options": ["Can I take a rain check?", "I'm gonna bail.", "That's a rip-off.", "I'm down."],
+        "answer": "Can I take a rain check?",
+        "why": "“Take a rain check” là xin hẹn dịp khác, dùng được với đồng nghiệp. “I'm down” lại là đồng ý."
+      }
+    ]
+  },
+  {
+    "slug": "phan-ung-nhanh",
+    "title": "Phản ứng nhanh: my bad, no worries, no way",
+    "description": "Những câu ngắn để đáp lại, từ xin lỗi đến ngạc nhiên.",
+    "level": "tu-long",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Xin lỗi, cảm ơn, đáp lại",
+        "text": [
+          "Lỗi nhỏ với bạn bè thì nói [[my bad]]. Lỗi ở chỗ làm hoặc lỗi nghiêm trọng thì hãy nói [[I'm sorry]] hoặc [[I apologize]]."
+        ],
+        "table": {
+          "head": ["Câu", "Nghĩa", "Dùng ở đâu"],
+          "rows": [
+            ["My bad.", "Lỗi của tôi.", "bạn bè, lỗi nhỏ"],
+            ["No worries.", "Không sao đâu.", "bạn bè, đồng nghiệp"],
+            ["No problem.", "Không có gì.", "dùng rộng rãi"],
+            ["You're all set.", "Xong rồi đấy.", "cửa hàng, dịch vụ"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Oh, that was your seat? My bad.",
+            "vi": "Ơ, chỗ của bạn à? Lỗi của tôi."
+          },
+          {
+            "en": "Thanks for waiting! / No worries.",
+            "vi": "Cảm ơn vì đã đợi! / Không sao đâu."
+          }
+        ]
+      },
+      {
+        "heading": "Ngạc nhiên, thông cảm",
+        "text": [
+          "Ngữ điệu quyết định khá nhiều. [[No way]] có thể là “không thể tin được” hoặc “đừng hòng”, tùy tình huống."
+        ],
+        "table": {
+          "head": ["Câu", "Nghĩa", "Dùng ở đâu"],
+          "rows": [
+            ["No way!", "Không thể nào! / Đừng hòng!", "bạn bè"],
+            ["Seriously?", "Thật á?", "bạn bè, giọng gắt có thể nghe khó chịu"],
+            ["Bummer.", "Tiếc thế.", "bạn bè, chuyện nhỏ"],
+            ["That sucks.", "Chán thật.", "chỉ bạn bè thân, hơi suồng sã"],
+            ["That makes sense.", "Ra vậy, hợp lý.", "dùng được ở chỗ làm"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "They canceled the show. / Bummer.",
+            "vi": "Họ hủy buổi diễn rồi. / Tiếc thế."
+          },
+          {
+            "en": "She won? No way!",
+            "vi": "Cô ấy thắng á? Không thể nào!"
+          }
+        ]
+      },
+      {
+        "heading": "Đồng ý, khen",
+        "text": [
+          "[[Cool]] và [[awesome]] rất phổ biến và an toàn. [[Fair enough]] nghĩa là “cũng phải”, dùng khi bạn chấp nhận lý do của người khác."
+        ],
+        "examples": [
+          {
+            "en": "We can meet at six instead. / Sounds good.",
+            "vi": "Mình gặp lúc sáu giờ nhé. / Được đấy."
+          },
+          {
+            "en": "I'd rather stay home. / Fair enough.",
+            "vi": "Tôi thích ở nhà hơn. / Cũng phải."
+          }
+        ]
+      },
+      {
+        "heading": "Khi có chuyện buồn thật sự",
+        "text": [
+          "Đừng dùng [[bummer]] hay [[that sucks]] khi ai đó mất người thân hoặc mất việc. Hãy nói [[I'm so sorry to hear that]]."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "It's my bad fault.",
+        "right": "My bad.",
+        "why": "“My bad” là một câu trọn vẹn, không thêm “fault”."
+      },
+      {
+        "wrong": "No worry!",
+        "right": "No worries!",
+        "why": "Cụm này luôn dùng “worries”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Bạn làm mất hợp đồng của khách. Nên nói gì với sếp?",
+        "options": ["My bad.", "Bummer.", "I'm sorry. I'll fix this right away.", "No worries."],
+        "answer": "I'm sorry. I'll fix this right away.",
+        "why": "Lỗi nghiêm trọng ở chỗ làm cần lời xin lỗi đầy đủ, “my bad” nghe quá nhẹ."
+      },
+      {
+        "prompt": "A: I'm sorry I'm late. B: ________ We haven't started yet.",
+        "options": ["My bad.", "Bummer.", "No worries.", "No way!"],
+        "answer": "No worries.",
+        "why": "B đang nói không sao, vì chưa bắt đầu."
+      },
+      {
+        "prompt": "“Fair enough” gần nghĩa nhất với câu nào?",
+        "options": [
+          "Tôi hiểu lý do của bạn.",
+          "Thật không công bằng.",
+          "Như vậy là đủ rồi, dừng lại.",
+          "Tôi không tin."
+        ],
+        "answer": "Tôi hiểu lý do của bạn.",
+        "why": "Câu này dùng khi thấy lý do của người kia hợp lý."
+      }
+    ]
+  },
+  {
+    "slug": "viet-tat-khi-nhan-tin",
+    "title": "Viết tắt khi nhắn tin: BTW, IDK, ASAP",
+    "description": "Đọc hiểu tin nhắn tiếng Anh và biết chữ nào dùng được trong email.",
+    "level": "tu-long",
+    "minutes": 5,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Chỉ dùng khi nhắn tin",
+        "text": ["Những chữ này viết hoa hay viết thường đều gặp. Đừng dùng trong email công việc trang trọng."],
+        "table": {
+          "head": ["Viết tắt", "Đầy đủ", "Nghĩa"],
+          "rows": [
+            ["BTW", "by the way", "nhân tiện"],
+            ["IDK", "I don't know", "không biết"],
+            ["TBH", "to be honest", "nói thật là"],
+            ["IMO", "in my opinion", "theo tôi"],
+            ["BRB", "be right back", "quay lại ngay"],
+            ["TTYL", "talk to you later", "nói chuyện sau nhé"],
+            ["OMW", "on my way", "đang trên đường"],
+            ["LOL", "laughing out loud", "buồn cười quá"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "OMW! Be there in five.",
+            "vi": "Đang trên đường! Năm phút nữa tới."
+          },
+          {
+            "en": "IDK, ask Mai.",
+            "vi": "Không biết, hỏi Mai đi."
+          }
+        ]
+      },
+      {
+        "heading": "Dùng được ở chỗ làm",
+        "text": [
+          "Các chữ dưới đây xuất hiện trong email và thông báo thật. [[ASAP]] có thể nghe như thúc ép, nên ghi rõ thời hạn sẽ lịch sự hơn."
+        ],
+        "table": {
+          "head": ["Viết tắt", "Đầy đủ", "Nghĩa"],
+          "rows": [
+            ["FYI", "for your information", "để bạn biết"],
+            ["ASAP", "as soon as possible", "càng sớm càng tốt"],
+            ["ETA", "estimated time of arrival", "giờ dự kiến đến"],
+            ["RSVP", "(tiếng Pháp) please reply", "vui lòng trả lời lời mời"],
+            ["TBD / TBA", "to be determined / announced", "chưa quyết định / sẽ thông báo"],
+            ["Q&A", "questions and answers", "hỏi đáp"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Please RSVP by June 3.",
+            "vi": "Vui lòng trả lời trước ngày 3 tháng 6."
+          },
+          {
+            "en": "Location: TBA",
+            "vi": "Địa điểm: sẽ thông báo sau"
+          }
+        ]
+      },
+      {
+        "heading": "Với TOEIC",
+        "text": [
+          "Bài thi có dạng **đoạn tin nhắn** ở phần đọc, nên hiểu cách nhắn tin ngắn gọn là có ích. [[RSVP]], [[ASAP]], [[TBA]] cũng đáng nhớ vì hay gặp trong thư mời và thông báo."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Dear Mr. Smith, BTW, IDK the price.",
+        "right": "Dear Mr. Smith, I am afraid I do not know the price yet.",
+        "why": "Email trang trọng thì không dùng viết tắt kiểu nhắn tin."
+      },
+      {
+        "wrong": "LOL, I'm so sorry about your grandmother.",
+        "right": "I'm so sorry about your grandmother.",
+        "why": "“LOL” là cười lớn, không phải “lots of love” như nhiều người hiểu nhầm."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Bạn nhắn “Where are you?”, bạn mình trả lời “OMW”. Nghĩa là gì?",
+        "options": ["Bạn ấy đã về nhà.", "Bạn ấy không biết.", "Bạn ấy đang ngủ.", "Bạn ấy đang trên đường."],
+        "answer": "Bạn ấy đang trên đường.",
+        "why": "OMW là “on my way”."
+      },
+      {
+        "prompt": "Trong thư mời có dòng “RSVP by May 10”. Bạn cần làm gì?",
+        "options": [
+          "Đến nơi vào ngày 10/5.",
+          "Báo có đến hay không trước hoặc trong ngày 10/5.",
+          "Trả tiền trước ngày 10/5.",
+          "Đợi thông báo mới vào ngày 10/5."
+        ],
+        "answer": "Báo có đến hay không trước hoặc trong ngày 10/5.",
+        "why": "RSVP là đề nghị trả lời lời mời."
+      },
+      {
+        "prompt": "Chữ viết tắt nào phù hợp nhất trong email công việc?",
+        "options": ["IDK", "FYI", "LOL", "TTYL"],
+        "answer": "FYI",
+        "why": "FYI thường dùng ở chỗ làm. Ba chữ còn lại hợp với tin nhắn bạn bè."
+      }
+    ]
+  },
+  {
+    "slug": "tu-long-tren-mang",
+    "title": "Từ lóng trên mạng: no cap, sus, rizz, mid",
+    "description": "Hiểu bình luận và video của giới trẻ mà không dùng nhầm chỗ.",
+    "level": "tu-long",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Nên hiểu, chưa cần dùng",
+        "text": [
+          "Từ lóng mạng đổi rất nhanh, vài tháng đã có từ nghe cũ. Mục tiêu tốt nhất là **hiểu khi gặp**. Nếu muốn dùng, hãy dùng với bạn bè và để ý xem người khác còn nói không."
+        ]
+      },
+      {
+        "heading": "Khen và chê",
+        "text": [
+          "[[Mid]] và [[cringe]] là lời chê, có thể làm người khác buồn. Đừng dùng để nói về người đang đứng trước mặt bạn."
+        ],
+        "table": {
+          "head": ["Từ", "Nghĩa", "Ví dụ"],
+          "rows": [
+            ["ate", "làm quá đỉnh", "She ate that performance."],
+            ["slay", "làm rất xuất sắc, nay đã bớt mới", "You slayed that speech."],
+            ["mid", "tầm thường, không có gì đặc sắc", "The movie was mid."],
+            ["cringe", "gây ngượng thay", "That ad is so cringe."],
+            ["hits different", "cho cảm giác rất đặc biệt", "Coffee hits different in winter."]
+          ]
+        }
+      },
+      {
+        "heading": "Nói thật, nghi ngờ, thái độ",
+        "text": ["[[Cap]] là nói xạo, nên [[no cap]] là nói thật."],
+        "table": {
+          "head": ["Từ", "Nghĩa", "Ví dụ"],
+          "rows": [
+            ["no cap", "nói thật, không xạo", "That was the best pho ever, no cap."],
+            ["bet", "được, chốt", "Meet at six? Bet."],
+            ["sus", "đáng ngờ", "That link looks sus."],
+            ["lowkey", "hơi hơi, thầm", "I lowkey want to go home."],
+            ["salty", "cay cú", "He's salty because he lost."],
+            ["flex", "khoe, đồ để khoe", "Nice watch. Is that a flex?"]
+          ]
+        }
+      },
+      {
+        "heading": "Tình cảm, mạng xã hội",
+        "text": ["Vài từ ở nhóm này đã phổ biến đến mức báo chí cũng dùng, như [[ghost]] và [[FOMO]]."],
+        "table": {
+          "head": ["Từ", "Nghĩa", "Ví dụ"],
+          "rows": [
+            ["ghost", "cắt liên lạc không nói lời nào", "He ghosted me after two dates."],
+            ["rizz", "sức hút, tài tán tỉnh", "My brother has no rizz."],
+            ["FOMO", "sợ bị bỏ lỡ cuộc vui", "I have serious FOMO right now."],
+            ["vibe", "không khí, cảm giác", "This café has a nice vibe."]
+          ]
+        }
+      },
+      {
+        "heading": "Chỗ không nên dùng",
+        "text": [
+          "**Không dùng** trong email, phỏng vấn, bài thi, hoặc với người lớn tuổi và khách hàng. TOEIC không cần những từ này. Khi cần nói lịch sự, đổi [[sus]] thành [[suspicious]], [[mid]] thành [[average]], [[flex]] thành [[show off]]."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "The contract looks sus. (trong email gửi sếp)",
+        "right": "The contract looks suspicious.",
+        "why": "Ở chỗ làm hãy dùng từ đầy đủ, trung tính."
+      },
+      {
+        "wrong": "He ghosted with me.",
+        "right": "He ghosted me.",
+        "why": "“Ghost” đi thẳng với tân ngữ, không có “with”."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "“That restaurant was mid.” Người nói thấy nhà hàng thế nào?",
+        "options": ["Tuyệt vời", "Nằm ở giữa phố", "Rất đắt", "Tầm thường"],
+        "answer": "Tầm thường",
+        "why": "“Mid” là không có gì đặc sắc, thường là lời chê."
+      },
+      {
+        "prompt": "“I passed the test, no cap.” Phần “no cap” nghĩa là gì?",
+        "options": ["Tôi nói thật đấy.", "Tôi không đội mũ.", "Tôi không chắc.", "Tôi quên rồi."],
+        "answer": "Tôi nói thật đấy.",
+        "why": "“Cap” là nói xạo, “no cap” là nói thật."
+      },
+      {
+        "prompt": "Anna stopped answering Ben's messages without a word. She ________ him.",
+        "options": ["slayed", "flexed", "ghosted", "vibed"],
+        "answer": "ghosted",
+        "why": "Tự dưng cắt liên lạc là “ghost”."
+      },
+      {
+        "prompt": "Câu nào phù hợp khi phỏng vấn xin việc?",
+        "options": [
+          "I have crazy rizz, no cap.",
+          "I lowkey want this job.",
+          "I'm good at talking to customers.",
+          "I ate my last job."
+        ],
+        "answer": "I'm good at talking to customers.",
+        "why": "Phỏng vấn cần ngôn ngữ trung tính. Ba câu còn lại đều dùng từ lóng."
+      }
+    ]
+  },
+  {
+    "slug": "noi-than-mat-o-cong-so",
+    "title": "Nói thân mật ở công sở: heads-up, call it a day",
+    "description": "Không phải từ lóng hẳn, nhưng sách ít dạy mà văn phòng nói suốt.",
+    "level": "tu-long",
+    "minutes": 6,
+    "status": "draft",
+    "sections": [
+      {
+        "heading": "Vì sao nên học nhóm này trước?",
+        "text": [
+          "Những cụm này thân mật nhưng **an toàn ở chỗ làm**. Các đoạn hội thoại công sở, kể cả kiểu bài nghe TOEIC, có thể dùng những cách nói như vậy. Nếu chỉ dịch từng chữ, bạn sẽ hiểu sai."
+        ]
+      },
+      {
+        "heading": "Trong cuộc họp và khi làm chung",
+        "text": ["Hãy đọc cả ví dụ, vì nghĩa của cụm nằm trong tình huống."],
+        "table": {
+          "head": ["Cụm", "Nghĩa"],
+          "rows": [
+            ["give someone a heads-up", "báo trước cho ai"],
+            ["touch base", "liên lạc nhanh để nắm tình hình"],
+            ["on the same page", "hiểu giống nhau, thống nhất"],
+            ["get the ball rolling", "bắt đầu triển khai"],
+            ["a ballpark figure", "con số ước chừng"],
+            ["think outside the box", "nghĩ khác lối mòn"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "Just a heads-up: the elevator is closed today.",
+            "vi": "Báo trước nhé: hôm nay thang máy đóng."
+          },
+          {
+            "en": "Can you give me a ballpark figure?",
+            "vi": "Bạn cho tôi con số ước chừng được không?"
+          }
+        ]
+      },
+      {
+        "heading": "Nói về công việc nhiều, ít",
+        "text": ["[[Call it a day]] không phải là “gọi là một ngày” mà là **nghỉ, dừng việc hôm nay**."],
+        "table": {
+          "head": ["Cụm", "Nghĩa"],
+          "rows": [
+            ["call it a day", "dừng làm việc hôm nay"],
+            ["swamped with", "ngập trong (việc)"],
+            ["pull an all-nighter", "thức trắng đêm để làm"],
+            ["cut corners", "làm ẩu để đỡ tốn công, tiền"],
+            ["up in the air", "chưa quyết định"],
+            ["fill in for", "làm thay ai"]
+          ]
+        },
+        "examples": [
+          {
+            "en": "It's seven o'clock. Let's call it a day.",
+            "vi": "Bảy giờ rồi. Hôm nay nghỉ thôi."
+          },
+          {
+            "en": "Can you fill in for Minh on Friday?",
+            "vi": "Thứ Sáu bạn làm thay Minh được không?"
+          }
+        ]
+      },
+      {
+        "heading": "Dùng đến mức nào?",
+        "text": [
+          "**Ổn:** nói chuyện, họp nội bộ, tin nhắn với đồng nghiệp.",
+          "**Nên tránh:** hợp đồng, báo cáo chính thức, email đầu tiên gửi khách mới. Khi đó, viết [[contact you]] thay cho [[touch base]], [[an estimate]] thay cho [[a ballpark figure]]."
+        ]
+      }
+    ],
+    "mistakes": [
+      {
+        "wrong": "Let's call a day.",
+        "right": "Let's call it a day.",
+        "why": "Cụm cố định, không bỏ “it” được."
+      },
+      {
+        "wrong": "I'll give you a head up.",
+        "right": "I'll give you a heads-up.",
+        "why": "Từ đúng là “heads-up”, có chữ s."
+      }
+    ],
+    "questions": [
+      {
+        "prompt": "Sếp nói “Let's call it a day.” Mọi người sẽ làm gì?",
+        "options": ["Dừng làm việc và về", "Gọi điện cho khách", "Chọn ngày họp", "Làm việc cả ngày"],
+        "answer": "Dừng làm việc và về",
+        "why": "“Call it a day” là kết thúc công việc hôm nay."
+      },
+      {
+        "prompt": "Our travel plans are still ________. We'll decide next week.",
+        "options": ["on the same page", "a ballpark figure", "a heads-up", "up in the air"],
+        "answer": "up in the air",
+        "why": "Chưa quyết định là “up in the air”."
+      },
+      {
+        "prompt": "I'm ________ with work this week, so let's meet next Monday.",
+        "options": ["filled in", "swamped", "rolling", "cut"],
+        "answer": "swamped",
+        "why": "“Swamped with work” là ngập trong công việc."
+      },
+      {
+        "prompt": "Could you ________ for Ms. Lee while she is on vacation?",
+        "options": ["touch base", "fill in", "cut corners", "call it a day"],
+        "answer": "fill in",
+        "why": "“Fill in for” là làm thay ai đó."
+      }
+    ]
   }
 ]

@@ -28,6 +28,15 @@
   .art-white {
     fill: #fffaf7;
   }
+  .art-coral,
+  .art-lime,
+  .art-blue,
+  .art-jade,
+  .art-apricot,
+  .art-white {
+    stroke: var(--art-ink);
+    stroke-width: 5;
+  }
   .art-line,
   .art-line-thick,
   .art-line-check {

@@ -94,7 +94,7 @@ export function GrammarView({ note }: { note: GrammarNote }) {
               </ul>
             </section>
           )}
-          <ArticleQuiz questions={note.questions} />
+          <ArticleQuiz questions={note.questions} promptLang={note.level === "tu-long" ? "vi" : "en"} />
         </aside>
       </div>
     </div>

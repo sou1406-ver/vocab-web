@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { apricot, blue, coral, deep, ice, ink, jade, lime, mint, paper, peach, skins, wine } from "./art-tones";
+import { outlined } from "./cartoon";
 
 /* One picture per root, prefix family, particle and core word, drawn from the "image" sentence in roots.json.
    Field: 160 x 120, ground line at y 100. Keys are the content IDs, words or affixes. */
@@ -38,24 +39,32 @@ function Fig({
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
       {legs.map((path) => (
-        <path key={path} d={path} stroke={pants} strokeWidth="9" />
+        <path key={path} d={path} stroke={ink} strokeWidth="12.5" />
       ))}
+      {legs.map((path) => (
+        <path key={path} d={path} stroke={pants === ink ? "#5a3a48" : pants} strokeWidth="8" />
+      ))}
+      <path d={body} stroke={ink} strokeWidth="24.5" />
       <path d={body} stroke={top} strokeWidth="20" />
-      <g transform={`translate(${head[0]} ${head[1]})`}>
-        <path d="M0 4V14" stroke={shade} strokeWidth="6" />
-        <circle r="10" fill={face} />
-        <path d="M-10.5 1A10.5 10.5 0 0 1 10.5 1Q3-6-10.5 1Z" fill={hair} />
-        {look ? (
-          <path d={`M${look * 4} 2h.1M${look * 8} 2h.1`} stroke={ink} strokeWidth="2.4" />
-        ) : (
-          <path d="M-3.5 2h.1M3.5 2h.1" stroke={ink} strokeWidth="2.4" />
-        )}
+      <g transform={`translate(${head[0]} ${head[1] - 2})`}>
+        <path d="M0 8V16" stroke={shade} strokeWidth="6" />
+        <circle r="14.5" fill={face} />
+        <circle cx={look * 3 - 8} cy="6" r="2.4" fill={coral} stroke="none" opacity=".4" />
+        <circle cx={look * 3 + 8} cy="6" r="2.4" fill={coral} stroke="none" opacity=".4" />
+        <g transform={`translate(${look * 3.5} 0)`} strokeWidth="1">
+          <ellipse cx="-4.2" cy="1" rx="3.3" ry="4.2" fill="#fff" />
+          <ellipse cx="4.2" cy="1" rx="3.3" ry="4.2" fill="#fff" />
+          <circle cx={look - 4.2} cy="1.6" r="2.1" fill={ink} stroke="none" />
+          <circle cx={look + 4.2} cy="1.6" r="2.1" fill={ink} stroke="none" />
+          <path d="M-3 7.6Q0 9 3 7.6 2.5 11.5 0 11.5T-3 7.6Z" fill={wine} />
+        </g>
+        <path d="M-15 2C-19-20 19-20 15 2 13-3 10-6 6-7Q-6-3-15 2Z" fill={hair} />
       </g>
       {arms.map((path) => (
         <g key={path}>
+          <path d={path} stroke={ink} strokeWidth="11.5" />
           <path d={path} stroke={top} strokeWidth="7.5" />
-          <path d={path} stroke={ink} strokeWidth="7.5" opacity=".12" />
-          <circle cx={last(path)[0]} cy={last(path)[1]} r="4.5" fill={face} />
+          <circle cx={last(path)[0]} cy={last(path)[1]} r="5" fill={face} />
         </g>
       ))}
     </g>
@@ -82,23 +91,28 @@ function Hand({
   skin?: Skin;
 }) {
   const [face, shade] = skins[skin];
+  const palm = "M-15-8h30v16q0 12-12 12h-6q-12 0-12-12z";
+  const fingers = [
+    ...[1, 2, 3, 4].map((finger) => {
+      const at = -19 + finger * 7.6;
+      const raised = up.includes(finger);
+      return { raised, d: `M${at}-4V${raised ? [-28, -33, -31, -24][finger - 1] : -9}` };
+    }),
+    { raised: up.includes(0), d: up.includes(0) ? "M-13 10-25-4" : "M-12 10Q-4 10 2 4" },
+  ];
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${flip ? -size : size} ${size})`}>
       <path d="M-9 16h18v26H-9z" fill={face} />
       <path d="M-12 26h24v30h-24z" fill={sleeve} />
-      <path d="M-15-8h30v16q0 12-12 12h-6q-12 0-12-12z" fill={face} />
-      {[1, 2, 3, 4].map((finger) => {
-        const at = -19 + finger * 7.6;
-        const tip = up.includes(finger) ? [-28, -33, -31, -24][finger - 1] : -9;
-        return (
-          <path key={finger} d={`M${at}-4V${tip}`} stroke={up.includes(finger) ? face : shade} strokeWidth="6.8" />
-        );
-      })}
-      <path
-        d={up.includes(0) ? "M-13 10-25-4" : "M-12 10Q-4 10 2 4"}
-        stroke={up.includes(0) ? face : shade}
-        strokeWidth="7"
-      />
+      <path d={palm} fill={face} strokeWidth="4.4" />
+      {fingers.map((finger) => (
+        <path key={finger.d} d={finger.d} stroke={ink} strokeWidth="11.2" />
+      ))}
+      <path d={palm} fill={face} stroke="none" />
+      {fingers.map((finger) => (
+        <path key={finger.d} d={finger.d} stroke={finger.raised ? face : shade} strokeWidth="6.8" />
+      ))}
+      <path d="M-6 8Q0 12 7 7" stroke={shade} strokeWidth="2.2" />
     </g>
   );
 }
@@ -141,7 +155,7 @@ const Box = ({
 }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d={`M0 0h${w}v${h}H0z`} fill={fill} />
-    <path d={`M0 0h${w}v6H0z`} fill={ink} opacity=".12" />
+    <path d={`M0 0h${w}v6H0z`} fill={ink} stroke="none" opacity=".12" />
     <path d={`M${w / 2 - 4} 0h8v11h-8z`} fill={paper} />
   </g>
 );
@@ -155,10 +169,10 @@ const Tree = ({ x, size = 1 }: { x: number; size?: number }) => (
   </g>
 );
 const Arrow = ({ d, tip, color = coral, width = 5 }: { d: string; tip: string; color?: string; width?: number }) => (
-  <g stroke={color} strokeWidth={width}>
-    <path d={d} />
-    <path d={tip} />
-  </g>
+  <>
+    <path d={d + tip} stroke={ink} strokeWidth={width + 4.4} />
+    <path d={d + tip} stroke={color} strokeWidth={width} />
+  </>
 );
 const Face = ({
   x,
@@ -184,12 +198,21 @@ const Face = ({
     <path d="M-12 14H10V32Q0 40-12 32Z" fill={skins[skin][1]} />
     <path d="M-22-6C-22-32 22-32 22-8L28 4Q28 7 22 7V14Q20 24 8 24-22 24-22-6Z" fill={skins[skin][0]} />
     <path d="M-24 8C-32-36 20-42 24-14 10-14 2-18-4-20-4-8-10-6-12 2Z" fill={hair} />
-    <circle cx="-10" cy="4" r="5" fill={skins[skin][1]} />
-    {closed ? <path d="M9-3q4 3 8 0" stroke={ink} strokeWidth="2.4" /> : <circle cx="14" cy="-4" r="2.2" fill={ink} />}
-    {mouth ? (
-      <path d="M24 9Q10 10 13 15T22 19Z" fill={wine} />
+    <circle cx="-10" cy="4" r="5" fill={skins[skin][0]} />
+    <circle cx="6" cy="11" r="4" fill={coral} stroke="none" opacity=".4" />
+    {closed ? (
+      <path d="M7-3q5 5 10 0" strokeWidth="2.4" />
     ) : (
-      <path d="M14 14q4 2 8-1" stroke={ink} strokeWidth="2.2" />
+      <>
+        <ellipse cx="13" cy="-3" rx="5" ry="6.5" fill="#fff" strokeWidth="1.5" />
+        <circle cx="15" cy="-2" r="3.2" fill={ink} stroke="none" />
+        <circle cx="16" cy="-3.5" r="1.1" fill="#fff" stroke="none" />
+      </>
+    )}
+    {mouth ? (
+      <path d="M23 8Q9 9 12 16T21 20Z" fill={wine} strokeWidth="1.8" />
+    ) : (
+      <path d="M12 14q5 4 10-1" strokeWidth="2.2" />
     )}
   </g>
 );
@@ -208,7 +231,7 @@ const Bubble = ({
 }) => (
   <g transform={`translate(${x} ${y})`}>
     <path d={`M8 0H${w - 8}a8 8 0 0 1 8 8V20a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8Z`} fill={fill} />
-    <path d={flip ? `M${w - 18} 26l10 12 1-14z` : "M18 26 8 38 7 24z"} fill={fill} />
+    <path d={flip ? `M${w - 18} 28l10 10 1-13` : "M18 28 8 38 7 26"} fill={fill} />
     <path d={`M10 10H${w - 10}M10 18H${w - 18}`} stroke={ink} strokeWidth="3" />
   </g>
 );
@@ -395,11 +418,11 @@ const pictures: Record<string, Picture> = {
       <path d="M0 104h40V86h36V68h36V50h48v70H0z" fill={deep} />
       <path d="M40 86h36M76 68h36M112 50h48M0 104h40" stroke={blue} strokeWidth="5" strokeLinecap="butt" />
       <Fig
-        x={72}
-        y={-14}
-        size={0.9}
+        x={70}
+        y={2}
+        size={0.74}
         arms={["M7 50L18 62", "M-7 50L-16 64"]}
-        legs={["M-4 72L-18 88-16 108", "M4 72L20 74 20 88"]}
+        legs={["M-4 72L-22 90-20 109", "M4 72L22 74 22 85"]}
       />
       <Arrow d="M112 36 140 18" tip="M126 16h14v13" />
     </>,
@@ -480,16 +503,22 @@ const pictures: Record<string, Picture> = {
     <>
       <Fig
         x={76}
-        head={[-4, 34]}
-        arms={["M7 52Q22 44 16 28", "M-7 52L-18 66"]}
+        head={[-10, 36]}
+        arms={["M7 52Q26 50 24 38", "M-7 52L-18 66"]}
         legs={step}
         look={-1}
         top={deep}
         skin="tan"
       />
-      <path d="M78 6q26-6 34 8 6 18-8 26-20 6-32-4z" fill={apricot} />
-      <path d="M78 6q26-6 34 8 6 18-8 26-20 6-32-4z" fill={wine} opacity=".18" />
-      <path d="M84 6q-8-8-14-2 2 8 8 10z" fill={wine} />
+      <path transform="translate(8 6) rotate(8 95 20)" d="M78 6q26-6 34 8 6 18-8 26-20 6-32-4z" fill={apricot} />
+      <path
+        transform="translate(8 6) rotate(8 95 20)"
+        d="M78 6q26-6 34 8 6 18-8 26-20 6-32-4z"
+        fill={wine}
+        stroke="none"
+        opacity=".18"
+      />
+      <path transform="translate(8 6) rotate(8 95 20)" d="M84 6q-8-8-14-2 2 8 8 10z" fill={wine} />
       <path d="M124 76h16M120 88h24" stroke={ink} strokeWidth="3.5" />
     </>,
   ],
@@ -762,8 +791,8 @@ const pictures: Record<string, Picture> = {
     ink,
     null,
     <>
-      <circle cx="80" cy="52" r="46" fill={lime} opacity=".18" />
-      <circle cx="80" cy="52" r="34" fill={lime} opacity=".3" />
+      <circle cx="80" cy="52" r="46" fill={lime} stroke="none" opacity=".18" />
+      <circle cx="80" cy="52" r="34" fill={lime} stroke="none" opacity=".3" />
       <path d="M80 26a26 26 0 0 0-14 48v10h28V74a26 26 0 0 0-14-48z" fill={lime} />
       <path d="M72 74V60l8 6 8-6v14" stroke={coral} strokeWidth="3.5" />
       <path d="M68 88h24M70 95h20" stroke={blue} strokeWidth="6" />
@@ -862,7 +891,10 @@ const pictures: Record<string, Picture> = {
       <path d="M58 48C52 14 74 8 82 10 104 8 106 28 102 48 100 34 96 30 86 30 74 30 62 30 58 48Z" fill={ink} />
       <path d="M59 50q3 23 21 23t21-23q-5 8-12 6-9-4-18 0-7 2-12-6z" fill={ink} />
       <path d="M75 62q5 3 10 0" stroke={skins.tan[0]} strokeWidth="2.5" />
-      <path d="M71 46h.1M89 46h.1" stroke={ink} strokeWidth="4.5" />
+      <ellipse cx="71" cy="45" rx="5" ry="6.5" fill="#fff" strokeWidth="1.5" />
+      <ellipse cx="89" cy="45" rx="5" ry="6.5" fill="#fff" strokeWidth="1.5" />
+      <path d="M72 46h.1M90 46h.1" stroke={ink} strokeWidth="6" />
+      <path d="M73.5 44h.1M91.5 44h.1" stroke="#fff" strokeWidth="2" />
     </>,
   ],
   tribut: [
@@ -882,20 +914,20 @@ const pictures: Record<string, Picture> = {
     mint,
     jade,
     <>
-      <Fig x={42} y={10} size={0.92} arms={["M7 50Q20 56 24 44", "M-7 50L-12 70"]} top={deep} />
+      <Fig x={38} y={28} size={0.72} arms={["M7 50Q20 56 24 44", "M-7 50L-12 70"]} top={deep} />
       <Fig
-        x={118}
-        y={10}
-        size={0.92}
+        x={122}
+        y={28}
+        size={0.72}
         look={-1}
         arms={["M-7 50Q-18 64-6 66", "M7 50L12 70"]}
         top={coral}
         skin="brown"
         hair={wine}
       />
-      <g transform="translate(46 -2) scale(.8)">
-        <Bubble x={0} y={4} w={44} />
-        <Bubble x={46} y={18} w={44} fill={lime} flip />
+      <g transform="scale(.8)">
+        <Bubble x={46} y={5} w={48} />
+        <Bubble x={104} y={5} w={48} fill={lime} flip />
       </g>
     </>,
   ],
@@ -906,8 +938,8 @@ const pictures: Record<string, Picture> = {
       <path d="M0 58h52v32h58V58h50v62H0z" fill={wine} />
       <path d="M0 58h52M110 58h50" stroke={jade} strokeWidth="7" strokeLinecap="butt" />
       <path d="M52 78h26v12H52zM84 78h26v12H84zM68 66h26v10H68z" fill={apricot} />
-      <Fig x={22} y={-14} size={0.72} arms={["M7 50L22 62", "M-7 50L6 66"]} top={coral} />
-      <path d="M20 24 54 40" stroke={ink} strokeWidth="4" />
+      <Fig x={22} y={-5} size={0.61} arms={["M7 50L24 60", "M-7 50L6 66"]} top={coral} />
+      <path d="M20 28 54 40" stroke={ink} strokeWidth="4" />
       <path d="m50 34 14 6-2 14-14-6z" fill={deep} />
       <path d="M76 54V32l28-20 28 20v22" stroke={deep} strokeWidth="3.5" strokeDasharray="2 7" />
     </>,
@@ -1004,8 +1036,8 @@ const pictures: Record<string, Picture> = {
           skin={(["tan", "light", "brown"] as const)[index]}
         />
       ))}
-      <Fig x={124} />
-      <path d="M124 14V2M110 16l-6-8M138 16l6-8" stroke={coral} strokeWidth="4" />
+      <Fig x={124} y={13} size={0.87} />
+      <path d="M124 16V6M109 20l-6-7M139 20l6-7" stroke={coral} strokeWidth="4" />
     </>,
   ],
   "sub-": [
@@ -1239,8 +1271,8 @@ const pictures: Record<string, Picture> = {
     <>
       <path d="M0 104h160v16H0z" fill={jade} />
       <path d="M58 60h60v10H58zM64 70h48v34H64z" fill={wine} />
-      <Fig x={88} y={-3} size={0.63} top={coral} arms={["M-7 50Q-22 56-24 66", "M7 50Q18 60 4 64"]} look={-1} />
-      <path d="m76-14 1-12 6 6 4-9 4 9 6-6 1 12z" fill={lime} transform="translate(28 18) scale(.7)" />
+      <Fig x={88} y={8} size={0.53} top={coral} arms={["M-7 50Q-22 56-24 66", "M7 50Q18 60 4 64"]} look={-1} />
+      <path d="m76-14 1-12 6 6 4-9 4 9 6-6 1 12z" fill={lime} transform="translate(32.5 22) scale(.65)" />
       <path d="M58 38Q32 44 30 78" stroke={ink} strokeWidth="3" strokeDasharray="2 7" />
       <Box x={16} y={82} w={28} h={22} fill={deep} />
     </>,
@@ -1267,8 +1299,8 @@ const pictures: Record<string, Picture> = {
       </g>
       <path d="M112 44h32v40h-32z" fill={deep} />
       <path d="M117 44v40M124 54h14M124 62h10" stroke={paper} strokeWidth="3" />
-      <circle cx="22" cy="82" r="12" fill={apricot} opacity=".55" />
-      <path d="M10 40h24v22H10z" fill={jade} opacity=".45" />
+      <circle cx="22" cy="82" r="12" fill={apricot} stroke="none" opacity=".55" />
+      <path d="M10 40h24v22H10z" fill={jade} stroke="none" opacity=".45" />
       <path d="M128 30V18M116 32l-6-9M140 32l6-9" stroke={coral} strokeWidth="4" />
     </>,
   ],
@@ -1300,14 +1332,16 @@ export function CoreImage({ id }: { id: string }) {
       className="core-image"
       viewBox="0 0 160 120"
       fill="none"
+      stroke={ink}
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
     >
-      <path d="M0 0h160v120H0z" fill={background} />
-      {ground && <path d="M0 100h160v20H0z" fill={ground} />}
-      {drawing}
+      <path d="M0 0h160v120H0z" fill={background} stroke="none" />
+      {ground && <path d="M-4 100h168v24H-4z" fill={ground} />}
+      {outlined(drawing, 2.2)}
     </svg>
   );
 }

@@ -21,10 +21,13 @@ export function StreakFire({ streak }: { streak: number }) {
             d="M0 4C-18 4-25-8-21-22-17-34-8-36-8-50 6-42 9-34 8-26 13-28 16-32 16-38 30-16 20 4 0 4Z"
           />
           <path className="fire-core" d="M0 4C-9 4-13-3-10-11-7-17-2-19-1-26 8-20 12-10 10-4 8 2 5 4 0 4Z" />
+          <path className="fire-eyes" d="M-9-35v5M9-35v5" />
+          <path className="fire-mouth" d="M-6-25Q0-22 6-25 5-17 0-17T-6-25Z" />
         </g>
       ) : (
         <path className="fire-smoke" d="M52 74q-10-10 0-20t0-22M70 70q8-9 0-17t2-18" />
       )}
+      <path className="fire-log-edge" d="m24 104 70-20M96 104 26 84" />
       <path className="fire-log" d="m24 104 70-20M96 104 26 84" />
       <path className="fire-end" d="M95 84h.1M25 84h.1" />
     </svg>

@@ -148,12 +148,27 @@
   }
   .fire-outer {
     fill: #ff5c34;
+    stroke: #351e28;
+    stroke-width: 4;
   }
   .fire-inner {
     fill: #ffb35c;
   }
   .fire-core {
     fill: #e9f056;
+  }
+  .fire-eyes {
+    stroke: #351e28;
+    stroke-width: 5.5;
+  }
+  .fire-mouth {
+    fill: #6b3346;
+    stroke: #351e28;
+    stroke-width: 1.5;
+  }
+  .fire-log-edge {
+    stroke: #351e28;
+    stroke-width: 22;
   }
   .fire-log {
     stroke: #6b3346;

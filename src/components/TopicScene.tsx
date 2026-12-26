@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { apricot, blue, coral, deep, ice, ink, jade, lime, mint, paper, peach, skins, wine } from "./art-tones";
+import { Face, outlined } from "./cartoon";
 
 /* One full picture per TOEIC topic, on a 240 x 180 field: a place, a person, something happening.
    The pictures carry their own background, so they look the same in both themes. */
@@ -38,27 +39,19 @@ function Person({
   glasses?: boolean;
   children?: ReactNode;
 }) {
-  const [face, shade] = skins[skin];
+  const shade = skins[skin][1];
   return (
     <g transform={`translate(${x} ${y}) scale(${size})`}>
-      {cut === "bob" && <path d="M-15-4H15L16 17Q0 22-16 17Z" fill={locks} />}
-      <path d="M-27 78V41C-27 27-18 21 0 20 18 21 27 27 27 41V78Z" fill={top} />
-      <path d="M-6 8H6V20Q0 28-6 20Z" fill={shade} />
-      <circle cx="-13" cy="2" r="3" fill={face} />
-      <circle cx="13" cy="2" r="3" fill={face} />
-      <path d="M-13-5C-13-17 13-17 13-5V2C13 11 6 16 0 16S-13 11-13 2Z" fill={face} />
-      <g fill={locks}>{hair[cut]}</g>
-      <circle cx="-5" cy="2" r="1.5" fill={ink} />
-      <circle cx="5" cy="2" r="1.5" fill={ink} />
-      <path d="M-4 8.500Q0 11.5 4 8.5" fill="none" stroke={ink} strokeWidth="1.6" />
-      {glasses && (
-        <path
-          d="M-9.5 2a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0M.5 2a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0"
-          fill="none"
-          stroke={ink}
-          strokeWidth="1.3"
-        />
-      )}
+      {cut === "bob" && <path d="M-19-10H19L21 20Q0 27-21 20Z" fill={locks} />}
+      <path d="M-26 78V44C-26 30-17 23 0 22 17 23 26 30 26 44V78Z" fill={top} />
+      <path d="M12 25C22 28 26 34 26 44V78H15Q19 48 12 25Z" fill={ink} stroke="none" opacity=".14" />
+      <path d="M-6 12H6V22Q0 30-6 22Z" fill={shade} />
+      <g transform="translate(0 -4)">
+        <Face skin={skins[skin]} glasses={glasses} />
+        <g fill={locks} transform="translate(0 1) scale(1.3)" strokeWidth="1.8">
+          {hair[cut]}
+        </g>
+      </g>
       {children}
     </g>
   );
@@ -73,6 +66,7 @@ const Arm = ({ d, color, skin = "light" }: { d: string; color: string; skin?: ke
   const [hx, hy] = d.split(/[ ,LQC]/).slice(-2);
   return (
     <>
+      <path d={d} fill="none" stroke={ink} strokeWidth="16.5" />
       <path d={d} fill="none" stroke={color} strokeWidth="12" />
       <circle cx={hx} cy={hy} r="6.5" fill={skins[skin][0]} />
     </>
@@ -86,7 +80,7 @@ const Plant = ({ x, y, pot = coral }: { x: number; y: number; pot?: string }) =>
     />
     <path d="M0 0V-30" stroke="#56704a" strokeWidth="1.5" />
     <path d="M-11-2H11L8 18H-8Z" fill={pot} />
-    <path d="M-12.5-4h25v6h-25z" fill={ink} opacity=".25" />
+    <path d="M-12.5-4h25v6h-25z" fill={ink} stroke="none" opacity=".25" />
   </g>
 );
 const Cloud = ({ x, y, size = 1 }: { x: number; y: number; size?: number }) => (
@@ -101,7 +95,7 @@ const scenes: Record<string, ReactNode> = {
   // Beginner book. Me: a family photo day in front of the house wall, hearts and a wave.
   me: (
     <>
-      <path d="M0 0h240v180H0z" fill={peach} />
+      <path d="M0 0h240v180H0z" fill={peach} stroke="none" />
       <path d="M0 0h240v14H0z" fill={apricot} />
       <path d="M20 28h52v40H20z" fill={coral} />
       <path d="M25 33h42v30H25z" fill={blue} />
@@ -119,13 +113,13 @@ const scenes: Record<string, ReactNode> = {
       <Arm d="M148 126Q136 142 130 142" color={coral} skin="tan" />
       <path d="M120 58c-15-9-14-21-6-21 4 0 6 4 6 6 0-2 2-6 6-6 8 0 9 12-6 21Z" fill={coral} />
       <path d="M0 162h240v18H0z" fill={wine} />
-      <path d="M0 162h240v5H0z" fill={coral} opacity=".7" />
+      <path d="M0 162h240v5H0z" fill={coral} stroke="none" opacity=".7" />
     </>
   ),
   // At home: soup on the stove, dinner on the table, evening outside.
   home: (
     <>
-      <path d="M0 0h240v180H0z" fill={mint} />
+      <path d="M0 0h240v180H0z" fill={mint} stroke="none" />
       <path d="M18 18h64v58H18z" fill={paper} />
       <path d="M23 23h54v48H23z" fill={deep} />
       <circle cx="62" cy="37" r="8" fill={lime} />
@@ -156,7 +150,7 @@ const scenes: Record<string, ReactNode> = {
   // Out and about: off the bus with a shopping bag.
   out: (
     <>
-      <path d="M0 0h240v180H0z" fill={ice} />
+      <path d="M0 0h240v180H0z" fill={ice} stroke="none" />
       <circle cx="36" cy="32" r="15" fill={lime} />
       <Cloud x={96} y={26} size={0.9} />
       <path d="M0 140V72h34v68zM194 140V58h46v82z" fill={blue} />
@@ -177,7 +171,7 @@ const scenes: Record<string, ReactNode> = {
       <path d="M88 48h124a12 12 0 0 1 12 12v84H76V60a12 12 0 0 1 12-12z" fill={coral} />
       <path d="M76 112h148v9H76z" fill={paper} />
       <path d="M88 60h32v40H88zM126 60h32v28h-32zM164 60h24v28h-24zM194 60h24v36h-24z" fill={deep} />
-      <path d="m92 88 20-28h8L96 100h-8zM168 82l14-22h6l-18 28h-6z" fill={paper} opacity=".3" />
+      <path d="m92 88 20-28h8L96 100h-8zM168 82l14-22h6l-18 28h-6z" fill={paper} stroke="none" opacity=".3" />
       <path d="M128 40h52v12h-52z" fill={ink} />
       <path d="M134 46h.1M144 46h14M166 46h8" stroke={lime} strokeWidth="4" />
       <circle cx="106" cy="146" r="13" fill={deep} />
@@ -195,13 +189,14 @@ const scenes: Record<string, ReactNode> = {
   // Learning English: books, a clock and a first ABC.
   study: (
     <>
-      <path d="M0 0h240v180H0z" fill={deep} />
+      <path d="M0 0h240v180H0z" fill={deep} stroke="none" />
       <path d="M86 16h132v82H86z" fill={wine} />
       <path d="M91 21h122v72H91z" fill="#24463c" />
       <text
         x="152"
         y="58"
         fill={paper}
+        stroke="none"
         fontSize="32"
         fontWeight="700"
         textAnchor="middle"
@@ -233,12 +228,13 @@ const scenes: Record<string, ReactNode> = {
   // Two partners shake hands over a signed contract, high above the city.
   business: (
     <>
-      <path d="M0 0h240v180H0z" fill={blue} />
+      <path d="M0 0h240v180H0z" fill={blue} stroke="none" />
       <circle cx="188" cy="36" r="17" fill={lime} />
       <Cloud x={62} y={32} />
       <path
         d="M0 132V84h22V62h26v28h16V48h24v34h20V66h28v26h18V54h26v36h20V72h22v18h18v42Z"
         fill={deep}
+        stroke="none"
         opacity=".55"
       />
       <path
@@ -264,13 +260,13 @@ const scenes: Record<string, ReactNode> = {
       <path d="M124 170q4-6 7-1t7-2" stroke={coral} strokeWidth="2" fill="none" />
       <path d="m150 170 22-12 3 4-22 12-5 1z" fill={ink} />
       <path d="M28 158h22v12a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6z" fill={paper} />
-      <path d="M50 161h4a4 4 0 0 1 0 8h-4" stroke={paper} strokeWidth="3" fill="none" />
+      <path d="M50 161h4a4 4 0 0 1 0 8h-4" stroke={paper} strokeWidth="4" fill="none" />
     </>
   ),
   // Someone working at a desk under a lamp.
   office: (
     <>
-      <path d="M0 0h240v180H0z" fill={peach} />
+      <path d="M0 0h240v180H0z" fill={peach} stroke="none" />
       <path d="M150 18h76v6h-76zM150 58h76v6h-76z" fill={wine} />
       <path d="M156-6h9v24h-9zM168-6h7v24h-7zM200 34h8v24h-8zM210 38h8v20h-8z" fill={coral} />
       <path d="M178-6h11v24h-11zM156 32h9v26h-9z" fill={deep} />
@@ -283,7 +279,7 @@ const scenes: Record<string, ReactNode> = {
       <circle cx="68" cy="34" r="8" fill={lime} />
       <path d="M14 78V62l18-14 16 12 12-8 26 18v8z" fill={jade} />
       <path d="M14 16h72v62H14zM50 16v62" stroke={paper} strokeWidth="4" fill="none" />
-      <path d="M52 92q28-14 56 0v52H52z" fill={ink} opacity=".85" />
+      <path d="M52 92q28-14 56 0v52H52z" fill={ink} stroke="none" opacity=".85" />
       <Person x={80} y={76} cut="bun" top={jade} glasses>
         <path d="M-8 20Q0 31 8 20" stroke={paper} strokeWidth="3" fill="none" />
       </Person>
@@ -303,7 +299,7 @@ const scenes: Record<string, ReactNode> = {
   // A job interview: the CV is on the table, the candidate is talking.
   personnel: (
     <>
-      <path d="M0 0h240v180H0z" fill={mint} />
+      <path d="M0 0h240v180H0z" fill={mint} stroke="none" />
       <path d="M74 14h92v54H74z" fill={paper} />
       {[0, 1, 2].map((index) => (
         <g key={index} transform={`translate(${90 + index * 30} 38)`}>
@@ -341,7 +337,7 @@ const scenes: Record<string, ReactNode> = {
   // A warehouse: checking a parcel against the order.
   purchasing: (
     <>
-      <path d="M0 0h240v180H0z" fill={ice} />
+      <path d="M0 0h240v180H0z" fill={ice} stroke="none" />
       <path d="M0 150h240v30H0z" fill={blue} />
       <path d="M8 8h6v144H8zM116 8h6v144h-6z" fill={ink} />
       <path d="M8 50h114v6H8zM8 100h114v6H8z" fill={ink} />
@@ -356,7 +352,7 @@ const scenes: Record<string, ReactNode> = {
       <path d="M184 32h22M184 41h36M184 50h28" stroke={deep} strokeWidth="3.5" />
       <path d="M212 32l3 3 6-7" stroke={coral} strokeWidth="3" fill="none" />
       <Person x={150} y={72} size={1.08} skin="tan" cut="short" top={lime}>
-        <path d="M-14-6C-15-21 15-21 14-6L22-3Q12-7-14-6Z" fill={coral} />
+        <path d="M-19-11C-20-36 20-36 19-11L30-7Q16-13-19-11Z" fill={coral} />
         <path d="M-18 24v54M18 24v54" stroke={paper} strokeWidth="5" />
       </Person>
       <path d="M118 116h62v44h-62z" fill={apricot} />
@@ -374,12 +370,12 @@ const scenes: Record<string, ReactNode> = {
   // A bank counter with a rising chart behind the teller.
   finance: (
     <>
-      <path d="M0 0h240v180H0z" fill={deep} />
+      <path d="M0 0h240v180H0z" fill={deep} stroke="none" />
       <path d="M18 14h118v78H18z" fill={ink} />
       <path d="M30 78V62h12v16zM50 78V52h12v26zM70 78V58h12v20zM90 78V42h12v36zM110 78V30h12v48z" fill={blue} />
       <path d="m30 54 26-14 20 6 24-18 24-8" stroke={lime} strokeWidth="4" fill="none" />
       <path d="m116 14 12 5-8 9" stroke={lime} strokeWidth="4" fill="none" />
-      <path d="M152 0h6v144h-6z" fill={paper} opacity=".2" />
+      <path d="M152 0h6v144h-6z" fill={paper} stroke="none" opacity=".2" />
       <path d="M208 12a17 17 0 1 0 .1 0z" fill={lime} />
       <path
         d="M213 23c-3-4-10-3-10 1 0 5 11 2 11 7 0 4-8 5-11 1M208 18v22"
@@ -419,7 +415,7 @@ const scenes: Record<string, ReactNode> = {
   // A team lead explains the plan to the room.
   management: (
     <>
-      <path d="M0 0h240v180H0z" fill={apricot} />
+      <path d="M0 0h240v180H0z" fill={apricot} stroke="none" />
       <path d="M0 0h240v14H0z" fill="#f08f49" />
       <path d="M22 24h132v84H22z" fill={ink} />
       <path d="M27 29h122v74H27z" fill={paper} />
@@ -452,11 +448,11 @@ const scenes: Record<string, ReactNode> = {
   // The chef sends out a steaming dish.
   restaurants: (
     <>
-      <path d="M0 0h240v180H0z" fill={wine} />
+      <path d="M0 0h240v180H0z" fill={wine} stroke="none" />
       <path d="M0 0h240v96H0z" fill="#7d3f54" />
       <path d="M44 0v24M196 0v24" stroke={ink} strokeWidth="3" />
       <path d="M26 42a18 18 0 0 1 36 0zM178 42a18 18 0 0 1 36 0z" fill={coral} />
-      <path d="M30 42h28l16 60H14zM182 42h28l16 60h-60z" fill={lime} opacity=".16" />
+      <path d="M30 42h28l16 60H14zM182 42h28l16 60h-60z" fill={lime} stroke="none" opacity=".16" />
       <circle cx="44" cy="44" r="5" fill={lime} />
       <circle cx="196" cy="44" r="5" fill={lime} />
       <path d="M12 78h54v5H12zM174 78h54v5h-54z" fill={apricot} />
@@ -470,7 +466,6 @@ const scenes: Record<string, ReactNode> = {
         <path d="M-13-13Q0-17 13-13" stroke={mint} strokeWidth="2" fill="none" />
         <path d="M-10 19Q0 31 10 19L4 34H-4Z" fill={coral} />
         <path d="M-5 42h.1M5 42h.1M-5 52h.1M5 52h.1" stroke={ink} strokeWidth="3.5" />
-        <path d="M-5 6.500Q-1 4 0 6 1 4 5 6.5" stroke={ink} strokeWidth="2.4" fill="none" />
       </Person>
       <path d="M0 146h240v34H0z" fill={coral} />
       <path d="M0 146h240v6H0z" fill={apricot} />
@@ -495,7 +490,7 @@ const scenes: Record<string, ReactNode> = {
   // At the gate, watching the plane take off.
   travel: (
     <>
-      <path d="M0 0h240v180H0z" fill={blue} />
+      <path d="M0 0h240v180H0z" fill={blue} stroke="none" />
       <circle cx="42" cy="42" r="19" fill={lime} />
       <Cloud x={92} y={28} size={0.9} />
       <Cloud x={24} y={84} size={1.1} />
@@ -528,10 +523,10 @@ const scenes: Record<string, ReactNode> = {
   // Opening night: a singer in the spotlight.
   entertainment: (
     <>
-      <path d="M0 0h240v180H0z" fill={ink} />
-      <path d="M120-12 48 150h144z" fill={lime} opacity=".22" />
-      <path d="M22-8 86 150h66z" fill={blue} opacity=".22" />
-      <path d="M218-8 154 150H88z" fill={apricot} opacity=".22" />
+      <path d="M0 0h240v180H0z" fill={ink} stroke="none" />
+      <path d="M120-12 48 150h144z" fill={lime} stroke="none" opacity=".22" />
+      <path d="M22-8 86 150h66z" fill={blue} stroke="none" opacity=".22" />
+      <path d="M218-8 154 150H88z" fill={apricot} stroke="none" opacity=".22" />
       <path d="M58 52h.1M92 34h.1M164 30h.1M184 66h.1M74 88h.1M172 98h.1" stroke={lime} strokeWidth="5" />
       <path d="M0 0h52C54 46 42 98 18 142H0zM240 0h-52c-2 46 10 98 34 142h18z" fill={coral} />
       <path
@@ -570,7 +565,7 @@ const scenes: Record<string, ReactNode> = {
   // A check-up: the doctor goes through the results.
   health: (
     <>
-      <path d="M0 0h240v180H0z" fill={ice} />
+      <path d="M0 0h240v180H0z" fill={ice} stroke="none" />
       <path d="M0 120h240v60H0z" fill={blue} />
       <path d="M16 18h86v56H16z" fill={ink} />
       <path d="M22 24h74v44H22z" fill={deep} />
@@ -604,4 +599,12 @@ const scenes: Record<string, ReactNode> = {
   ),
 };
 
-export const topicScene = (id: string) => scenes[id];
+const drawn = Object.fromEntries(
+  Object.entries(scenes).map(([id, scene]) => [
+    id,
+    <g key={id} fill="none" stroke={ink} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      {outlined(scene)}
+    </g>,
+  ]),
+);
+export const topicScene = (id: string) => drawn[id];
