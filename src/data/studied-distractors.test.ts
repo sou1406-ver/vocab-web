@@ -59,12 +59,11 @@ describe("Distractors follow actual studied vocabulary", () => {
     for (const id of ["one", "two", "three"]) {
       const english = [
         makeRecognitionQuestions([target], catalog.words, id, {})[1],
-        ...makeSynonymQuestions([target], catalog.words, "synonym-choice", id, {}),
-        ...makeSynonymQuestions([target], catalog.words, "synonym-context", id, {}),
+        ...makeSynonymQuestions([target], catalog.words, id, {}),
         ...makeListeningQuestions([target], catalog, "listen-choice", id, {}),
         ...makeCatalogClozeQuestions([q], catalog, id, {}),
       ];
-      expect(english.length).toBe(5);
+      expect(english.length).toBe(3);
       for (const question of english) {
         const options = question.options ?? [];
         expect(options).toHaveLength(4);

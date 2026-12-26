@@ -6,7 +6,7 @@ import { posLabel } from "../domain/pos";
 import { comesBack, PRACTICE_ROUTE, questionKey } from "../domain/practice-repeat";
 import { audioText, isListeningKind, isTilesKind, isTypedKind } from "../domain/question-kinds";
 import { SceneArt } from "../components/SceneArt";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { bookById, bookByVersion, bookOfWord, wordsForSession } from "../data/catalog";
@@ -19,14 +19,8 @@ import type { Word } from "../domain/types";
 import { LetterSlotsInput } from "../components/LetterSlotsInput";
 import { projectRevealed, remainingSlots, slotSelection } from "../components/letter-slots-edit";
 import { normalizeAnswer, questionAnswerText } from "../domain/learning";
-import {
-  eliminatedOptions,
-  hintAllowance,
-  hintLetterPositions,
-  studyHintOffers,
-  type StudyHintOffer,
-} from "../domain/study-hints";
-import { StudyHintCues, StudyHintMenu } from "../components/StudyHintMenu";
+import { eliminatedOptions, hintLetterPositions, studyHintOffers, type StudyHintOffer } from "../domain/study-hints";
+import { StudyHintCues, StudyHintButton } from "../components/StudyHints";
 import { usePracticeRound } from "./practice-round";
 import "./practice.css";
 import "./study-focus.css";
@@ -51,6 +45,7 @@ import { StudyBreakthrough, StudyCultivation } from "../components/StudyCultivat
 import { ContextExercise, ContextPrelude } from "../components/ContextExercise";
 import { isContextQuestion, scoredAnswer } from "../domain/context";
 import { clipFor } from "../data/clips";
+import { part5Note } from "../data/part5";
 import { writingQuestions } from "../data/passages";
 import { reviewTranslation } from "../data/review-sentences";
 import { LearnFlowActivity } from "../components/LearnFlowActivity";
@@ -147,7 +142,7 @@ export function StudySession() {
   const currentKind = session?.questions[session.index]?.kind;
   const listeningAvailable = voices.length > 0 && isListeningKind(currentKind);
   useEffect(() => {
-    if (listeningAvailable && session?.phase === "question" && !document.querySelector("[data-study-hint-open]"))
+    if (listeningAvailable && session?.phase === "question")
       (inputRef.current ?? choiceRef.current)?.focus({ preventScroll: true });
   }, [listeningAvailable, session?.id, session?.index, session?.phase]);
   useEffect(() => {
@@ -167,7 +162,7 @@ export function StudySession() {
       if (breakthrough !== null) return;
       if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target instanceof Element ? event.target : null;
-      if (document.querySelector("[role='dialog'], [data-study-hint-open]")) return;
+      if (document.querySelector("[role='dialog']")) return;
       if (event.key === "Escape" && !sandbox) {
         event.preventDefault();
         router.push(store.getState().data.session?.returnTo === PRACTICE_ROUTE ? PRACTICE_ROUTE : "/");
@@ -587,7 +582,8 @@ export function StudySession() {
     feedback && !feedback.correct && !feedback.assisted && wordBook
       ? explainChoice(question, feedback.input, word, wordBook.catalog)
       : null;
-  const authored = "translation" in question ? question.translation : undefined;
+  const note = part5Note(question);
+  const authored = "translation" in question ? question.translation : note?.vi;
   // The blank alone can fit several words of the lesson, so the meaning narrows it to one.
   const clozeCue =
     question.kind === "cloze"
@@ -620,8 +616,28 @@ export function StudySession() {
     reviewTranslation(feedbackSentence) ??
     word.examples.find(({ text }) => normalizeAnswer(text) === normalizeAnswer(feedbackSentence))?.translation;
   const typedValue = projectRevealed(input, answerText, revealed);
-  const hintLimit = hintAllowance(answerText);
-  const hintOffers = cannotHear ? [] : studyHintOffers(session, word, all, voices.length > 0);
+  // A typed sentence question is answered right in its blank; the blank has one place per letter.
+  const sentenceParts = typed ? promptWord.split(/_{3,}/) : [];
+  const inBlank = sentenceParts.length > 1;
+  const shownValue = session.phase === "feedback" ? (feedback?.input ?? "") : typedValue;
+  const slots = (
+    <LetterSlotsInput
+      key={`${session.id}:${session.index}`}
+      inputRef={inputRef}
+      id="typed-answer"
+      form={inBlank ? "typed-form" : undefined}
+      inline={inBlank}
+      answer={answerText}
+      revealed={revealed}
+      value={shownValue}
+      disabled={busy || session.phase === "feedback" || cannotHear}
+      onChange={(value) => {
+        setInput(value);
+        setInputError("");
+      }}
+    />
+  );
+  const nextHint = cannotHear ? undefined : studyHintOffers(session, word, all, voices.length > 0)[0];
   const rootFeedback = selectStudyRootFeedback(session, events, {
     roots,
     coreWords,
@@ -716,7 +732,7 @@ export function StudySession() {
                         : question.kind === "synonym-choice"
                           ? question.direction === "antonym"
                             ? "Chọn từ trái nghĩa"
-                            : "Chọn từ đồng nghĩa"
+                            : "Từ nào cùng nghĩa với cụm này?"
                           : question.kind === "synonym-context"
                             ? "Từ nào gần nghĩa nhất với từ gạch chân?"
                             : question.kind === "build"
@@ -776,6 +792,18 @@ export function StudySession() {
                   </>
                 ) : question.kind === "synonym-choice" ? (
                   question.prompt.replace(/^TRÁI NGHĨA:\s*/, "")
+                ) : inBlank ? (
+                  sentenceParts.map((part, index) => (
+                    <Fragment key={index}>
+                      {index === 1 && slots}
+                      {index > 1 && (
+                        <span className="repeated-blank" aria-hidden="true">
+                          {shownValue.trim() || "…"}
+                        </span>
+                      )}
+                      {part}
+                    </Fragment>
+                  ))
                 ) : (
                   promptWord
                 )}
@@ -867,7 +895,8 @@ export function StudySession() {
               </div>
             ) : (
               <form
-                className="typing-answer"
+                className={`typing-answer${inBlank ? " is-in-blank" : ""}`}
+                id="typed-form"
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (busy || cannotHear || session.phase !== "question") return;
@@ -880,21 +909,11 @@ export function StudySession() {
                   void answer(typedValue);
                 }}
               >
-                <label htmlFor="typed-answer">Đáp án của bạn</label>
+                <label htmlFor="typed-answer" className={inBlank ? "sr-only" : undefined}>
+                  Đáp án của bạn
+                </label>
                 <div>
-                  <LetterSlotsInput
-                    key={`${session.id}:${session.index}`}
-                    inputRef={inputRef}
-                    id="typed-answer"
-                    answer={answerText}
-                    revealed={revealed}
-                    value={session.phase === "feedback" ? (feedback?.input ?? "") : typedValue}
-                    disabled={busy || session.phase === "feedback" || cannotHear}
-                    onChange={(value) => {
-                      setInput(value);
-                      setInputError("");
-                    }}
-                  />
+                  {!inBlank && slots}
                   {session.phase === "question" && (
                     <button className="button primary" disabled={busy || cannotHear} type="submit">
                       Kiểm tra <Icon name="arrow" size={17} />
@@ -903,14 +922,6 @@ export function StudySession() {
                 </div>
                 {inputError && <p role="alert">{inputError}</p>}
               </form>
-            )}
-            {typed && session.phase === "question" && (
-              <p className="muted hint-budget" role="status">
-                Gợi ý: {revealed.length}/{hintLimit} chữ trong hạn mức.{" "}
-                {revealed.length > hintLimit
-                  ? "Đã vượt hạn mức, câu này được tính là có hỗ trợ."
-                  : "Đúng trong hạn mức vẫn được tính điểm bình thường."}
-              </p>
             )}
             {session.phase === "feedback" && feedback ? (
               <div
@@ -943,13 +954,14 @@ export function StudySession() {
                   </p>
                 )}
                 {!isTilesKind(question.kind) && feedbackTranslation && <p className="muted">{feedbackTranslation}</p>}
+                {note?.why && <p>{note.why}</p>}
                 {choiceNote && (
                   <p className="choice-note">
                     <strong lang="en">{choiceNote.text}</strong> là {posLabel(choiceNote.pos)}: {choiceNote.meaning}
                     {choiceNote.needs && `. Chỗ này cần ${posLabel(choiceNote.needs)}`}.
                   </p>
                 )}
-                {!feedback.correct && session.returnTo === PRACTICE_ROUTE && (
+                {(question.kind === "synonym-choice" || (!feedback.correct && session.returnTo === PRACTICE_ROUTE)) && (
                   <div className="missed-word">
                     <p>
                       <strong lang="en">{word.text}</strong> <Pos pos={word.pos} />
@@ -1004,16 +1016,17 @@ export function StudySession() {
               </div>
             ) : (
               <div className="question-help">
-                <StudyHintMenu
-                  key={`${session.id}:${session.index}`}
-                  offers={hintOffers}
+                <StudyHintButton
+                  next={nextHint}
                   busy={busy}
-                  onSelect={(offer) => void chooseHint(offer)}
+                  helped={Boolean(session.peeked)}
+                  onUse={(offer) => void chooseHint(offer)}
                 />
                 <button className="text-link" disabled={busy} onClick={() => void answer("", true)}>
                   Chưa nhớ, xem đáp án
                 </button>
-                {!listening && (
+                {/* The word page shows the meaning, which is the very thing these two kinds ask. */}
+                {!listening && question.kind !== "meaning" && question.kind !== "word-choice" && (
                   <button className="text-link" disabled={busy} onClick={() => inspect(word)}>
                     <Icon name="help" size={16} /> Xem lại từ
                   </button>

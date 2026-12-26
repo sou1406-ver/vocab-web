@@ -63,7 +63,15 @@ export async function scanAccessibility(page: Page) {
   return new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa"]).analyze();
 }
 
-export async function clickRandomLetterHint(page: Page) {
-  await page.getByRole("button", { name: "Gợi ý", exact: true }).click();
-  await page.getByRole("button", { name: /^Chữ ngẫu nhiên/ }).click();
+/** Presses the hint button until it has opened one letter; lighter hints come before letters. */
+export async function openHintLetter(page: Page) {
+  const letter = page.getByRole("button", { name: /^Gợi ý: mở thêm một chữ/ });
+  const next = page.getByRole("button", { name: /^Gợi ý: / });
+  await expect(next).toBeVisible();
+  for (let press = 0; press < 4 && !(await letter.count()); press++) {
+    const label = (await next.textContent())!;
+    await next.click();
+    await expect(next).not.toHaveText(label);
+  }
+  await letter.click();
 }

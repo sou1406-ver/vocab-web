@@ -17,7 +17,7 @@ const groups: { id: string; title: string; description: string; kinds: Question[
   {
     id: "synonyms",
     title: "Đồng nghĩa",
-    description: "Quan hệ từ · gần nghĩa trong câu",
+    description: "Từ dễ hơn cùng nghĩa",
     kinds: ["synonym-choice", "synonym-context"],
   },
   {

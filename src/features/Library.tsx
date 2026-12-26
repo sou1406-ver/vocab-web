@@ -1,4 +1,5 @@
 "use client";
+import { useOpenLesson } from "../state/use-open-lesson";
 import { INTERVALS } from "../domain/learning";
 
 import { posLabel } from "../domain/pos";
@@ -265,9 +266,10 @@ export default function Library() {
     lookup && bookOfWord(lookup.id)?.id === "toeic-600" ? bookIndex.get(bookLookupKey(lookup.text)) : undefined;
   const word = lookup && (learningItems(lookup)[0] ?? lookup);
   const reviewAt = lookup && overview.nextReview(lookup);
+  const { lesson: openedLesson, goOn } = useOpenLesson();
   const learn = async (batch: Word[]) => {
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
     const untested = batch.filter((item) => needsLearning(item, data));
+    if (openedLesson && untested.length) return goOn();
     if (
       await start(
         (untested.length ? untested : batch).slice(0, 5),
@@ -285,7 +287,6 @@ export default function Library() {
   };
   const practiceWord = async () => {
     if (!lookup) return;
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
     if (await start([lookup], "practice", `Luyện từ · ${lookup.text}`, from)) router.push("/study");
   };
   const openWord = (id: string, trigger: HTMLElement) => {
@@ -381,7 +382,7 @@ export default function Library() {
         {!browsing && <BookSwitch onSwitch={() => update({ topic: "", lesson: "" })} />}
         {!browsing && filter === "saved" && found.length > 0 && (
           <button className="button secondary" disabled={busy} onClick={() => void learn(found)}>
-            {data.session && data.session.phase !== "complete" ? "Tiếp tục lượt đang học" : "Học từ đã lưu"}
+            {openedLesson ? "Tiếp tục lượt đang học" : "Học từ đã lưu"}
           </button>
         )}
       </header>

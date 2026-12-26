@@ -20,7 +20,6 @@ export function DailyWordToday() {
   const day = dayKey(clock, TIMEZONE);
   const storageKey = `vocab:daily-word:${profileKey}:${book.id}`;
   const practise = async (word: Word) => {
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
     if (await start([word], "practice", `Luyện từ · ${word.text}`)) router.push("/study");
   };
   return (

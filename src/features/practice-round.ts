@@ -9,9 +9,9 @@ import {
   makePractice,
   packLessons,
   pickWords,
-  practiceTitles,
+  roundTitle,
   wordLevels,
-  type PracticeChoice,
+  type PracticeFormat,
 } from "../data/practice";
 import { PRACTICE_ROUTE } from "../domain/practice-repeat";
 import type { Word } from "../domain/types";
@@ -19,16 +19,21 @@ import { useEnglishVoices } from "../lib/use-english-voices";
 import { useApp } from "../state/provider";
 import { wordOverview } from "./word-overview";
 
-export type Scope = "all" | "learned" | "missed" | "due" | "saved" | "lesson" | "topic";
+export type Scope = "all" | "learned" | "missed" | "due" | "saved" | "lesson" | "topic" | "chosen";
 interface Choice {
   scope: Scope;
   lessonId?: number;
   topicId?: string;
   count: number;
+  /** Kinds to ask; none means the usual mix. */
+  formats: readonly PracticeFormat[];
+  /** Words picked one by one, for the "chosen" group. */
+  wordIds: readonly string[];
 }
 // Coming back for another round in the same tab keeps what was chosen; nothing here is saved.
-let lastChoice: Choice = { scope: "all", count: 10 };
-let lastFormat: PracticeChoice = "mix";
+/** Few words split into parts or have a verb form, so chosen kinds look through more of the group. */
+const SPARE_TIMES = 12;
+let lastChoice: Choice = { scope: "learned", count: 10, formats: [], wordIds: [] };
 
 /** The words and kind chosen for practice, and the way to open a round; the result page uses it to go on. */
 export function usePracticeRound() {
@@ -42,13 +47,12 @@ export function usePracticeRound() {
   const book = activeBook(data.settings);
   const { catalog } = book;
 
-  const { levels, groups, currentLesson } = useMemo(() => {
+  const { groups, currentLesson } = useMemo(() => {
     const { stats } = wordOverview(catalog.words, data, clock);
     const levels = wordLevels(data);
     const saved = new Set(data.savedWords ?? []);
     const pick = (test: (word: Word) => boolean) => catalog.words.filter(test);
     return {
-      levels,
       groups: {
         learned: pick(({ id }) => stats.get(id)!.learned),
         missed: pick(({ id }) => levels.get(id) === "missed"),
@@ -65,16 +69,20 @@ export function usePracticeRound() {
     catalog.lessons.find(({ id }) => id === lessonId)!.topicId;
   const topicLessons = new Set(catalog.lessons.filter((lesson) => lesson.topicId === topicId).map(({ id }) => id));
   const scopes: { id: Scope; title: string; words: readonly Word[] }[] = [
-    { id: "all", title: "Ngẫu nhiên cả quyển", words: catalog.words },
     { id: "learned", title: "Từ đã học", words: groups.learned },
-    { id: "missed", title: "Từ chưa thuộc", words: groups.missed },
-    { id: "due", title: "Từ đến hạn ôn", words: groups.due },
+    { id: "missed", title: "Chưa thuộc", words: groups.missed },
+    { id: "due", title: "Đến hạn ôn", words: groups.due },
     { id: "saved", title: "Từ đã lưu", words: groups.saved },
     { id: "lesson", title: "Theo bài", words: catalog.words.filter(({ lesson }) => lesson === lessonId) },
     { id: "topic", title: "Theo chủ đề", words: catalog.words.filter(({ lesson }) => topicLessons.has(lesson)) },
+    { id: "all", title: "Cả quyển", words: catalog.words },
+    { id: "chosen", title: "Tự chọn từ", words: catalog.words.filter(({ id }) => choice.wordIds.includes(id)) },
   ];
-  const scope = scopes.find(({ id, words }) => id === choice.scope && words.length) ?? scopes[0];
-  const usable = (format: PracticeChoice) =>
+  // Picking words one by one starts from none, so that group stays open while it is still empty.
+  const scope =
+    scopes.find(({ id, words }) => id === choice.scope && (words.length || id === "chosen")) ??
+    scopes.find(({ id }) => id === "all")!;
+  const usable = (format: PracticeFormat) =>
     (canListen || !isListeningFormat(format)) && hasPractice(format, scope.words, book);
   const change = (next: Partial<Choice>) => {
     lastChoice = { ...choice, ...next };
@@ -82,23 +90,26 @@ export function usePracticeRound() {
     setError("");
   };
 
-  /** Opens a round of one kind, or of the kind played last when going on from a finished round. */
-  const begin = async (wanted: PracticeChoice = lastFormat, from: Scope = scope.id) => {
+  /** Opens a round with what is chosen now; the button on the missed words asks them in the usual mix. */
+  const begin = async (from: Scope = scope.id) => {
     if (running.current) return;
-    const source = scopes.find(({ id, words }) => id === from && words.length) ?? scopes[0];
-    const format = usable(wanted) ? wanted : "mix";
-    lastFormat = format;
+    const source = scopes.find(({ id, words }) => id === from && words.length) ?? scope;
+    const formats = from === scope.id ? choice.formats.filter(usable) : [];
+    const single = formats.length === 1;
     running.current = true;
     setLoading(true);
     setError("");
     try {
-      // One kind may suit only some words, so only the mix settles on its words before loading their exercises.
-      const words = format === "mix" ? pickWords(source.words, data, choice.count, crypto.randomUUID()) : source.words;
+      const words = pickWords(source.words, data, choice.count, crypto.randomUUID(), clock);
+      // Some words have no question of a chosen kind; more of them keep the round full.
+      const spare = formats.length
+        ? pickWords(source.words, data, choice.count * SPARE_TIMES, crypto.randomUUID(), clock)
+        : [];
       const packs = await Promise.all(
-        packLessons(format, words, crypto.randomUUID()).map((lesson) =>
+        packLessons(formats, [...words, ...spare], crypto.randomUUID()).map((lesson) =>
           loadClozeLesson(book, lesson).catch((reason: unknown) => {
             // A mix can do without one lesson's written questions; a single format cannot.
-            if (format === "mix") return [];
+            if (!single) return [];
             throw reason;
           }),
         ),
@@ -106,8 +117,9 @@ export function usePracticeRound() {
       const started = await startExercises(
         (seed, snapshot) => {
           const questions = makePractice({
-            format,
+            formats,
             words,
+            spare,
             book,
             packs: packs.flat(),
             count: choice.count,
@@ -119,7 +131,7 @@ export function usePracticeRound() {
           if (!questions.length) throw new Error("Nhóm từ này chưa có câu cho dạng đã chọn. Hãy đổi nhóm từ.");
           return questions;
         },
-        `Luyện tập · ${practiceTitles.get(format)}`,
+        formats.length ? `Luyện tập · ${roundTitle(formats)}` : "Luyện tập",
         PRACTICE_ROUTE,
       );
       if (started) router.push("/study");
@@ -136,9 +148,10 @@ export function usePracticeRound() {
     scope,
     lessonId,
     topicId,
-    levels,
     missed: groups.missed,
     count: choice.count,
+    formats: choice.formats.filter(usable),
+    wordIds: choice.wordIds,
     usable,
     change,
     begin,

@@ -20,25 +20,28 @@ import {
   pickWords,
   practiceTitles,
   wordLevels,
-  type PracticeChoice,
+  type PracticeFormat,
 } from "./practice";
+import { part5Note } from "./part5";
 import { makeArrangeQuestions, sentenceTiles } from "./sentences";
 import { validateSnapshot } from "./validation";
 import { makeVerbFormQuestions, verbForms } from "./verb-forms";
 
 const formats = [...practiceTitles.keys()];
+type Kind = PracticeFormat | "mix";
+const kindsOf = (kind: Kind) => (kind === "mix" ? [] : [kind]);
 const packFor = (book: Book, lessonId: number) => {
   const entry = book.exercises.lessons.find((item) => item.lessonId === lessonId);
   if (!entry?.count) return [];
   const pack = JSON.parse(readFileSync(new URL(`../../public${entry.url}`, import.meta.url), "utf8"));
   return validateClozePack(pack, entry, book.catalog);
 };
-const round = (book: Book, format: PracticeChoice, words = book.catalog.words, count = 10, canListen = true) =>
+const round = (book: Book, format: Kind, words = book.catalog.words, count = 10, canListen = true) =>
   makePractice({
-    format,
+    formats: kindsOf(format),
     words,
     book,
-    packs: packLessons(format, words, "seed").flatMap((lesson) => packFor(book, lesson)),
+    packs: packLessons(kindsOf(format), words, "seed").flatMap((lesson) => packFor(book, lesson)),
     count,
     seed: `seed-${format}`,
     progress: {},
@@ -47,8 +50,9 @@ const round = (book: Book, format: PracticeChoice, words = book.catalog.words, c
 const identity = (question: Question) => `${question.kind}:${question.wordId}:${question.prompt}`;
 
 describe.each(books.map((book) => [book.id, book] as const))("practice rounds of %s", (_, book) => {
-  it.each(formats)("%s fills a round that can be saved, answered and reopened", (format) => {
-    if (!hasPractice(format, book.catalog.words, book)) return expect(round(book, format)).toEqual([]);
+  it.each<Kind>(["mix", ...formats])("%s fills a round that can be saved, answered and reopened", (format) => {
+    if (format !== "mix" && !hasPractice(format, book.catalog.words, book))
+      return expect(round(book, format)).toEqual([]);
     const questions = round(book, format);
     // The beginner book has only a few words that split into parts.
     if (format === "build" && book.id === "mat-goc") expect(questions.length).toBeGreaterThan(5);
@@ -92,10 +96,10 @@ describe.each(books.map((book) => [book.id, book] as const))("practice rounds of
     for (const { id: topicId } of book.catalog.topics.slice(0, 4)) {
       const lessons = new Set(book.catalog.lessons.filter((l) => l.topicId === topicId).map(({ id }) => id));
       const words = book.catalog.words.filter(({ lesson }) => lessons.has(lesson));
-      if (!hasPractice(format, words, book)) continue;
+      if (format !== "mix" && !hasPractice(format, words, book)) continue;
       const packs = [...lessons].flatMap((lesson) => packFor(book, lesson));
       const questions = makePractice({
-        format,
+        formats: kindsOf(format),
         words,
         book,
         packs,
@@ -168,10 +172,28 @@ describe("words of a practice round", () => {
       ...snapshot(words.slice(0, 10).map((_, index) => event(index, false, "meaning"))),
       progress: Object.fromEntries(words.slice(10, 30).map(({ id }) => [id, progress(5)])),
     };
-    const picked = pickWords(words, state, 10, "seed").map(({ id }) => words.findIndex((word) => word.id === id));
+    const picked = pickWords(words, state, 10, "seed", -1).map(({ id }) => words.findIndex((word) => word.id === id));
     expect(picked.filter((index) => index < 10)).toHaveLength(4);
     expect(picked.filter((index) => index >= 30)).toHaveLength(6);
-    expect(pickWords(words, state, 40, "seed")).toHaveLength(40);
+    expect(pickWords(words, state, 40, "seed", -1)).toHaveLength(40);
+  });
+
+  it("takes six in ten missed words and then due ones when every word was met before", () => {
+    const state = {
+      ...snapshot(words.slice(0, 14).map((_, index) => event(index, false, "meaning"))),
+      progress: Object.fromEntries(
+        words.slice(0, 40).map(({ id }, index) => [id, { ...progress(2), dueAt: index < 26 ? 50 : 500 }]),
+      ),
+    };
+    const share = (from: number, to: number) => {
+      const picked = pickWords(words.slice(from, to), state, 20, "seed", 100);
+      const at = picked.map(({ id }) => words.findIndex((word) => word.id === id));
+      expect(new Set(at).size).toBe(20);
+      return [at.filter((i) => i < 14).length, at.filter((i) => i >= 14 && i < 26).length];
+    };
+    expect(share(0, 40)).toEqual([12, 5]);
+    // With only two missed words the round is filled from the others instead of repeating them.
+    expect(share(12, 40)[0]).toBe(2);
   });
 
   it("judges a word by its latest answer and calls it known at the 30-day step", () => {
@@ -192,7 +214,7 @@ describe("words of a practice round", () => {
   it("never asks a new word from memory alone", () => {
     const kinds = Array.from({ length: 12 }, (_, turn) =>
       makePractice({
-        format: "mix",
+        formats: [],
         words: shuffled(turn),
         book,
         packs: [],
@@ -221,10 +243,51 @@ it("rejects a wrong order and shows the whole sentence", () => {
   ).toThrow();
 });
 
-it("keeps joined and repeated words together", () => {
+it("takes turns between the chosen kinds, with writing last", () => {
+  const book = books[0];
+  const formats: PracticeFormat[] = ["arrange", "part-5", "recognition", "writing"];
+  const words = book.catalog.words.slice(0, 60);
+  const questions = makePractice({
+    formats,
+    words,
+    book,
+    packs: packLessons(formats, words, "seed").flatMap((lesson) => packFor(book, lesson)),
+    count: 20,
+    seed: "own",
+    progress: {},
+    canListen: true,
+  });
+  expect(questions).toHaveLength(20);
+  const kinds = questions.map(({ kind }) => kind);
+  expect(kinds.slice(-5)).toEqual(Array(5).fill("write-sentence"));
+  expect(new Set(kinds.slice(0, -5)).size).toBeGreaterThanOrEqual(3);
+  const begun = beginExerciseSession(emptySnapshot(), book.catalog, questions, "Luyện tập", "own", 100);
+  expect(() => validateSnapshot(begun)).not.toThrow();
+});
+
+it("offers the old and the new Part 5 questions, and explains the new ones", () => {
+  const questions = round(books[0], "part-5", books[0].catalog.words, 60);
+  expect(questions).toHaveLength(60);
+  expect(questions.some(({ kind }) => kind === "word-form-choice")).toBe(true);
+  expect(
+    questions
+      .map(part5Note)
+      .filter(Boolean)
+      .every((note) => note!.why && note!.vi),
+  ).toBe(true);
+  expect(questions.map(part5Note).some(Boolean)).toBe(true);
+});
+
+it("cuts a sentence into four or five phrases and keeps joined words together", () => {
+  expect(sentenceTiles("The seminar teaches techniques of persuasion to increase sales.")).toEqual([
+    "The seminar",
+    "teaches",
+    "techniques of persuasion",
+    "to increase",
+    "sales.",
+  ]);
   expect(sentenceTiles("The manager and the staff checked the list.")).toEqual([
-    "The",
-    "manager and the",
+    "The manager and the",
     "staff",
     "checked",
     "the list.",
@@ -284,11 +347,11 @@ describe("learning from a miss", () => {
     expect(explainChoice(question("recall", "agreement"), "Agreement", word, book.catalog)).toBeNull();
   });
 
-  it("asks mostly for typed or built answers in a mix", () => {
+  it("asks new words mostly for typed answers and never puts them in a whole sentence to order", () => {
     const mix = round(book, "mix", book.catalog.words, 20);
-    const produced = mix.filter(({ kind }) => isTypedKind(kind) || kind === "arrange").length;
+    const produced = mix.filter(({ kind }) => isTypedKind(kind)).length;
     // These words are all new, so typing from the meaning alone is left out and a little more is chosen.
-    expect(produced).toBeGreaterThan(mix.length / 2);
-    expect(mix.some(({ kind }) => kind === "match" || kind === "write-sentence")).toBe(false);
+    expect(produced).toBeGreaterThanOrEqual(mix.length * 0.4);
+    expect(mix.some(({ kind }) => kind === "arrange" || kind === "match" || kind === "write-sentence")).toBe(false);
   });
 });

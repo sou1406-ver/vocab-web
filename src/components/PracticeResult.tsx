@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { useWord } from "../app/context";
+import { useOpenLesson } from "../state/use-open-lesson";
 import type { Word } from "../domain/types";
 import { Icon, Speak } from "../shared/ui";
 
@@ -16,6 +17,7 @@ interface Props {
 /** End of a practice round: only the words that were missed, then straight on. */
 export function PracticeResult({ correct, total, missed, busy, error, onNext, onRetry }: Props) {
   const inspect = useWord();
+  const { lesson, goOn } = useOpenLesson();
   return (
     <div className="page practice-result">
       <header>
@@ -30,6 +32,11 @@ export function PracticeResult({ correct, total, missed, busy, error, onNext, on
           {missed.length > 0 && (
             <button className="button secondary" disabled={busy} onClick={onRetry}>
               Làm lại câu sai <Icon name="repeat" size={18} />
+            </button>
+          )}
+          {lesson && (
+            <button className="button secondary" disabled={busy} onClick={() => void goOn()}>
+              Quay lại bài đang học
             </button>
           )}
           <Link className="text-link" href="/practice">

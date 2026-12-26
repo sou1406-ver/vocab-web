@@ -239,11 +239,19 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await expect(page).toHaveURL(/\/study$/);
   const started = await readSnapshot(page);
   expect(started.session!.questions[0].kind).toBe("match");
+  // A practice round waits on its own page; Today only counts lessons and reviews.
+  await page.goto("/practice");
+  await page.getByRole("button", { name: /^Làm tiếp lượt dở/ }).click();
+  expect((await readSnapshot(page)).session!.id).toBe(started.session!.id);
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Còn 6 câu nữa", exact: true })).toBeVisible();
+  await page.locator(".today-session-actions button").first().click();
+  await expect(page).toHaveURL(/\/study$/);
+  const lesson = (await readSnapshot(page)).session!;
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: /^Còn \d+ câu nữa$/ })).toBeVisible();
   await shoot("active");
   await page.getByRole("button", { name: "Tiếp tục học" }).click();
-  expect((await readSnapshot(page)).session!.id).toBe(started.session!.id);
+  expect((await readSnapshot(page)).session!.id).toBe(lesson.id);
 
   await page.goto("/library");
   await expect(page.locator(".library-row-open")).toHaveCount(24);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useOpenLesson } from "../state/use-open-lesson";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { bookOfWord } from "../data/catalog";
@@ -13,19 +14,19 @@ import type { Word } from "../domain/types";
 export function RootStudyButton({ wordIds, label }: { wordIds: string[]; label: string }) {
   const { data, start, busy } = useApp();
   const router = useRouter();
+  const { lesson: active, goOn } = useOpenLesson();
   const words: Word[] = wordIds.flatMap((id) => bookOfWord(id)?.catalog.words.find((word) => word.id === id) ?? []);
   if (!words.length) return null;
   const untested = words.filter((word) => !data.progress[word.id]?.tested);
-  const active = data.session && data.session.phase !== "complete";
   const go = async () => {
-    if (active) return router.push("/study");
+    if (active && untested.length) return goOn();
     if (await start(untested.length ? untested : words, untested.length ? "learn" : "practice", label))
       router.push("/study");
   };
   return (
     <div className="root-study">
       <Button className="min-h-11" disabled={busy} onClick={() => void go()}>
-        {active
+        {active && untested.length
           ? "Tiếp tục lượt đang học"
           : untested.length
             ? `Học ${untested.length} từ trong sách thuộc gốc này`

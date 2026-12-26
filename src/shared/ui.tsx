@@ -161,7 +161,12 @@ export function SegmentedProgress({
 export function ExampleText({ text, target }: { text: string; target: string }) {
   if (!target.trim()) return text;
   const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
-  const parts = text.split(new RegExp(`(?<![\\p{L}\\p{N}])(${escaped})(?![\\p{L}\\p{N}])`, "giu"));
+  let parts = text.split(new RegExp(`(?<![\\p{L}\\p{N}])(${escaped})(?![\\p{L}\\p{N}])`, "giu"));
+  // "negotiated" or "policies" still counts as the word: the same stem with a short ending.
+  if (parts.length === 1 && /^\p{L}{4,}$/u.test(target)) {
+    const stem = target.replace(/(?:e|y)$/iu, "");
+    parts = text.split(new RegExp(`(?<![\\p{L}\\p{N}])(${stem}\\p{L}{0,4})(?![\\p{L}\\p{N}])`, "giu"));
+  }
   return parts.map((part, index) =>
     index % 2 ? (
       <mark className="ui-example-target" key={index}>
@@ -283,7 +288,9 @@ export function WordContent({
             {word.learningItems?.length}
           </p>
         )}
-        <p className="word-meaning">{word.meaning}</p>
+        <p className="word-meaning">
+          <mark>{word.meaning}</mark>
+        </p>
         {current && <p className="sense-explanation">{current.explanation}</p>}
         <p className="muted" lang="en">
           {word.definition}
@@ -344,7 +351,7 @@ export function WordContent({
             <ul>
               {current.patterns.map((pattern) => (
                 <li lang="en" key={pattern}>
-                  {pattern}
+                  <mark className="word-phrase">{pattern}</mark>
                 </li>
               ))}
             </ul>

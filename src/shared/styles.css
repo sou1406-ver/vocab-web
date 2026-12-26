@@ -215,7 +215,6 @@ html.theme-switching *::after {
     color: var(--green);
   }
   .quiet-note {
-    max-width: 38em;
     font-size: 14px;
     color: var(--muted);
     margin-top: 22px;
@@ -344,8 +343,12 @@ html.theme-switching *::after {
     color: var(--sidebar-active-fg);
     font-weight: 700;
   }
+  /* A short page still reaches the bottom of the window, so the footer never floats in the middle. */
   .workspace {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    min-height: 100dvh;
   }
   .topbar {
     display: flex;
@@ -383,6 +386,7 @@ html.theme-switching *::after {
     background: var(--green);
   }
   main {
+    width: 100%;
     max-width: 1300px;
     margin: 0 auto;
   }
@@ -527,8 +531,9 @@ html.theme-switching *::after {
     color: var(--green);
   }
   .app-footer {
+    width: 100%;
     max-width: 1300px;
-    margin: 0 auto;
+    margin: auto auto 0;
     padding: 22px 42px;
     display: flex;
     justify-content: space-between;
@@ -1215,6 +1220,22 @@ html.theme-switching *::after {
     line-height: 1.35;
     margin-bottom: 8px;
   }
+  /* Three colours, one for each thing to remember: the meaning, the word in use, the phrases it lives in. */
+  .word-meaning mark,
+  .word-phrase {
+    padding: 1px 7px;
+    border-radius: 6px;
+    box-decoration-break: clone;
+  }
+  .word-meaning mark {
+    background: var(--accent-soft);
+    color: var(--fg);
+  }
+  .word-phrase {
+    background: var(--streak-soft);
+    color: var(--fg);
+    font-weight: 600;
+  }
   .word-relations {
     display: grid;
     gap: 6px;
@@ -1233,8 +1254,9 @@ html.theme-switching *::after {
     margin: 0;
     font-weight: 500;
   }
-  .cloze-cue {
+  .question-prompt > .cloze-cue {
     margin-top: 12px;
+    padding: 0;
     font-size: 17px;
   }
   .cloze-cue span {
@@ -2276,102 +2298,18 @@ html.theme-switching *::after {
   .question-help .text-link {
     font-size: 14px;
   }
-  .study-hint-control {
-    position: relative;
-  }
-  .study-hint-control .study-hint-trigger,
+  .study-hint-trigger,
   .study-hint-cues button {
     min-height: 44px;
   }
-  .study-hint-menu {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    box-shadow: 0 8px 22px var(--shadow);
-    display: grid;
-    padding: 5px;
-    position: absolute;
-    z-index: 2;
-    inset-block-end: 100%;
-    inset-inline-start: 0;
-    width: min(22rem, calc(100vw - 64px));
-    max-height: min(25rem, 60dvh);
-    overflow: auto;
-  }
-  .study-hint-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 6px 9px;
-    border-radius: 7px;
+  .study-hint-trigger {
     text-align: start;
-    font-size: 14px;
   }
-  .study-hint-item:hover:not(:disabled),
-  .study-hint-item:focus-visible {
-    background: var(--surface-soft);
-  }
-  .study-hint-item:disabled,
-  .study-hint-item small {
-    color: var(--muted);
-  }
-  .study-hint-item small {
+  .study-hint-trigger small {
     display: block;
+    color: var(--muted);
+    font-size: 13px;
     line-height: 1.3;
-  }
-  .study-hint-price {
-    flex: 0 0 auto;
-    max-width: 48%;
-    padding: 2px 7px;
-    border-radius: 5px;
-    color: var(--muted);
-    background: var(--surface-soft);
-    font-size: 12px;
-    line-height: 1.4;
-    text-align: center;
-  }
-  .study-hint-price[data-price="free"] {
-    background: var(--soft-green);
-    color: var(--green);
-  }
-  .study-hint-price[data-price="assisted"] {
-    background: var(--amber-bg);
-    color: var(--amber);
-  }
-  .study-hint-menu p {
-    padding: 6px 9px;
-    color: var(--muted);
-    font-size: 14px;
-  }
-  .study-hint-confirm {
-    position: fixed;
-    inset: 0;
-    width: min(25rem, calc(100% - 32px));
-    margin: auto;
-    padding: 20px;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-  }
-  .study-hint-confirm::backdrop {
-    background: var(--scrim);
-  }
-  .study-hint-confirm p {
-    font-size: 17px;
-    font-weight: 650;
-    margin-bottom: 16px;
-  }
-  .study-hint-confirm > div {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: end;
-    gap: 8px;
-  }
-  .study-hint-confirm .button {
-    min-height: 44px;
   }
   .study-hint-cues dl {
     display: grid;
@@ -3359,6 +3297,7 @@ html.theme-switching *::after {
 
 @layer components {
   .letter-slots {
+    display: block;
     position: relative;
     flex: 1;
     min-width: 0;
@@ -3428,6 +3367,42 @@ html.theme-switching *::after {
   }
   .letter-slots.is-disabled {
     cursor: default;
+  }
+  /* The blank of a sentence: letters sit on one line each, at the size of the sentence. */
+  .letter-slots.is-inline {
+    display: inline-block;
+    max-width: 100%;
+    padding: 0 4px;
+    vertical-align: middle;
+  }
+  .is-inline .letter-slots-cells {
+    gap: 3px;
+    min-height: 0;
+  }
+  .is-inline .letter-slot {
+    width: 0.8em;
+    min-height: 1.5em;
+    border-width: 0 0 2px;
+    border-radius: 4px 4px 0 0;
+    background: transparent;
+    font-size: 1em;
+  }
+  .is-inline .letter-gap {
+    width: 0.4em;
+    min-height: 1.5em;
+  }
+  .letter-slots.is-inline:focus-within {
+    outline: 0;
+    border-radius: 8px;
+    background: var(--surface-soft);
+  }
+  .repeated-blank {
+    padding: 0 0.3em;
+    border-bottom: 2px solid var(--muted);
+    font-weight: 600;
+  }
+  .typing-answer.is-in-blank > div {
+    justify-content: center;
   }
 }
 @layer components {
@@ -3544,6 +3519,13 @@ html.theme-switching *::after {
     }
     .letter-slots-cells {
       gap: 4px;
+    }
+    .is-inline .letter-slot {
+      width: 0.75em;
+      font-size: 1em;
+    }
+    .is-inline .letter-slots-cells {
+      gap: 2px;
     }
   }
 }

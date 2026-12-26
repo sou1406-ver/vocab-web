@@ -114,7 +114,6 @@ export const lessonStages: readonly (readonly [LessonStage, string])[] = [
   ["match", "Nối từ với nghĩa"],
   ["tiles", "Xếp chữ cái"],
   ["drag", "Kéo từ vào câu"],
-  ["arrange", "Xếp câu"],
   ["speak", "Đọc to"],
   ["question", "Chốt: gõ từ"],
   ["complete", "Kết quả lượt học"],

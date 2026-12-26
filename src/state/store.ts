@@ -12,6 +12,7 @@ import {
   advanceSession,
   advanceLearnFlow,
   beginGroupedLearn,
+  resumeLesson,
   answerQuestion,
   applyStudyHint,
   beginSkillReview,
@@ -52,6 +53,8 @@ export interface AppState {
   saveHint: (sessionId: string, index: number, offer: StudyHintOffer) => Promise<StudySession | null>;
   advance: () => Promise<boolean>;
   finish: () => Promise<boolean>;
+  /** Puts a lesson set aside for practice back on screen; does nothing when it already is. */
+  resume: () => Promise<boolean>;
   clearError: () => void;
 }
 // A session draws distractors and its content version from the book its words belong to.
@@ -210,8 +213,7 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
         const next = beginExerciseSession(data, catalog, list, title, id);
         return returnTo && next.session ? { ...next, session: { ...next.session, returnTo } } : next;
       }),
-    saveHint: async (sessionId, index, { hint, price, blocked }) => {
-      if (blocked) return null;
+    saveHint: async (sessionId, index, { hint, price }) => {
       let position = -1;
       const saved = await get().change((data) => {
         const next = applyStudyHint(data, sessionId, index, hint, price);
@@ -254,6 +256,7 @@ export function createAppStore(persistence: SnapshotPersistence = browserPersist
         return finishSession(data, false);
       });
     },
+    resume: () => (get().data.parked ? get().change((data) => resumeLesson(data)) : Promise.resolve(true)),
     clearError: () => set({ error: "" }),
   }));
 }

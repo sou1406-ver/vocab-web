@@ -54,9 +54,7 @@ export default function Progress() {
     replayed,
     catalog.words.map((word) => word.id),
   ).slice(0, 5);
-  // Practice only: it never changes a skill's box or due date, so extra drills cannot distort the schedule.
   const practiseGaps = async () => {
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
     const words = gaps.flatMap((gap) => wordById.get(gap.wordId) ?? []);
     if (words.length && (await start(words, "practice", "Luyện kỹ năng còn yếu"))) router.push("/study");
   };

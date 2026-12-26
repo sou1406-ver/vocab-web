@@ -122,7 +122,7 @@ describe("Saving study hints", () => {
     expect(store.getState().data.session?.hints).toBeUndefined();
   });
 
-  it("leaves the existing practice schedule intact when a second semantic cue is used", async () => {
+  it("keeps the step and books the word again when practice used a second semantic cue", async () => {
     const initial = displayed();
     initial.session!.mode = "practice";
     const { wordId, answer } = initial.session!.questions[0];
@@ -147,6 +147,9 @@ describe("Saving study hints", () => {
       scoringVersion: 6,
       hintKinds: ["example", "definition"],
     });
-    expect(store.getState().data.progress[wordId]).toMatchObject(schedule);
+    expect(store.getState().data.progress[wordId]).toMatchObject({
+      box: 3,
+      reviewedDay: expect.not.stringMatching(schedule.reviewedDay),
+    });
   });
 });

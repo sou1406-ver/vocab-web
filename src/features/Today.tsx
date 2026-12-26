@@ -1,5 +1,6 @@
 "use client";
 
+import { useOpenLesson } from "../state/use-open-lesson";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Headphones, ListChecks, Pencil, Shuffle } from "@/shared/icons";
@@ -40,7 +41,7 @@ export function Today() {
     return { words, overview: wordOverview(words, data, clock) };
   }, [catalog, data, clock]);
   const { due } = overview.reviews;
-  const active = data.session && data.session.phase !== "complete" ? data.session : null;
+  const { lesson: active, goOn } = useOpenLesson();
   const introduced = introducedToday(data, clock);
   const remaining = Math.max(0, data.settings.dailyNew - introduced);
   const lesson =
@@ -89,7 +90,6 @@ export function Today() {
   const learnableWriting = quickWritingQuestions(book, data.progress, 3, String(data.history.length));
 
   const run = async (task: () => Promise<boolean>) => {
-    if (active) return router.push("/study");
     setError("");
     try {
       if (await task()) router.push("/study");
@@ -107,7 +107,7 @@ export function Today() {
     });
   const learn = () => void run(startTodayLearn);
   const begin = () => {
-    if (active) return router.push("/study");
+    if (active) return void goOn();
     if (action === "review") return void review();
     if (action === "learn") learn();
   };

@@ -1,4 +1,5 @@
 "use client";
+import { anyOpenSession } from "../domain/open-session";
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useApp } from "../state/provider";
@@ -55,7 +56,7 @@ export default function Settings() {
   const [error, setError] = useState("");
   const [preview, setPreview] = useState<ImportPreview | null>(null);
   const [reading, setReading] = useState(false);
-  const active = data.session && data.session.phase !== "complete";
+  const active = anyOpenSession(data);
   const save = async (e: FormEvent) => {
     e.preventDefault();
     setNotice("");

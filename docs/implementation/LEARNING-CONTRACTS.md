@@ -428,3 +428,16 @@ Chủ dự án duyệt ngày 26/12/2026. Thay các câu "sai về hộp 1" và "
 - **Luyện tập có tính:** sai lùi mốc bất kỳ ngày nào, đúng chỉ lên mốc khi từ đến hạn. Chỉ các dạng hỏi đúng từ đó (`PRACTICE_KINDS`); nối từ, xếp câu, ghép từ, đồng nghĩa, bài ngữ cảnh và thử thách hằng ngày (`daily-…`) không đổi lịch. Luyện từ chưa học không tạo progress, nên số từ đã học và bảng xếp hạng giữ nguyên.
 - Câu luyện trước `PRACTICE_COUNTS_SINCE` không tính, vì lúc đó web hứa không đổi lịch.
 - Không có trường mới trong snapshot hay event; `missedLastDay` đọc lần sai trước từ nhật ký. Lịch theo kỹ năng và tài khoản đồng bộ được tính lại từ nhật ký theo luật mới; test so với luật cũ trên nhật ký ôn sinh ngẫu nhiên không thấy từ nào thấp hơn mốc cũ. Tab còn chạy bản web cũ tính theo luật cũ cho tới khi tải lại.
+
+## 14. Sửa theo lần dùng thử của chủ dự án (27/12/2026)
+
+Mục này thay các câu nói khác đi ở mục 4 (đồng nghĩa, gợi ý) và mục 12 (nhóm từ, tỷ lệ).
+
+- **Bài đang học được giữ khi luyện tập:** snapshot có thêm trường không bắt buộc `parked` (một `StudySession` chưa xong, không phải mode `practice`). Mở lượt luyện thì lượt học chuyển vào `parked`; `resume()` đưa nó trở lại. Lượt luyện dở được thay bằng lượt mới vì câu đã trả lời đã nằm trong nhật ký. Chỗ nào cần biết "đang học dở gì" thì hỏi `src/domain/open-session.ts`, không đọc thẳng `session`. Schema vẫn là 2.
+- **Gõ thẳng vào chỗ trống:** câu có một chỗ trống đặt ô chữ ngay trong câu, số ô bằng số chữ của đáp án.
+- **Gợi ý theo nấc** (`studyHintOffers`): một nút, mỗi lần bấm mở bước nhẹ nhất còn lại: câu ví dụ hoặc định nghĩa (miễn phí), chữ cái từ trái sang trong hạn mức 30%, rồi tới các bước tính `assisted` (gợi ý nghĩa thứ hai, nghe phát âm, thêm chữ, bỏ hai đáp án). Nút ghi rõ khi bước kế tiếp bị tính là chưa nhớ. Câu chọn nghĩa và chọn từ có gợi ý `example` và không có "Xem lại từ", vì thẻ từ lộ đáp án. Không còn tạo `prefix`/`suffix`; snapshot cũ có chúng, hoặc có chữ mở theo thứ tự xáo cũ, vẫn đọc được.
+- **Luyện tập:** nguồn "Từ đã học" đứng đầu và chọn sẵn; chưa học từ nào thì là "Cả quyển". Chọn được từng từ, một hoặc nhiều dạng, và số câu. Dạng "Nối từ" chỉ đi một mình vì validator không cho trộn. Tỷ lệ trong `pickWords`: 60% chưa thuộc, 25% đến hạn, 15% còn lại; nhóm có từ chưa gặp thì 40% chưa thuộc, 20% đến hạn, 40% còn lại. Thiếu nhóm nào thì nhóm khác bù. Tỷ lệ này không hiện cho người học.
+- **Part 5 trong Luyện tập** (`src/data/part5.ts`): 300 câu của sách và 48 câu tự viết có giải thích, hiện là bản nháp. Không đổi lịch ôn.
+- **Đồng nghĩa:** đề là một từ hoặc cụm dễ, đáp án là từ của bài. Cặp nằm ở `content/books/toeic-600/easy-synonyms.json` (404 cặp do Claude viết, chưa có người duyệt); từ không có cặp thì không có câu. Không tạo mới `synonym-context` và hướng trái nghĩa; lượt cũ vẫn đọc được.
+- **Xếp câu:** 4 đến 5 mảnh theo cụm từ, câu tối đa 12 từ. Không còn trong lượt học từ mới; ở lượt trộn chỉ dùng cho từ trả lời đúng lần gần nhất.
+- **Kiến thức:** nhóm chủ đề và câu mẫu trên thẻ nằm ở `src/features/knowledge/note-groups.ts`; bài mới chưa xếp nhóm rơi vào "Bài khác". Dấu "Đã đọc" lưu ở localStorage, không đồng bộ.

@@ -1,6 +1,5 @@
 import { beginSession, emptySnapshot } from "../domain/learning";
 import { isWord, validateSnapshot } from "./validation";
-import { makeSynonymQuestions } from "./synonyms";
 import { createCatalogCloze } from "../../scripts/lib/cloze-content.mjs";
 import { defaultBook } from "./catalog";
 import pilot from "../../content/lexicon/pilot.json";
@@ -177,15 +176,10 @@ describe("canonical progressive compilation", () => {
   });
 });
 
-it("generates synonym and cloze exercises from each required pilot meaning", () => {
+it("generates cloze exercises from each required pilot meaning", () => {
   const words: Word[] = compileLexicon(defaultBook.catalog.words, pilot, pilotBindings, "toeic-600");
   const target = words.find((w) => w.id === "charge-19")!;
   const fee = learningItems(target).find((w) => w.senseId === "fee")!;
-  const questions = makeSynonymQuestions([target], words, "synonym-context", "pilot");
-  const q = questions.find((q) => q.wordId === fee.id);
-  expect(q).toBeDefined();
-  expect(fee.synonyms).toContain(q!.answer);
-  expect(fee.examples.some((e) => e.text === q!.prompt)).toBe(true);
   expect(createCatalogCloze(19, [target]).map((q) => q.wordId)).toContain(fee.id);
 });
 

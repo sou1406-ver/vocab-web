@@ -4,6 +4,7 @@ const catalog = defaultBook.catalog;
 import { validateSnapshot } from "../data/validation";
 import { studyHintOffers } from "./study-hints";
 import { studyWords } from "./lexicon";
+import { shuffleSeeded } from "./random";
 import {
   emptySnapshot,
   beginSession,
@@ -33,23 +34,23 @@ function review(answer: string) {
 }
 
 describe("Scoring version 2 hints", () => {
-  it("keeps seeded hint order through reload, varies with session and leaves one letter hidden", () => {
-    const sequence = (id: string, reload: boolean) => {
-      let state = review("agreement");
-      state.session!.id = id;
-      for (let count = 0; count < 20; count++) {
-        const next = nextHintPosition(state.session!, 0);
-        const updated = revealQuestionLetter(state, id, 0);
-        if (count < 8) expect(updated.session!.revealed!.at(-1)).toBe(next);
-        state = reload ? validateSnapshot(JSON.parse(JSON.stringify(updated))) : updated;
-      }
-      expect(nextHintPosition(state.session!, 0)).toBe(-1);
-      expect(state.session!.revealed).toHaveLength(8);
-      expect(state.session!.revealed![0]).not.toBe(0);
-      return state.session!.revealed;
-    };
-    expect(sequence("hint-one", true)).toEqual(sequence("hint-one", false));
-    expect(sequence("hint-two", true)).not.toEqual(sequence("hint-one", true));
+  it("opens letters from the left, keeps them through a reload and leaves the last one hidden", () => {
+    let state = review("agreement");
+    for (let count = 0; count < 20; count++)
+      state = validateSnapshot(JSON.parse(JSON.stringify(revealQuestionLetter(state, "s", 0))));
+    expect(state.session!.revealed).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
+    expect(nextHintPosition(state.session!, 0)).toBe(-1);
+  });
+  it("still reads a session whose letters were opened in the older shuffled order", () => {
+    const order = shuffleSeeded([0, 1, 2, 3, 4, 5, 6, 7, 8], "s:0:hint");
+    if (order[0] === 0) [order[0], order[1]] = [order[1], order[0]];
+    const state = review("agreement");
+    state.session!.revealed = order.slice(0, 2);
+    state.session!.hints = order.slice(0, 2).map((value) => ({ kind: "letter" as const, value }));
+    expect(() => validateSnapshot(structuredClone(state))).not.toThrow();
+    state.session!.revealed = [8, 7, 6];
+    state.session!.hints = [8, 7, 6].map((value) => ({ kind: "letter" as const, value }));
+    expect(() => validateSnapshot(structuredClone(state))).toThrow();
   });
   it("keeps old revealed arrays, respects letter positions and refuses the final reveal", () => {
     for (const answer of ["a", "ab", "cat", "é---猫", "agreement"]) {
@@ -74,7 +75,7 @@ describe("Scoring version 2 hints", () => {
       options: [],
     };
     const next = nextHintPosition(state.session!);
-    expect(next).toBeGreaterThan(0);
+    expect(next).toBe(0);
     expect(revealQuestionLetter(state, "s", 0).session!.revealed).toEqual([next]);
     state.session!.questions[0] = {
       kind: "meaning",
@@ -282,10 +283,7 @@ describe("Study hints", () => {
   it("counts only new affix letters against an existing reveal budget", () => {
     const original = review("ab-cdefghij");
     original.session!.revealed = [0];
-    const word = { ...catalog.words[0], text: "ab-cdefghij", parts: ["ab-", "cdefghij"] };
-    const prefix = studyHintOffers(original.session!, word, [word], false).find(({ hint }) => hint.kind === "prefix")!;
-    expect(prefix).toEqual({ hint: { kind: "prefix", value: [0, 1] }, price: "letter" });
-    const afterPrefix = applyStudyHint(original, "s", 0, prefix.hint, prefix.price);
+    const afterPrefix = applyStudyHint(original, "s", 0, { kind: "prefix", value: [0, 1] }, "letter");
     expect(afterPrefix.session!.revealed).toEqual([0, 1]);
     const afterLetter = revealQuestionLetter(afterPrefix, "s", 0);
     const answered = answerQuestion(afterLetter, "s", 0, "ab-cdefghij", false, 1001);
@@ -298,12 +296,29 @@ describe("Study hints", () => {
     });
   });
 
-  it("shows an unavailable suffix with zero cost or exposure", () => {
-    const original = review("agreement");
-    const word = { ...catalog.words[0], text: "agreement", parts: ["agree", "-ment"] };
-    const suffix = studyHintOffers(original.session!, word, [word], false).find(({ hint }) => hint.kind === "suffix")!;
-    expect(suffix.blocked).toBe(true);
-    expect(applyStudyHint(original, "s", 0, suffix.hint, suffix.price)).toBe(original);
+  it("offers the light hints first and shows the word in a sentence before dropping choices", () => {
+    const word = catalog.words[0];
+    const original = review(word.text);
+    const kinds = () => studyHintOffers(original.session!, word, [word], true).map(({ hint }) => hint.kind);
+    expect(kinds().slice(-1)).toEqual(["pronunciation"]);
+    expect(kinds()[0]).toBe("example");
+    original.session!.questions[0] = {
+      kind: "meaning",
+      wordId: word.id,
+      prompt: word.text,
+      answer: word.meaning,
+      options: [word.meaning, "một", "hai", "ba"],
+    };
+    expect(kinds()).toEqual(["example", "eliminate"]);
+    const [{ hint, price }] = studyHintOffers(original.session!, word, [word], true);
+    expect(price).toBe("free");
+    const used = applyStudyHint(original, "s", 0, hint, price);
+    expect(() => validateSnapshot(structuredClone(used))).not.toThrow();
+    expect(answerQuestion(used, "s", 0, word.meaning, false, 1001).events[0]).toMatchObject({
+      correct: true,
+      assisted: false,
+      hintKinds: ["example"],
+    });
   });
 
   it("eliminates exactly two wrong choices, persists them and does not answer using a removed choice", () => {
@@ -363,7 +378,7 @@ describe("Study hints", () => {
     const original = review("abcdefghij");
     original.session!.revealed = [0];
     const afterLetter = revealQuestionLetter(original, "s", 0);
-    const afterAffix = applyStudyHint(afterLetter, "s", 0, { kind: "prefix", value: [0, 1] });
+    const afterAffix = applyStudyHint(afterLetter, "s", 0, { kind: "prefix", value: [0, 1, 2] });
     expect(afterAffix.session!.hints?.map(({ kind }) => kind)).toEqual(["letter", "prefix"]);
     const restored = validateSnapshot(JSON.parse(JSON.stringify(afterAffix)));
     expect(restored.session!.revealed).toEqual(afterAffix.session!.revealed);

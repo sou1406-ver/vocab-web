@@ -1,5 +1,6 @@
 "use client";
 
+import { anyOpenSession } from "../domain/open-session";
 import { useEffect, useState, type ReactNode } from "react";
 import { Cloud, Laptop, LogIn, ShieldCheck } from "@/shared/icons";
 import { useApp } from "../state/provider";
@@ -11,7 +12,7 @@ export function GuestStudyNotice({ children }: { children: ReactNode }) {
   const cloud = useCloud();
   const [acknowledged, setAcknowledged] = useState<boolean | null>(null);
   useEffect(() => setAcknowledged(hasAcknowledgedGuestNotice()), []);
-  const active = data.session && data.session.phase !== "complete";
+  const active = anyOpenSession(data);
   const showsLogin = Boolean(active) && profileKey === "guest" && ready && acknowledged === false;
   const { prepare } = cloud;
   useEffect(() => {

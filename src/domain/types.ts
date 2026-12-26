@@ -215,6 +215,8 @@ export interface Snapshot {
   progress: Record<string, WordProgress>;
   events: AnswerEvent[];
   session: StudySession | null;
+  /** A lesson or review set aside while a practice round is open. Kept on this device, like `session`. */
+  parked?: StudySession;
   history: SessionSummary[];
   customWords: Word[];
   imports: string[];

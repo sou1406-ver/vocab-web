@@ -380,8 +380,8 @@ export function validateSnapshot(value: unknown): Snapshot {
     )
       fail();
   }
-  if (s.session !== null) {
-    const session = record(s.session);
+  const checkSession = (raw: unknown) => {
+    const session = record(raw);
     if (
       session.contextPrelude !== undefined &&
       (!validContextText(session.contextPrelude) ||
@@ -714,6 +714,11 @@ export function validateSnapshot(value: unknown): Snapshot {
         !/^(?:\/practice|\/knowledge\/[a-z0-9-]+|\/books\/[a-z0-9-]+\/lessons\/[1-9]\d*)$/.test(session.returnTo))
     )
       fail();
+  };
+  if (s.session !== null) checkSession(s.session);
+  if (s.parked !== undefined) {
+    checkSession(s.parked);
+    if (record(s.parked).mode === "practice" || record(s.parked).phase === "complete") fail();
   }
   return value as Snapshot;
 }

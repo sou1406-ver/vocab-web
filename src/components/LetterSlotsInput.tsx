@@ -18,11 +18,24 @@ interface Props {
   disabled?: boolean;
   inputRef?: RefObject<HTMLInputElement | null>;
   revealed?: readonly number[];
+  /** Sits inside a sentence, in place of the blank; `form` names the form it submits. */
+  inline?: boolean;
+  form?: string;
 }
 
 // One native input keeps selection, paste and mobile keyboard behavior intact.
 // The cells only display the entered value; they never contain answer letters.
-export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputRef, revealed = [] }: Props) {
+export function LetterSlotsInput({
+  id,
+  answer,
+  value,
+  onChange,
+  disabled,
+  inputRef,
+  revealed = [],
+  inline = false,
+  form,
+}: Props) {
   const native = useRef<HTMLInputElement | null>(null);
   const nativeEdit = useRef<NativeSlotEdit | undefined>(undefined);
   const pendingCaret = useRef<number | null>(null);
@@ -50,13 +63,14 @@ export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputR
   });
 
   return (
-    <div className={`letter-slots${disabled ? " is-disabled" : ""}`}>
+    <span className={`letter-slots${inline ? " is-inline" : ""}${disabled ? " is-disabled" : ""}`}>
       <input
         ref={(node) => {
           native.current = node;
           if (inputRef) inputRef.current = node;
         }}
         id={id}
+        form={form}
         className="letter-slots-input"
         type="text"
         lang="en"
@@ -93,7 +107,7 @@ export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputR
         }}
         onSelect={(event) => updateSelection(event.currentTarget)}
       />
-      <div className="letter-slots-cells" aria-hidden="true">
+      <span className="letter-slots-cells" aria-hidden="true">
         {template.map((expected, index) => {
           const fixed = isFixedSeparator(expected);
           const char = fixed ? expected : (entered[index] ?? "");
@@ -120,7 +134,7 @@ export function LetterSlotsInput({ id, answer, value, onChange, disabled, inputR
             </span>
           );
         })}
-      </div>
-    </div>
+      </span>
+    </span>
   );
 }

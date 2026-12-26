@@ -1,3 +1,4 @@
+import { anyOpenSession } from "../domain/open-session";
 import type { StoreApi } from "zustand/vanilla";
 import type { AppState } from "./store";
 import {
@@ -68,8 +69,7 @@ export async function refreshContentEdits(store: StoreApi<AppState>, force = fal
   const fresh = await fetchContentEdits();
   writeCache(fresh);
   if (same(fresh, appliedEdits())) return false;
-  const session = store.getState().data.session;
-  if (!force && session && session.phase !== "complete") return false;
+  if (!force && anyOpenSession(store.getState().data)) return false;
   applyContentEdits(fresh);
   store.setState({ clock: Date.now() });
   return true;

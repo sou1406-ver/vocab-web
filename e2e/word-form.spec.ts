@@ -1,4 +1,4 @@
-import { scanAccessibility, waitForResult, waitForSaved, clickRandomLetterHint } from "./app-ready";
+import { scanAccessibility, waitForResult, waitForSaved, openHintLetter } from "./app-ready";
 import { test, expect, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import type { ClozeChoiceQuestion, Snapshot, WordFormQuestion } from "../src/domain/types";
@@ -34,6 +34,9 @@ async function readSnapshot(page: Page) {
   );
 }
 
+/** The blank is an input inside the sentence, so its underscores are not text. */
+const shown = (prompt: string) => prompt.replace(/_{3,}/, "");
+
 test("typed word form loads on demand, keeps cues and hints across tabs, and retries missed questions", async ({
   page,
   context,
@@ -62,10 +65,10 @@ test("typed word form loads on demand, keeps cues and hints across tabs, and ret
   expect(state.session!.questions.every((q) => q.kind === "word-form")).toBe(true);
   expect(question.answer).toBe(original.answer);
   expect(question.prompt).toBe(`${original.prompt} (${cue})`);
-  await expect(page.locator(".question-prompt p")).toHaveText(question.prompt);
+  await expect(page.locator(".question-prompt p")).toHaveText(shown(question.prompt));
   await expect(page.locator(".answer-option")).toHaveCount(0);
   const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
-  await clickRandomLetterHint(page);
+  await openHintLetter(page);
   await expect(input).toBeFocused();
   await waitForSaved(page);
   await page.reload();
@@ -74,7 +77,7 @@ test("typed word form loads on demand, keeps cues and hints across tabs, and ret
   const other = await context.newPage();
   await waitForSaved(page);
   await other.goto("/study");
-  await clickRandomLetterHint(other);
+  await openHintLetter(other);
   await expect(page.locator(".letter-slot.is-revealed")).toHaveCount(2);
   expect((await scanAccessibility(page)).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -107,7 +110,7 @@ test("typed word form loads on demand, keeps cues and hints across tabs, and ret
   await waitForResult(page);
   await page.getByRole("button", { name: "Luyện lại từ vừa sai" }).click();
   await expect(page.getByRole("heading", { name: "Gõ dạng từ phù hợp" })).toBeVisible();
-  await expect(page.locator(".question-prompt p")).toHaveText(next.prompt);
+  await expect(page.locator(".question-prompt p")).toHaveText(shown(next.prompt));
   expect((await readSnapshot(page)).session!.questions).toEqual([next]);
   expect(requests).toBe(2);
 });
@@ -132,8 +135,8 @@ for (const fixture of [
     await page.goto(`/books/toeic-600/lessons/${authored.lessonId}`);
     await page.getByRole("button", { name: "Luyện dạng từ — gõ", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Gõ dạng từ phù hợp" })).toBeVisible();
-    await expect(page.locator(".question-prompt p")).toHaveText(`${authored.question.prompt} (${fixture.cue})`);
-    for (let index = 0; index < fixture.hints; index++) await clickRandomLetterHint(page);
+    await expect(page.locator(".question-prompt p")).toHaveText(shown(`${authored.question.prompt} (${fixture.cue})`));
+    for (let index = 0; index < fixture.hints; index++) await openHintLetter(page);
     const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
     await input.fill(fixture.answer);
     await input.press("Enter");

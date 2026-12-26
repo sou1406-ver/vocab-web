@@ -294,7 +294,12 @@ export function CloudProvider({
               ]
             : record.pending;
           const data = materialize(record.confirmed, pending);
-          return { ...record, pending, guestDecision: true, snapshot: { ...data, session: record.snapshot.session } };
+          return {
+            ...record,
+            pending,
+            guestDecision: true,
+            snapshot: { ...data, session: record.snapshot.session, parked: record.snapshot.parked },
+          };
         });
         if (ticket === lifetime.current && store.getState().profileKey === profile) {
           if (result.snapshot.revision >= store.getState().data.revision) store.setState({ data: result.snapshot });

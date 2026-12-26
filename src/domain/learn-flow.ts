@@ -138,26 +138,6 @@ export function makeLearnFlow(
       })
       .slice(0, 3);
     if (!short && drag.length >= 2) steps.push({ kind: "drag", group, items: drag });
-    for (const word of [...batch].reverse()) {
-      const example = exampleFor(word);
-      const tokens = example?.text.trim().split(/\s+/) ?? [];
-      if (tokens.length < 4) continue;
-      const count = Math.min(6, tokens.length);
-      const answer = Array.from({ length: count }, (_, index) =>
-        tokens
-          .slice(Math.floor((index * tokens.length) / count), Math.floor(((index + 1) * tokens.length) / count))
-          .join(" "),
-      );
-      if (new Set(answer).size < answer.length) continue;
-      steps.push({
-        kind: "arrange",
-        group,
-        wordId: word.id,
-        answer,
-        tiles: shuffleSeeded(answer, `${seed}:${group}:arrange`),
-      });
-      break;
-    }
     if (!short && speaking) {
       const word = batch[1] ?? first;
       steps.push({ kind: "speak", group, wordId: word.id, answer: word.text });

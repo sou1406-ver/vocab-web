@@ -106,7 +106,7 @@ test("completes the five reviewed lesson stages with durable scores and targeted
   const initial = (await readSnapshot(page)).session!;
   const flow = initial.learnFlow!;
   expect(new Set(flow.steps.map(({ kind }) => kind))).toEqual(
-    new Set(["guess", "card", "listen", "match", "tiles", "drag", "arrange", "speak"]),
+    new Set(["guess", "card", "listen", "match", "tiles", "drag", "speak"]),
   );
   const bank = (group: string) => page.getByRole("group", { name: group, exact: true });
   const next = page.getByRole("button", { name: "Tiếp tục", exact: true });

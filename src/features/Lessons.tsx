@@ -1,4 +1,5 @@
 "use client";
+import { useOpenLesson } from "../state/use-open-lesson";
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -54,11 +55,10 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
   const inspect = useWord();
   const router = useRouter();
   const lesson = catalog.lessons.find((l) => l.id === Number(id));
-  const active = data.session && data.session.phase !== "complete";
+  const { lesson: active, goOn } = useOpenLesson();
   if (lesson) {
     const exercise = exerciseEntry(book, lesson.id);
     const practiceCloze = async (kind: "cloze-choice" | "word-form-choice" | "word-form") => {
-      if (active) return router.push("/study");
       const controller = new AbortController();
       request.current?.abort();
       request.current = controller;
@@ -95,7 +95,6 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       { kind: "listen-type", title: "Nghe gõ từ" },
     ] as const;
     const practiceListening = async (kind: "listen-choice" | "listen-type") => {
-      if (active) return router.push("/study");
       setListeningError("");
       try {
         if (
@@ -110,18 +109,14 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       }
     };
     const buildCount = makeBuildQuestions(words, "preview").length;
-    const synonymGroups = [
-      { kind: "synonym-choice", title: "Đồng nghĩa" },
-      { kind: "synonym-context", title: "Gần nghĩa trong câu" },
-    ] as const;
-    const practiceSynonym = async (kind: (typeof synonymGroups)[number]["kind"]) => {
-      if (active) return router.push("/study");
+    const synonymCount = makeSynonymQuestions(words, catalog.words, "preview").length;
+    const practiceSynonym = async () => {
       setSynonymError("");
       try {
         if (
           await startExercises(
-            (sessionId, snapshot) => makeSynonymQuestions(words, catalog.words, kind, sessionId, snapshot.progress),
-            `${kind === "synonym-choice" ? "Đồng nghĩa / trái nghĩa" : "Gần nghĩa trong câu"} · ${lesson.title}`,
+            (sessionId, snapshot) => makeSynonymQuestions(words, catalog.words, sessionId, snapshot.progress),
+            `Đồng nghĩa · ${lesson.title}`,
           )
         )
           router.push("/study");
@@ -130,7 +125,6 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       }
     };
     const practiceBuild = async () => {
-      if (active) return router.push("/study");
       setBuildError("");
       try {
         if (await startExercises((sessionId) => makeBuildQuestions(words, sessionId), `Ghép từ · ${lesson.title}`))
@@ -144,7 +138,6 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
     const passage = passageFor(book, lesson.id);
     const learned = words.length - untested.length;
     const practiceRecognition = async () => {
-      if (active) return router.push("/study");
       setRecognitionError("");
       try {
         const title = `Chọn nghĩa / chọn từ · ${lesson.title}`;
@@ -163,7 +156,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
       }
     };
     const begin = async () => {
-      if (active) return router.push("/study");
+      if (active) return goOn();
       const title = `Bài ${lesson.id} · ${lesson.title}`;
       // Lessons with film moments open with guessing from the film, then the memorising steps.
       const started =
@@ -212,19 +205,16 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
             },
           ]
         : []),
-      ...synonymGroups.flatMap((group) => {
-        const count = makeSynonymQuestions(words, catalog.words, group.kind, "preview", data.progress).length;
-        return count
-          ? [
-              {
-                title: group.title,
-                detail: `${count} câu`,
-                button: group.title,
-                action: () => void practiceSynonym(group.kind),
-              },
-            ]
-          : [];
-      }),
+      ...(synonymCount
+        ? [
+            {
+              title: "Đồng nghĩa",
+              detail: `${synonymCount} câu`,
+              button: "Đồng nghĩa",
+              action: () => void practiceSynonym(),
+            },
+          ]
+        : []),
       ...(voices.length > 0
         ? listeningGroups.map((group) => ({
             title: group.title,
@@ -310,12 +300,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
           </section>
           <section className="panel lesson-practice" aria-labelledby="lesson-practice-title">
             <h2 id="lesson-practice-title">Luyện thêm</h2>
-            <p className="muted">Luyện thêm không tăng bậc ôn.</p>
-            {active && (
-              <p className="lesson-practice-note muted">
-                Tiếp tục hoặc kết thúc lượt đang học trước khi mở bài luyện mới.
-              </p>
-            )}
+            <p className="muted">Lượt đang học vẫn được giữ lại khi bạn luyện thêm.</p>
             <div className="lesson-practice-rows">
               {book.id === "toeic-600" && lesson.id % 5 === 0 && (
                 <section className="lesson-practice-row" aria-label="Word Review">
@@ -326,7 +311,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
                   <button
                     type="button"
                     className="button secondary"
-                    disabled={!ready || busy || Boolean(active)}
+                    disabled={!ready || busy}
                     onClick={async () => {
                       const group = catalog.words.filter(
                         (word) => word.lesson >= lesson.id - 4 && word.lesson <= lesson.id,
@@ -355,7 +340,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
                   <button
                     className="button secondary"
                     aria-label={practice.pending ? "Đang tải bài tập…" : practice.button}
-                    disabled={busy || loading || Boolean(active) || practice.unavailable}
+                    disabled={busy || loading || practice.unavailable}
                     onClick={practice.action}
                   >
                     {practice.pending ? "Đang tải" : practice.button.startsWith("Luyện") ? "Luyện" : practice.button}

@@ -43,7 +43,11 @@ export function connectAccountSync(
           ...record,
           confirmed,
           pending,
-          snapshot: { ...projected, session: restored ? null : record.snapshot.session },
+          snapshot: {
+            ...projected,
+            session: restored ? null : record.snapshot.session,
+            parked: restored ? undefined : record.snapshot.parked,
+          },
         };
       } catch (error) {
         if (error instanceof Error && /khôi phục/.test(error.message)) return { ...record, confirmed, pending };

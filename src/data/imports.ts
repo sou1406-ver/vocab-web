@@ -1,3 +1,4 @@
+import { anyOpenSession } from "../domain/open-session";
 import type { Catalog, Snapshot, Word, WordProgress } from "../domain/types";
 import { dayKey, nextDue } from "../domain/learning";
 import { record, validateSnapshot } from "./validation";
@@ -120,8 +121,7 @@ export async function previewImport(text: string, catalog: Catalog, at = Date.no
 }
 export function applyImport(current: Snapshot, preview: ImportPreview): Snapshot {
   if (current.imports.includes(preview.id)) throw new Error("Bản sao lưu này đã được nhập trước đó.");
-  if (current.session && current.session.phase !== "complete")
-    throw new Error("Hãy kết thúc lượt đang học trước khi nhập dữ liệu.");
+  if (anyOpenSession(current)) throw new Error("Hãy kết thúc lượt đang học trước khi nhập dữ liệu.");
   if (preview.kind === "backup") {
     const snapshot = validateSnapshot(preview.snapshot);
     return {

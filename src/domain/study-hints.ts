@@ -8,7 +8,6 @@ export type StudyHintPrice = "free" | "letter" | "assisted";
 export interface StudyHintOffer {
   hint: StudyHint;
   price: StudyHintPrice;
-  blocked?: boolean;
 }
 
 const semanticKinds = ["example", "definition", "synonym"] as const;
@@ -24,6 +23,8 @@ const isSemanticKind = (kind: unknown) => semanticKinds.some((item) => kind === 
 const isLetterKind = (kind: unknown) => letterKinds.some((item) => kind === item);
 
 export function hintKindFitsQuestion(kind: unknown, questionKind: unknown) {
+  // Choosing between a word and its meaning, a sentence with the word is the light hint before two choices go.
+  if (kind === "example" && (questionKind === "meaning" || questionKind === "word-choice")) return true;
   if (kind === "eliminate") return CHOICE_KINDS.some((item) => item === questionKind);
   if (isLetterKind(kind)) return isTypedKind(questionKind);
   if (kind === "pronunciation" || isSemanticKind(kind))
@@ -53,9 +54,15 @@ export function nextHintPosition(session: StudySession, index = session.index): 
   const letters = letterPositions(question.answer);
   const revealed = new Set(session.revealed ?? []);
   if (letters.filter((position) => !revealed.has(position)).length <= 1) return -1;
-  const order = shuffleSeeded(letters, `${session.id}:${index}:hint`);
+  return letters.find((position) => !revealed.has(position)) ?? -1;
+}
+
+/** Sessions saved before letters opened from the left hold them in this shuffled order; they must stay readable. */
+function shuffledHintPosition(session: StudySession) {
+  const letters = letterPositions(session.questions[session.index].answer as string);
+  const order = shuffleSeeded(letters, `${session.id}:${session.index}:hint`);
   if (letters.length >= 4 && order[0] === letters[0]) [order[0], order[1]] = [order[1], order[0]];
-  return order.find((position) => !revealed.has(position)) ?? -1;
+  return order.find((position) => !session.revealed?.includes(position));
 }
 
 const normalizeExample = (text: string) => normalize(text.replace(/_+/g, "___"));
@@ -96,6 +103,8 @@ export function studyHintFitsQuestion(value: unknown, question: Question): value
       )
     );
   }
+  // The word is on screen already, so its sentence is shown whole.
+  if (question.kind === "meaning") return cueText(content) && !normalize(question.prompt).includes(normalize(content));
   if (isSemanticKind(kind))
     return (
       cueText(content) &&
@@ -132,7 +141,10 @@ export function studyHintPrice(session: StudySession, hint: StudyHint): StudyHin
     return null;
   if (isSemanticHint(hint)) return session.hints?.some(isSemanticHint) ? "assisted" : "free";
   if (hint.kind === "pronunciation" || hint.kind === "eliminate") return "assisted";
-  if (hint.kind === "letter" && hint.value !== nextHintPosition(session)) return null;
+  if (hint.kind === "letter") {
+    const next = nextHintPosition(session);
+    if (next < 0 || (hint.value !== next && hint.value !== shuffledHintPosition(session))) return null;
+  }
   const used = new Set(session.revealed ?? []);
   const count = new Set([...used, ...hintLetterPositions(hint)]).size;
   const limit = hintAllowance(question.answer);
@@ -196,6 +208,10 @@ function semanticHints(question: Question, source: Word): SemanticHint[] {
       ? undefined
       : source;
   if (!fields) return [];
+  if (question.kind === "meaning") {
+    const value = fields.examples.find(({ text }) => studyHintFitsQuestion({ kind: "example", value: text }, question));
+    return value ? [{ kind: "example", value: value.text }] : [];
+  }
   const pattern = new RegExp(answerPattern(question.answer), "giu");
   const example = fields.examples
     .flatMap(({ text }) => {
@@ -216,22 +232,7 @@ function semanticHints(question: Question, source: Word): SemanticHint[] {
   ];
 }
 
-function affixHint(word: Word, answer: string, kind: "prefix" | "suffix"): StudyHint | undefined {
-  const form =
-    normalize(word.text) === normalize(answer)
-      ? word
-      : word.family.find((item) => normalize(item.text) === normalize(answer));
-  const marked = kind === "prefix" ? form?.parts?.[0] : form?.parts?.at(-1);
-  const affix = marked?.match(kind === "prefix" ? /^(\p{L}+)-$/u : /^-(\p{L}+)$/u)?.[1];
-  if (!affix) return;
-  const letters = letterPositions(answer);
-  const length = Array.from(affix).length;
-  const matches =
-    kind === "prefix" ? normalize(answer).startsWith(normalize(affix)) : normalize(answer).endsWith(normalize(affix));
-  if (!matches || length >= letters.length) return;
-  return { kind, value: kind === "prefix" ? letters.slice(0, length) : letters.slice(-length) };
-}
-
+/** Hints left for this question, lightest first: what costs nothing, then letters, then what counts as a miss. */
 export function studyHintOffers(
   session: StudySession,
   word: Word,
@@ -240,32 +241,26 @@ export function studyHintOffers(
 ): StudyHintOffer[] {
   const question = session.questions[session.index];
   if (session.phase !== "question" || typeof question.answer !== "string") return [];
-  const offers: StudyHintOffer[] = [];
-  const add = (hint?: StudyHint) => {
-    if (!hint) return;
-    const price = studyHintPrice(session, hint);
-    if (price) offers.push({ hint, price });
-    else if (
-      (hint.kind === "prefix" || hint.kind === "suffix") &&
-      !session.hints?.some(({ kind }) => kind === hint.kind) &&
-      hint.value.some((position) => !session.revealed?.includes(position))
-    )
-      offers.push({ hint, price: "letter", blocked: true });
-  };
+  const { answer } = question;
+  const hints: StudyHint[] = [];
   if (hintKindFitsQuestion("example", question.kind)) {
-    const source = sourceForAnswer(word, question.answer, all);
-    if (source) semanticHints(question, source).forEach(add);
+    const source = question.kind === "meaning" ? word : sourceForAnswer(word, answer, all);
+    if (source) hints.push(...semanticHints(question, source));
   }
+  // Hearing the word comes before letters past the allowance, which would soon spell it out.
+  if (canSpeak && hintKindFitsQuestion("pronunciation", question.kind)) hints.push({ kind: "pronunciation" });
   const position = nextHintPosition(session);
-  if (position >= 0) add({ kind: "letter", value: position });
-  if (hintKindFitsQuestion("letter", question.kind)) {
-    add(affixHint(word, question.answer, "prefix"));
-    add(affixHint(word, question.answer, "suffix"));
-  }
-  if (canSpeak && hintKindFitsQuestion("pronunciation", question.kind)) add({ kind: "pronunciation" });
+  if (position >= 0) hints.push({ kind: "letter", value: position });
   if (hintKindFitsQuestion("eliminate", question.kind) && question.options?.length === 4) {
-    const wrong = question.options.filter((option) => normalize(option) !== normalize(question.answer as string));
-    add({ kind: "eliminate", value: shuffleSeeded(wrong, `${session.id}:${session.index}:eliminate`).slice(0, 2) });
+    const wrong = question.options.filter((option) => normalize(option) !== normalize(answer));
+    const value = shuffleSeeded(wrong, `${session.id}:${session.index}:eliminate`).slice(0, 2);
+    hints.push({ kind: "eliminate", value });
   }
-  return offers;
+  const weight: Record<StudyHintPrice, number> = { free: 0, letter: 1, assisted: 2 };
+  return hints
+    .flatMap((hint) => {
+      const price = studyHintPrice(session, hint);
+      return price ? [{ hint, price }] : [];
+    })
+    .sort((a, b) => weight[a.price] - weight[b.price]);
 }

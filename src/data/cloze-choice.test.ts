@@ -131,7 +131,8 @@ describe("Authored cloze choices", () => {
     });
     expect(validateSnapshot(answered)).toBe(answered);
     expect(answerQuestion(answered, "session", 0, "agreement", false, 102).events).toHaveLength(1);
-    expect(() => beginExerciseSession(state, catalog, [q], "Other", "other", 102)).toThrow();
+    // A new practice round may replace an unfinished one.
+    expect(beginExerciseSession(state, catalog, [q], "Other", "other", 102).session?.id).toBe("other");
     expect(() => beginExerciseSession(emptySnapshot(), catalog, [], "Empty", "empty", 100)).toThrow();
   });
   it("rejects malformed choice payloads and source identifiers", () => {

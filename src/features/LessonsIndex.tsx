@@ -66,7 +66,6 @@ export default function LessonsIndex() {
     });
   };
   const practiceMatch = async () => {
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
     setMatchError("");
     try {
       if (

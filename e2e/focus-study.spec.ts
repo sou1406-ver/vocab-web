@@ -11,9 +11,8 @@ test("study supports Enter, numbered choices, H hints and Escape without losing 
   await waitForSaved(page);
   await page.locator(".study-heading h1").focus();
   await page.keyboard.press("h");
-  await expect(page.getByRole("group", { name: "Các loại gợi ý" })).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("group", { name: "Các loại gợi ý" })).not.toBeVisible();
+  await expect(page.locator(".study-hint-cues dt")).toHaveText("Câu ví dụ");
+  await waitForSaved(page);
   await expect(page).toHaveURL(/\/study$/);
   const before = await readSnapshot(page);
   const question = before.session!.questions[before.session!.index];

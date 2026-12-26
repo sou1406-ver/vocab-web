@@ -18,8 +18,7 @@ export const previewFormats = [
   ["verb-form", "Chia động từ"],
   ["build", "Ghép từ"],
   ["arrange", "Sắp xếp câu"],
-  ["synonym-choice", "Đồng nghĩa / trái nghĩa"],
-  ["synonym-context", "Gần nghĩa trong câu"],
+  ["synonym-choice", "Đồng nghĩa"],
   ["match", "Nối từ theo chủ đề"],
   ["listen-choice", "Nghe · chọn"],
   ["listen-type", "Nghe · gõ"],
@@ -63,8 +62,7 @@ export function previewQuestions(
     case "build":
       return makeBuildQuestions(words, seed);
     case "synonym-choice":
-    case "synonym-context":
-      return makeSynonymQuestions(words, book.catalog.words, format, seed, {});
+      return makeSynonymQuestions(words, book.catalog.words, seed, {});
     case "match":
       return makeMatchQuestions(book.catalog, lesson.topicId, {}, seed);
     case "listen-choice":

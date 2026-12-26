@@ -1,5 +1,6 @@
 "use client";
 
+import { useOpenLesson } from "../state/use-open-lesson";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -143,8 +144,9 @@ function Pilot({
     setDone(false);
   };
   const goOn = () => (next ? select(next) : setDone(true));
+  const { lesson: openedLesson, goOn: resumeOpened } = useOpenLesson();
   const quickLearn = async () => {
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
+    if (openedLesson) return resumeOpened();
     const words = pilot.words.items.flatMap((item) => {
       const word = byId.get(item.wordId);
       return word ? [withLessonWord(firstLearnSense(word), item)] : [];
@@ -157,7 +159,6 @@ function Pilot({
   };
   const wrong = [...new Set(reviewed.flatMap((section) => results[section]?.wrongWordIds ?? []))];
   const retry = async () => {
-    if (data.session && data.session.phase !== "complete") return router.push("/study");
     const words = wrong.flatMap((id) => byId.get(id) ?? []);
     if (words.length && (await start(words, "practice", "Ôn từ sai trong bài", returnTo))) router.push("/study");
   };

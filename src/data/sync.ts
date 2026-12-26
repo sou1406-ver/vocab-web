@@ -107,7 +107,7 @@ export function createChange(
       generation,
       kind: "restore",
       patch: {},
-      restored: { ...after, session: null, revision: 0 },
+      restored: { ...after, session: null, parked: undefined, revision: 0 },
     };
   }
   const patch: Patch = {};
@@ -218,6 +218,7 @@ export function materialize(confirmed: CommittedChange[], pending: Change[] = []
     if (change.kind === "restore") {
       state = structuredClone(validateSnapshot(change.restored));
       state.session = null;
+      delete state.parked;
       generation = change.id;
       covered = new Set(state.events.map((e) => e.id));
       events.clear();

@@ -51,7 +51,7 @@ function Target({ text, target }: { text: string; target: string }) {
   return (
     <>
       {text.slice(0, match.start)}
-      <strong>{text.slice(match.start, match.end)}</strong>
+      <mark className="ui-example-target">{text.slice(match.start, match.end)}</mark>
       {text.slice(match.end)}
     </>
   );
@@ -104,7 +104,10 @@ export function WordDictionary({
           <ul>
             {collocations.map((item) => (
               <li key={item.text}>
-                <strong lang="en">{item.text}</strong> <span className="muted">{item.translation}</span>
+                <strong className="word-phrase" lang="en">
+                  {item.text}
+                </strong>{" "}
+                <span className="muted">{item.translation}</span>
               </li>
             ))}
           </ul>

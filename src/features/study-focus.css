@@ -95,14 +95,6 @@
       font-size: 15px;
       text-align: left;
     }
-    /* The help column sits at the top of the card, so the hints open downwards inside it. */
-    .is-focused .question-help .study-hint-menu {
-      position: static;
-      width: auto;
-      max-height: none;
-      margin-top: 8px;
-      box-shadow: none;
-    }
   }
   .practice-result header {
     display: grid;

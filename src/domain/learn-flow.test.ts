@@ -24,7 +24,7 @@ it("plans alternating five-word activities with a shorter option", () => {
   for (const group of [0, 1]) {
     const steps = full.steps.filter((step) => step.group === group);
     expect(new Set(steps.map(({ kind }) => kind))).toEqual(
-      new Set(["guess", "card", "listen", "match", "tiles", "drag", "arrange", "speak"]),
+      new Set(["guess", "card", "listen", "match", "tiles", "drag", "speak"]),
     );
     for (const [index, step] of steps.entries()) {
       if (step.kind === "guess") expect(steps[index + 1]).toMatchObject({ kind: "card", wordId: step.wordId });

@@ -19,6 +19,7 @@ import { distractorPool, type TestedProgress } from "./distractors";
 import { learningItems, studyWords } from "./lexicon";
 import { captureStudyBaseline } from "./study-progress";
 import { queueSenseRepair, schedulesAnswer } from "./sense-check";
+import { openLesson, openPractice } from "./open-session";
 import { countsForSchedule, missedLastDay, reschedule } from "./schedule";
 import { planReviews, replaySkills } from "./skills";
 import { answerContext, isContextQuestion, scoredAnswer } from "./context";
@@ -192,6 +193,21 @@ export function makeQuestions(
     };
   });
 }
+/** Clears the way for a new round: practice sets an open lesson aside, and an open practice round is closed. */
+function makeRoom(snapshot: Snapshot, mode: SessionMode, at: number): Snapshot {
+  const practice = openPractice(snapshot);
+  const cleared = practice ? { ...finishSession(snapshot, false, at), session: null } : snapshot;
+  const lesson = openLesson(cleared);
+  if (!lesson) return cleared;
+  if (mode !== "practice") throw new Error("Bạn còn một lượt đang học. Hãy tiếp tục hoặc kết thúc lượt đó trước.");
+  return { ...cleared, session: null, parked: lesson };
+}
+/** Brings the lesson that was set aside back on screen, closing the practice round that took its place. */
+export function resumeLesson(snapshot: Snapshot, at = Date.now()): Snapshot {
+  const { parked, ...rest } = snapshot;
+  if (!parked) return snapshot;
+  return { ...(openPractice(rest) ? finishSession(rest, false, at) : rest), session: parked };
+}
 export function beginSession(
   snapshot: Snapshot,
   catalog: Catalog,
@@ -201,8 +217,7 @@ export function beginSession(
   id: string,
   at = Date.now(),
 ): Snapshot {
-  if (snapshot.session && snapshot.session.phase !== "complete")
-    throw new Error("Bạn còn một lượt đang học. Hãy tiếp tục hoặc kết thúc lượt đó trước.");
+  snapshot = makeRoom(snapshot, mode, at);
   if (!words.length) throw new Error("Chưa có từ phù hợp cho lượt này.");
   const session: StudySession = {
     progressBaseline: captureStudyBaseline(snapshot, [...catalog.words, ...snapshot.customWords, ...words]),
@@ -242,8 +257,7 @@ export function beginGroupedLearn(
   speaking = true,
   lines: GuessLines = {},
 ): Snapshot {
-  if (snapshot.session && snapshot.session.phase !== "complete")
-    throw new Error("Bạn còn một lượt đang học. Hãy tiếp tục hoặc kết thúc lượt đó trước.");
+  snapshot = makeRoom(snapshot, "learn", at);
   if (!words.length) throw new Error("Chưa có từ phù hợp cho lượt này.");
   const selected = words.map((word) => (word.groupWordId ? word : firstLearnSense(word)));
   const questions: Question[] = selected.map((word) => ({

@@ -1,4 +1,4 @@
-import { scanAccessibility, setTheme, waitForResult, waitForSaved, clickRandomLetterHint } from "./app-ready";
+import { scanAccessibility, setTheme, waitForResult, waitForSaved, openHintLetter } from "./app-ready";
 import { test, expect } from "@playwright/test";
 import { readSnapshot } from "./speech-mock";
 
@@ -103,10 +103,10 @@ test("hint letters stay locked, record assistance and native input styling is in
       .map((char, index) => (indices.includes(index) ? char : uppercase ? char.toUpperCase() : " "))
       .join("")
       .trimEnd();
-  await clickRandomLetterHint(page);
+  await openHintLetter(page);
   await expect(page.locator(".letter-slot.is-revealed")).toHaveCount(1);
   const first = await positions();
-  expect(first[0]).not.toBe(0);
+  expect(first).toEqual([0]);
   await expect(input).toHaveValue(projected(first));
   await expect(page.locator(".letter-slot.is-revealed")).toHaveText("agreement"[first[0]]);
   await input.press("ControlOrMeta+A");
@@ -118,7 +118,7 @@ test("hint letters stay locked, record assistance and native input styling is in
   const other = await context.newPage();
   await waitForSaved(page);
   await other.goto("/study");
-  await clickRandomLetterHint(other);
+  await openHintLetter(other);
   await expect(page.locator(".letter-slot.is-revealed")).toHaveCount(2);
   const second = await positions();
   expect((await readSnapshot(page)).session!.revealed!.slice().sort((a, b) => a - b)).toEqual(second);
@@ -148,7 +148,7 @@ test("hint letters stay locked, record assistance and native input styling is in
     await page.setViewportSize(viewport);
     await setTheme(page, theme);
   }
-  await clickRandomLetterHint(page);
+  await openHintLetter(page);
   await expect(page.locator(".letter-slot.is-revealed")).toHaveCount(3);
   const third = await positions();
   await expect(input).toHaveValue(projected(third));
@@ -205,7 +205,7 @@ test("typed answers cap typing and paste and reject incomplete Enter without rec
   expect(answered.session!.feedback!.input).toBe("xxxxxxxxx");
 });
 
-test("typing at End with a final hint fills an empty cell and keeps the hinted letter", async ({ page }, testInfo) => {
+test("typing at End after a hint fills an empty cell and keeps the hinted letter", async ({ page }, testInfo) => {
   await page.addInitScript(() =>
     Object.defineProperty(crypto, "randomUUID", {
       value: () => "00000000-0000-4000-8000-000000000009",
@@ -214,20 +214,20 @@ test("typing at End with a final hint fills an empty cell and keeps the hinted l
   await page.goto("/books/toeic-600/lessons/1");
   await page.getByRole("button", { name: "Luyện dạng từ — gõ", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Gõ dạng từ phù hợp" })).toBeVisible();
-  await clickRandomLetterHint(page);
+  await openHintLetter(page);
   const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
-  await expect(page.locator(".is-revealed[data-slot-index='8']")).toHaveText("t");
-  await expect(input).toHaveValue("        t");
-  const slot = await page.locator("[data-slot-index='7']").boundingBox();
+  await expect(page.locator(".is-revealed[data-slot-index='0']")).toHaveText("a");
+  await expect(input).toHaveValue("a");
+  const slot = await page.locator("[data-slot-index='2']").boundingBox();
   if (testInfo.project.name === "mobile")
     await page.touchscreen.tap(slot!.x + slot!.width / 2, slot!.y + slot!.height / 2);
   else await page.mouse.click(slot!.x + slot!.width / 2, slot!.y + slot!.height / 2);
-  await input.press("n");
-  await expect(input).toHaveValue("       nt");
+  await input.press("g");
+  await expect(input).toHaveValue("ag");
   await input.press("End");
-  await input.press("a");
-  await expect(input).toHaveValue("a      nt");
-  expect(await input.evaluate((node) => (node as HTMLInputElement).selectionStart)).toBe(1);
+  await input.press("r");
+  await expect(input).toHaveValue("agr");
+  await expect(page.locator(".is-revealed[data-slot-index='0']")).toHaveText("a");
   await input.fill("agreement");
   await input.press("Enter");
   await expect(page.getByText("Chính xác. Bạn nhớ rồi!")).toBeVisible();
@@ -241,7 +241,7 @@ test("correct answer with a hint within the allowance still receives credit", as
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await page.getByRole("button", { name: "Từ tiếp theo" }).click();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
-  await clickRandomLetterHint(page);
+  await openHintLetter(page);
   const input = page.getByRole("textbox", { name: "Đáp án của bạn" });
   await input.fill("agreement");
   await input.press("Enter");
