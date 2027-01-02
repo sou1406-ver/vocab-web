@@ -46,7 +46,7 @@ test("delayed voices, device preferences, repeat slowdown and word/feedback spea
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await openWordLesson(page, { count: 5 });
   await page.evaluate(() => (window as unknown as { __speech: { load: () => void } }).__speech.load());
-  await expect(page.locator(".word-content .sound-button")).toBeVisible();
+  await expect(page.locator(".learn-card .sound-button")).toBeVisible();
   await page.getByRole("button", { name: "Đã xem, thử nhớ lại" }).click();
   await page.getByRole("button", { name: "Chưa nhớ, xem đáp án" }).click();
   await expect(page.locator(".answer-feedback .sound-button")).toBeVisible();

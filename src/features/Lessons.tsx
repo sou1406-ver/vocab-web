@@ -15,6 +15,7 @@ import { makeBuildQuestions } from "../data/build";
 import { makeSynonymQuestions } from "../data/synonyms";
 import { makeListeningQuestions } from "../data/listening";
 import { useEnglishVoices } from "../lib/use-english-voices";
+import { WordPicture } from "../components/WordPicture";
 import { needsLearning } from "../domain/lexicon";
 import { contextQuestions, passageFor, writingQuestions } from "../data/passages";
 import { posLabel } from "../domain/pos";
@@ -280,6 +281,7 @@ export default function Lessons({ bookId, lessonId: id }: { bookId?: string; les
             <div className="word-list">
               {words.map((word) => (
                 <button className="word-row" key={word.id} onClick={() => inspect(word)}>
+                  <WordPicture id={word.id} size={30} />
                   <span className="word-row-main">
                     <span className="word-row-head">
                       <b lang="en">{word.text}</b>

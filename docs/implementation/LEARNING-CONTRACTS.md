@@ -461,3 +461,13 @@ Chủ dự án duyệt bản mẫu ngày 27/12/2026. Mục này thay phần mô 
 - Mỗi câu trả lời là một event riêng, `sessionId` là `story-<ngày>-<số thứ tự>`. Từ chưa học ghi mode `learn` và có lịch ôn từ ngày mai; từ đã học ghi `practice`, theo luật ở mục 13. Bài đang học dở không bị động tới.
 - Lịch tháng đọc từ event: trả lời đúng trong ngày đó là đúng ngày, trả lời sau là làm bù. Làm bù chỉ lấp lịch, không nối lại chuỗi ngày.
 - Part 5 và Nghe chép ở mục 10 giữ nguyên, nằm dưới lịch.
+
+## 16. Đoán nghĩa có gợi ý, nghĩa phổ biến và hình của từ (02/01/2027)
+
+Yêu cầu của chủ dự án ngày 02/01/2027. Mục này thay phần từ nhiều nghĩa ở mục 15. Schema, ID từ và ID event không đổi.
+
+- **Nghĩa phổ biến:** `coreItems(word)` (`scripts/lib/learning-items.mjs`) là các nghĩa phải học. `needsLearning`, `nextLearnSense`, "Nhớ ổn định" và `requiredItemIds` của câu mới chỉ tính các nghĩa này. 14 nghĩa trong danh sách `introduced` chỉ được giới thiệu trên thẻ từ: không có câu hỏi trong lượt học hay lượt ôn. Ai đã học một nghĩa như vậy trước ngày này thì vẫn giữ tiến độ và vẫn được ôn nghĩa đó (`reviewItems`). Danh sách do Claude chọn, chưa có người duyệt.
+- **Gợi ý khi đoán:** ba nấc, xem hình, định nghĩa tiếng Anh, bỏ hai đáp án sai (`GuessHints`). Không ghi event, không lưu, không tính điểm. Dùng chung cho lượt học theo bài và Thử thách ngày.
+- **Đoán là tuỳ chọn:** "Xem nghĩa luôn" mở thẻ mà không cần đoán. `settings.skipGuess?` tắt hẳn: các bước `guess` vẫn nằm trong `learnFlow.steps`, nhưng `index` bỏ qua chúng, nên bật tắt giữa lượt không làm hỏng lượt đang lưu. Cài đặt này đồng bộ; bản web cũ còn mở không đọc được trường này và cần tải lại.
+- **Hình của từ:** `src/data/word-pictures.json` ghép ID từ với một đến ba hình trong `public/pictures` (Fluent Emoji của Microsoft, giấy phép MIT, kèm `LICENSE.txt`). Từ trong sách nào cũng phải có hình, test `word-pictures.test.ts` kiểm tra. Hình chỉ để gợi nhớ nên ẩn với trình đọc màn hình. Flashcard chỉ hiện hình ở mặt sau.
+- **Thẻ lúc học** là `LearnCard`: hình, từ, nghĩa, một câu. Phần còn lại nằm trong "Xem thêm về từ này". `WordContent` chỉ còn dùng cho hộp tra từ và thư viện.

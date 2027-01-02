@@ -1,0 +1,95 @@
+/* Word pictures and the places that show several of them. */
+@layer components {
+  .word-picture {
+    display: inline-flex;
+    flex: none;
+    gap: 4px;
+    vertical-align: middle;
+  }
+  .word-picture > img {
+    flex: none;
+  }
+  .word-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .word-tiles > li {
+    display: grid;
+    flex: 1 1 78px;
+    justify-items: center;
+    align-content: center;
+    gap: 6px;
+    min-height: 84px;
+    max-height: 110px;
+    padding: 10px 4px;
+    border-radius: 16px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .word-row > .word-picture {
+    justify-content: center;
+    gap: 2px;
+    width: 96px;
+  }
+  .library-row-open .word-picture {
+    gap: 2px;
+    width: 76px;
+    margin-inline-end: 10px;
+  }
+  .word-row-head small > [lang] {
+    white-space: nowrap;
+  }
+  @media (max-width: 1200px) {
+    .word-row > .word-picture {
+      flex-wrap: wrap;
+      width: 64px;
+    }
+  }
+  @media (max-width: 720px) {
+    .library-row-open .word-picture {
+      width: auto;
+      margin-inline-end: 6px;
+    }
+  }
+  .learn-stages {
+    display: flex;
+    justify-content: center;
+    gap: 6px 20px;
+    margin: 0 0 10px;
+    padding: 0;
+    color: var(--muted);
+    font-size: 14px;
+    list-style: none;
+  }
+  .learn-stages > li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .learn-stages > li > span {
+    display: grid;
+    place-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .learn-stages > li[aria-current] {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .learn-stages > li[aria-current] > span {
+    background: var(--highlight);
+    color: var(--on-highlight);
+  }
+}

@@ -7,6 +7,7 @@ import type { Clip } from "../data/clips";
 import { Icon } from "../shared/ui";
 import type { Word } from "../domain/types";
 import { ClipPlayer } from "./ClipPlayer";
+import { GuessHints, useGuessHints } from "./GuessHints";
 import { FlashCards } from "./FlashCards";
 import "./learn-flow-activity.css";
 
@@ -18,6 +19,7 @@ type ActivityProps = {
   onDone: (missedIds?: string[]) => void;
   onGuess: (choice: string) => void;
   canSpeakEnglish: boolean;
+  word?: Word;
   example?: string;
   clip?: Clip;
   examplesById?: Readonly<Record<string, string>>;
@@ -32,7 +34,7 @@ function shuffleForActivity<T>(items: T[], seed: string) {
 }
 
 export function LearnFlowActivity(props: ActivityProps) {
-  const { step, busy, onDone, onGuess, canSpeakEnglish, example, examplesById, clip, words = [] } = props;
+  const { step, busy, onDone, onGuess, canSpeakEnglish, word, example, examplesById, clip, words = [] } = props;
   switch (step.kind) {
     case "flash":
       return (
@@ -47,7 +49,7 @@ export function LearnFlowActivity(props: ActivityProps) {
     case "choose":
     case "hear":
     case "listen":
-      return <Choices {...{ step, busy, onDone, onGuess, canSpeakEnglish, example, clip }} />;
+      return <Choices {...{ step, busy, onDone, onGuess, canSpeakEnglish, word, example, clip }} />;
     case "tiles":
     case "arrange":
       return <Tiles {...{ step, busy, onDone, canSpeakEnglish, example }} />;
@@ -164,7 +166,7 @@ function ListenPrompt({ answer, busy, canSpeakEnglish }: { answer: string; busy:
     <div className="learn-audio">
       {canSpeakEnglish ? (
         <button
-          className="button secondary"
+          className="button secondary learn-play"
           type="button"
           onClick={() => {
             played.current = true;
@@ -172,7 +174,7 @@ function ListenPrompt({ answer, busy, canSpeakEnglish }: { answer: string; busy:
           }}
           disabled={busy}
         >
-          <Icon name="sound" size={18} /> Phát âm
+          <Icon name="sound" size={32} /> Phát âm
         </button>
       ) : (
         <p className="learn-prompt">
@@ -187,15 +189,17 @@ function Choices({
   step,
   busy,
   canSpeakEnglish,
+  word,
   example,
   clip,
   onDone,
   onGuess,
-}: Pick<ActivityProps, "busy" | "canSpeakEnglish" | "example" | "clip" | "onDone" | "onGuess"> & {
+}: Pick<ActivityProps, "busy" | "canSpeakEnglish" | "word" | "example" | "clip" | "onDone" | "onGuess"> & {
   step: Step<"guess" | "choose" | "hear" | "listen">;
 }) {
   const [chosen, setChosen] = useState<string>();
   const guess = step.kind === "guess";
+  const hints = useGuessHints(word, step.choices, step.answer);
   const vietnamese = guess || step.kind === "hear";
   const correct = chosen === step.answer;
   const choose = (choice: string) => {
@@ -216,14 +220,14 @@ function Choices({
       )
         return;
       const choice = step.choices[Number(event.key) - 1];
-      if (choice !== undefined && chosen === undefined && !busy) {
+      if (choice !== undefined && !hints.removed.includes(choice) && chosen === undefined && !busy) {
         event.preventDefault();
         setChosen(choice);
       }
     };
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, [busy, chosen, step.choices]);
+  }, [busy, chosen, step.choices, hints.removed]);
 
   return (
     <div className="learn-activity">
@@ -258,10 +262,10 @@ function Choices({
           return (
             <button
               key={choice}
-              className={`answer-option${revealed ? " correct-option" : wrong ? " wrong-option" : ""}`}
+              className={`answer-option${revealed ? " correct-option" : wrong ? " wrong-option" : ""}${guess && hints.removed.includes(choice) && chosen === undefined ? " eliminated-option" : ""}`}
               type="button"
               lang={vietnamese ? "vi" : "en"}
-              disabled={busy || chosen !== undefined}
+              disabled={busy || chosen !== undefined || (guess && hints.removed.includes(choice))}
               aria-keyshortcuts={index < 4 ? String(index + 1) : undefined}
               onClick={() => choose(choice)}
             >
@@ -272,6 +276,7 @@ function Choices({
           );
         })}
       </div>
+      {guess && chosen === undefined && <GuessHints hints={hints} busy={busy} onSkip={() => onDone()} />}
       {chosen !== undefined && clip && (
         <div className="clip-explain">
           <p>{clip.line.vi}</p>

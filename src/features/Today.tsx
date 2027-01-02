@@ -16,6 +16,8 @@ import { learningStreak } from "../domain/streak";
 import { BookSwitch } from "../components/BookSwitch";
 import { CultivationCard } from "../components/CultivationCard";
 import { SceneArt } from "../components/SceneArt";
+import { Picture } from "../components/WordPicture";
+import { WordTiles } from "../components/WordTiles";
 import { StreakFire } from "../components/StreakFire";
 import { Button } from "../components/ui/button";
 import { wordOverview } from "./word-overview";
@@ -44,6 +46,10 @@ export function Today() {
     () => todayLearnPlan(catalog.words, due, data, clock, words).newWords.slice(0, 5),
     [catalog, due, data, clock, words],
   );
+  const activeWords = useMemo(() => {
+    const ids = new Set(active?.questions.map(({ wordId }) => wordId));
+    return [...ids].slice(0, 5).flatMap((id) => overview.byItemId.get(id) ?? []);
+  }, [active, overview]);
   const lesson = catalog.lessons.find(({ id }) => id === nextWords[0]?.lesson);
   useEffect(() => {
     const startOnEnter = (event: KeyboardEvent) => {
@@ -116,28 +122,26 @@ export function Today() {
 
       <div className="today-ways">
         <section className="today-way" aria-labelledby="way-lesson">
-          <SceneArt scene={lesson?.topicId ?? "empty"} />
-          <h2 id="way-lesson">Học theo bài</h2>
-          <ul className="today-workload">
-            {active ? (
-              <>
-                <li>Đang học dở: {active.title}</li>
-                <li>Bấm để học tiếp đúng chỗ vừa dừng</li>
-              </>
-            ) : lesson ? (
-              <>
-                <li>
-                  Bài {lesson.id}, {lesson.title}
-                </li>
-                <li>
-                  {nextWords.length} từ mỗi lượt, khoảng {Math.ceil(nextWords.length * 1.6)} phút
-                </li>
-                <li>{remaining ? `Mục tiêu hôm nay còn ${remaining} từ mới` : "Đã đạt mục tiêu từ mới hôm nay"}</li>
-              </>
-            ) : (
-              <li>Bạn đã học hết từ trong sách này</li>
-            )}
-          </ul>
+          <header>
+            <div>
+              <h2 id="way-lesson">Học theo bài</h2>
+              <p className="today-workload">
+                {active
+                  ? `Đang học dở: ${active.title}`
+                  : lesson
+                    ? `Bài ${lesson.id} · ${lesson.title}`
+                    : "Đã học hết từ trong sách"}
+              </p>
+            </div>
+            <SceneArt scene={lesson?.topicId ?? "empty"} />
+          </header>
+          <WordTiles words={active ? activeWords : nextWords} />
+          <p className="today-goal muted">
+            {active
+              ? "Bấm để học tiếp đúng chỗ vừa dừng."
+              : lesson &&
+                `Khoảng ${Math.ceil(nextWords.length * 1.6)} phút. ${remaining ? `Hôm nay còn ${remaining} từ mới.` : "Đã đủ từ mới hôm nay."}`}
+          </p>
           <Button
             type="button"
             ref={startButton}
@@ -152,15 +156,17 @@ export function Today() {
         </section>
         {daily && (
           <section className="today-way" aria-labelledby="way-daily">
-            <SceneArt scene={story.scene} />
-            <h2 id="way-daily">Thử thách ngày</h2>
-            <ul>
-              <li>Đoạn hôm nay: {story.title}</li>
-              <li>3 từ mới và ôn vài từ cũ, khoảng 4 phút</li>
-              <li>Ngày nào lỡ thì làm bù trong lịch</li>
-            </ul>
+            <header>
+              <div>
+                <h2 id="way-daily">Thử thách ngày</h2>
+                <p>Đọc đoạn “{story.title}”</p>
+              </div>
+              <SceneArt scene={story.scene} />
+            </header>
+            <WordTiles words={story.words.map(({ word }) => word)} />
+            <p className="muted">Khoảng 4 phút. Ngày nào lỡ thì làm bù trong lịch.</p>
             <div className="today-way-actions">
-              <Link className="button primary" href={storyDone ? "/daily" : `/daily/story/${today}`}>
+              <Link className="button secondary" href={storyDone ? "/daily" : `/daily/story/${today}`}>
                 {storyDone ? "Xong hôm nay, xem lịch" : "Làm thử thách"}
               </Link>
               {!storyDone && (
@@ -179,6 +185,7 @@ export function Today() {
       )}
       <div className="today-small">
         <button type="button" disabled={!ready || busy || !due.length} onClick={() => void review()}>
+          <Picture name="repeat-button" size={32} />
           <strong>Ôn từ đến hạn</strong>
           <span>{due.length ? `${due.length} từ cần ôn` : "Chưa có từ nào đến hạn"}</span>
         </button>
@@ -187,12 +194,14 @@ export function Today() {
             const count = Math.min(DAILY_SIZE, dailyCount(data.events, today, kind));
             return (
               <Link key={kind} href={`/daily/${kind}`}>
+                <Picture name={kind === "part-5" ? "memo" : "headphone"} size={32} />
                 <strong>{kind === "part-5" ? "Part 5 mỗi ngày" : "Nghe chép"}</strong>
                 <span>{count === DAILY_SIZE ? "Xong hôm nay" : `${count}/${DAILY_SIZE} câu`}</span>
               </Link>
             );
           })}
         <Link href="/practice">
+          <Picture name="bullseye" size={32} />
           <strong>Luyện tập</strong>
           <span>Tự chọn từ và dạng bài</span>
         </Link>

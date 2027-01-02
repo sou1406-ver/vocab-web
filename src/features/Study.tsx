@@ -8,12 +8,13 @@ import { audioText, isListeningKind, isTilesKind, isTypedKind } from "../domain/
 import { SceneArt } from "../components/SceneArt";
 import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { bookById, bookByVersion, bookOfWord, wordsForSession } from "../data/catalog";
 import { coreWords, roots } from "../data/roots";
 import { senseOutcome } from "../domain/sense-check";
 import { useApp, useAppStore, useSandbox } from "../state/provider";
-import { Empty, ExampleText, Icon, ProgressBar, WordContent, Pos, Speak } from "../shared/ui";
+import { Empty, ExampleText, Icon, ProgressBar, Pos, Speak } from "../shared/ui";
 import { useWord } from "../app/context";
 import type { Word } from "../domain/types";
 import { LetterSlotsInput } from "../components/LetterSlotsInput";
@@ -48,11 +49,13 @@ import { clipFor } from "../data/clips";
 import { part5Note } from "../data/part5";
 import { writingQuestions } from "../data/passages";
 import { reviewTranslation } from "../data/review-sentences";
+import { LearnCard } from "../components/LearnCard";
+import { LearnStages } from "../components/LearnStages";
+import { WordPicture } from "../components/WordPicture";
 import { LearnFlowActivity } from "../components/LearnFlowActivity";
 import { lessonPilotFor } from "../data/lesson-pilot";
 import { withLessonWord } from "../domain/lesson-pilot";
 
-const learnStages = ["Đoán và gặp từ", "Flashcard", "Gõ lại"];
 const isCatalogWord = (id: string) => Boolean(bookOfWord(id));
 
 function KnownWord({ busy, onKnown }: { busy: boolean; onKnown: () => void }) {
@@ -71,14 +74,12 @@ function KnownWord({ busy, onKnown }: { busy: boolean; onKnown: () => void }) {
 
 function LearnFlowCard({
   word,
-  guess,
   busy,
   audio,
   onContinue,
   onKnown,
 }: {
   word: Word;
-  guess?: string;
   busy: boolean;
   audio: boolean;
   onContinue: () => void;
@@ -97,13 +98,8 @@ function LearnFlowCard({
   }, [audio, word.text]);
   return (
     <>
-      {guess && (
-        <p className="field-hint">
-          Bạn đoán: {guess} · Nghĩa đúng: <strong>{word.meaning}</strong>
-        </p>
-      )}
-      <WordContent word={word} study showOtherSenses />
-      <div className="study-card-actions">
+      <LearnCard word={word} />
+      <div className="study-card-actions learn-card-actions">
         <button ref={next} className="button primary" disabled={busy} onClick={onContinue}>
           Tiếp tục <Icon name="arrow" size={18} />
         </button>
@@ -126,6 +122,7 @@ export function StudySession() {
     data,
     busy,
     error,
+    change,
     advance,
     answer,
     finish,
@@ -146,6 +143,12 @@ export function StudySession() {
     if (!sandbox) router.push("/study");
   };
   const inspect = useWord();
+  const stopGuessing = async () => {
+    if (await change((s) => ({ ...s, settings: { ...s.settings, skipGuess: true } }))) {
+      toast("Đã tắt bước đoán nghĩa. Bật lại trong Cài đặt.");
+      await advanceLearnActivity();
+    }
+  };
   const [input, setInput] = useState("");
   const [inputError, setInputError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
@@ -296,26 +299,13 @@ export function StudySession() {
           value={(100 * flow.index) / (flow.steps.length + session.questions.length)}
         />
         <div className="study-heading learn-flow-heading">
-          <p className="muted">
-            {learnStages
-              .map((item, index) =>
-                index === stage ? (
-                  <strong key={item} aria-current="step">
-                    {item}
-                  </strong>
-                ) : (
-                  <span key={item}>{item}</span>
-                ),
-              )
-              .reduce<React.ReactNode[]>((parts, item, index) => (index ? [...parts, " · ", item] : [item]), [])}
-          </p>
+          <LearnStages current={stage} />
           <h1>{clip ? "Xem đoạn phim, đoán nghĩa" : headings[activity.kind]}</h1>
         </div>
         <section className="study-card study-step" aria-label="Nội dung lượt học">
           {activity.kind === "card" && word ? (
             <LearnFlowCard
               word={word}
-              guess={flow.guess}
               busy={busy}
               audio={voices.length > 0}
               onContinue={() => void advanceLearnActivity()}
@@ -328,6 +318,7 @@ export function StudySession() {
               onDone={(missed) => void advanceLearnActivity(missed)}
               onGuess={(guess) => void advanceLearnActivity([], guess)}
               canSpeakEnglish={voices.length > 0}
+              word={word}
               example={word?.examples[0]?.text}
               clip={clip}
               words={all}
@@ -350,7 +341,12 @@ export function StudySession() {
         </section>
         <div className="study-card-actions">
           {activity.kind === "guess" && (
-            <KnownWord busy={busy} onKnown={() => void advanceLearnActivity([], undefined, true)} />
+            <>
+              <KnownWord busy={busy} onKnown={() => void advanceLearnActivity([], undefined, true)} />
+              <button type="button" className="text-button" disabled={busy} onClick={() => void stopGuessing()}>
+                Tắt bước đoán
+              </button>
+            </>
           )}
           <button className="text-button" disabled={busy} onClick={() => void finish()}>
             Kết thúc tại đây
@@ -716,14 +712,10 @@ export function StudySession() {
       </div>
       <SessionTrack session={session} events={events} />
       <div className="study-heading">
+        {session.learnFlow && <LearnStages current={2} />}
         <p className="study-mode">
-          {session.learnFlow
-            ? learnStages[2]
-            : session.mode === "learn"
-              ? "Học từ mới"
-              : session.mode === "review"
-                ? "Ôn tập"
-                : "Luyện thêm"}
+          {!session.learnFlow &&
+            (session.mode === "learn" ? "Học từ mới" : session.mode === "review" ? "Ôn tập" : "Luyện thêm")}
           {reviewSkill && (
             <span
               className="skill-tag"
@@ -783,7 +775,7 @@ export function StudySession() {
       >
         {session.phase === "learn" ? (
           <>
-            <WordContent word={word} study />
+            <LearnCard word={word} />
             <div className="study-card-actions">
               <span className="muted">Đọc ví dụ, nghe và thử ghi nhớ.</span>
               <button ref={nextRef} className="button primary" disabled={busy} onClick={() => void advance()}>
@@ -847,7 +839,7 @@ export function StudySession() {
                 !listening && <Pos pos={word.pos} />}
               {clozeCue?.text && (
                 <p className="cloze-cue" lang="vi">
-                  <span>{clozeCue.label}:</span> {clozeCue.text}
+                  <WordPicture id={word.id} size={36} /> <span>{clozeCue.label}:</span> {clozeCue.text}
                 </p>
               )}
               {meaningContext && (

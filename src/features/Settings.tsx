@@ -49,6 +49,7 @@ export default function Settings() {
   const name = draft.name ?? data.settings.name;
   const goal = draft.dailyNew ?? data.settings.dailyNew;
   const deepRoots = draft.deepRoots ?? data.settings.deepRoots ?? false;
+  const skipGuess = draft.skipGuess ?? data.settings.skipGuess ?? false;
   const shortLearn = draft.shortLearn ?? data.settings.shortLearn ?? false;
   const [avatarSeed, setAvatarSeed] = useState<string>();
   const selectedAvatar = avatarSeed ?? data.settings.avatarSeed ?? (name.trim() || "Vocab guest");
@@ -69,6 +70,7 @@ export default function Settings() {
           dailyNew: goal,
           deepRoots,
           shortLearn,
+          skipGuess,
           ...(avatarSeed === undefined ? {} : { avatarSeed }),
         },
       }))
@@ -174,12 +176,23 @@ export default function Settings() {
             <label className="setting-switch">
               <input
                 type="checkbox"
+                checked={!skipGuess}
+                onChange={(event) => setDraft((value) => ({ ...value, skipGuess: !event.target.checked }))}
+              />
+              <span>
+                <strong>Đoán nghĩa trước</strong>
+                <small>Gặp từ mới thì đoán nghĩa trong câu, có gợi ý, rồi mới xem thẻ từ.</small>
+              </span>
+            </label>
+            <label className="setting-switch">
+              <input
+                type="checkbox"
                 checked={shortLearn}
                 onChange={(event) => setDraft((value) => ({ ...value, shortLearn: event.target.checked }))}
               />
               <span>
                 <strong>Lượt học ngắn</strong>
-                <small>Bỏ bước điền từ bằng thẻ và đọc thành tiếng.</small>
+                <small>Bỏ câu nghe ôn từ đầu nhóm và các câu chia động từ, nghe câu ở cuối.</small>
               </span>
             </label>
             <label className="setting-switch">

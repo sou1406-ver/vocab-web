@@ -214,3 +214,13 @@
     transform: none;
   }
 }
+
+.learn-activity .learn-play {
+  flex-direction: column;
+  gap: 6px;
+  width: 132px;
+  height: 132px;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}

@@ -1,0 +1,38 @@
+.guess-help {
+  display: grid;
+  gap: 12px;
+}
+
+.guess-cues:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  background: var(--highlight-soft);
+}
+
+.guess-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.answer-options > .eliminated-option {
+  text-decoration: line-through;
+}
+
+@media (max-width: 560px) {
+  .study-step + .study-card-actions {
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0 20px;
+    padding-top: 12px;
+    border-top: 0;
+  }
+  .guess-buttons > button {
+    flex: 1 1 100%;
+  }
+}

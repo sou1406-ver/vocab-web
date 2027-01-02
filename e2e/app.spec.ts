@@ -34,7 +34,7 @@ test("learn, reload, finish, and retry without duplicated credit", async ({ page
   await waitForResult(page);
   await expect(page.getByText("Từ sai lùi một mốc ôn")).toBeVisible();
   await page.getByRole("link", { name: "Hoàn tất", exact: true }).click();
-  await expect(page.locator(".today-workload")).toContainText("còn 8 từ mới");
+  await expect(page.locator(".today-goal")).toContainText("còn 8 từ mới");
 });
 
 test("search, keyboard dialog, theme and no horizontal overflow", async ({ page }) => {

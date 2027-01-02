@@ -1,0 +1,83 @@
+.learn-card {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.learn-card > header {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.learn-card .word-heading,
+.learn-card .word-meta {
+  justify-content: center;
+  margin: 0;
+}
+
+.learn-card blockquote {
+  margin: 0;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--surface-soft);
+  font-size: 17px;
+}
+
+.learn-card blockquote footer {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.learn-card-others h3 {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.learn-card-others ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.learn-card-others li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+
+.learn-card-others li > span:last-child[lang] {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.learn-card-more summary {
+  min-height: 44px;
+  align-content: center;
+  color: var(--green);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.learn-card-more > div {
+  display: grid;
+  gap: 12px;
+}
+
+/* The way on stays in view however long the card is. */
+.study-card .learn-card-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  margin-top: 12px;
+  padding-block: 14px;
+  background: var(--surface);
+}

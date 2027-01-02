@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Feedback } from "../../components/LearnFlowActivity";
+import { GuessHints, useGuessHints } from "../../components/GuessHints";
+import { WordPicture } from "../../components/WordPicture";
 import { LetterSlotsInput } from "../../components/LetterSlotsInput";
 import { projectRevealed, remainingSlots } from "../../components/letter-slots-edit";
 import { bookById, type Book } from "../../data/catalog";
@@ -26,6 +28,7 @@ export function StoryWordCard({ word }: { word: Word }) {
   const example = word.examples[0];
   return (
     <div className="story-word">
+      <WordPicture id={word.id} size={56} />
       <p>
         <strong lang="en">{word.text}</strong>
         <Speak text={word.text} />
@@ -66,6 +69,7 @@ function Guess({ story, target, book, onNext }: { story: Story; target: StoryWor
   const [choices] = useState(() => storyChoices(target.word, book, story.title));
   const [chosen, setChosen] = useState<string>();
   const { meaning } = target.word;
+  const hints = useGuessHints(target.word, choices, meaning);
   return (
     <div className="learn-activity">
       <Passage story={story} current={target} />
@@ -76,8 +80,8 @@ function Guess({ story, target, book, onNext }: { story: Story; target: StoryWor
             <button
               key={choice}
               type="button"
-              className={`answer-option${state && ` ${state}-option`}`}
-              disabled={chosen !== undefined}
+              className={`answer-option${state ? ` ${state}-option` : hints.removed.includes(choice) ? " eliminated-option" : ""}`}
+              disabled={chosen !== undefined || hints.removed.includes(choice)}
               onClick={() => setChosen(choice)}
             >
               <span aria-hidden="true">{index + 1}</span>
@@ -87,10 +91,17 @@ function Guess({ story, target, book, onNext }: { story: Story; target: StoryWor
           );
         })}
       </div>
+      {chosen === undefined && <GuessHints hints={hints} busy={false} onSkip={() => setChosen("")} />}
       {chosen !== undefined && (
         <Feedback
-          correct={chosen === meaning}
-          title={chosen === meaning ? "Đoán đúng rồi!" : "Chưa đúng, không sao. Đây mới là lần gặp đầu."}
+          correct={chosen === meaning || !chosen}
+          title={
+            !chosen
+              ? "Nghĩa của từ này"
+              : chosen === meaning
+                ? "Đoán đúng rồi!"
+                : "Chưa đúng, không sao. Đây mới là lần gặp đầu."
+          }
           busy={false}
           onNext={onNext}
         >

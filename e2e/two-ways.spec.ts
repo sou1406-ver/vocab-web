@@ -54,11 +54,43 @@ test("Hôm nay offers both ways, and a lesson goes guess, flashcard, typing", as
     await next(page).click();
   }
   expect(seen).toEqual(new Set(["guess", "card", "choose", "hear", "flash"]));
-  await expect(page.getByText("Gõ lại", { exact: true })).toBeVisible();
+  await expect(page.locator(".learn-stages [aria-current]")).toContainText("Gõ lại");
   await page.screenshot({ path: info.outputPath("typing.png"), fullPage: true });
   const kinds = (await readSnapshot(page)).session!.questions.map(({ kind }) => kind);
   expect(kinds.slice(0, 5)).toEqual(Array(5).fill("cloze"));
   expect(kinds).toContain("listen-cloze");
+});
+
+test("guessing a new word has graded hints and can be skipped or turned off", async ({ page }, info) => {
+  await page.goto("/books/toeic-600/lessons/20");
+  await page.getByRole("button", { name: "Học 5 từ tiếp theo", exact: true }).click();
+  const flow = async () => (await readSnapshot(page)).session!.learnFlow!;
+  await page.getByRole("button", { name: "Gợi ý 1/3: xem hình" }).click();
+  await expect(page.locator(".guess-cues .word-picture img").first()).toBeVisible();
+  await page.getByRole("button", { name: "Gợi ý 2/3: giải thích bằng tiếng Anh" }).click();
+  await expect(page.locator(".guess-cues p")).not.toBeEmpty();
+  await page.getByRole("button", { name: "Gợi ý 3/3: bỏ hai đáp án sai" }).click();
+  await expect(page.locator(".answer-option:disabled")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /^Gợi ý/ })).toHaveCount(0);
+  const step = (await flow()).steps[0] as { answer: string };
+  await expect(page.locator(".answer-option:enabled").filter({ hasText: step.answer })).toHaveCount(1);
+  // Hints are not saved, so this state is checked as it stands: changing the theme reloads the page.
+  expect((await scanAccessibility(page)).violations).toEqual([]);
+  await page.screenshot({ path: info.outputPath("guess-hints.png"), fullPage: true });
+  await page.getByRole("button", { name: "Xem nghĩa luôn" }).click();
+  await expect(page.locator(".learn-card .word-meaning")).toHaveText(step.answer);
+  await checkPage(page);
+  await next(page).click();
+  await expect(page.getByRole("heading", { name: "Đoán nghĩa trong câu" })).toBeVisible();
+  await page.getByRole("button", { name: "Tắt bước đoán" }).click();
+  await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
+  await next(page).click();
+  // The check on the first word comes next, then the third word opens on its card.
+  await expect.poll(async () => (await flow()).steps[(await flow()).index].kind).not.toBe("guess");
+  await page.locator(".answer-option").first().click();
+  await next(page).click();
+  await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
+  expect((await readSnapshot(page)).settings.skipGuess).toBe(true);
 });
 
 test("a known word is skipped but still typed once", async ({ page }) => {

@@ -22,25 +22,22 @@ async function guest(page: import("@playwright/test").Page): Promise<Snapshot> {
   );
 }
 
-test("learning card fills desktop columns and stacks on mobile in both themes", async ({ page }) => {
-  await openWordLesson(page, { lesson: 19, count: 5 });
-  await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible({ timeout: 20000 });
-  const reading = page.locator(".study-card .word-reading");
-  const reference = page.locator(".study-card .word-reference");
-  await expect(reading).toBeVisible({ timeout: 5000 });
-  await expect(reference).toBeVisible();
+test("the card teaches the common meanings and only introduces the others", async ({ page }, info) => {
+  await openWordLesson(page, { lesson: 19, wordIds: ["charge-19"] });
+  const card = page.locator(".learn-card");
+  await expect(card.locator(".word-meaning")).toHaveText("thu phí");
+  await expect(card.locator("header .word-picture img").first()).toBeVisible();
+  await expect(card.getByText("Lượt sau sẽ học thêm nghĩa: khoản phí")).toBeVisible();
+  const others = card.getByRole("region", { name: "Nghĩa khác, chỉ cần biết qua" });
+  await expect(others).toContainText("sạc điện");
+  await expect(others).not.toContainText("khoản phí");
+  await card.getByText("Xem thêm về từ này").click();
   for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 1000 });
+    await page.setViewportSize({ width, height: 800 });
     for (const theme of ["light", "dark"]) {
       await page.evaluate((value) => document.documentElement.setAttribute("data-theme", value), theme);
-      const left = (await reading.boundingBox())!;
-      const right = (await reference.boundingBox())!;
-      if (width === 1440) {
-        expect(right.x).toBeGreaterThan(left.x + left.width);
-        expect(Math.abs(right.y - left.y)).toBeLessThan(8);
-      } else expect(right.y).toBeGreaterThan(left.y);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      await page.screenshot({ path: `test-results/vocabulary-card-${width}-${theme}.png`, fullPage: true });
+      await page.screenshot({ path: info.outputPath(`card-${width}-${theme}.png`), fullPage: true });
     }
   }
   expect((await scanAccessibility(page)).violations).toEqual([]);
@@ -104,11 +101,9 @@ test("pilot checks remaining meanings once, reloads the repair and retains origi
   await answer(false);
   await page.getByRole("button", { name: "Từ tiếp theo", exact: true }).click();
   await answer(true);
-  await page.getByRole("button", { name: "Từ tiếp theo", exact: true }).click();
-  await answer(true);
   const before = await guest(page);
-  expect(before.session!.questions).toHaveLength(4);
-  expect(before.events.map((e) => e.senseCheck?.role)).toEqual(["scheduled", "scheduled", "scheduled"]);
+  expect(before.session!.questions).toHaveLength(3);
+  expect(before.events.map((e) => e.senseCheck?.role)).toEqual(["scheduled", "scheduled"]);
   await page.getByRole("button", { name: "Từ tiếp theo", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Học lại nghĩa này" })).toBeVisible();
   await waitForSaved(page);
@@ -117,9 +112,9 @@ test("pilot checks remaining meanings once, reloads the repair and retains origi
   await answer(true);
   const after = await guest(page);
   expect(after.progress).toEqual(before.progress);
-  expect(after.events).toHaveLength(4);
+  expect(after.events).toHaveLength(3);
   expect(after.events[0].correct).toBe(false);
-  expect(after.events[3].senseCheck?.role).toBe("repair");
+  expect(after.events[2].senseCheck?.role).toBe("repair");
   await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
   await expect(page.getByText("Đã qua các nghĩa cần học", { exact: true })).toBeVisible();
 });

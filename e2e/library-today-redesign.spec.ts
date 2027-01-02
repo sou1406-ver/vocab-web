@@ -206,7 +206,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   await page.goto("/");
   await expect(page.locator(".today-streak")).toHaveClass(/\bpanel\b/);
   await expect(page.getByText(/Thứ Sáu, 4\/12/i)).toBeVisible();
-  await expect(page.locator(".today-dashboard .primary")).toHaveCount(2);
+  await expect(page.locator(".today-dashboard .primary")).toHaveCount(1);
   await expect(page.getByRole("button", { name: /^Ôn từ đến hạn/ })).toBeDisabled();
   for (const primary of await page.locator(".today-dashboard .primary").all())
     expect((await primary.boundingBox())!.height).toBeGreaterThanOrEqual(44);
@@ -277,7 +277,7 @@ test("Today shows new, in-progress and completed states in both themes", async (
   );
   await seed(page, completed);
   await page.goto("/");
-  await expect(page.locator(".today-workload")).toContainText("Đã đạt mục tiêu từ mới hôm nay");
+  await expect(page.locator(".today-goal")).toContainText("Đã đủ từ mới hôm nay");
   await expect(page.locator(".today-week li[data-studied]")).toHaveCount(1);
   await shoot("done");
 });

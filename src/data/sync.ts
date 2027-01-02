@@ -234,7 +234,17 @@ export function materialize(confirmed: CommittedChange[], pending: Change[] = []
       );
     }
     if (patch.settings) {
-      const fields = ["name", "dailyNew", "timezone", "theme", "avatarSeed", "bookId", "deepRoots", "shortLearn"];
+      const fields = [
+        "name",
+        "dailyNew",
+        "timezone",
+        "theme",
+        "avatarSeed",
+        "bookId",
+        "deepRoots",
+        "shortLearn",
+        "skipGuess",
+      ];
       if (Object.keys(patch.settings).some((key) => !fields.includes(key)))
         throw new Error("Cài đặt đồng bộ không hợp lệ.");
       // Importing guest data must not overwrite preferences already set on the account.

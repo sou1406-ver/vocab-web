@@ -7,7 +7,7 @@
   }
   .today-way {
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto auto;
     justify-items: start;
     gap: 14px;
     border-radius: 28px;
@@ -17,23 +17,25 @@
   .today-way + .today-way {
     background: var(--highlight-soft);
   }
-  .today-way > .scene-art {
-    width: min(100%, 280px);
+  .today-way > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+  }
+  .today-way .scene-art {
+    flex: none;
+    width: 150px;
     height: auto;
   }
+  .today-way > .word-tiles {
+    width: 100%;
+  }
   .today-way h2 {
-    font-size: clamp(26px, 3vw, 34px);
+    font-size: clamp(24px, 2.4vw, 34px);
     letter-spacing: -0.02em;
     line-height: 1.15;
-  }
-  .today-way ul {
-    display: grid;
-    align-content: start;
-    gap: 4px;
-    margin: 0;
-    padding-inline-start: 20px;
-    list-style: disc;
-    color: var(--ink);
   }
   .today-way :is(.today-start, .button) {
     min-height: 52px;
@@ -56,7 +58,9 @@
   }
   .today-small > * {
     display: grid;
-    gap: 2px;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 14px;
     min-height: 64px;
     border: 0;
     border-radius: 18px;
@@ -66,6 +70,9 @@
     font: inherit;
     text-align: start;
     text-decoration: none;
+  }
+  .today-small > * > img {
+    grid-row: span 2;
   }
   .today-small > :not(:disabled) {
     cursor: pointer;
@@ -286,14 +293,19 @@
       grid-template-columns: 10px minmax(0, 1fr) auto;
     }
   }
+  @media (max-width: 1200px) {
+    .today-way .scene-art {
+      width: 116px;
+    }
+  }
   @media (max-width: 720px) {
     .today-way {
       gap: 10px;
       border-radius: 24px;
       padding: 20px;
     }
-    .today-way > .scene-art {
-      width: 150px;
+    .today-way .scene-art {
+      width: 96px;
     }
     .today-way .today-start {
       width: 100%;
@@ -406,7 +418,7 @@
   }
   .lesson-words .word-row {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
   }
   .lesson-words .word-row:hover {

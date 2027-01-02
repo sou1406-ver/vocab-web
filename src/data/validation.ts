@@ -273,6 +273,7 @@ export function validateSnapshot(value: unknown): Snapshot {
     (settings.avatarSeed !== undefined &&
       (!nonempty(settings.avatarSeed) || (settings.avatarSeed as string).length > 200)) ||
     (settings.deepRoots !== undefined && typeof settings.deepRoots !== "boolean") ||
+    (settings.skipGuess !== undefined && typeof settings.skipGuess !== "boolean") ||
     (settings.shortLearn !== undefined && typeof settings.shortLearn !== "boolean") ||
     // Unknown book IDs stay valid so a backup survives a book being renamed or removed.
     (settings.bookId !== undefined &&

@@ -94,7 +94,7 @@ test("lookup/save do not count as learning, accessible dialog and blocked local 
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await page.goto("/");
-  await expect(page.locator(".today-workload")).toContainText("còn 10 từ mới");
+  await expect(page.locator(".today-goal")).toContainText("còn 10 từ mới");
   await page.addInitScript(() => {
     Object.defineProperty(window, "indexedDB", {
       get() {

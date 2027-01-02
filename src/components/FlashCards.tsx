@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Word } from "../domain/types";
 import { posLabel } from "../domain/pos";
 import { speak } from "../lib/speech";
+import { WordPicture } from "./WordPicture";
 import { Icon } from "../shared/ui";
 
 /** Turn each card over after trying to remember it. A card marked "Chưa thuộc" goes to the back and comes round again. */
@@ -47,6 +48,7 @@ export function FlashCards({
       <div className={`flash-card${open ? " is-back" : ""}`} onClick={() => setOpen(!open)}>
         {open ? (
           <>
+            <WordPicture id={word.id} size={64} />
             <strong>{word.meaning}</strong>
             <span className="muted">
               <span lang="en">{word.text}</span> · {posLabel(word.pos)}

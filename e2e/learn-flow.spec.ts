@@ -114,9 +114,9 @@ test("completes the five reviewed lesson stages with durable scores and targeted
       else await page.locator(".answer-option").filter({ hasText: step.answer }).first().click();
       await next.click();
       if (index === 0) {
-        await expect(page.getByText(/Bạn đoán:/)).toContainText(step.answer);
+        await expect(page.getByRole("heading", { name: "Làm quen với từ này" })).toBeVisible();
         await page.reload();
-        await expect(page.getByText(/Bạn đoán:/)).toContainText(step.answer);
+        await expect(page.locator(".learn-card .word-meaning")).toHaveText(step.answer);
       }
     } else if (step.kind === "card") {
       await next.click();

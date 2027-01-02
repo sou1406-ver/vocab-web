@@ -13,6 +13,8 @@ import { speak } from "../lib/speech";
 import { useEnglishVoices } from "../lib/use-english-voices";
 import { WordAnalysis } from "../components/WordAnalysis";
 import { useWordDictionary, WordDictionary } from "../components/WordDictionary";
+import { WordPicture } from "../components/WordPicture";
+import { coreItemIds, learningItems } from "../domain/lexicon";
 import { posLabel } from "../domain/pos";
 
 const iconAliases = {
@@ -213,7 +215,7 @@ export function Speak({ text }: { text: string }) {
     </button>
   );
 }
-function WordRelations({ word }: { word: Word }) {
+export function WordRelations({ word }: { word: Word }) {
   const groups = [
     ["Đồng nghĩa", word.synonyms],
     ["Trái nghĩa", word.antonyms],
@@ -233,28 +235,58 @@ function WordRelations({ word }: { word: Word }) {
     </dl>
   );
 }
-export function WordContent({
+/** Dictionary notes, word parts and word family. */
+export function WordExtras({
   word,
-  study = false,
+  found,
+  showOthers = false,
   library = false,
-  showOtherSenses = !study,
 }: {
   word: Word;
-  study?: boolean;
+  found: ReturnType<typeof useWordDictionary>;
+  showOthers?: boolean;
   library?: boolean;
-  showOtherSenses?: boolean;
 }) {
+  return (
+    <>
+      <WordDictionary word={word} found={found} showOthers={showOthers} />
+      <WordAnalysis word={word} />
+      {library && (
+        <Link className="text-link" href="/roots">
+          Gốc từ <Icon name="arrow" size={16} />
+        </Link>
+      )}
+      {!!word.family.length && (
+        <details className="word-family">
+          <summary>Họ từ · {word.family.length} dạng</summary>
+          <div>
+            {word.family.map((f, i) => (
+              <div className="family-row" key={i}>
+                <b lang="en">{f.text}</b>
+                <Pos pos={f.pos} />
+                <span>{f.meaning}</span>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
+export function WordContent({ word, library = false }: { word: Word; library?: boolean }) {
   const senses = word.lexeme?.senses.filter((sense) => sense.status === "reviewed") ?? [];
   const current = senses.find((sense) => sense.id === word.senseId);
   const dictionary = useWordDictionary(word);
   const uk = dictionary?.entry.ipa?.uk;
-  const required = new Set(word.learningItems?.map((item) => item.senseId));
+  const core = learningItems(word).filter(({ id }) => coreItemIds(word).includes(id));
+  const required = new Set(core.map(({ senseId }) => senseId));
   const others = senses
     .filter((sense) => sense.id !== current?.id)
     .sort((a, b) => Number(b.rank === "primary") - Number(a.rank === "primary"));
   return (
     <div className="word-content">
       <header className="word-introduction">
+        <WordPicture id={word.id} size={56} />
         <div className="word-heading">
           <h2 lang="en">{word.text}</h2>
           <Speak text={word.text} />
@@ -282,10 +314,9 @@ export function WordContent({
         </div>
       </header>
       <div className="word-reading" aria-label="Nghĩa và ví dụ">
-        {current && (
+        {current && core.length > 1 && required.has(current.id) && (
           <p className="sense-label">
-            Nghĩa cần học {Math.max(0, word.learningItems?.findIndex((item) => item.senseId === current.id) ?? 0) + 1} /{" "}
-            {word.learningItems?.length}
+            Nghĩa cần học {core.findIndex(({ senseId }) => senseId === current.id) + 1} / {core.length}
           </p>
         )}
         <p className="word-meaning">
@@ -314,14 +345,14 @@ export function WordContent({
             {example.translation && <footer>{example.translation}</footer>}
           </blockquote>
         ))}
-        {showOtherSenses && others.length > 0 && (
+        {others.length > 0 && (
           <details className="word-other-senses" open={library || undefined}>
             <summary>Các nghĩa khác · {others.length} nghĩa</summary>
             {others.map((sense) => (
               <section className="lookup-sense" key={sense.id}>
                 <div className="sense-label">
                   <Pos pos={sense.pos} />
-                  <span>{required.has(sense.id) ? "Cần học trong bài" : "Đọc thêm"}</span>
+                  <span>{required.has(sense.id) ? "Cần học trong bài" : "Chỉ cần biết qua"}</span>
                 </div>
                 <h3>{sense.meaning}</h3>
                 <p>{sense.explanation}</p>
@@ -357,27 +388,7 @@ export function WordContent({
             </ul>
           </section>
         )}
-        <WordDictionary word={word} found={dictionary} showOthers={!study} />
-        <WordAnalysis word={word} />
-        {library && (
-          <Link className="text-link" href="/roots">
-            Gốc từ <Icon name="arrow" size={16} />
-          </Link>
-        )}
-        {!!word.family.length && (
-          <details className="word-family">
-            <summary>Họ từ · {word.family.length} dạng</summary>
-            <div>
-              {word.family.map((f, i) => (
-                <div className="family-row" key={i}>
-                  <b lang="en">{f.text}</b>
-                  <Pos pos={f.pos} />
-                  <span>{f.meaning}</span>
-                </div>
-              ))}
-            </div>
-          </details>
-        )}
+        <WordExtras word={word} found={dictionary} showOthers library={library} />
       </aside>
     </div>
   );

@@ -14,7 +14,7 @@ test("today uses the remaining daily goal, keeps the streak and replaces empty p
   await waitForSaved(page);
   await expect(page.getByRole("status").filter({ hasText: "Đã lưu tuỳ chọn" })).toBeVisible();
   await page.goto("/");
-  await expect(page.locator(".today-workload")).toContainText("còn 15 từ mới");
+  await expect(page.locator(".today-goal")).toContainText("còn 15 từ mới");
   await expect(page.locator(".today-side > section")).toHaveCount(2);
   await expect(page.locator(".today-dashboard :is(.daily-word, .today-journey)")).toHaveCount(0);
   await expect(page.locator(".today-streak-value")).toContainText("0");

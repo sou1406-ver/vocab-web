@@ -11,6 +11,7 @@ import { Drawer } from "vaul";
 import { activeBook, bookOfWord, findWords, normalize, wordsById } from "../data/catalog";
 import { bookLookupKey, findBookEntries, matchesBookForm, type BookLookupEntry } from "../data/book-lookup";
 import { loadDictionaryIndex, searchDictionary, type DictionaryIndex } from "../data/dictionary";
+import { WordPicture } from "../components/WordPicture";
 import { learningItems, needsLearning } from "../domain/lexicon";
 import { setWordSaved } from "../domain/personal";
 import { skillLabels } from "../domain/skills";
@@ -522,7 +523,10 @@ export default function Library() {
                               data-word-id={item.id}
                               onClick={(event) => openWord(item.id, event.currentTarget)}
                             >
-                              <strong lang="en">{item.text}</strong>
+                              <strong lang="en">
+                                <WordPicture id={item.id} size={24} />
+                                {item.text}
+                              </strong>
                               <span className="library-meta">
                                 <span lang="en">{item.ipa}</span>
                                 <span>{posLabel(item.pos)}</span>

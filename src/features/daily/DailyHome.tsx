@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { WordTiles } from "../../components/WordTiles";
 import { SceneArt } from "../../components/SceneArt";
 import { storyFor } from "../../data/stories";
 import { DAILY_SIZE, dailyCount, type DailyKind } from "../../domain/daily";
@@ -42,15 +43,8 @@ export function DailyHome() {
               {picked === today ? "Hôm nay" : `Ngày ${Number(picked.slice(8))}/${Number(picked.slice(5, 7))}`}:{" "}
               {story.title}
             </h2>
-            <p>
-              {done ? (
-                "Đã xong. Làm lại thì tính là ôn."
-              ) : (
-                <>
-                  3 từ: <strong lang="en">{story.words.map(({ word }) => word.text).join(", ")}</strong>. Khoảng 4 phút.
-                </>
-              )}
-            </p>
+            <WordTiles words={story.words.map(({ word }) => word)} />
+            <p>{done ? "Đã xong. Làm lại thì tính là ôn." : "3 từ mới, khoảng 4 phút."}</p>
             <Link className="button primary" href={`/daily/story/${picked}`}>
               {done ? "Làm lại" : picked === today ? "Bắt đầu" : "Làm bù"}
             </Link>
