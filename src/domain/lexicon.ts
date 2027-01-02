@@ -1,5 +1,5 @@
-import { learningItems } from "../../scripts/lib/learning-items.mjs";
-export { learningItems };
+import { coreItemIds, coreItems, learningItems } from "../../scripts/lib/learning-items.mjs";
+export { coreItemIds, coreItems, learningItems };
 import type { Snapshot, Word } from "./types";
 import { latestSenseOutcome } from "./sense-check";
 
@@ -57,11 +57,12 @@ export function mergeReviewGroups<T extends { wordId: string }>(
 export const sameLexeme = (a: Word, b: Word) =>
   Boolean(a.lexeme && b.lexeme && a.lexeme.id === b.lexeme.id) ||
   a.text.trim().toLowerCase() === b.text.trim().toLowerCase();
+/** Only the common meanings count; the others are introduced on the card. */
 export function needsLearning(word: Word, snapshot: Snapshot) {
   const result = latestSenseOutcome(snapshot.events, word.groupWordId ?? word.id);
   // "unintroduced" only says that round left some meanings out; the first check already covers those.
   return (
-    learningItems(word).some((item) => !snapshot.progress[item.id]?.tested) ||
+    coreItems(word).some((item) => !snapshot.progress[item.id]?.tested) ||
     result === "pending" ||
     result === "unlearned"
   );

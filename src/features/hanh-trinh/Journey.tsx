@@ -8,7 +8,7 @@ import { CultivationAvatar } from "../../components/CultivationAvatar";
 import { bookById } from "../../data/catalog";
 import { cultivationOf, cultivationRealms } from "../../domain/cultivation";
 import { dayKey, emptySnapshot, INTERVALS, nextDue } from "../../domain/learning";
-import { learningItems, mergeReviewGroups, studyWords } from "../../domain/lexicon";
+import { coreItems, learningItems, mergeReviewGroups, studyWords } from "../../domain/lexicon";
 import { simulateSnapshot } from "../../domain/simulate";
 import { planReviews, replaySkills, type ReviewItem } from "../../domain/skills";
 import { schedulesAnswer } from "../../domain/sense-check";
@@ -94,7 +94,7 @@ export function JourneySandbox({ children }: { children: ReactNode }) {
 }
 
 function planted(word: Word, progress: Snapshot["progress"]) {
-  return learningItems(word).every(({ id }) => progress[id]?.tested);
+  return coreItems(word).every(({ id }) => progress[id]?.tested);
 }
 
 function useJourney() {

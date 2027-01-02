@@ -12,7 +12,7 @@ import {
   emptySnapshot,
   introducedToday,
 } from "./learning";
-import { learningItems } from "./lexicon";
+import { coreItems } from "./lexicon";
 import { planReviews, replaySkills } from "./skills";
 
 const words = defaultBook.catalog.words.slice(0, 10);
@@ -127,15 +127,15 @@ it("restores the guess and records only the final recall as evidence", () => {
 
 it("rotates required senses one at a time without advancing the first sense or counting another new word", () => {
   const catalog = defaultBook.catalog;
-  const head = catalog.words.find(({ text }) => text === "establish")!;
-  const items = learningItems(head);
+  const head = catalog.words.find(({ text }) => text === "order")!;
+  const items = coreItems(head);
   const at = Date.parse("2026-12-05T10:00:00+07:00");
   let state = beginGroupedLearn(emptySnapshot(), catalog, [head], "Học từ mới", "learn", at);
   while (state.session!.phase === "learn")
     state = advanceLearnFlow(state, "learn", state.session!.learnFlow!.index, [], undefined, at);
   expect(state.session!.questions).toHaveLength(1);
   const learned = state.session!.questions[0];
-  expect(learned.senseCheck?.senseId).toBe("found");
+  expect(learned.senseCheck?.senseId).toBe(items[0].senseId);
   state = advanceSession(answerQuestion(state, "learn", 0, learned.answer, false, at), "learn", 0, at);
   expect(Object.keys(state.progress)).toEqual([learned.wordId]);
   expect(state.progress[learned.wordId].box).toBe(1);

@@ -1,3 +1,4 @@
+import { coreItemIds } from "../domain/lexicon";
 import { scoredAnswer } from "../domain/context";
 import { dayKey, INTERVALS, nextDue } from "../domain/learning";
 import { shuffleSeeded } from "../domain/random";
@@ -5,7 +6,7 @@ import { isWordStable, skillOf, type SkillProgress } from "../domain/skills";
 import type { AnswerEvent, Snapshot, Word } from "../domain/types";
 
 export function hasStableSkills(word: Word, progress: Snapshot["progress"], skills: SkillProgress) {
-  const ids = word.learningItems?.map((item) => item.id) ?? [word.id];
+  const ids = coreItemIds(word);
   return ids.every((id) => skills[id]?.recognition && skills[id]?.recall) && isWordStable(word, progress, skills);
 }
 

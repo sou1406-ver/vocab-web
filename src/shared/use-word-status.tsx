@@ -5,6 +5,7 @@ import { useApp } from "../state/provider";
 import { statusOf } from "../domain/learning";
 import { isStable, isWordStable, replaySkills } from "../domain/skills";
 import { statusTone } from "./ui";
+import { coreItemIds } from "../domain/lexicon";
 import { latestSenseOutcome } from "../domain/sense-check";
 import { bookOfWord } from "../data/catalog";
 
@@ -24,7 +25,7 @@ export function useStatusBadge() {
       return (
         <span className="status-badge started">{outcome === "unlearned" ? "Chưa thuộc" : "Đang kiểm tra nghĩa"}</span>
       );
-    if (progress?.tested && word?.learningItems?.some((item) => !data.progress[item.id]?.tested))
+    if (progress?.tested && word && coreItemIds(word).some((id) => !data.progress[id]?.tested))
       return <span className="status-badge started">Còn nghĩa chưa học</span>;
     const stable = progress?.tested
       ? word

@@ -1,4 +1,5 @@
 import { INTERVALS, TIMEZONE, dayKey, nextDue } from "./learning";
+import { coreItemIds } from "./lexicon";
 import type { AnswerEvent, Question, Snapshot, Word } from "./types";
 import { countsForSchedule, reschedule } from "./schedule";
 
@@ -191,7 +192,5 @@ export function isStable(states: Partial<Record<Skill, SkillState>> | undefined,
   return (states.recognition?.box ?? 0) >= 5 && (states.recall?.box ?? 0) >= 5;
 }
 export function isWordStable(word: Pick<Word, "id" | "learningItems">, progress: ProgressMap, skills: SkillProgress) {
-  return (word.learningItems?.map((item) => item.id) ?? [word.id]).every(
-    (id) => progress[id]?.tested && isStable(skills[id], progress[id].box),
-  );
+  return coreItemIds(word).every((id) => progress[id]?.tested && isStable(skills[id], progress[id].box));
 }

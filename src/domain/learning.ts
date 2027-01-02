@@ -16,7 +16,7 @@ import type {
 import { shuffleSeeded } from "./random";
 import { meaningsOverlap } from "./meanings";
 import { distractorPool, type TestedProgress } from "./distractors";
-import { learningItems, studyWords } from "./lexicon";
+import { coreItems, learningItems, studyWords } from "./lexicon";
 import { captureStudyBaseline } from "./study-progress";
 import { queueSenseRepair, schedulesAnswer } from "./sense-check";
 import { openLesson, openPractice } from "./open-session";
@@ -28,6 +28,7 @@ import {
   firstLearnSense,
   makeLearnFlow,
   nextLearnSense,
+  type LearnFlowStep,
   typedQuestions,
   withoutWord,
   type LearnMaterial,
@@ -276,13 +277,14 @@ export function beginGroupedLearn(
             lexemeId: word.lexeme.id,
             senseId: word.senseId,
             itemIds: [word.id],
-            requiredItemIds: learningItems(word).map(({ id }) => id),
+            requiredItemIds: coreItems(word).map(({ id }) => id),
             role: "scheduled",
           },
         }
       : {}),
   }));
   if (!snapshot.settings.shortLearn) questions.push(...(material.extras ?? []));
+  const flow = makeLearnFlow(selected, catalog.words.map(firstLearnSense), id, snapshot.settings.shortLearn, material);
   return {
     ...snapshot,
     session: {
@@ -296,15 +298,15 @@ export function beginGroupedLearn(
       startedAt: at,
       contentVersion: catalog.version,
       progressBaseline: captureStudyBaseline(snapshot, [...catalog.words, ...snapshot.customWords, ...words]),
-      learnFlow: makeLearnFlow(
-        selected,
-        catalog.words.map(firstLearnSense),
-        id,
-        snapshot.settings.shortLearn,
-        material,
-      ),
+      learnFlow: { ...flow, index: pastGuesses(snapshot, flow.steps, 0) },
     },
   };
+}
+
+/** Guessing is optional: with it turned off, a round moves straight to the card. */
+function pastGuesses({ settings }: Snapshot, steps: readonly LearnFlowStep[], index: number) {
+  while (settings.skipGuess && steps[index]?.kind === "guess") index++;
+  return index;
 }
 
 export function advanceLearnFlow(
@@ -324,9 +326,9 @@ export function advanceLearnFlow(
   if (session.contextPrelude && !session.contextPrelude.read) throw new Error("Hãy đọc đoạn trước khi học từ.");
   const allowed = "items" in step ? step.items.map(({ wordId }) => wordId) : [step.wordId];
   const missed = [...new Set([...flow.missedIds, ...missedIds.filter((wordId) => allowed.includes(wordId))])];
-  const nextIndex = index + 1;
   const skipping = known && (step.kind === "guess" || step.kind === "card");
   const steps = skipping ? withoutWord(flow, step.wordId).steps : flow.steps;
+  const nextIndex = pastGuesses(snapshot, steps, index + 1);
   const finished = nextIndex === steps.length;
   const next =
     step.kind === "card" || skipping
@@ -473,6 +475,12 @@ export function beginSkillReview(
   };
 }
 
+/** The common meanings, and any other one that was studied before it became "introduced only": it keeps its reviews. */
+function reviewItems(word: Word, { progress }: Snapshot): Word[] {
+  const core = new Set(coreItems(word).map(({ id }) => id));
+  return learningItems(word).filter(({ id }) => core.has(id) || progress[id]);
+}
+
 function rotateReviewSense(
   item: { word: Word; skill: "recognition" | "recall" },
   snapshot: Snapshot,
@@ -480,7 +488,7 @@ function rotateReviewSense(
   id: string,
   at: number,
 ): Question[] {
-  const required = learningItems(item.word);
+  const required = reviewItems(item.word, snapshot);
   const groupId = item.word.groupWordId ?? item.word.id;
   const last = snapshot.events
     .filter((event) => event.senseCheck?.wordId === groupId && event.mode !== "practice")
@@ -526,7 +534,7 @@ function makeSenseQuestions(
   at: number,
   scheduledItemId?: string,
 ): Question[] {
-  const required = learningItems(word);
+  const required = mode === "review" ? reviewItems(word, snapshot) : coreItems(word);
   const items = mode === "review" ? required.filter((item) => snapshot.progress[item.id]) : required;
   const skills = mode === "review" ? replaySkills(snapshot.events, snapshot.settings.timezone) : {};
   return items.map((item) => {

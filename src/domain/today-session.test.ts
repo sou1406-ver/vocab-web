@@ -124,7 +124,7 @@ it("reproduces the previous Today policy for the before/after report", () => {
   console.info("legacy Today rounds", counts);
   expect(counts.map(({ mode, fresh, old }) => [mode, fresh, old])).toEqual([
     ["learn", 5, 0],
-    ["learn", 7, 0],
-    ["review", 0, 12],
+    ["learn", 5, 0],
+    ["review", 0, 10],
   ]);
 });

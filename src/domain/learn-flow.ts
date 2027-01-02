@@ -1,7 +1,7 @@
 import { shuffleSeeded } from "./random";
 import type { Question, Snapshot, Word } from "./types";
 import { inflectedWordMatch, singleWordMatch } from "./word-match";
-import { learningItems } from "./lexicon";
+import { coreItems, learningItems } from "./lexicon";
 import { distractorPool } from "./distractors";
 import { confusableWords, meaningsOverlap } from "./meanings";
 
@@ -50,11 +50,11 @@ export function firstLearnSense(word: Word): Word {
   );
 }
 
-/** A word with several meanings is learned one meaning per round: the main one, then those still untested. */
+/** A word with several common meanings is learned one meaning per round: the main one, then those still untested. */
 export function nextLearnSense(word: Word, { progress, events }: Pick<Snapshot, "progress" | "events">): Word {
   if (!word.learningItems) return word;
   const first = firstLearnSense(word);
-  const items = [first, ...learningItems(word).filter(({ id }) => id !== first.id)];
+  const items = [first, ...coreItems(word).filter(({ id }) => id !== first.id)];
   const missed = events.findLast((event) => !event.correct && items.some(({ id }) => id === event.wordId))?.wordId;
   return items.find(({ id }) => !progress[id]?.tested) ?? items.find(({ id }) => id === missed) ?? first;
 }

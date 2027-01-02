@@ -209,6 +209,8 @@ export interface Snapshot {
     avatarSeed?: string;
     deepRoots?: boolean;
     shortLearn?: boolean;
+    /** New words open on their card; the guess before it is left out. */
+    skipGuess?: boolean;
     // Book shown on Today/Lessons/Progress. Absent in older snapshots, which means the default book.
     bookId?: string;
   };
